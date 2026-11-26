@@ -9,6 +9,7 @@
 | E3R-20261110-recovery | Does one same-input retry recover Meta? | ANALYZED | 1/1 recovered; 5 logical stages and 6 attempts total; 3 final harnesses | artifacts/experiments/E3R-20261110-recovery | Freeze E4 under v1.1 |
 | E4-20261110-validation | Does Meta outperform Refine on paired validation? | ANALYZED | 80/80 final outputs; Manual 12, Direct 10, Meta 9, Refine 11 passes /20 | artifacts/experiments/E4-20261110-validation | Preserve paired evidence |
 | E5-20261110-evidence | What conclusions do saved results support? | ANALYZED a2 | 110/120 attempts; 100 final policies; 20 resolved pairs; Meta-Refine -10 pp | artifacts/experiments/E5-20261110-evidence | New preregistered repeated-design round |
+| M0-20261126-raw-store-migration | Did the manual raw-store move preserve all attested bytes? | ANALYZED (maintenance, 0 model calls) | 2931 recorded hash claims: 2870 match, 61 known P1 gaps, 0 missing, 0 other mismatch; exporter reproduces P1 bundle byte-identically | artifacts/maintenance/M0-20261126-raw-store-migration | Protocol v2 Phase 0 |
 
 The v1.1 retry amendment was made before any validation output was observed. Original failed attempts and unknown usage are retained. No final test evaluation is performed. Reports distinguish completion, output errors, protocol violations, and unresolved infrastructure/evaluation outcomes.
 
@@ -36,3 +37,29 @@ Portable export uses an explicit allowlist, relative index, unchanged raw bytes,
 Expanded audit discovered 61 unavailable original check-log hashes across nine outputs in seven shared verifier directories. The original verifier's log path omitted task identity, allowing later identical-policy evaluations to overwrite earlier logs. All currently available decisions match saved scores; the full historical audit is nevertheless INCOMPLETE. The old auditor checked model logs only and did not detect this. No old report or score was changed. Validator-gate hashes are first captured at export, not retroactively called execution-time hashes. All four discordant cases retain their recorded check-log bytes.
 
 Manual provenance is corrected in current writing material to a fixed baseline prepared in an AI-assisted setup; independent human-only authorship is not established. P1 includes limitations, method/data/performance/pair tables, four case audits, two body-case notes, an evidence index, an anonymous ACL-style outline, and verified BibTeX. Next action: write the mid report with these disclosures; no new model experiments are authorized by this analysis task.
+
+## M0-20261126-raw-store-migration: raw-store location move
+
+IMPLEMENTED, TESTED, EXECUTED, ANALYZED on 2026-11-26. This was a maintenance check, not an experiment: 0 model calls (still 110/120), 0 solver runs, 0 held-out reads.
+
+The user manually moved the external raw store. The old path is /Users/liuyuxiang/Documents/USA/599/harness_experiment_raw and the new path is /Users/liuyuxiang/developer/harness_experiment_raw. The old location no longer exists. The move date is inferred, not recorded: the filesystem change time is 2026-11-13 03:51 EST.
+
+Historical records and configs/runtime.json keep their original absolute paths unchanged. The new configs/runtime_v2.json changes only protocol and raw_root. src/harness_lab/raw_store.py maps recorded paths at read time.
+
+Verification results:
+
+- 2931 recorded hash claims were checked, collected from results, scores, the data manifest, the verifier config, the E0 prompt audit, and the P1 bundle manifest. 2870 match and 61 are exactly the P1-listed historical gaps. None are missing and there are no other mismatches.
+- The verifier version recomputed from the moved binaries equals all 118 recorded scores.
+- The CLI binary hash equals the E0 record.
+- 591 of 593 recorded former-root paths exist under the new root. The 2 absent paths are timeout final.txt outputs that were never written.
+- The repository-side manifests all match: 575/575, 1563/1563, and 1529/1529.
+
+Reader checks:
+
+- audit_evidence.py and review_offline.py are unchanged, and their outputs are identical to P1.
+- export_review_bundle.py was changed only in how it reads paths. It previously exited 0 with 1204 files missing. It now reproduces the P1 bundle byte for byte.
+- Tests: 24/24 pass.
+
+Limitations: files without recorded hashes are only baselined (192 files, listed in inventory.jsonl), and binary integrity is shown indirectly through the verifier-version digest.
+
+Next action: v2 reads external paths through raw_store.py or a v2 manifest, and v2 uses a new verifier config and version.

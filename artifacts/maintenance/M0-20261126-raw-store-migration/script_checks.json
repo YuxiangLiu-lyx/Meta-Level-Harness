@@ -1,0 +1,54 @@
+{
+  "check": "M0 reader behavior after raw-store move",
+  "python": "3.13.7",
+  "audit_evidence.py": {
+    "command": "PYTHONPATH=src python3.13 scripts/audit_evidence.py",
+    "exit_code": 2,
+    "level2_status": "INCOMPLETE",
+    "identical_to_saved_P1_evidence_audit": true,
+    "reads_raw_store": false,
+    "code_changed": false
+  },
+  "review_offline.py analyze": {
+    "command": "python3.13 scripts/review_offline.py analyze <P1 review_bundle> --output <new dir>",
+    "exit_code": 0,
+    "byte_identical_to_saved_P1_analysis": {
+      "results.json": true,
+      "performance.csv": true,
+      "pairs.csv": true,
+      "attempts.csv": true,
+      "bootstrap.json": true,
+      "bootstrap_histogram.csv": true
+    },
+    "reads_raw_store": false,
+    "code_changed": false
+  },
+  "review_offline.py audit": {
+    "command": "python3.13 scripts/review_offline.py audit <P1 review_bundle> --output <new dir>",
+    "exit_code": 2,
+    "identical_to_saved_P1_evidence_audit": true,
+    "reads_raw_store": false,
+    "code_changed": false
+  },
+  "export_review_bundle.py": {
+    "command": "python3.13 scripts/export_review_bundle.py --output <new dir>  (raw root from configs/runtime_v2.json)",
+    "exit_code": 0,
+    "files": 1529,
+    "missing": 0,
+    "historical_evidence_gaps": 61,
+    "manifest_sha256": "79b08f9067d741b04ae5bfaa24988b44062e6b5b1aee4067cd415eefb64c8bda",
+    "p1_manifest_sha256": "79b08f9067d741b04ae5bfaa24988b44062e6b5b1aee4067cd415eefb64c8bda",
+    "diff_r_against_P1_review_bundle_exit_code": 0,
+    "tree_byte_identical_to_P1_review_bundle": true,
+    "code_changed": "read-path resolution only: recorded raw_directory/scenario_directory values are mapped from configs/runtime.json raw_root to the current raw root by src/harness_lab/raw_store.py",
+    "before_change_observation": {
+      "python": "3.9.6 (/usr/bin/python3, run before the change)",
+      "exit_code": 0,
+      "files": 325,
+      "missing": 1204,
+      "historical_evidence_gaps": 0,
+      "interpretation": "With the former root absent, the unchanged exporter silently produced an incomplete package (missing files are only listed in index.json); the package audit would then report INCOMPLETE."
+    }
+  },
+  "known_metadata_difference": "A python3 3.9.6 analyze run differed from saved P1 bootstrap.json only in python_version (3.9.6 vs 3.13.7); with python3.13 all analyze outputs are byte-identical."
+}

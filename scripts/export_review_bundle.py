@@ -3,7 +3,11 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
 from review_offline import sha, safe_path, write_json
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from harness_lab.raw_store import from_configs  # noqa: E402
 
 E4 = 'artifacts/experiments/E4-20261110-validation'
 SECRETS = {
@@ -15,9 +19,12 @@ SECRETS = {
 }
 
 
-def export(repo, out):
+def export(repo, out, raw_root=None):
+    # Recorded absolute raw paths stay untouched in the records; only reading maps
+    # them from the historical raw_root (configs/runtime.json) to the current one.
     if out.exists():
         raise ValueError('Output exists; never overwrite a review package')
+    store = from_configs(repo, current_root=raw_root)
     out.mkdir(parents=True)
     files = {}
     missing = []
@@ -90,7 +97,7 @@ def export(repo, out):
                 if filename == 'events.jsonl' or (filename == 'final.txt' and result.get('final_response')):
                     missing.append(f'raw/model/{tid}/{filename}')
                 continue
-            raw[filename] = copy(Path(task['raw_directory']) / filename, f'raw/model/{tid}/{filename}',
+            raw[filename] = copy(store.resolve(task['raw_directory']) / filename, f'raw/model/{tid}/{filename}',
                                  result['raw_sha256'][filename], source_label=f'external:model/{tid}/{filename}')
         group = ('connectivity' if tid.startswith('smoke-') else 'construction' if tid.startswith(('E3-', 'E3R-')) else
                  'validation_policy' if tid.startswith('E4-') else 'development_policy')
@@ -111,12 +118,12 @@ def export(repo, out):
         _, original_generation = results[row['generation']['task_id']]
         if any(row['generation'][k] != v for k, v in original_generation.items()):
             raise ValueError('Summary differs from original generation')
-        raw = {'validate.json': copy(Path(score['raw_directory']) / 'validate.json',
+        raw = {'validate.json': copy(store.resolve(score['raw_directory']) / 'validate.json',
                                     f'raw/verifier/{score["cache_key"]}/validate.json',
                                     source_label=f'external:verifier/{score["cache_key"]}/validate.json')}
         for i, check in enumerate(score['checks']):
             filename = f'check-{i:02}.json'
-            raw[filename] = copy(Path(score['raw_directory']) / filename,
+            raw[filename] = copy(store.resolve(score['raw_directory']) / filename,
                                  f'raw/verifier/{score["cache_key"]}/{filename}', check['raw_sha256'],
                                  source_label=f'external:verifier/{score["cache_key"]}/{filename}', retain_mismatch=True)
         validation.append({'task_id': tid, 'scenario_id': row['scenario_id'], 'method': row['method'],
@@ -132,7 +139,7 @@ def export(repo, out):
         for filename, expected in row['files'].items():
             if filename not in {'schema.cedarschema', 'verification_plan.py', 'intent.md'} and not filename.startswith('references/'):
                 continue
-            material[filename] = copy(Path(row['scenario_directory']) / filename, f'materials/{sid}/{filename}',
+            material[filename] = copy(store.resolve(row['scenario_directory']) / filename, f'materials/{sid}/{filename}',
                                       expected, source_label=f'upstream:{manifest["upstream_commit"]}/{sid}/{filename}')
         materials[sid] = material
     copy(repo / 'scripts/review_offline.py', 'review.py', kind='review_tool', source_label='repository:scripts/review_offline.py')
@@ -206,5 +213,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--raw-root', type=Path, help='Current external raw store; default: raw_root in configs/runtime_v2.json')
     args = parser.parse_args()
-    print(json.dumps(export(args.repo.resolve(), args.output), indent=2))
+    print(json.dumps(export(args.repo.resolve(), args.output, args.raw_root), indent=2))

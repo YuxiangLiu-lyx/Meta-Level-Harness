@@ -1,5 +1,26 @@
 # State
 
+## Phase 0 step 0: baseline commit and raw-store move (2026-11-26)
+
+- **Baseline commit.** The R2 midterm working tree was committed locally as `be9c225`, "Add midterm R2 baseline before protocol v2". It includes `reports/midterm/revisions/`, `harness_design_proposal.pdf`, and `midway_report.pdf`. It was not pushed. `harness_design_proposal.pdf` carries a non-anonymous Author metadata field. `midway_report.pdf` differs in bytes from `reports/midterm/main.pdf`.
+- **Submitted midterm PDF (identified 2026-11-26).** The user downloaded the actually submitted PDF from OpenReview to a local downloads folder; it was not copied into the repository. Its SHA-256 is `ea7ee61cb0646774b3f3c28df5797a7be9c484a120b18671603ae1a971def5cc` (135,459 bytes).
+  - This is identical to `midway_report.pdf`, so **`midway_report.pdf` is the submitted version**.
+  - `reports/midterm/main.pdf` (`f30368248f3dc838affc338966be0b4e4c9691f271860a044bd515e6dd0987fc`, 126,039 bytes) is **not** the submitted file.
+  - The repository has no record of how the submitted PDF was produced. Treat `reports/midterm/main.tex` as the R2 source, not as a verified source of the submitted PDF.
+- **Raw store moved.** The user manually moved the external raw store from `/Users/liuyuxiang/Documents/USA/599/harness_experiment_raw` to `/Users/liuyuxiang/developer/harness_experiment_raw`. The old location no longer exists. The move date was not recorded. The **inferred** date, from the filesystem inode change time, is 2026-11-13 03:51 EST; the user confirmed they do not remember the date. The move was discovered and verified on 2026-11-26.
+- **Configs and code.** `configs/runtime.json` and all historical records are unchanged and keep their original absolute paths. The new `configs/runtime_v2.json` differs from `configs/runtime.json` only in `protocol` (v2) and `raw_root` (new path); the pinned CLI binary is the same. Its other v1.1 values are carried over unchanged until the v2 freeze. `src/harness_lab/raw_store.py` maps recorded former-root paths to the current root at read time.
+- **Verification (M0).** M0 is IMPLEMENTED, TESTED, EXECUTED, and ANALYZED at `artifacts/maintenance/M0-20261126-raw-store-migration`.
+  - Store contents: 1930 files; 1929 hashed and 1 held-out file counted by name only.
+  - Hash claims: 2931 recorded claims; 2870 match, 61 are exactly the P1 known gaps, 0 missing, 0 other mismatches.
+  - Binaries: the verifier version recomputed from the moved Cedar/CVC5 binaries equals all 118 recorded scores. The CLI binary hash equals the E0 record.
+  - Path sweep: 593 recorded former-root paths; 2 are absent. Both are `final.txt` outputs of the two preserved timeouts and were never written.
+  - Repository side: 575/575 preservation entries, 1563/1563 P1 analysis entries, and 1529/1529 bundle entries match.
+- **Readers.** `audit_evidence.py` and `review_offline.py` read only the in-repository package. They are unchanged, and their outputs are identical to the saved P1 outputs. `export_review_bundle.py` was changed only in how it reads paths. Before the change it exited 0 with 1204 files missing. Now it reproduces the P1 review bundle byte for byte (1530 files).
+- **Tests.** 24/24 pass under Python 3.13.7. The system `python3` is 3.9.6; use `/opt/homebrew/bin/python3.13` to match the recorded environment.
+- **Not done.** No model call, solver run, held-out read, or record modification occurred.
+- **Still open for v2.** `data/manifest.json` and `configs/verifier.json` still name the former root. v2 needs a verifier config with the moved binary paths (a new verifier version). Evaluation writes `__pycache__` files into raw scenario directories; prevent this in v2.
+- **Waiting on.** The v2 task prompt (PROMPT_v2_experiments.md) was not included in the user's message. Phase 0 beyond step 0 has not started.
+
 ## Midterm editorial revision R2 (2026-11-12)
 
 R2 is IMPLEMENTED, TESTED, EXECUTED, and ANALYZED as a writing/typesetting and offline verification task only. The report now has 4 body pages plus 1 reference page and retains its 104-word abstract. It adds the student's concrete token-expiry example, a proposed mechanism without claiming a preregistered prediction, saved harness/guidance excerpts with exact source hashes, CedarForge release provenance, and staged future experiments with nominal call budgets and completion criteria. Internal E0-E5/a1/a2 labels and repeated result counts were removed from the paper; detailed history remains in the evidence map and original records.
