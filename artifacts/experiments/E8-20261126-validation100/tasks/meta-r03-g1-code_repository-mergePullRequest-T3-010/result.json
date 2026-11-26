@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9955,
+  "cached_input_tokens": 7552,
+  "output_tokens": 180,
+  "reasoning_output_tokens": 74,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-code_repository-mergePullRequest-T3-010",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "a7d8b4b5db7729f06be4744238f32e23208ec4793b7095a4837cc3c341b35a85",
+  "elapsed_seconds": 6.962085749953985,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795702463.556318,
+  "wall_ended_unix": 1795702470.5184371,
+  "wall_elapsed_seconds": 6.962119102478027,
+  "wall_minus_monotonic_seconds": 3.3352524042129517e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-code_repository-mergePullRequest-T3-010/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"mergePullRequest\\\",\\n    resource is PullRequest\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Maintainer\\\") &&\\n    resource.author != principal &&\\n    (\\n        resource.approvalCount > 0 ||\\n        resource.targetBranch.matchesExceptionPattern ||\\n        resource.targetBranch.hasReleasePrefix\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "1cf9889a280ff9c5ce5cc4c216b292e17da14111f3857b883718154aab360b5e",
+    "final.txt": "4bf86529f8ea28a2e540e83a59854149a9e268d5a3ad6caefa04f72b34bcfbbc",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

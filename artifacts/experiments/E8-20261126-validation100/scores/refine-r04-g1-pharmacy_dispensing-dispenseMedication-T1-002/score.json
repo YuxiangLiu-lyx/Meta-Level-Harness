@@ -1,0 +1,54 @@
+{
+  "scenario_id": "pharmacy_dispensing-dispenseMedication-T1-002",
+  "cache_key": "6ea499ddc7501645c3fd9b082e5a776004d159c8b39b7c6ebe40b10ff21be34e",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-pharmacy_dispensing-dispenseMedication-T1-002",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "staff_or_pic_verified_dispense_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01691562496125698,
+      "raw_sha256": "41e2131450c28ee56d1b628c0a0f06a1b6ee4069b5e238924ba6e3b677a416d7"
+    },
+    {
+      "name": "dispense_requires_staff_or_pic_and_verified_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013937375042587519,
+      "raw_sha256": "0299e8803d51a3a2d427dfe26a14eac36103a9f6050f7b6323f8087719204035"
+    },
+    {
+      "name": "verified_dispense_grant_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012790624983608723,
+      "raw_sha256": "703a34923361e8e846a01b51007968099bf4007601d06832463fded39e26373b"
+    },
+    {
+      "name": "staff_pharmacist_verified_dispense_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012667957926169038,
+      "raw_sha256": "f4e7f335014a5572d005447aa2ef27389811333e834f626320b3365f42e81a6f"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-pharmacy_dispensing-dispenseMedication-T1-002/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-pharmacy_dispensing-dispenseMedication-T1-002/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "41e2131450c28ee56d1b628c0a0f06a1b6ee4069b5e238924ba6e3b677a416d7",
+    "check-01.json": "0299e8803d51a3a2d427dfe26a14eac36103a9f6050f7b6323f8087719204035",
+    "check-02.json": "703a34923361e8e846a01b51007968099bf4007601d06832463fded39e26373b",
+    "check-03.json": "f4e7f335014a5572d005447aa2ef27389811333e834f626320b3365f42e81a6f",
+    "validate.json": "60149408728e43f2ce49cde75cfca797e57610060417c64474e3c0f1e7457728"
+  }
+}

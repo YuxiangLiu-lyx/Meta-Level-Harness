@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9869,
+  "cached_input_tokens": 0,
+  "output_tokens": 368,
+  "reasoning_output_tokens": 82,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-escrow_disbursement-authorizeDisbursement-T3-006",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "114c14d9b7e7a8eeb2d28c04b993ec2a0add40880708bb083287558ee1f5e043",
+  "elapsed_seconds": 11.288661541882902,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795702060.8197691,
+  "wall_ended_unix": 1795702072.108479,
+  "wall_elapsed_seconds": 11.288709878921509,
+  "wall_minus_monotonic_seconds": 4.833703860640526e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-escrow_disbursement-authorizeDisbursement-T3-006/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"authorizeDisbursement\\\",\\n    resource is Disbursement\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"SeniorEscrowOfficer\\\") ||\\n    principal.roles.contains(Role::\\\"EscrowManager\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizeDisbursement\\\",\\n    resource is Disbursement\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"SeniorEscrowOfficer\\\") ||\\n     principal.roles.contains(Role::\\\"EscrowManager\\\")) &&\\n    resource.escrowFile.disbursementTier > principal.grantedAuthorityLevel &&\\n    !context.dualControlConfirmationCaptured\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizeDisbursement\\\",\\n    resource is Disbursement\\n)\\nwhen {\\n    resource.escrowFile.isLargeRelease &&\\n    !principal.roles.contains(Role::\\\"EscrowManager\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"viewAuditLog\\\",\\n    resource is AuditLog\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Auditor\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "4e3b8290117284685cc647f49d895007ce9bea60cf3a90e6a7380d60a3633e9e",
+    "final.txt": "597f3c66a8ba5781a057324bb705efe47997f1da7ab45a7529e8f66b8b4e2972",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

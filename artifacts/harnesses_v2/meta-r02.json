@@ -1,0 +1,23 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set with faithful permission boundaries. Distinguish affirmative grants, necessary conditions, prohibitions, exceptions, and explicit success guarantees. Preserve each statement's action, principal population, resource type, and conditions.",
+    "Treat 'only when' and 'must not unless' as prerequisites, not automatic grants to everyone meeting them. Identify positive authorization separately. An explicit success guarantee supplies authorization for its stated population, subject to applicable restrictions; do not extend it to other roles mentioned nearby. Default denial does not justify omitting required permissions.",
+    "Keep each exception attached to the restriction it qualifies. An exception removes or weakens that restriction; it neither grants access independently nor expands eligible principals nor waives unrelated prerequisites. Where an exception provides an alternative way to satisfy a prerequisite, preserve that alternative within the original scope. Read related statements together so an explicit exception qualifies the corresponding general restriction.",
+    "Account for overlapping roles and simultaneous rule applicability. A requester can receive a permit through one role while remaining subject to a prohibition through another. Preserve those interactions without treating roles as exclusive. Use forbids when the requirements demand overriding denial across applicable grants; do not mechanically turn every negative sentence into a broadly scoped forbid. Keep differing action conditions separate unless combining them preserves eligibility and restrictions.",
+    "Use the schema as a vocabulary and type contract. Include ownership, assignment, membership, clearance, and other relationships when the requirements demand them; their presence in the schema alone creates no authorization condition. Do not infer extra role restrictions from surrounding descriptions or domain conventions. Preserve explicitly stated relationships without guessing additional ones.",
+    "Use exact schema identifiers and compatible entity, attribute, set, and context types. Distinguish entity equality, set membership, and hierarchical membership. Use Cedar operations appropriate to each representation, including enum entity literals and extension values. Scope actions and resource types correctly, guard optional reads with has, and access attributes only where their types support them."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Each affirmative grant and success guarantee has its required eligible population and conditions.",
+    "Prerequisites constrain permissions without becoming unintended grants.",
+    "Denial boundaries preserve their stated populations, actions, resources, and conditions.",
+    "Exceptions affect only their qualifying restrictions and preserve unrelated prerequisites.",
+    "Overlapping roles and permit-forbid precedence preserve all applicable requirements.",
+    "No required permission is omitted, and no unstated eligibility or restriction is added.",
+    "Identifiers, types, membership operations, optional guards, action compatibility, and Cedar syntax are correct."
+  ]
+}

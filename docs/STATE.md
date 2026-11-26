@@ -1,5 +1,24 @@
 # State
 
+## Protocol v2 Phase 1 progress (2026-11-26)
+
+- **E7S-20261126-v2-smoke** (EXECUTED, ANALYZED). 3/3 completed with the expected answers and 0 tool events. The precheck found the binary, version, and login unchanged. The freeze equals `E6/freeze-g0.json`.
+- **E7-20261126-construction** (EXECUTED, ANALYZED). 30/30 stages were VALID on attempt a1:
+  - 0 DESIGN_INVALID, 0 retries, 0 timeouts, 0 tool events;
+  - 30 distinct threads;
+  - 16 harnesses saved unedited in `artifacts/harnesses_v2/`;
+  - freeze `53ab6755…`.
+- **E8-20261126-validation100** (PAUSED AT G1). 1,140 planned generations (plan `904fd10c…`, freeze `d03f8261…`, still valid). It paused as designed after 100 new attempts.
+  - Status: 100/1,140 entries completed (9 scenarios), all generations COMPLETED.
+  - Retries, timeouts, tool events, and unresolved evaluations: all 0.
+  - Each evaluation has its own verifier directory (100 distinct).
+  - Wall time 1,259 s, or 12.6 s per entry.
+  - Tokens, all known: input 1,009,917 (cached 400,256), output 41,812, reasoning 17,844.
+  - Resume with `scripts/launch_v2.sh E8-20261126-validation100 scripts/run_policies_v2.py --experiment E8-20261126-validation100`; cached entries are reused.
+- **Ledger.** The v2 ledger stood at 33/4,500 before E8 and is 133/4,500 at G1.
+- **G1 decision (user, 2026-11-26; `E8/g1_decision.json`).** Continue with no reduction. The user chose not to calibrate against the usage meter and to continue as planned. No fallback was applied.
+- **Next.** Resume E8 with the same ID, then E9 compression (1 stage) and E9V (100 evaluations), then the validation analysis. Stop at G2.
+
 ## Protocol v2 Phase 0 (E6-20261126-v2-infra): G0 approved 2026-11-26; Phase 1 starting
 
 **Status.** IMPLEMENTED, TESTED, and ANALYZED. Only zero-call preparation steps were EXECUTED: 0 subject-model calls; the v2 ledger has not been created (0/4,500); the v1 ledger is 110/120. No held-out content was extracted or opened. The task prompt is at `docs/agent_tasks/PROMPT_v2_experiments.md`; it was moved from the repository root unchanged (sha256 `ee37279a…`) and is committed at the user's request.

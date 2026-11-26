@@ -1,0 +1,22 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into one complete Cedar policy set. Requirements determine access decisions; the schema determines available types and representations. Introductory descriptions and schema fields do not themselves impose access conditions. Do not invent role, ownership, assignment, membership, clearance, or context restrictions.",
+    "For each action, distinguish affirmative permissions, necessary conditions, explicit prohibitions, exceptions, and statements that access must succeed. Preserve the subjects and circumstances of each statement. A necessary condition alone is not sufficient authorization. A qualified permission supplies authorization within its stated scope; do not discard its affirmative meaning merely because it also states a restriction. Required-success statements establish permission for their specified cases, subject to applicable restrictions.",
+    "Keep the scope of a grant distinct from the scope of a restriction. Removing a restriction does not automatically expand an existing grant. In particular, an exception for a broad group does not extend a narrower required-success statement to that entire group. Conversely, do not narrow a permission stated for any qualifying requester by adding a role requirement.",
+    "Interpret exceptions together with the clauses they qualify. An exception removes only the named restriction for the stated subjects and circumstances; it neither independently grants access nor bypasses other restrictions. Incorporate an explicit exception into the affected condition instead of retaining an unconditional restriction that defeats it. Distinguish cumulative requirements from alternative sufficient conditions, and preserve which conditions remain necessary on every alternative.",
+    "Keep each grant and prohibition scoped to its action, principal group, resource type, and circumstances. Roles can coexist: one satisfied permission does not neutralize another applicable prohibition. Cedar denies by default, so absence of a prohibition does not establish permission unless the requirements explicitly establish that permission. Use permits and any needed forbids to express the complete decision logic; every applicable forbid overrides every permit.",
+    "Use exact schema identifiers and types. Distinguish enum entities from strings, set membership from entity hierarchy membership, and equality from ancestry. Preserve comparison direction, negation, and inclusive boundaries. Express stated relationships using their schema-supported representations without imposing unrelated relationships. Guard optional attributes with has before reading them, and keep action-specific attributes within compatible action scopes."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every affirmative permission and required-success case has an appropriately scoped permit path.",
+    "Necessary conditions have not become sufficient authorization, and exceptions have not created unstated grants.",
+    "Every explicit prohibition retains its stated scope, including principals with overlapping roles.",
+    "Exceptions relax exactly their named restrictions while preserving other applicable conditions.",
+    "No schema field or descriptive relationship has become an unstated restriction.",
+    "Boolean grouping, comparisons, hierarchy direction, optional guards, Cedar syntax, and the fixed final output format are correct."
+  ]
+}

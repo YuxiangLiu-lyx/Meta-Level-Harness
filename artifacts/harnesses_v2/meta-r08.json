@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Read the requirements as statements with distinct functions: affirmative grants, necessary conditions, prohibitions, exceptions, and explicit guarantees that qualifying requests must succeed. Preserve each statement's action, principal population, resource scope, and conditions. A statement saying access is allowed only when a condition holds supplies a prerequisite, not an independent grant to everyone satisfying that condition. A restriction mentioning several roles does not necessarily grant access to all those roles.",
+    "Keep grant eligibility separate from restriction applicability. Derive authorization paths from the stated permissions and success guarantees. Do not add unstated role, ownership, assignment, membership, or context requirements. Conversely, retain every relationship explicitly required for access. Treat roles as potentially simultaneous: one role's permission cannot bypass a prohibition applicable through another role.",
+    "Attach each exception to the precise restriction it qualifies. Removing that restriction does not create permission, broaden the eligible population, or waive unrelated prerequisites. Independent prerequisites generally combine with AND; alternative authorization paths generally combine with OR. Apply exceptions locally before combining these conditions. Repeated statements should preserve one consistent boundary, and explicit success guarantees must remain reachable.",
+    "Choose policy structure to preserve these relationships rather than imposing a universal permit-only or forbid-based pattern. Because forbids override all permits, scope each forbid to exactly the principals, actions, resources, and circumstances covered by its prohibition, including its exceptions. Preserve restrictions across all relevant authorization paths without extending them to unrelated permissions.",
+    "Use the schema as a typing and representation contract, not as evidence of additional authorization rules. Preserve exact identifiers and distinguish strings, entity references, set containment, hierarchy membership, and numeric comparisons. Use supplied relationships only where the requirements make them relevant. Guard optional reads and keep expressions consistent with the declared types."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required success case remains reachable with all applicable prerequisites satisfied.",
+    "No necessary condition or exception becomes an independent grant, and no unstated condition excludes an eligible requester.",
+    "Each prohibition retains its intended scope and local exceptions without blocking unrelated permissions.",
+    "Alternative permissions, cumulative prerequisites, and overlapping roles compose without unauthorized access or missing required access.",
+    "Actions, identifiers, types, relationship operators, and optional attribute guards match the schema."
+  ]
+}

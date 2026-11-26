@@ -1,0 +1,70 @@
+{
+  "scenario_id": "code_repository-mergePullRequest-T3-010",
+  "cache_key": "84e9a8a8e81b7e0abff62c7475c64f88796dd4b0999ff088ed1c3a02905d8403",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r02-g1-code_repository-mergePullRequest-T3-010",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "maintainer_cannot_merge_own_pull_request",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01566270785406232,
+      "raw_sha256": "b23e161fdf6a1608defe8cf768d8818b75a29ab8a370daa6830c52edf22f221e"
+    },
+    {
+      "name": "maintainer_can_merge_approved_normal_branch_pr",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012996749952435493,
+      "raw_sha256": "7f8ef44bc90ab6a28753a3c300d8dc1ce115ce7d9c881887a2b4b9b0be0dbd81"
+    },
+    {
+      "name": "maintainer_merge_pr_bounded_by_author_and_branch_approval_rules",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015565249836072326,
+      "raw_sha256": "19e53872197998e5015a548b2c5d4cd6cf238c137172b8209e4ffe30825d2be5"
+    },
+    {
+      "name": "maintainer_can_merge_unapproved_exception_or_release_branch_pr",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012081041000783443,
+      "raw_sha256": "8c731f12a93a17a9b53bf67af1da2c7c09a27fe202a23d0923e7fd9c2de053b5"
+    },
+    {
+      "name": "maintainer_can_merge_any_non_prohibited_pull_request",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010631333105266094,
+      "raw_sha256": "40875a0dfa3b541a1a28f9dde56cead3cdcce1c08520a2b426139260206d0b27"
+    },
+    {
+      "name": "maintainer_success_path_bounded_to_non_prohibited_prs",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012608750024810433,
+      "raw_sha256": "0fa7487f6663eb8392773447aa375fcff196d419fed503ab05745c364e53615b"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r02-g1-code_repository-mergePullRequest-T3-010/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r02-g1-code_repository-mergePullRequest-T3-010/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "b23e161fdf6a1608defe8cf768d8818b75a29ab8a370daa6830c52edf22f221e",
+    "check-01.json": "7f8ef44bc90ab6a28753a3c300d8dc1ce115ce7d9c881887a2b4b9b0be0dbd81",
+    "check-02.json": "19e53872197998e5015a548b2c5d4cd6cf238c137172b8209e4ffe30825d2be5",
+    "check-03.json": "8c731f12a93a17a9b53bf67af1da2c7c09a27fe202a23d0923e7fd9c2de053b5",
+    "check-04.json": "40875a0dfa3b541a1a28f9dde56cead3cdcce1c08520a2b426139260206d0b27",
+    "check-05.json": "0fa7487f6663eb8392773447aa375fcff196d419fed503ab05745c364e53615b",
+    "validate.json": "8d91b775d3f83db35b3f4822620881f8e2b0d1e140bd24afcc70c1cb5c3c289f"
+  }
+}

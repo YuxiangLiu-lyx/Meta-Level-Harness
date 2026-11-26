@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10036,
+  "cached_input_tokens": 0,
+  "output_tokens": 449,
+  "reasoning_output_tokens": 242,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-ad_campaigns-reviewCreative-T3-037",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "d4bd7e8d2f31ac9068e1e0b72a2263e64efa15d4f641e7774262b7b75a602847",
+  "elapsed_seconds": 12.724652084056288,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795703125.078333,
+  "wall_ended_unix": 1795703137.8029618,
+  "wall_elapsed_seconds": 12.724628925323486,
+  "wall_minus_monotonic_seconds": -2.3158732801675797e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r01-g2-ad_campaigns-reviewCreative-T3-037/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"brandSafetyReviewCreative\\\",\\n    resource is Creative\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"BrandSafetyReviewer\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"brandSafetyReviewCreative\\\",\\n    resource is Creative\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"BrandSafetyReviewer\\\") &&\\n    resource.submittedBy == principal &&\\n    !principal.roles.contains(Role::\\\"DesignatedExceptionRole\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"brandSafetyReviewCreative\\\",\\n    resource is Creative\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"BrandSafetyReviewer\\\") &&\\n    resource.submittedBy == principal &&\\n    resource.status != \\\"designated exception stage\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "fe0a0124c1630062166f7e516a2f6d7e5f6970ed93f346b61000c151baf5acdf",
+    "final.txt": "f51e7e1d4956cd5e8bf43f65ff465f44b0f0897ac6fa6d3b6f6a0e0c1a7da772",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

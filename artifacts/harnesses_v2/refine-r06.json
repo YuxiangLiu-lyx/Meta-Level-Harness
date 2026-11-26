@@ -1,0 +1,22 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Distinguish affirmative permissions, necessary conditions, explicit prohibitions, exceptions, and required-success statements. Read related statements together before choosing their logical form. Background descriptions and schema attributes do not independently grant access or impose restrictions. Do not invent role, ownership, assignment, relationship, or context requirements.",
+    "For each action, determine who has an entitlement, what establishes it, and which restrictions apply. 'Only when' states a necessary condition, not sufficient authorization by itself. A statement that a particular class of requests must succeed establishes permission for that class under its stated conditions; do not generalize it to other principals or circumstances. Preserve independently stated permissions without adding conditions from unrelated rules.",
+    "Attach each exception to the precise condition or prohibition it qualifies. Express the exception as an alternative to that condition or as an exclusion from that prohibition. Preserve all other applicable restrictions. An exception removes a blocker; it does not create an independent grant or expand the population entitled to permission. Conversely, do not retain a condition in a permit when the requirements expressly waive that condition for an otherwise entitled request.",
+    "Preserve logical scope across principals, actions, resources, and circumstances. Combine simultaneous requirements with conjunction and alternatives with disjunction. Several named roles generally identify alternative role memberships, unless joint membership is explicit. A person may hold multiple roles; one role neither excludes another nor exempts the person from an applicable prohibition. Translate comparisons, negation, hierarchy direction, and inclusive boundaries faithfully.",
+    "Use permits to express supported entitlements. Use forbids when a stated prohibition must override otherwise applicable permissions, keeping its subject, conditions, and exceptions local. Default denial can enforce unmet permit conditions. Avoid broad forbids that accidentally suppress independent permissions. Keep action rules separate when their eligibility or conditions differ; combine them only when the same logic applies.",
+    "Follow the schema exactly, including namespaces, capitalization, entity identifiers, attribute types, action applicability, and available context. Distinguish string values from entity literals, set containment from entity hierarchy membership, and identity from ancestry. Use supported Cedar operators and extension functions with correctly typed operands. Guard optional attributes with has before reading them, including nested optional accesses. Return only the required final policy JSON."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated entitlement and required-success case has a supporting permit with no invented prerequisite.",
+    "Every explicit prohibition retains its intended scope and overrides applicable permits.",
+    "Each exception removes exactly its named blocker without independently granting permission.",
+    "Alternative permissions, simultaneous conditions, and overlapping roles retain their intended logic.",
+    "No background fact or unused schema relationship has become an access condition.",
+    "Actions, literals, comparisons, membership expressions, optional guards, and output syntax match the schema and Cedar."
+  ]
+}

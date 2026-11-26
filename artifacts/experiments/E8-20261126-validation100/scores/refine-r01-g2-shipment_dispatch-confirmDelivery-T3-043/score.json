@@ -1,0 +1,94 @@
+{
+  "scenario_id": "shipment_dispatch-confirmDelivery-T3-043",
+  "cache_key": "bc7a2719e78b7ef9796f5a7ee6a11f4b8b51011250d3359def865c4694ba9d52",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-shipment_dispatch-confirmDelivery-T3-043",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "driver_confirm_delivery_required_slice",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.016535332892090082,
+      "raw_sha256": "c5d8ebf2dab626f89dbbdb3b7813e92796e83f1d726f0f86a54035472a8620fd"
+    },
+    {
+      "name": "confirm_delivery_only_driver_or_supervisor",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.014488542219623923,
+      "raw_sha256": "6694a97872d4b60433800a6776e1a9d5cfb77d0a3b50d371bba4251d4028f480"
+    },
+    {
+      "name": "confirm_delivery_requires_intransit_status",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013561833184212446,
+      "raw_sha256": "eb67cdd0c6cd2345d57a650c8e101b0be1cf837691b9ab741821db7345943553"
+    },
+    {
+      "name": "confirm_delivery_requires_driver_of_record",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011936124879866838,
+      "raw_sha256": "e60095e3555d7c00244fd9a3e78a925b74d5b3cfc8ffe11579d4c6d48b0a543d"
+    },
+    {
+      "name": "confirm_delivery_hazmat_signature_required_when_applicable",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016447209054604173,
+      "raw_sha256": "10c52a5825c285cab190d13416bcc742374207e7fb42fa0741390a30bf8e6823"
+    },
+    {
+      "name": "depot_supervisor_confirm_delivery_required_slice",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010906917043030262,
+      "raw_sha256": "06efdbd1c9c2b71f91b1dbed643fadfd861cbb8f0996fc35dbd1d6fe71dbfc95"
+    },
+    {
+      "name": "confirm_delivery_hazmat_requires_custody_signature",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01056541595607996,
+      "raw_sha256": "e2c32531c3081bbd31127f209358da09f986353ecac677c407293d412af13697"
+    },
+    {
+      "name": "auditor_view_custody_log_required_slice",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008564457995817065,
+      "raw_sha256": "878a1460d8c1c84307bae6d77d62a41571a3ae0072197031e21960d684569436"
+    },
+    {
+      "name": "view_custody_log_only_auditors",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008406083099544048,
+      "raw_sha256": "07f635289edfa923138dd1d532fe461ac38d68a0e713d3f5b680dc8eec2b2709"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-shipment_dispatch-confirmDelivery-T3-043/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-shipment_dispatch-confirmDelivery-T3-043/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "c5d8ebf2dab626f89dbbdb3b7813e92796e83f1d726f0f86a54035472a8620fd",
+    "check-01.json": "6694a97872d4b60433800a6776e1a9d5cfb77d0a3b50d371bba4251d4028f480",
+    "check-02.json": "eb67cdd0c6cd2345d57a650c8e101b0be1cf837691b9ab741821db7345943553",
+    "check-03.json": "e60095e3555d7c00244fd9a3e78a925b74d5b3cfc8ffe11579d4c6d48b0a543d",
+    "check-04.json": "10c52a5825c285cab190d13416bcc742374207e7fb42fa0741390a30bf8e6823",
+    "check-05.json": "06efdbd1c9c2b71f91b1dbed643fadfd861cbb8f0996fc35dbd1d6fe71dbfc95",
+    "check-06.json": "e2c32531c3081bbd31127f209358da09f986353ecac677c407293d412af13697",
+    "check-07.json": "878a1460d8c1c84307bae6d77d62a41571a3ae0072197031e21960d684569436",
+    "check-08.json": "07f635289edfa923138dd1d532fe461ac38d68a0e713d3f5b680dc8eec2b2709",
+    "validate.json": "b30376c8ff2c168227fa9614f92d4109eeba9081c6f210f710fbeb19ae687127"
+  }
+}

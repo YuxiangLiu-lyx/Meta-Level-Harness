@@ -1,0 +1,54 @@
+{
+  "scenario_id": "pharmacy_dispensing-dispenseMedication-T1-002",
+  "cache_key": "9b5bd36d31dc9e33fa402971f69bc9b26fbad59766d1b56d537cab2d12a3171c",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-pharmacy_dispensing-dispenseMedication-T1-002",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "staff_or_pic_verified_dispense_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011578917037695646,
+      "raw_sha256": "e2198caf45ae4a296ad595291a5efd4554c2a41fc4a77abf8f8a8668a7697d3b"
+    },
+    {
+      "name": "dispense_requires_staff_or_pic_and_verified_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009944791905581951,
+      "raw_sha256": "c8bcbe96ffb47596207c22db7e11b4b7ac9ed170c469952ae2cd72c701ca36cf"
+    },
+    {
+      "name": "verified_dispense_grant_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009113166015595198,
+      "raw_sha256": "9d86f40eedbecec6bd9faaef01bc7e384049e8e8def5cfb0ef54d54af5c96236"
+    },
+    {
+      "name": "staff_pharmacist_verified_dispense_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012402749853208661,
+      "raw_sha256": "48d1e6ca80e1a6c08d0fdd169bd7356ee3b22cf74bd6cc102c8011cc389706da"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-pharmacy_dispensing-dispenseMedication-T1-002/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-pharmacy_dispensing-dispenseMedication-T1-002/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "e2198caf45ae4a296ad595291a5efd4554c2a41fc4a77abf8f8a8668a7697d3b",
+    "check-01.json": "c8bcbe96ffb47596207c22db7e11b4b7ac9ed170c469952ae2cd72c701ca36cf",
+    "check-02.json": "9d86f40eedbecec6bd9faaef01bc7e384049e8e8def5cfb0ef54d54af5c96236",
+    "check-03.json": "48d1e6ca80e1a6c08d0fdd169bd7356ee3b22cf74bd6cc102c8011cc389706da",
+    "validate.json": "af5ed983e6e96bea276d56b06f4fc45596ca4c7348c93470b2088e138e2a235f"
+  }
+}

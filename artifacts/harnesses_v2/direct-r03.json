@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the supplied requirements into a complete Cedar policy set using the supplied schema. Distinguish affirmative grants, necessary conditions, prohibitions, exceptions, and explicit requirements that requests must succeed. Descriptions of people, resources, and available attributes do not themselves grant access or impose conditions. Cover every requested action without inventing additional permissions or restrictions.",
+    "Interpret logical scope carefully. A statement that access is allowed only when a condition holds establishes a necessary condition, not automatically a sufficient grant. An explicit success requirement establishes permission for its stated requester class whenever its stated prerequisites hold and applicable prohibitions do not. Do not generalize that permission to other classes merely because they share restrictions. Combine independent necessary conditions conjunctively; combine alternative eligibility routes disjunctively.",
+    "Apply each exception only to the condition or prohibition it qualifies. Removing a restriction does not independently grant access, waive unrelated conditions, or extend eligibility. Read a general condition together with its explicit exceptions rather than retaining the unqualified condition as an additional barrier. Preserve unrelated action permissions separately.",
+    "Roles may overlap. Express role alternatives inclusively, and ensure that holding another role neither bypasses an applicable prohibition nor creates an unstated exclusion. Scope each prohibition to its stated principals, actions, resources, and circumstances. Since forbids override permits, encode exceptions within the relevant restriction so legitimate exceptions remain effective. Denial by default may enforce restrictions when all relevant permission routes already contain them.",
+    "Use exact schema names, capitalization, namespaces, and types. Distinguish role membership, ownership equality, set membership, and entity ancestry. Use the direction of ancestry stated in the requirements. Represent enum entities as entity identifiers, string roles as strings, and numeric comparisons according to their stated meaning. Do not infer ownership, assignment, department matching, or other prerequisites merely because corresponding attributes exist. Guard optional attribute reads with has. Use valid Cedar syntax and action-appropriate principal, resource, and context types. Follow the fixed final-output instructions."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every affirmative grant and explicit success requirement has a permission route with exactly its stated eligibility and prerequisites.",
+    "Necessary conditions are not mistaken for sufficient grants; background facts create no unstated conditions.",
+    "Exceptions remove only their targeted restrictions and do not create independent grants.",
+    "Overlapping roles preserve applicable restrictions and legitimate permissions.",
+    "Every prohibition has the correct scope, and no forbid defeats a stated exception.",
+    "All requested actions, schema types, membership operations, optional guards, and Cedar syntax are accounted for."
+  ]
+}

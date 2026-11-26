@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the supplied requirements into a complete Cedar policy set using the supplied schema. Distinguish background descriptions, affirmative grants, necessary conditions, prohibitions, exceptions, and explicit statements that requests must succeed. Mentioning a role, relationship, attribute, or resource does not itself authorize access or impose a condition.",
+    "Give each permit a basis in an affirmative permission or an explicit success requirement. A statement that access is allowed only when a condition holds establishes a necessary condition; it does not automatically grant access to everyone satisfying it. An exception removes the restriction it qualifies; it does not independently authorize additional principals, actions, or resources. Preserve the scope of the underlying grant when incorporating an exception. Do not infer grants merely from the absence of a prohibition.",
+    "Combine requirements by their scope. Conjoin independent mandatory conditions governing the same permission; use alternatives for independently sufficient authorization paths. Apply an explicit exception to its associated condition, including when it qualifies an earlier general statement. Keep unrelated restrictions intact. Represent prohibitions with their stated principal, action, resource, and condition scope. Because forbids override permits, an exception to a prohibition must be reflected in that prohibition's applicability. A separate permit cannot override it.",
+    "Treat roles as potentially overlapping. Possessing an additional role must neither bypass an applicable prohibition nor introduce an unstated restriction. Preserve explicit success requirements without expanding them to other roles or relationships. Do not infer ownership, assignment, membership, clearance, or role requirements solely because corresponding schema fields exist. Resolve wording through explicit qualifications and success statements; do not invent missing requirements.",
+    "Use exact schema identifiers and types. Distinguish entity references from strings, set membership from entity hierarchy membership, and direct equality from ancestry. Scope actions and entity types consistently with appliesTo. Guard optional attribute access with has in the relevant Boolean branch. Use valid Cedar operators and extension functions appropriate to their operand types. Before answering, mentally check coverage, authorization scope, exception scope, overlapping roles, and required successful cases. Follow the fixed final output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every permit has a stated authorization basis; necessary conditions and exceptions have not become independent grants.",
+    "All required permissions remain possible, with no invented role or relationship conditions.",
+    "Every prohibition retains its intended scope and incorporates its own exceptions.",
+    "Independent restrictions remain enforced when an exception applies or roles overlap.",
+    "Actions, entity references, membership operations, attribute types, optional guards, and Cedar syntax match the schema."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9957,
+  "cached_input_tokens": 0,
+  "output_tokens": 262,
+  "reasoning_output_tokens": 94,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-code_repository-mergePullRequest-T3-010",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "1cb4bc97eac60616416638c38dff70d85f4319f0bb4c0a5a21dd33d9891ca2ff",
+  "elapsed_seconds": 9.055548709118739,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795702495.973931,
+  "wall_ended_unix": 1795702505.0295172,
+  "wall_elapsed_seconds": 9.055586099624634,
+  "wall_minus_monotonic_seconds": 3.739050589501858e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-code_repository-mergePullRequest-T3-010/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"mergePullRequest\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Maintainer\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"mergePullRequest\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Maintainer\\\") &&\\n    resource.author == principal\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"mergePullRequest\\\",\\n    resource\\n)\\nwhen {\\n    resource.approvalCount <= 0 &&\\n    !resource.targetBranch.matchesExceptionPattern &&\\n    !resource.targetBranch.hasReleasePrefix\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "55a3a198c25dfdb25dd4d30549bc11caf37e049dd0c275c07c321b4d1d92cdd3",
+    "final.txt": "2b41b6054f5d4c04ffd0c080246b093706cb946c204f4ac790acf474ef631959",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

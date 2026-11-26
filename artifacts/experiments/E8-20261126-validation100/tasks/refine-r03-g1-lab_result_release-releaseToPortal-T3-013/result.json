@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10111,
+  "cached_input_tokens": 0,
+  "output_tokens": 395,
+  "reasoning_output_tokens": 244,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-lab_result_release-releaseToPortal-T3-013",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "319ea618befe1daee232c35a3bab8a50285c9faf0bc91ce5355e92ed390e955e",
+  "elapsed_seconds": 11.913187874946743,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795702278.64884,
+  "wall_ended_unix": 1795702290.562077,
+  "wall_elapsed_seconds": 11.91323709487915,
+  "wall_minus_monotonic_seconds": 4.921993240714073e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r03-g1-lab_result_release-releaseToPortal-T3-013/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Pathologist,\\n    action == Action::\\\"releaseResultToPatientPortal\\\",\\n    resource is LabResult\\n)\\nwhen {\\n    principal.credentialLevel >= resource.sensitivity &&\\n    resource.releasedToChart &&\\n    context.currentTime >= resource.portalReleaseTime\\n};\\n\\npermit (\\n    principal is LabDirector,\\n    action == Action::\\\"releaseResultToPatientPortal\\\",\\n    resource is LabResult\\n)\\nwhen {\\n    principal.credentialLevel >= resource.sensitivity &&\\n    resource.releasedToChart &&\\n    context.currentTime >= resource.portalReleaseTime\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "7d39fab59c24b8c1633412c18fd24e9810132eb8554adadc0188616ad53be85a",
+    "final.txt": "76706974d041ffc494abcc006906854b738f3a76903532566dd6288db939f282",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

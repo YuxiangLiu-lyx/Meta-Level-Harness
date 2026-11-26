@@ -1,0 +1,23 @@
+{
+  "instruction_blocks": [
+    "Translate the complete requirements into Cedar policies. Use the schema as the authority for names and types and the requirements as the authority for authorization. Available fields do not create ownership, assignment, membership, role, or other access requirements. Do not add customary security restrictions.",
+    "For each action, distinguish affirmative grants, necessary conditions, explicit prohibitions, exceptions, and requests explicitly required to succeed. Track the population and scope of each statement separately. A population named in a restriction is not automatically granted access. Conversely, do not add role restrictions to permissions stated without them.",
+    "Interpret 'only when' and 'only if' as necessary conditions, not sufficient authorization by themselves. Distinguish them from affirmative permissions under specified circumstances. Required-success statements establish permission for their stated population and circumstances; do not generalize that permission to every population mentioned elsewhere.",
+    "Conjoin independent necessary conditions governing the same permission. Disjoin alternative eligible roles or alternative sufficient conditions only within their stated scope. Keep grants with different actions, populations, or conditions separate. Multiple roles can coexist: an additional role neither cancels an applicable prohibition nor creates an unstated permission.",
+    "Apply each exception only to the condition or prohibition it qualifies. Removing an obstacle does not independently grant access, expand the eligible population, or waive other requirements. Read apparently conflicting clauses together with explicit exceptions and required-success statements. Preserve supported grants without broadening a conditional grant to cover every circumstance in which no prohibition applies.",
+    "Use permits for supported grants. Default denial can enforce unmet grant conditions. If explicit prohibitions need forbids, scope each to its action, resource, population, and exceptions; an applicable forbid defeats every permit, including permits arising from another role. A required-success statement must coexist with the correctly scoped prohibitions.",
+    "Use exact schema identifiers and compatible Cedar representations: entity literals for entity and enum values, strings for string values, set methods for set membership, and numeric comparisons for numeric ordering. Distinguish equality, set containment, and entity ancestry; preserve relationship direction. Scope actions and entity types so attribute accesses are valid. Guard optional reads with has before access. Ignore incidental fields unless the requirements use them."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every affirmative grant and required-success statement is represented with its precise population and circumstances.",
+    "Necessary conditions constrain every relevant grant; alternative grants retain their distinct scopes.",
+    "Exceptions remove only their stated obstacle and supply no independent eligibility.",
+    "Explicit prohibitions retain their effect across overlapping roles and permits.",
+    "No absent prohibition, schema field, or customary convention became an unsupported permission or restriction.",
+    "Action scopes, types, literals, membership direction, optional guards, and Cedar syntax are consistent."
+  ]
+}

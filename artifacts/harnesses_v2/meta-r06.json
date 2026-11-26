@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements as a whole into a complete Cedar policy set. Distinguish eligible subjects, action and resource scope, affirmative grants, necessary conditions, prohibitions, and exceptions. Descriptions of people, resources, and available attributes do not themselves grant access or impose restrictions. A necessary condition limits permission; it does not independently create permission. Every explicit requirement that an eligible request succeed needs an affirmative permission path consistent with the applicable restrictions.",
+    "Compose conditions according to their stated scope. Preserve conjunctions, alternatives, and negations. Read repeated statements about the same permission together, including clarifications and exceptions. Keep actions separate when their eligibility or conditions differ. Preserve expressly unrestricted grants without adding plausible security requirements. Do not turn a restriction on one population into a restriction on all requesters, or treat a condition attached to one grant as automatically governing every grant.",
+    "Keep each exception local to the restriction or permission it qualifies. Suspending a prohibition does not by itself establish eligibility or create a grant. An exception that expressly broadens a permission must be reflected in that permission's conditions. Preserve all unaffected requirements and the original subject, action, and resource scope. An explicit success requirement can establish a grant for its stated population without granting access to everyone who avoids the prohibitions.",
+    "Account for overlapping roles. Use alternative role eligibility where the requirements name alternatives; do not require all named roles. Holding an additional role must not accidentally defeat an expressly required permission. Cedar forbids override all permits, so scope every forbid precisely to the intended subjects, actions, resources, blocking conditions, and exceptions. Restrictive permit conditions can express limitations through default denial; use forbids when the requirements require restrictions to override other grants.",
+    "Use the schema as a vocabulary and type contract, not as a source of authorization conditions. Add ownership, assignment, membership, or role requirements only when supported by the requirements. Preserve entity references, enum identifiers, string values, set operations, hierarchy direction, and numeric comparisons. Distinguish entity equality, set membership, and hierarchical membership. Guard optional attribute reads with has. Keep Cedar syntax and action applicability consistent with the schema."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required successful request has a permission path.",
+    "Every required restriction applies within its intended scope.",
+    "Exceptions affect only their qualified conditions and preserve remaining eligibility.",
+    "Overlapping roles compose without unintended grants or denials.",
+    "No authorization conditions come solely from schema fields or contextual descriptions.",
+    "Actions, types, optional reads, and Cedar syntax are consistent."
+  ]
+}
