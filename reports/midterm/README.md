@@ -2,7 +2,7 @@
 
 Title: **An Exploratory Comparison of Static Harness Construction for Cedar Policy Synthesis**
 
-The English manuscript is written as a short research progress paper: research question and related work, experimental design, completed work, preliminary validation results, two verified error cases, limitations, and prioritized next steps. The supplied course requirements are recorded in [course_requirements.md](course_requirements.md).
+The English manuscript is a complete research progress report revised on 2026-11-12. It now opens with a concrete token-expiry example and a proposed mechanism, shows actual construction instructions and harness excerpts, and specifies prospective experiment sizes, call budgets, and completion criteria. Internal run/revision labels are kept out of the paper. The [course requirements](course_requirements.md) record the public sources and the student's subsequent confirmation that updated rules allow AI to complete the report.
 
 ## Deliverables
 
@@ -15,8 +15,10 @@ The English manuscript is written as a short research progress paper: research q
 | [verification.json](verification.json) | Actual page count, abstract length, build/anonymity checks, and evidence limitations. |
 | [claim_evidence_map.md](claim_evidence_map.md) | Internal source index; not an anonymous attachment. |
 | `checks/` | Supporting offline and PDF check records; not an anonymous attachment. |
+| [R2 revision record](revisions/R2-20261112/README.md) | Exact instruction sources, proposed budget arithmetic, fresh checks, and preserved previous verification. |
+| `harness_table.tex`, `execution_table.tex`, `plan_table.tex` | Instruction excerpts, concise execution coverage, and prospective experiment plan. |
 
-The PDF has **3 body pages and 1 reference page**. The abstract is **104 words** by whitespace-delimited counting. The official ACL `review` option hides author names. All four pages were rendered and visually checked; references begin on page 4. No unresolved citations, missing files, or overfull boxes remain. One underfull line and one underfull column warning remain; both were visually inspected and are readable. The final page counts and artifact hashes are recorded in `verification.json`.
+The PDF has **4 body pages and 1 reference page**. The abstract remains **104 words** by whitespace-delimited counting. The official ACL `review` option hides author names. All five pages were rendered and visually checked; references begin on page 5. No unresolved citations, missing files, or overfull boxes remain. Eight underfull-line warnings remain, mostly from narrow table cells; the rendered tables and prose are readable without clipping. The final page counts and artifact hashes are recorded in `verification.json`. There are no student-writing placeholders.
 
 ## Build
 
@@ -40,7 +42,7 @@ After any edits, rebuild and recheck the PDF; the verification hashes apply only
 
 All results come from saved E4 outcomes and P1 post-hoc analysis. Success counts remain 12/20, 10/20, 9/20, and 11/20; all type failures stay in the primary denominator. Meta-Refine counts remain 8/1/3/8, with a -10 percentage-point difference and a conditional paired bootstrap interval of [-30,+10] points.
 
-The same-day offline verification from the preceding preparation turn is retained in `checks/`: 19 tests passed, saved-result recomputation matched P1, and portable bundle relocation passed. No experiment implementation changed afterward, so those tests were not rerun merely for this prose revision. The retained recomputation is checked again against current P1 and original E4 metrics; P1 and original preservation manifests are also checked for unchanged bytes. PDF compilation, rendering, abstract/page counts, and anonymity checks are new for this manuscript.
+The original checks remain unchanged in `checks/`: 19 tests passed, bundle relocation passed, and the historical audit was INCOMPLETE. They were not rerun merely for this report revision; experiment implementation and evidence are unchanged. R2 performs a fresh saved-result recomputation in a temporary directory from the previously verified remote clone, compares it with P1 and E4, and checks exact instruction quotations against saved artifacts and original final-response hashes. PDF compilation, rendering, page/abstract counts, and anonymity checks are new. R2 outputs are in `revisions/R2-20261112/checks/`; the previous manuscript's verification record is preserved separately.
 
 Three findings remain distinct:
 
@@ -52,6 +54,6 @@ The existing `scripts/audit_evidence.py` intentionally exits 2 for this gap. Inc
 
 ## Submission handoff
 
-The supplied deadline is **November 12, 2026**, with no exact time specified. One group member should upload the reviewed anonymous PDF to OpenReview and add the other members in the system. The report has not been uploaded, committed, or pushed by this preparation task.
+The deadline is **November 12, 2026**, with no exact time specified in the checked instructions. One group member should upload the reviewed anonymous PDF to OpenReview and add the other members in the system. The preceding report was committed and pushed at `d71f6060b659b6f4ee953ef4560bdfd1a87ebda8`; **this R2 revision has not been committed, pushed, or uploaded to OpenReview**.
 
-Review the manuscript before uploading. It was prepared with AI assistance; the supplied requirement table does not specify an AI-writing policy, so any separate course rule still applies. No unsupported personal-authorship declaration is included. The manuscript contains no administrative placeholder paragraphs. Keep the internal evidence map, logs, source paths, and raw bundle out of an anonymous submission unless separately reviewed for that purpose.
+The report meets the checked format and evidence requirements and is ready for final author review. AI-assisted drafting follows the student's explicit confirmation of updated rules; this is not an independently verified change to the public course webpage. Before submission, review the interpretation and proposed scope, check the portal deadline/time, and complete the group upload manually. Future experiments require a separate protocol and allocation before execution; the report's planning table is not authorization to run them. Keep internal evidence maps, logs, source paths, and the raw bundle out of an anonymous submission unless separately reviewed.

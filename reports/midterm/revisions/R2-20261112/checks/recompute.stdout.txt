@@ -1,0 +1,112 @@
+{
+  "analysis_type": "POST_HOC",
+  "level1_status": "COMPLETE",
+  "performance": [
+    {
+      "method": "Manual",
+      "scenarios": 20,
+      "pass": 12,
+      "success_rate": 0.6,
+      "syntax_failure": 0,
+      "schema_type_failure": 0,
+      "semantic_failure": 8,
+      "output_invalid": 0,
+      "unresolved_or_protocol_failure": 0,
+      "confirmed_overgrant": 8,
+      "confirmed_overdeny": 4
+    },
+    {
+      "method": "Direct",
+      "scenarios": 20,
+      "pass": 10,
+      "success_rate": 0.5,
+      "syntax_failure": 0,
+      "schema_type_failure": 2,
+      "semantic_failure": 8,
+      "output_invalid": 0,
+      "unresolved_or_protocol_failure": 0,
+      "confirmed_overgrant": 7,
+      "confirmed_overdeny": 6
+    },
+    {
+      "method": "Meta",
+      "scenarios": 20,
+      "pass": 9,
+      "success_rate": 0.45,
+      "syntax_failure": 0,
+      "schema_type_failure": 4,
+      "semantic_failure": 7,
+      "output_invalid": 0,
+      "unresolved_or_protocol_failure": 0,
+      "confirmed_overgrant": 6,
+      "confirmed_overdeny": 6
+    },
+    {
+      "method": "Refine",
+      "scenarios": 20,
+      "pass": 11,
+      "success_rate": 0.55,
+      "syntax_failure": 0,
+      "schema_type_failure": 1,
+      "semantic_failure": 8,
+      "output_invalid": 0,
+      "unresolved_or_protocol_failure": 0,
+      "confirmed_overgrant": 7,
+      "confirmed_overdeny": 7
+    }
+  ],
+  "paired_counts": {
+    "both_pass": 8,
+    "both_fail": 8,
+    "refine_only": 3,
+    "meta_only": 1
+  },
+  "bootstrap": {
+    "analysis_type": "POST_HOC",
+    "statistic": "Meta minus Refine scenario success rate, percentage points",
+    "sampling_unit": "one scenario with both fixed-harness outcomes",
+    "n_pairs": 20,
+    "estimate_pp": -10.0,
+    "confidence_level": 0.95,
+    "interval_type": "paired nonparametric percentile bootstrap",
+    "interval_pp": [
+      -30.0,
+      10.0
+    ],
+    "quantile_rule": "linear interpolation at (B - 1) * p (type 7)",
+    "seed": 20261111,
+    "repetitions": 100000,
+    "rng": "Python random.Random (MT19937), randrange(n)",
+    "python_version": "3.13.7",
+    "replicate_integer_sums_sha256": "e4db0873bf80c51029f60ad350c980a13566c7d812f9dee354c6b893f8a1e105",
+    "scope": "Conditional on these two generated harnesses and saved policy outputs; construction and generation randomness are not resampled.",
+    "caution": "An interval containing zero is not evidence of equivalence. Twenty grouped scenarios are not eighty independent observations."
+  },
+  "accounting": {
+    "attempts": 110,
+    "budget": 120,
+    "completed_turn_attempts": 108,
+    "timeouts": 2,
+    "groups": {
+      "connectivity": 3,
+      "development_policy": 20,
+      "construction": 6,
+      "validation_policy": 81
+    },
+    "source_level": "saved task records, not an independent event audit",
+    "observed_tool_events": null,
+    "underlying_requests": null,
+    "input_tokens": null,
+    "known_input_tokens_subtotal": 1083770,
+    "missing_input_tokens_attempts": 2,
+    "cached_input_tokens": null,
+    "known_cached_input_tokens_subtotal": 354944,
+    "missing_cached_input_tokens_attempts": 2,
+    "output_tokens": null,
+    "known_output_tokens_subtotal": 48297,
+    "missing_output_tokens_attempts": 2,
+    "reasoning_output_tokens": null,
+    "known_reasoning_output_tokens_subtotal": 21445,
+    "missing_reasoning_output_tokens_attempts": 2
+  }
+}

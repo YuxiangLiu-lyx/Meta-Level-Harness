@@ -1,9 +1,11 @@
 {
-  "date": "2026-11-11",
-  "status": "FORMAT_AND_EVIDENCE_CHECKED_PENDING_FINAL_STUDENT_REVIEW",
-  "base_commit": "ed06680faa930ff34e3b5a1f0e30c10fca1e8530",
+  "date": "2026-11-12",
+  "revision": "R2",
+  "status": "FORMAT_AND_EVIDENCE_CHECKED_PENDING_FINAL_AUTHOR_REVIEW",
+  "base_commit": "d71f6060b659b6f4ee953ef4560bdfd1a87ebda8",
+  "previous_verification": "revisions/R2-20261112/previous_verification.json",
   "course_requirements": {
-    "source": "Student-supplied table; course_requirements.md",
+    "source": "Official project instructions and course page checked 2026-11-12; student subsequently confirmed amended AI-writing permission. See course_requirements.md.",
     "body_page_range": [
       2,
       4
@@ -17,13 +19,13 @@
     "points": 15,
     "submission_platform": "OpenReview",
     "group_submission": "One member uploads and adds the other members",
-    "ai_writing_policy": "Not specified in supplied table; AI assistance disclosed in README"
+    "ai_writing_policy": "Student explicitly confirmed that updated requirements allow AI to complete the report; not independently confirmed as a webpage change."
   },
   "format_checks": {
     "status": "PASS",
-    "total_pdf_pages": 4,
-    "body_pages": 3,
-    "references_start_page": 4,
+    "total_pdf_pages": 5,
+    "body_pages": 4,
+    "references_start_page": 5,
     "reference_pages": 1,
     "abstract_words": 104,
     "abstract_word_count_method": "Whitespace-delimited tokens in the plain-text abstract; numbers and hyphenated terms count as one.",
@@ -39,31 +41,33 @@
     "unresolved_citations": 0,
     "missing_files": 0,
     "overfull_boxes": 0,
-    "underfull_hbox": 1,
-    "underfull_vbox": 1,
-    "warning_review": "One loose line and one loose column were visually inspected; no clipping or unreadable text. Warnings were not suppressed.",
-    "log": "checks/latex_final.log",
-    "bibtex_log": "checks/bibtex_final.log"
+    "underfull_hbox": 8,
+    "underfull_vbox": 0,
+    "warning_review": "Eight loose lines, mainly table cells, visually inspected. No overfull boxes, clipping, overlap, or unresolved references.",
+    "log": "revisions/R2-20261112/checks/latex_final.log",
+    "bibtex_log": "revisions/R2-20261112/checks/bibtex_final.log"
   },
   "pdf_review": {
     "rendered_pages": [
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
     "visually_inspected_pages": [
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
     "renderer": "macOS PDFKit at approximately 144 dpi",
     "tables_and_line_wrapping": "PASS",
     "glyphs_outside_page": 0,
     "anonymity": {
       "status": "PASS_WITH_SCOPE_LIMIT",
-      "scope": "Manuscript text, rendered PDF text, link annotations and metadata; internal evidence files excluded",
+      "scope": "Manuscript text, rendered PDF text, metadata and links; internal evidence files excluded",
       "patterns": [
         "(?i)liuyuxiang",
         "(?i)yuxiang\\s+liu",
@@ -82,24 +86,26 @@
         "Subject": "Midterm progress report",
         "Title": "An Exploratory Comparison of Static Harness Construction for Cedar Policy Synthesis"
       },
-      "note": "No explicit identifying strings were found; this does not rule out attribution from publicly available research content."
+      "note": "Explicit identifiers absent; public research content can still allow attribution."
     }
   },
   "verification_provenance": {
-    "new_for_this_rewrite": [
-      "Compilation and PDF rendering",
+    "new_for_R2": [
+      "Compilation and rendering all five pages",
       "Abstract/page counts and bibliography resolution",
-      "Anonymity inspection",
-      "P1/E4 comparison and historical preservation hash checks",
-      "Four-discordance final-response and semantic-check hash checks"
+      "Anonymity and manual claims review",
+      "Fresh saved-result recomputation from portable bundle in verified remote clone, output to new temporary directory",
+      "Saved instruction substrings, source hashes, original final-response hashes and harness identity",
+      "Prospective call-budget arithmetic",
+      "Protected experiment paths unchanged in git diff"
     ],
-    "reused_same_day_checks": [
-      "19 software tests passed",
-      "Saved-result recomputation COMPLETE",
-      "Portable review bundle relocation PASS",
-      "Historical raw-evidence audit INCOMPLETE with expected exit 2"
+    "reused_prior_checks": [
+      "19 unit tests passed",
+      "Portable bundle relocation PASS",
+      "Historical raw-evidence audit INCOMPLETE, expected exit 2",
+      "P1 and original-evidence preservation manifests matched at prior publication verification"
     ],
-    "reuse_reason": "The preceding preparation performed these offline checks at the same repository commit; only report prose and documentation changed. No implementation or experimental record changed. Retained outputs are labeled, not represented as new test executions."
+    "reuse_reason": "Only the report and status documentation changed; no experimental code or evidence changed. These checks are not represented as newly executed."
   },
   "evidence_layers": {
     "saved_result_recomputation": "COMPLETE",
@@ -209,44 +215,28 @@
   },
   "source_checks": {
     "status": "PASS",
-    "saved_recomputation_equals_P1": true,
+    "fresh_recomputation_equals_prior": true,
     "performance_equals_E4": true,
-    "preservation": [
+    "exact_quoted_substrings": 7,
+    "harness_finals": [
       {
-        "manifest": "artifacts/posthoc/P1-20261111-midreport/analysis_manifest.json",
-        "files": 1563,
-        "mismatches": []
+        "method": "direct",
+        "saved_harness_equals_original_final": true,
+        "original_final_sha256": "e21942aa9b1e7a4aba42539ab305efdbdd57b88082a9c983d0bb5dda7cd1cb6b"
       },
       {
-        "manifest": "artifacts/posthoc/P1-20261111-midreport/provenance/original_evidence_preservation.json",
-        "files": 575,
-        "mismatches": []
+        "method": "meta",
+        "saved_harness_equals_original_final": true,
+        "original_final_sha256": "54c7d8add22848b0a2a9870c99b591cc252ae8d219d1c87f289e678976b68e4c"
+      },
+      {
+        "method": "refine",
+        "saved_harness_equals_original_final": true,
+        "original_final_sha256": "c7fa53c62dc0e33c531f2ed8e398dfc925ece6eb8941eb81fa1171930f8ef893"
       }
     ],
-    "four_discordances": [
-      {
-        "scenario_id": "kubernetes_rbac-readSecret-T3-033",
-        "category": "refine_only",
-        "original_final_response_and_check_hashes_match": true
-      },
-      {
-        "scenario_id": "grant_awards-chain2-T3-005",
-        "category": "meta_only",
-        "original_final_response_and_check_hashes_match": true
-      },
-      {
-        "scenario_id": "iot_fleet-sendCommand-T3-029",
-        "category": "refine_only",
-        "original_final_response_and_check_hashes_match": true
-      },
-      {
-        "scenario_id": "immigration_casework-clearSecurityCheck-T3-024",
-        "category": "refine_only",
-        "original_final_response_and_check_hashes_match": true
-      }
-    ],
-    "abstract_word_count": 104,
-    "word_count_method": "Whitespace-delimited tokens in the plain-text abstract; numbers and hyphenated terms count as one."
+    "protected_experimental_paths_changed": [],
+    "record": "revisions/R2-20261112/checks/manuscript_checks.json"
   },
   "claim_review": {
     "type_failures_retained": true,
@@ -257,7 +247,11 @@
     "requested_model_not_serving_model": true,
     "logical_stages_not_equal_compute": true,
     "future_experiments_labeled_future": true,
-    "historical_gap_disclosed": true
+    "historical_gap_disclosed": true,
+    "proposed_mechanism_not_preregistered": true,
+    "no_causal_claim_from_instruction_excerpts": true,
+    "future_budget_not_authorization": true,
+    "pure_construction_variance_not_claimed": true
   },
   "actions": {
     "new_experimental_model_calls": 0,
@@ -270,39 +264,48 @@
     "remote_push": false
   },
   "remaining_handoff": [
-    "Student reviews manuscript and any separate AI-use requirements.",
-    "One group member uploads the anonymous PDF and adds other members in OpenReview.",
-    "Confirm the exact deadline time from the course or platform if needed; the supplied table does not state one."
+    "Author reviews complete manuscript and proposed experimental scope.",
+    "One group member uploads reviewed anonymous PDF and adds other members in OpenReview.",
+    "Check portal deadline time; sources did not specify it.",
+    "Future experiments require a new protocol and allocation; no new calls are authorized by this editorial plan."
   ],
   "artifacts_sha256": {
-    "main.pdf": "178a9d4e59ee42f4e62bdd73a2c2db36a20319bb505bd54c154afd3321c2a83d",
-    "main.tex": "54b2f97704a015bcfd8ed6c18b0f7627fcda8b2d3a9e8b7f3928dc1d8f454242",
+    "main.pdf": "f30368248f3dc838affc338966be0b4e4c9691f271860a044bd515e6dd0987fc",
+    "main.tex": "5376ab3d49362af3bc4abf35ab0c99905bfd226e4ed55948a621a4ec9b7853d6",
     "references.bib": "831ab8443cedec18f6e8fd18ba495848601ec5da0362f2f8ba4fd1416bc216a9",
     "results_table.tex": "5d18b3944f3cd80116bdc821ad60da3e53220ec891fcb2a12e1ce3b9997c431e",
     "abstract.txt": "d3708c37f45668c58ce83dde330ca2e2a2c7c8a98a7d7bc56829258d95d11154",
-    "README.md": "a1b004b4d3d59b391b2c970a924ab505e3c3b1e8e9c0708e82f611ade67e53a9",
-    "course_requirements.md": "65b5804834b78620df6851ad8d010ef1f717494faa55514ffb36edaec1fc8d89",
-    "claim_evidence_map.md": "b04fdab534273c0904e1c54a542bc6b5066a67adbb783c899a687be6aff7956b",
+    "README.md": "0123e738338b60ebe3860b6957fdbe4255b341c69346fb833da201225e6afe1a",
+    "course_requirements.md": "a66245c6643997139eb55a9480476045ad2238de3c4d0137300503028ffd2665",
+    "claim_evidence_map.md": "3391c86c83e44277aa0ea53c62ba8af6aac9ce157f4813781100724767f3abe5",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
-    "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e"
+    "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
+    "harness_table.tex": "738a59041591577b1e94bee67c573468108685474178e4fd6c9acd2d1e2f8f79",
+    "execution_table.tex": "7ea0f1ef3ba413b1e4685c3527be517dd6f38c15787026cd394408c5ffe8149d",
+    "plan_table.tex": "e9cf5a3bbf073135228f02de6127df09c964600849ed520d4a86aceb6d2f1c8a",
+    "revisions/R2-20261112/README.md": "7a7f635945b838bab09dc74e5c0a1e78fa56a2532ff028a9e96c827cc263c392",
+    "revisions/R2-20261112/harness_evidence.json": "30e4bdef68f6a47dd8392dc54551e0efafcbcd904afe2bb30eaab75e2fb5bf3c",
+    "revisions/R2-20261112/previous_verification.json": "97a0ebc948fa7416015b2de30bdcec8574913f982ac4da3f4002e0f2253e5326",
+    "revisions/R2-20261112/proposed_plan.json": "065275972f6a6088bb1ea27cf3a61e74086cf4e2c9d9a890f5d3040c30ce9df5",
+    "revisions/R2-20261112/revision_notes.md": "e682871d01aa4d5534870349972d86245af123336c9da44f075e061bdca9555d"
   },
   "checks_sha256": {
-    "checks/anonymity.json": "47d43cb3671aa6a31d6a23bd2d6135fa14ccc12abbbf606909ceb87bfa3323c4",
-    "checks/audit.json": "3d23dcc7fb5dcb9822f4ce64c1068ac0f146060aa9b79ad8203356d3dd6d319c",
-    "checks/bibtex_final.log": "9cbc8aeeb8a4be28b730d1b3f42715c6d6baadeb07525dec340be993be5be76d",
-    "checks/build.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "checks/build.stdout.txt": "cbd294390380e0ad624ccdd57bbdef0bbc7a53d532d10ee0399da6e4231fe9e1",
-    "checks/latex_final.log": "d12aabe90416ec2177438ce035dd6799148651e4bbb2dae312a428d920c093fa",
-    "checks/pdf_inspection.json": "57416118ad840c905a2c355d186dd3304a02cf62aebc25d116e536f318b961dd",
-    "checks/portability.json": "ecaaa1b35a30b751282062cd84960dff853da43810a3056fd7b56e6d29a2cd89",
-    "checks/recomputed/attempts.csv": "8b5333924a354731918281d35457ee5258de081c9c4cc7f9434e8e139e5f1f21",
-    "checks/recomputed/bootstrap.json": "de8da8066011f3e47ac6a3dddcc25d35d38a4075572898945294ed3639b8e9f2",
-    "checks/recomputed/bootstrap_histogram.csv": "3cc9f470d86c33fe2e05bfdff001f090f0b8edc4997bc92c419e50ac8f353b2d",
-    "checks/recomputed/pairs.csv": "95c3c0a45688a93894898d8180e0242507d8cbe86421e40fc59a23905d77cdca",
-    "checks/recomputed/performance.csv": "24104ab732e9627203ef5c35c1313146139890444772d015bf489a37171bd21a",
-    "checks/recomputed/results.json": "9e2d0cae6dbf5b448ede0a7f54275f7e444c1e396f3444e059954dc1a834a7a8",
-    "checks/source_verification.json": "ba03f8b801a8520b55df90b0473c2bc9ff83232278bbf1cca5539ea364b2fb50",
-    "checks/unit_tests.stderr.txt": "a92dee906f7578ba4ed8b1560b91cd348f7b538d909277edcad44b29ca9edc4d",
-    "checks/unit_tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "revisions/R2-20261112/checks/anonymity.json": "a76e49b48e1c4e55260bb5d12b87e91685d387a7805191c9a1a6cdcd9a0539b6",
+    "revisions/R2-20261112/checks/bibtex_final.log": "9cbc8aeeb8a4be28b730d1b3f42715c6d6baadeb07525dec340be993be5be76d",
+    "revisions/R2-20261112/checks/build.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "revisions/R2-20261112/checks/build.stdout.txt": "6e8dbb014c5fcef3e0cfc371037f6143c66a4db9cb555e27ebe272a72a4cab64",
+    "revisions/R2-20261112/checks/harness_checks.json": "73d8bd19aa8eb8991e9a061a9f2131d90fb14882495968e5e559c23a40e78d05",
+    "revisions/R2-20261112/checks/latex_final.log": "70308654a9864e6937a49d38099e8933e9bb5977308c3b6a0412f88ae71484f4",
+    "revisions/R2-20261112/checks/manuscript_checks.json": "9cee4224487c68bb4f061670089a59cd0497cf3b44c9f12206af10948578aadb",
+    "revisions/R2-20261112/checks/pdf_inspection.json": "a85a3c2c0857c20738223eb1c0b80433c38ba581929b9cf7cfd4e55b97a714b3",
+    "revisions/R2-20261112/checks/recompute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "revisions/R2-20261112/checks/recompute.stdout.txt": "75555ac2d77aefa30ac74cf5e66e337b78d29ae09e979921335caf866dc20854",
+    "revisions/R2-20261112/checks/recompute_execution.json": "b7e61585187c42b9be43c1172a2c4bd656da59145e9736470b4fa9e26e310180",
+    "revisions/R2-20261112/checks/recomputed/attempts.csv": "8b5333924a354731918281d35457ee5258de081c9c4cc7f9434e8e139e5f1f21",
+    "revisions/R2-20261112/checks/recomputed/bootstrap.json": "de8da8066011f3e47ac6a3dddcc25d35d38a4075572898945294ed3639b8e9f2",
+    "revisions/R2-20261112/checks/recomputed/bootstrap_histogram.csv": "3cc9f470d86c33fe2e05bfdff001f090f0b8edc4997bc92c419e50ac8f353b2d",
+    "revisions/R2-20261112/checks/recomputed/pairs.csv": "95c3c0a45688a93894898d8180e0242507d8cbe86421e40fc59a23905d77cdca",
+    "revisions/R2-20261112/checks/recomputed/performance.csv": "24104ab732e9627203ef5c35c1313146139890444772d015bf489a37171bd21a",
+    "revisions/R2-20261112/checks/recomputed/results.json": "9e2d0cae6dbf5b448ede0a7f54275f7e444c1e396f3444e059954dc1a834a7a8"
   }
 }

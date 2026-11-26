@@ -1,0 +1,78 @@
+{
+  "status": "PROPOSED_NOT_EXECUTED",
+  "date": "2026-11-12",
+  "first_round": {
+    "attempt_cap": 120,
+    "attempts_used": 110,
+    "unchanged": true
+  },
+  "development": {
+    "minimum_scope": [
+      "immutable_logging",
+      "construction_repeats"
+    ],
+    "stages": [
+      {
+        "id": "immutable_logging",
+        "target_window": "Before any new model call",
+        "nominal_calls": 0
+      },
+      {
+        "id": "construction_repeats",
+        "target_window": "Week 1 after new protocol approval",
+        "additional_repeats_per_automatic_method": 2,
+        "automatic_method_stage_counts": [
+          1,
+          2,
+          2
+        ],
+        "construction_calls": 10,
+        "new_harnesses": 6,
+        "validation_scenarios_per_harness": 20,
+        "policy_calls": 120,
+        "nominal_calls": 130
+      },
+      {
+        "id": "validation_expansion",
+        "target_window": "Week 2, conditional on quota",
+        "original_fixed_harnesses": 4,
+        "additional_groups": 20,
+        "nominal_calls": 80,
+        "scope": "Conditional on original harnesses; repeated harnesses not included in this expansion."
+      },
+      {
+        "id": "shared_language_guidance",
+        "target_window": "Week 3, optional",
+        "original_fixed_harnesses": 4,
+        "existing_validation_scenarios": 20,
+        "fresh_arms": 2,
+        "nominal_calls": 160,
+        "scope": "Same frozen supplement across all methods; fresh on/off arms, no type-failure exclusion."
+      }
+    ],
+    "minimum_nominal_calls": 130,
+    "all_options_nominal_calls": 370,
+    "proposed_attempt_cap": 400,
+    "maximum_recovery_reserve": 30,
+    "retry_rule": "At most one fresh same-input recovery per no-final-response infrastructure failure, within the global cap; never retry completed wrong answers; stop on authentication/quota failure.",
+    "budget_approval": "Required in a new protocol before execution, not requested or inferred in this editorial turn."
+  },
+  "heldout": {
+    "status": "CLOSED_NOT_EVALUATED",
+    "gate": "Final system selection rule, analysis and separate budget frozen first",
+    "methods": [
+      "Meta",
+      "Refine"
+    ],
+    "scenarios_from_existing_metadata": 375,
+    "nominal_calls": 750,
+    "recovery_allocation": "Not yet allocated",
+    "four_method_alternative_nominal_calls": 1500
+  },
+  "limits": [
+    "Three harnesses per automatic method support only a rough descriptive repeat comparison.",
+    "Repeat scores include policy-generation noise and potential runtime drift.",
+    "Token cost and wall time are not guaranteed by nominal call counts.",
+    "No sample selection or experiment has been performed for this plan."
+  ]
+}

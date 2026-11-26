@@ -1,0 +1,162 @@
+{
+  "analysis_type": "POST_HOC_EDITORIAL_EVIDENCE_SELECTION",
+  "date": "2026-11-12",
+  "base_commit": "d71f6060b659b6f4ee953ef4560bdfd1a87ebda8",
+  "read_method": "Tracked evidence read from git objects to avoid cloud-placeholder read errors; no evidence rewritten.",
+  "excerpts": [
+    {
+      "id": "manual",
+      "source": "configs/manual.json",
+      "source_sha256": "5c5f32c9fad523a5563f5d69f0da1d150ec814713f6456d5736a47999bb8a92f",
+      "decode_final_response_json_first": false,
+      "json_pointer": "/instruction_blocks/0",
+      "verbatim_excerpt": "Identify each action, eligible principal, resource type, required condition, prohibition, and exception.",
+      "description": "Coverage checklist",
+      "substring_match": true
+    },
+    {
+      "id": "direct",
+      "source": "artifacts/harnesses/direct.json",
+      "source_sha256": "419d63f3aecf2b8a548d6583513a8577d1a66a04f2a65a295cedb7a572ce4fe5",
+      "decode_final_response_json_first": false,
+      "json_pointer": "/instruction_blocks/0",
+      "verbatim_excerpt": "Schema fields and background descriptions do not independently impose access conditions or grant access.",
+      "description": "Separate schema from authorization",
+      "substring_match": true
+    },
+    {
+      "id": "meta_guidance",
+      "source": "artifacts/experiments/E3-20261110-construction/tasks/meta-guidance/result.json",
+      "source_sha256": "98cf80ed6dbd0591869617741d6e4bcec661c3ae687494f6f3e209d55135c30a",
+      "decode_final_response_json_first": true,
+      "json_pointer": "/guidance",
+      "verbatim_excerpt": "The reported results suggest that permission boundaries and exception scope deserve more attention than additional syntax reminders.",
+      "description": "Prioritize semantic boundaries",
+      "substring_match": true,
+      "raw_final": "artifacts/posthoc/P1-20261111-midreport/review_bundle/raw/model/E3-20261110-meta-guidance/final.txt",
+      "raw_final_sha256": "352aafe7355a1a108c09ade9f3d18aa11af0c4ed51469fd936055013b23d97cb",
+      "original_final_hash_matches": true
+    },
+    {
+      "id": "meta_final",
+      "source": "artifacts/harnesses/meta.json",
+      "source_sha256": "f146f3093564f302a29350f98d8750fb3914be2a6f0a4a8b56bc774790986b3e",
+      "decode_final_response_json_first": false,
+      "json_pointer": "/instruction_blocks/1",
+      "verbatim_excerpt": "A restriction covering several roles does not broaden a grant stated for one role.",
+      "description": "Preserve the population of each grant",
+      "substring_match": true
+    },
+    {
+      "id": "refine_draft",
+      "source": "artifacts/experiments/E3-20261110-construction/tasks/refine-draft/result.json",
+      "source_sha256": "8c4f7dc079a6f5478af464935707f2482ff96d0ae9e9d1843c358ae925175474",
+      "decode_final_response_json_first": true,
+      "json_pointer": "/instruction_blocks/3",
+      "verbatim_excerpt": "Leave access without a stated authorization denied by default.",
+      "description": "Default denial in the draft",
+      "substring_match": true,
+      "raw_final": "artifacts/posthoc/P1-20261111-midreport/review_bundle/raw/model/E3-20261110-refine-draft/final.txt",
+      "raw_final_sha256": "98f9c7589ceb16a14e3808717cbbc9dd775cd667c9ddceaab3e8b64665eb190e",
+      "original_final_hash_matches": true
+    },
+    {
+      "id": "refine_final",
+      "source": "artifacts/harnesses/refine.json",
+      "source_sha256": "befddc9f9b2c0d882a884c8760346cd116ffd2a4facbc209cf79f78d63c423fb",
+      "decode_final_response_json_first": false,
+      "json_pointer": "/instruction_blocks/0",
+      "verbatim_excerpt": "Do not infer permission from the absence of a prohibition.",
+      "description": "Additional explicit warning in the revision",
+      "substring_match": true
+    }
+  ],
+  "construction_instructions": [
+    {
+      "stage": "direct",
+      "source": "artifacts/experiments/E3-20261110-construction/tasks/direct/input.json",
+      "source_sha256": "c2d7b3e8bd497f2bf51b91f04b1c88d8a3484f5ab86158258d709641fcad3888",
+      "decode_prompt_json_first": true,
+      "json_pointer": "/stage_instruction",
+      "verbatim_instruction": "Generate a final reusable harness now using the common frozen design packet. Return only the required harness JSON."
+    },
+    {
+      "stage": "meta-guidance",
+      "source": "artifacts/experiments/E3-20261110-construction/tasks/meta-guidance/input.json",
+      "source_sha256": "d6ba6956e8a9dba59d9bccb6ca4b1caf6d3273008bcb6413195f006a9ff5b991",
+      "decode_prompt_json_first": true,
+      "json_pointer": "/stage_instruction",
+      "verbatim_instruction": "Produce guidance about how to design a good reusable harness for this task. Focus on design principles, tradeoffs, and failure prevention. Do not produce the final harness or any scenario solution. Return exactly the guidance string in the required JSON, at most 500 words."
+    },
+    {
+      "stage": "refine-draft",
+      "source": "artifacts/experiments/E3-20261110-construction/tasks/refine-draft/input.json",
+      "source_sha256": "236892e5824b9885b7e52510cfdb72038a485b88041b53a6844c6ae45ddadab7",
+      "decode_prompt_json_first": true,
+      "json_pointer": "/stage_instruction",
+      "verbatim_instruction": "Generate a final reusable harness now using the common frozen design packet. Return only the required harness JSON."
+    },
+    {
+      "stage": "refine-revision",
+      "source": "artifacts/experiments/E3-20261110-construction/tasks/refine-revision/input.json",
+      "source_sha256": "2db160c84f6198edf38932fa55d1f960704ab0ac259f81d86b50afd6ee529b93",
+      "decode_prompt_json_first": true,
+      "json_pointer": "/stage_instruction",
+      "verbatim_instruction": "Directly revise the supplied draft harness to improve its usefulness based on the same common design packet. Return the entire revised final harness JSON. No new evaluation or feedback is available."
+    }
+  ],
+  "harness_structure": {
+    "manual": {
+      "blocks": 2,
+      "checklist_entries": 4,
+      "words": 106,
+      "input_order": [
+        "requirements",
+        "schema"
+      ]
+    },
+    "direct": {
+      "blocks": 5,
+      "checklist_entries": 6,
+      "words": 377,
+      "input_order": [
+        "requirements",
+        "schema"
+      ]
+    },
+    "meta": {
+      "blocks": 5,
+      "checklist_entries": 7,
+      "words": 371,
+      "input_order": [
+        "requirements",
+        "schema"
+      ]
+    },
+    "refine": {
+      "blocks": 6,
+      "checklist_entries": 6,
+      "words": 437,
+      "input_order": [
+        "requirements",
+        "schema"
+      ]
+    }
+  },
+  "refine_draft_blocks": 5,
+  "refine_final_blocks": 6,
+  "meta_guidance_forwarded_unchanged": true,
+  "dataset_name": {
+    "name": "CedarForge",
+    "source_url": "https://github.com/Aizhouym/raise/blob/206962d130d2c69d5e15f8103fa0953345cc7690/README.md",
+    "source_lines": [
+      74,
+      75
+    ],
+    "original_external_path": "/Users/liuyuxiang/Documents/USA/599/harness_experiment_raw/raise/README.md",
+    "source_sha256": "9fae53b23d53470aa90e767467dd7ddf20034cb28c736db3ad662044e8eecc23",
+    "quote": "The repository includes the CedarForge training corpus as",
+    "heldout_content_read": false
+  },
+  "interpretation_limit": "Selected excerpts describe artifacts; they do not establish causes of policy outcomes."
+}
