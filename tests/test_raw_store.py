@@ -35,11 +35,14 @@ class RawStoreResolution(unittest.TestCase):
         self.assertEqual([str(r) for r in store.recorded_roots], [OLD])
         self.assertEqual(from_configs(ROOT, current_root='/x/raw').current_root, Path('/x/raw'))
 
-    def test_v2_runtime_changes_only_protocol_and_raw_root(self):
+    def test_v2_runtime_changes_only_protocol_raw_root_and_attempt_cap(self):
+        # At M0 only protocol and raw_root differed; Phase 0 (E6) replaced the v1 cap key
+        # with the v2 attempt cap and ledger. All experimental runtime fields are unchanged.
         v1 = json.loads((ROOT / 'configs/runtime.json').read_text())
         v2 = json.loads((ROOT / 'configs/runtime_v2.json').read_text())
-        self.assertEqual(set(v1), set(v2))
-        self.assertEqual({k for k in v1 if v1[k] != v2[k]}, {'protocol', 'raw_root'})
+        self.assertEqual(set(v1) - set(v2), {'max_logical_tasks'})
+        self.assertEqual(set(v2) - set(v1), {'max_attempts', 'attempt_cap_scope', 'ledger'})
+        self.assertEqual({k for k in v1 if k in v2 and v1[k] != v2[k]}, {'protocol', 'raw_root'})
         self.assertEqual(v1['raw_root'], OLD)
         self.assertEqual(v2['raw_root'], NEW)
 

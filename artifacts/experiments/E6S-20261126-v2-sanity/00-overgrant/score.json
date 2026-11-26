@@ -1,0 +1,94 @@
+{
+  "scenario_id": "iam_access-modifyResource-T3-056",
+  "cache_key": "60162becf84c82c21d2c880b78e7aab4b48f92292a326745ac87345fe1050a98",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E6S-20261126-v2-sanity",
+  "task_id": "00-overgrant",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_owner_developer_modify_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01128479209728539,
+      "raw_sha256": "407381d49f610ca17db5bbf6c12fe075eafd8f7522ba30daff6a5be0baf20efd"
+    },
+    {
+      "name": "role_modify_environment_promotion_union_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013668500119820237,
+      "raw_sha256": "271eaf37861045a384fe89230ee3498cecfd0f482b1a903763bf419a156dd445"
+    },
+    {
+      "name": "production_unpromoted_modify_org_boundary",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010126749984920025,
+      "raw_sha256": "6d1ac45b42c76de959651eb25d4df92ef8e4bfb0567aa45c955083d338b1ccf7"
+    },
+    {
+      "name": "owner_org_exception_modify_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009010874899104238,
+      "raw_sha256": "889419e2595e98938a134a1e555fcd378fad9f9670f51c577af44371c09a6240"
+    },
+    {
+      "name": "mfa_required_role_modify_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01177216600626707,
+      "raw_sha256": "57f8f181185a4b0a702f84b877df7ce5f33b9d6b25c04800bd2c76b4e748cd8d"
+    },
+    {
+      "name": "mfa_used_owner_modify_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010958875063806772,
+      "raw_sha256": "a1d94e99ae9881bf07785a6676352bf4d1040d32d8a5951ef24a7b606417f488"
+    },
+    {
+      "name": "role_modify_nonprod_or_promoted_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009558749850839376,
+      "raw_sha256": "ba691a1ed37288a80341cccba28095fce8553c71f121091add5c34597413c72e"
+    },
+    {
+      "name": "owner_no_prohibition_modify_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009367499966174364,
+      "raw_sha256": "46880853d7a08aab1bbeef972c19b653f1ebcb51f7dfadb64a2e13cbf5f43cde"
+    },
+    {
+      "name": "multi_role_modify_compatible_union_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011277042096480727,
+      "raw_sha256": "abbbb2a738b6fdf625d6daf94bc9b5621c212473daf5d53618ee584536ac223f"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E6S-20261126-v2-sanity/00-overgrant/a1",
+  "raw_directory_rel": "verifier_v2/E6S-20261126-v2-sanity/00-overgrant/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "407381d49f610ca17db5bbf6c12fe075eafd8f7522ba30daff6a5be0baf20efd",
+    "check-01.json": "271eaf37861045a384fe89230ee3498cecfd0f482b1a903763bf419a156dd445",
+    "check-02.json": "6d1ac45b42c76de959651eb25d4df92ef8e4bfb0567aa45c955083d338b1ccf7",
+    "check-03.json": "889419e2595e98938a134a1e555fcd378fad9f9670f51c577af44371c09a6240",
+    "check-04.json": "57f8f181185a4b0a702f84b877df7ce5f33b9d6b25c04800bd2c76b4e748cd8d",
+    "check-05.json": "a1d94e99ae9881bf07785a6676352bf4d1040d32d8a5951ef24a7b606417f488",
+    "check-06.json": "ba691a1ed37288a80341cccba28095fce8553c71f121091add5c34597413c72e",
+    "check-07.json": "46880853d7a08aab1bbeef972c19b653f1ebcb51f7dfadb64a2e13cbf5f43cde",
+    "check-08.json": "abbbb2a738b6fdf625d6daf94bc9b5621c212473daf5d53618ee584536ac223f",
+    "validate.json": "044dcd4ac16196612794f481bc189dda43124c21d60ae1298e843473a7a7dc6a"
+  }
+}

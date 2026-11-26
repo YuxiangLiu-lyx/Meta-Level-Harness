@@ -1,5 +1,54 @@
 # State
 
+## Protocol v2 Phase 0 (E6-20261126-v2-infra): G0 approved 2026-11-26; Phase 1 starting
+
+**Status.** IMPLEMENTED, TESTED, and ANALYZED. Only zero-call preparation steps were EXECUTED: 0 subject-model calls; the v2 ledger has not been created (0/4,500); the v1 ledger is 110/120. No held-out content was extracted or opened. The task prompt is at `docs/agent_tasks/PROMPT_v2_experiments.md`; it was moved from the repository root unchanged (sha256 `ee37279a…`) and is committed at the user's request.
+
+**Done.**
+
+- **Environment.** The development agent changed to Claude Code. The runtime is recorded unchanged: binary hash and version equal E0, and login is "Logged in using ChatGPT". Python 3.13.7 is pinned. `configs/runtime_v2.json` now has `max_attempts` 4,500 and the ledger `artifacts/task_ledger_v2.jsonl`.
+- **Verifier.** `configs/verifier_v2.json` defines a new verifier version. E6S re-ran the E1 controls: 18/18, identical to E1.
+- **Code.** v2 modules were added; the v1 modules are byte-unchanged.
+  - Per-attempt immutable verifier logs.
+  - Bytecode-free plan loading, plus a scenario-directory unchanged check.
+  - Monotonic timeout with process-group kill.
+  - E3-identical construction repeats (all E3/E3R prompts reproduced byte for byte) with the DESIGN_INVALID rule.
+- **validation80.** IDs sha256 `29eebe60…`; validation100 `56fff9b2…`. Extracted to `selected_scenarios_v2/`.
+- **Test-ID samples.** Option A 150 `75462915…`, the fallback 120 `ca529cbc…`, Option B 375 `489e93a6…`.
+- **Runner and analysis.** The runner, status, launcher, and analysis are in place, with preregistered specs and seeds.
+- **Docs.** Protocol v2 section added. AGENTS cap updated.
+- **Freeze.** 78 files, `3b212424…`.
+- **Tests.** 77/77 pass.
+
+**G0 decisions (user, 2026-11-26; `E6/g0_decisions.json`).**
+
+1. The compression instruction is frozen verbatim (sha256 `5cb87500…`).
+2. The compression source is restricted to Meta r01-r03 (amended preregistration). Retention is reported on validation100 and on the test set.
+3. A zero-call secondary analysis by family exposure (design20 / validation100 / unseen) is added. The report must state that the upstream split isolates only by structural signature.
+4. Three choices are confirmed:
+   - validation80 continues the original RNG stream;
+   - two invalid attempts mean no harness and no substitute, with construction failure reported as a method result;
+   - batches stop at more than 2% unresolved evaluations, and immediately on a verifier exception.
+5. `CLAUDE.md`, the Phase 0 changes, and the moved task prompt are committed. The root PDF copy is git-ignored. Nothing is pushed.
+
+Implemented for G0:
+
+- `compress_harness_v2.py` (E9);
+- E9V as a separate evaluation experiment;
+- `E9-g0.json` and `E10-g0.json` (the old specs are kept);
+- per-method construction failure metrics;
+- the family-exposure and test-set retention analysis;
+- a generic `freeze_v2.py` for Phase 1;
+- 81 tests passing.
+
+The pre-G0 freeze `E6/freeze.json` (`3b212424…`) is retained. Its protocol and code files have since been amended, so it no longer checks against the working tree, as expected. The amended freeze is `E6/freeze-g0.json` (84 files, freeze_sha256 `77ffaaaad3a48f83a0c8a47067a2daef61e288708cfe512f027ef4806f9feb44`).
+
+**Next.** Phase 1, serially, each with its own experiment ID and freeze:
+
+1. smoke (3 calls);
+2. E7 construction (30 stages);
+3. E8 validation100, pausing at G1 after the 100th E8 call.
+
 ## Phase 0 step 0: baseline commit and raw-store move (2026-11-26)
 
 - **Baseline commit.** The R2 midterm working tree was committed locally as `be9c225`, "Add midterm R2 baseline before protocol v2". It includes `reports/midterm/revisions/`, `harness_design_proposal.pdf`, and `midway_report.pdf`. It was not pushed. `harness_design_proposal.pdf` carries a non-anonymous Author metadata field. `midway_report.pdf` differs in bytes from `reports/midterm/main.pdf`.
@@ -18,8 +67,8 @@
 - **Readers.** `audit_evidence.py` and `review_offline.py` read only the in-repository package. They are unchanged, and their outputs are identical to the saved P1 outputs. `export_review_bundle.py` was changed only in how it reads paths. Before the change it exited 0 with 1204 files missing. Now it reproduces the P1 review bundle byte for byte (1530 files).
 - **Tests.** 24/24 pass under Python 3.13.7. The system `python3` is 3.9.6; use `/opt/homebrew/bin/python3.13` to match the recorded environment.
 - **Not done.** No model call, solver run, held-out read, or record modification occurred.
-- **Still open for v2.** `data/manifest.json` and `configs/verifier.json` still name the former root. v2 needs a verifier config with the moved binary paths (a new verifier version). Evaluation writes `__pycache__` files into raw scenario directories; prevent this in v2.
-- **Waiting on.** The v2 task prompt (PROMPT_v2_experiments.md) was not included in the user's message. Phase 0 beyond step 0 has not started.
+- **Resolved in Phase 0 (E6).** The open items from step 0 are handled: `data/manifest.json` and `configs/verifier.json` still name the former root, and `configs/verifier_v2.json` plus `data/manifest_v2.json` were added instead; v2 evaluation no longer writes `__pycache__`.
+- **Committed.** Step 0 was committed as `86f5d85` ("Record raw store migration (M0)"); it was not pushed.
 
 ## Midterm editorial revision R2 (2026-11-12)
 

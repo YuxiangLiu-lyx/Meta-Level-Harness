@@ -64,3 +64,149 @@ Analysis a2 fixes a prose-only vacuous-pass bug: a schema failure with zero sema
 P1 uses the completed 80 E4 results and preserves all main scores, policies, frozen snapshots, and a1/a2. All four Meta-Refine disagreements are audited from raw responses and verifier logs. A 95% paired percentile bootstrap resamples 20 scenario pairs, with 100000 repetitions, Python random.Random/randrange, seed 20261111, and linear-interpolated quantiles. This is post-hoc and conditional on the saved harnesses/outputs; it omits construction randomness and does not establish equivalence. All type failures remain in the primary denominator.
 
 The portable review interface distinguishes saved-result recomputation from raw-evidence audit. Only allowlisted original events, final responses, relevant diagnostics, verifier outputs/materials, and source records are exported. Relative paths drive all reads; absolute strings inside preserved payloads are inert provenance. No raw text is translated or rewritten. Missing evidence returns INCOMPLETE/UNKNOWN, not a successful zero-tool audit. The expanded audit reveals 61 historical solver-log hash mismatches from reused verifier directories; available later logs are not substitutes for earlier byte-identical records. This is disclosed as a provenance gap without modifying the old experiments. Future verifier fixes must use a new version and separate runs; no rerun is performed in P1.
+
+## Protocol v2 (preregistered in Phase 0 / E6-20261126-v2-infra; approved at gate G0 on 2026-11-26 with the amendments below)
+
+Protocol v2 is a new, separately versioned protocol for the final report. v1/v1.1 evidence is never relabeled, re-scored, or pooled with v2. The v1/v1.1 modules `backend.py`, `protocol.py`, and `verifier.py` are byte-unchanged. v2 code lives in new modules (`*_v2.py`) and reuses their pure helpers. As a result, the old freezes, the P1 re-export, and the M0 verifier-version check stay reproducible.
+
+### Development agent and environment
+
+- **Development agent.** The development agent (research engineer) changed from Codex to Claude Code on 2026-11-26. The experimental subject runtime is unchanged:
+  - the same official CLI binary (0.162.0-alpha.17.2; SHA-256 equal to E0);
+  - requested `gpt-6.1-sol` at medium effort;
+  - the same flags, disabled features, and 180-second task timeout;
+  - the existing ChatGPT login.
+
+  These are recorded in `E6/environment.json`.
+- **Interpreter.** `/opt/homebrew/bin/python3.13` (3.13.7) is the v2 interpreter for every script and test (`configs/environment_v2.json`). Every v2 entry point refuses to run under any other interpreter. The system `python3` is 3.9.6.
+- **No bytecode.** All runs use `PYTHONDONTWRITEBYTECODE=1`, `-B`, and `PYTHONPATH=src` (`scripts/launch_v2.sh`). Long batches run detached under `nohup caffeinate -i`.
+
+### Budget
+
+The protocol v2 cap is **4,500 actual subject-model attempts in total**. It covers all phases, smoke tests, infrastructure retries, and DESIGN_INVALID replacements. Attempts are counted from `artifacts/task_ledger_v2.jsonl` (`max_attempts` in `configs/runtime_v2.json`); the v1 ledger (110/120) is separate.
+
+Planned attempts:
+
+| Phase | Item | Attempts |
+| --- | --- | ---: |
+| Phase 1 | Smoke | 3 |
+| Phase 1 | E7 construction | 30 |
+| Phase 1 | E8 validation | 1,140 |
+| Phase 1 | E9 compression (1 call + 100 evaluations) | 101 |
+| Phase 1 | Subtotal | about 1,274 |
+| Phase 2 | Option A: 18 harnesses × 150 IDs | 2,700 |
+| Phase 2 | Option B: 8 harnesses × 375 IDs | 3,000 |
+
+Per-attempt tokens and elapsed time are recorded as in v1.1. Unknown usage stays null.
+
+### Data (item 7)
+
+- **Grouping.** `scripts/prepare_validation80.py` reproduces the original grouping and shuffled order of 139 groups (seed 20261110). It asserts exact re-derivation of design20 and validation20 IDs, public input bytes, and material hashes.
+- **validation80.** Shuffled groups 41-120 contribute one scenario each, drawn by continuing the same `random.Random(20261110)` stream after the original 40 choices.
+- **validation100** = validation20 + validation80.
+- **Disjointness.** All splits are disjoint from each other and from the 375 held-out IDs. Each family group is used once.
+- **Extraction.** The 80 scenarios are extracted to a new raw-store directory, `selected_scenarios_v2/`. The v2 data-location record is `data/manifest_v2.json`, with paths relative to raw_root. `data/manifest.json` and the existing splits are untouched.
+- **Known limitation.** The published held-out split excludes shared signatures, not shared families. 264 of 375 held-out IDs share a family with validation100, and 59 share one with design20. This is reported as a property of the published split.
+
+### Test samples (item 8; IDs only)
+
+`data/test_samples_v2.json` defines the samples from the held-out IDs only:
+
+- **Option B:** all 375 held-out IDs.
+- **Option A:** 150 IDs, stratified proportionally by domain (the ID prefix) with seed 20261126.
+  - Quotas are floor(150 n_d / 375) with exact fractions. The remaining units go to the largest remainders, with ties broken by a seeded shuffle of domain names. IDs are then drawn with `rng.sample` per domain.
+- **G1 fallback:** a nested 120-ID stratified subsample of Option A, using the same seed.
+
+No held-out content is extracted or opened before G2.
+
+### Construction repeats (items 4-5)
+
+- **Procedure.** `scripts/build_harness_repeats.py` reuses the E3 procedure byte for byte: the same common block, stage instructions, output schemas, and design packet bytes. Each stage runs in a fresh session with no evaluation between stages. Before any call, `construction_v2.verify_against_e3()` asserts equality with the E3 snapshot and reconstructs all five saved E3 prompts and the E3R prompt.
+- **Repeat identity.** The repeat ID (`r01`-`r08`) is part of the task identity, cache key, ledger key, and raw path, never of the prompt. The existing E3/E3R harnesses are `r01`.
+- **E7 scope.** Meta r02-r08, Refine r02-r08, and Direct r02-r03: 30 logical stages, ordered repeat-major with method order rotated by repeat.
+- **Failure rule.** A completed output that is invalid JSON, violates the harness schema, or exceeds the word limit is `DESIGN_INVALID`. It is kept and replaced once by a fresh attempt `a2`.
+  - At most one replacement is allowed per stage.
+  - Timeouts and transport failures without a final response get the v1.1 single same-input retry per attempt.
+  - If a stage fails twice, that repeat yields no harness, its dependent stage is not run, and no substitute repeat is drawn.
+  - Every failure and the replacement rate are reported.
+
+### Compression (item 6; wording approved verbatim at G0)
+
+- **Call.** A single compression call (E9, `scripts/compress_harness_v2.py`). The model receives the common block, the design packet, and the selected Meta harness (`allowed_previous_artifact`). It must return a harness with at most floor(0.5 × input editable words) words, in the same schema.
+- **Instruction.** `construction_v2.COMPRESSION_INSTRUCTION`, approved verbatim at G0 (sha256 `5cb87500…`). The reviewed text is in `E6/compression_instruction_DRAFT.md`.
+- **Source selection (amended at G0).** The source is selected only among Meta r01-r03: the one with the highest validation100 success (E8, generation run g1). Ties go to fewer schema/type failures, then the lower repeat number. The source is therefore in both test options.
+- **Evaluation.** The compressed harness is evaluated on validation100 (E9V, 100 calls) and in the test set. Retention (success difference and word ratio relative to the source) is reported on both.
+
+### Evaluation evidence (items 1b, 1c, 2)
+
+- **v2 verifier.** `configs/verifier_v2.json` points to the migrated Cedar/CVC5 binaries, with their hashes recorded. It uses the same commands, timeouts, and outcome rules as v1, which defines a new verifier version. The E1 controls were re-run under it as E6S, with 18/18 matching E1.
+- **Log isolation.** Every evaluation writes to `raw_root/verifier_v2/<experiment>/<task>/<attempt>/`. Identity is in the score cache key, and an existing directory is never overwritten. This fixes the root cause of the 61 overwritten P1 logs.
+- **No writes into scenario directories.** Verification plans are compiled from source, with no bytecode read or written. Scenario directories are hash-checked unchanged after every evaluation. The 40 pre-existing `.pyc` files are listed in M0 and kept.
+
+### Runtime and timing (item 3)
+
+- **Clock.** `elapsed_seconds` uses `time.monotonic()`. Wall-clock start/end and their difference are separate fields.
+- **Process cleanup.** The whole process group gets SIGTERM at the limit, then SIGKILL after 5 seconds. Stragglers are killed after a normal exit.
+- **Caveat.** On macOS the monotonic clock does not advance during host sleep, so the limit is measured in awake time. Wall time minus monotonic time is recorded as an observation only.
+
+### Runner (item 9)
+
+- **Order.** `scripts/run_policies_v2.py` executes a preregistered `plan.json` in scenario-major order. Scenarios follow a fixed random permutation (`random.Random(order_seed).shuffle` of the sorted IDs). Each scenario's harness units are rotated left by its position.
+- **Order seeds.** E8 2026112608, E9 2026112609, E10 2026112610. The unit lists are in `E6/preregistered_specs/`.
+- **Resume.** Runs resume from the identity-checked cache.
+- **Progress and status.** Progress goes to `progress.jsonl` and `run_state.json`; `scripts/status.py` prints counts, failures, tokens, and ledger use.
+- **G1 pause.** `--max-new-attempts 100` implements the G1 pause.
+
+### Analysis (item 10; `scripts/analyze_v2.py`)
+
+- **Per-harness success.** Per-harness success is computed on validation100 with all planned scenarios in the denominator. Missing or unresolved outcomes block the analysis instead of being dropped.
+- **Harness variance.** S2_m is the sample variance (n - 1) of the r01-r04 success rates from generation run g1, for m = Meta and Refine.
+- **Generation noise.** V_gen is the mean over the Meta r01 and Refine r01 harnesses of (rate_g1 - rate_g2)^2 / 2.
+- **Harness-level SD.** sigma_h = 100 × sqrt(max(0, mean(S2_Meta, S2_Refine) - V_gen)) pp. A scenario-bootstrap interval is reported for description only: 10,000 replicates, seed 20261126, with one common scenario resample across all units.
+- **Decision rule.** If the sigma_h point estimate is ≥ 4 pp, use Option A: Meta and Refine r01-r08, plus Manual and the compressed harness, on the 150 IDs. Otherwise use Option B: Meta and Refine r01-r03, plus Manual and the compressed harness, on all 375 IDs.
+- **Primary test analysis.** The Meta minus Refine difference of mean per-harness success, with a two-level percentile bootstrap. Each replicate resamples harnesses within each method, then one common scenario resample is applied to all harnesses. The bootstrap uses 100,000 replicates, seed 20261126, and type-7 quantiles.
+- **Secondary analyses.**
+  - Per-harness rates.
+  - Syntax, type, and semantic failure gates.
+  - Confirmed overgrant and overdeny.
+  - Success by tier (from the ID).
+  - Design and execution tokens.
+  - Compression retention on validation100 and on the test set: the success difference and word ratio relative to the source harness.
+  - Construction failure rate per method (DESIGN_INVALID attempts, failed stages, and repeats without a harness), reported as a method result (G0).
+  - Results by family exposure (preregistered at G0, zero calls). Each test scenario's family is classed as in design20, in validation100, or unseen; design20 and validation100 families are disjoint. The report states that the upstream published split isolates held-out scenarios only by normalized structural signature, not by family.
+
+### Gates
+
+| Gate | When | What happens |
+| --- | --- | --- |
+| G0 | End of Phase 0 | No model calls before user approval |
+| G1 | After the first 100 E8 calls | Pause; the user checks the usage meter and decides to continue, slow down, or apply the fallback order |
+| G2 | After the validation analysis | The test configuration is frozen only after approval; only then are the chosen held-out scenarios extracted |
+| G3 | After the test analysis | Report and stop |
+
+### Stop conditions (any time)
+
+Stop model calls, record the state, and ask the user on any of the following:
+
+- authentication failure or usage/quota limit;
+- any tool event in a subject session;
+- an infrastructure failure surviving its single retry;
+- an incomplete earlier attempt;
+- a verifier exception, or unresolved evaluations above 2% of the batch's planned evaluations;
+- the attempt cap;
+- any freeze-check failure;
+- any need to change a frozen instruction.
+
+### G0 decisions (2026-11-26)
+
+The user approved Phase 0 at gate G0. The decisions are recorded in `E6/g0_decisions.json`:
+
+1. The compression instruction is frozen verbatim.
+2. The compression source is restricted to Meta r01-r03. Retention is reported on validation100 and on the test set. No calls are added.
+3. A zero-call secondary analysis by family exposure is added.
+4. Three preregistration choices are confirmed:
+   - validation80 continues the original RNG stream;
+   - two invalid attempts mean the repeat has no harness and no substitute, and the construction failure rate is reported as a method result;
+   - batches stop when unresolved evaluations exceed 2% of planned, and immediately on a verifier exception.
+
+The E9/E10 specs are superseded by `E9-g0.json` and `E10-g0.json`. Evaluation of the compressed harness is the separate experiment E9V (order seed 2026112609). The pre-G0 freeze (`E6/freeze.json`) is retained unchanged. The amended state is frozen as `E6/freeze-g0.json`, and Phase 1 experiments have their own freezes.

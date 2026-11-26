@@ -1,0 +1,29 @@
+{
+  "supersedes": "E9.json (pre-G0)",
+  "amended_at": "G0, 2026-11-26",
+  "E9": {
+    "experiment_id": "E9-<date>-compression",
+    "script": "scripts/compress_harness_v2.py",
+    "planned_logical_stages": 1,
+    "instruction": "construction_v2.COMPRESSION_INSTRUCTION (approved verbatim at G0; sha256 5cb87500a531d16e14c41907fee6267de18acd2c31be02612172aa53bcad339a)",
+    "source_selection": "Meta r01-r03 only: highest validation100 success (E8, g1); ties: fewer schema/type failures, then lower repeat number",
+    "rules": "DESIGN_INVALID (one replacement) and v1.1 single infrastructure retry"
+  },
+  "E9V": {
+    "experiment_id": "E9V-<date>-compression-validation100",
+    "script": "scripts/run_policies_v2.py",
+    "order_seed": 2026112609,
+    "unit_sets": [
+      {
+        "split": "validation100",
+        "units": [
+          {
+            "harness": "meta-compressed",
+            "generation_run": "g1"
+          }
+        ]
+      }
+    ],
+    "planned_generations": 100
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "scenario_id": "patent_prosecution-examineApplication-T2-005",
+  "cache_key": "960d754f941a93a4d127ed7d8bf6f45c655f6e2488362126931f5106230db244",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E6S-20261126-v2-sanity",
+  "task_id": "04-overdeny",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "assigned_examiner_mfa_noninventor_examine_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011957166017964482,
+      "raw_sha256": "45e346f53e631d1244cd40c30ddf62b10f64dd4277e0cc78038348ee6157e28c"
+    },
+    {
+      "name": "examine_limited_to_assigned_examiner_mfa_noninventor",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.005559165962040424,
+      "raw_sha256": "21c07e8d14537ba294490dc6ee445f045acabd7f3dc57c125d9383b8d017f74d"
+    },
+    {
+      "name": "inventor_examiner_recusal_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006458375137299299,
+      "raw_sha256": "abcca0cd2c310e28b72c952e894581fe02774ddc818c82204b33cd8c1b88f0ba"
+    },
+    {
+      "name": "examiner_examine_application_liveness",
+      "type": "liveness-overlap",
+      "status": "FAIL",
+      "elapsed_seconds": 0.006932665826752782,
+      "raw_sha256": "26688ca09120102327f8fdcf65d88349814316be9cfc28e2d0356ba41d3dfc7e"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E6S-20261126-v2-sanity/04-overdeny/a1",
+  "raw_directory_rel": "verifier_v2/E6S-20261126-v2-sanity/04-overdeny/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "45e346f53e631d1244cd40c30ddf62b10f64dd4277e0cc78038348ee6157e28c",
+    "check-01.json": "21c07e8d14537ba294490dc6ee445f045acabd7f3dc57c125d9383b8d017f74d",
+    "check-02.json": "abcca0cd2c310e28b72c952e894581fe02774ddc818c82204b33cd8c1b88f0ba",
+    "check-03.json": "26688ca09120102327f8fdcf65d88349814316be9cfc28e2d0356ba41d3dfc7e",
+    "validate.json": "a1c9bcb4fb36d378cc0f489db72954584516e1c72e92a82f0e02d313fb2a3aa8"
+  }
+}

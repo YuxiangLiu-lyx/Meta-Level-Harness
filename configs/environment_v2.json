@@ -1,0 +1,17 @@
+{
+  "protocol": "v2",
+  "python": {
+    "path": "/opt/homebrew/bin/python3.13",
+    "version": "3.13.7"
+  },
+  "process_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "src"
+  },
+  "interpreter_flags": ["-B"],
+  "launch": "nohup caffeinate -i env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /opt/homebrew/bin/python3.13 -B <script> <args>",
+  "development_agent": {
+    "until_2026-11-25": "Codex (OpenAI coding agent) as research engineer for protocol v1/v1.1 work",
+    "from_2026-11-26": "Claude Code as research engineer; the experimental subject runtime is unchanged"
+  }
+}

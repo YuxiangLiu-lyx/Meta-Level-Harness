@@ -10,6 +10,8 @@
 | E4-20261110-validation | Does Meta outperform Refine on paired validation? | ANALYZED | 80/80 final outputs; Manual 12, Direct 10, Meta 9, Refine 11 passes /20 | artifacts/experiments/E4-20261110-validation | Preserve paired evidence |
 | E5-20261110-evidence | What conclusions do saved results support? | ANALYZED a2 | 110/120 attempts; 100 final policies; 20 resolved pairs; Meta-Refine -10 pp | artifacts/experiments/E5-20261110-evidence | New preregistered repeated-design round |
 | M0-20261126-raw-store-migration | Did the manual raw-store move preserve all attested bytes? | ANALYZED (maintenance, 0 model calls) | 2931 recorded hash claims: 2870 match, 61 known P1 gaps, 0 missing, 0 other mismatch; exporter reproduces P1 bundle byte-identically | artifacts/maintenance/M0-20261126-raw-store-migration | Protocol v2 Phase 0 |
+| E6-20261126-v2-infra | Is protocol v2 infrastructure ready and preregistered before any model call? | ANALYZED (Phase 0, 0 model calls; G0 approved 2026-11-26) | 77/77 tests; validation80 and test-ID samples preregistered; E3 prompts reproduced byte for byte; freeze 78 files | artifacts/experiments/E6-20261126-v2-infra | Gate G0 |
+| E6S-20261126-v2-sanity | Does the v2 verifier reproduce the E1 controls? | ANALYZED (0 model calls) | 18/18 expectations; 18/18 statuses and check statuses identical to E1; 0 unresolved | artifacts/experiments/E6S-20261126-v2-sanity | Use v2 verifier in Phase 1 |
 
 The v1.1 retry amendment was made before any validation output was observed. Original failed attempts and unknown usage are retained. No final test evaluation is performed. Reports distinguish completion, output errors, protocol violations, and unresolved infrastructure/evaluation outcomes.
 
@@ -63,3 +65,39 @@ Reader checks:
 Limitations: files without recorded hashes are only baselined (192 files, listed in inventory.jsonl), and binary integrity is shown indirectly through the verifier-version digest.
 
 Next action: v2 reads external paths through raw_store.py or a v2 manifest, and v2 uses a new verifier config and version.
+
+## E6-20261126-v2-infra: protocol v2 Phase 0 (infrastructure and preregistration)
+
+IMPLEMENTED, TESTED, and ANALYZED on 2026-11-26. Only zero-call preparation steps were EXECUTED: there were 0 subject-model calls, the v2 ledger is not yet created, and the v1 ledger remains 110/120.
+
+The development agent changed from Codex to Claude Code. The subject runtime is unchanged: the same binary hash and version, "Logged in using ChatGPT", and identical model, effort, flags, and timeout. Python 3.13.7 is pinned.
+
+What was added:
+
+- New v2 modules. The v1 modules are byte-unchanged.
+- A v2 verifier with per-attempt immutable logs and bytecode-free plan loading. The E6S controls give 18/18.
+- A monotonic timeout clock with process-group kill.
+- Construction repeats that reproduce all E3 prompts byte for byte, with the DESIGN_INVALID rule.
+- validation80, re-derived by extending the original grouping (IDs sha256 29eebe60...).
+- Test-ID samples: Option A 150 (7546291...), the fallback 120, and Option B 375. No held-out content was opened.
+- A scenario-major resumable runner with stop rules and a G1 pause.
+- The variance analysis and decision rule, and a two-level bootstrap.
+- The protocol v2 section, an AGENTS cap of 4,500, and a freeze (78 files).
+
+The compression instruction is a DRAFT pending G0.
+
+Limitations:
+
+- 264 of 375 held-out IDs share a family with validation100, because the published split separates signatures, not families.
+- Under Option B the compression source may not be tested.
+
+Next: gate G0.
+
+G0 (2026-11-26): the user approved Phase 0 with these decisions:
+
+- the compression instruction is frozen verbatim;
+- the compression source is restricted to Meta r01-r03, with retention reported on validation100 and on the test set;
+- a family-exposure secondary analysis is added;
+- three preregistration choices are confirmed.
+
+The amended freeze is E6/freeze-g0.json (freeze_sha256 77ffaaaa…); the pre-G0 freeze is retained. Phase 1 starts with the smoke calls, then E7, then E8 up to G1.

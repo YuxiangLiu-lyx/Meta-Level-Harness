@@ -1,0 +1,131 @@
+{
+  "experiment_id": "E10-<date>-test",
+  "order_seed": 2026112610,
+  "id_source": "data/test_samples_v2.json",
+  "option_A": {
+    "ids": "option_A (150)",
+    "units": [
+      {
+        "harness": "manual",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r01",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r01",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r02",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r02",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r03",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r03",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r04",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r04",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r05",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r05",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r06",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r06",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r07",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r07",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r08",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r08",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-compressed",
+        "generation_run": "g1"
+      }
+    ],
+    "planned_generations": 2700
+  },
+  "option_B": {
+    "ids": "option_B (375)",
+    "units": [
+      {
+        "harness": "manual",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r01",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r01",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r02",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r02",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-r03",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "refine-r03",
+        "generation_run": "g1"
+      },
+      {
+        "harness": "meta-compressed",
+        "generation_run": "g1"
+      }
+    ],
+    "planned_generations": 3000
+  },
+  "fallback_order_at_G1": [
+    "drop the Refine generation repeat (refine-r01 g2) from E8",
+    "shrink Option A to option_A_fallback_120",
+    "drop meta-compressed from the test"
+  ],
+  "supersedes": "E10.json (pre-G0)",
+  "amended_at": "G0, 2026-11-26",
+  "compression_source_note": "The compression source is one of Meta r01-r03, so it is in both Option A and Option B; retention is reported on validation100 and on the test set.",
+  "secondary_preregistered_at_G0": "Results by family exposure: test scenario family in design20, in validation100, or unseen. The report states that the upstream published split isolates held-out scenarios only by normalized structural signature.",
+  "analysis": "scripts/analyze_v2.py test --e10 <E10> --e9 <E9>"
+}

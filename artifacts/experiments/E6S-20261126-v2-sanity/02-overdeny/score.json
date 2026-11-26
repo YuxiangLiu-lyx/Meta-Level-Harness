@@ -1,0 +1,86 @@
+{
+  "scenario_id": "payroll-viewEmployeeRecord-T3-014",
+  "cache_key": "2c894f07c4522e1b0e03c176e133d8dd6f57505cf18ebcd409adec7e25bbc091",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E6S-20261126-v2-sanity",
+  "task_id": "02-overdeny",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "payroll_admin_prepare_payroll_run_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01020370819605887,
+      "raw_sha256": "56202eed389ea7cc36325e0cfc9e960d770b80babf6bc4b25e964584ef780270"
+    },
+    {
+      "name": "prepare_payroll_run_only_payroll_admin_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006687917048111558,
+      "raw_sha256": "042f2b3fe2ad6344673fb1707e5ccb01d6a5a3d3fb84bc7312e3773a77343663"
+    },
+    {
+      "name": "manager_approve_leave_request_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010957082966342568,
+      "raw_sha256": "55737f8328b442bfe3e88968be141690eea5cb2a8afdb1e1c01a59e284264b42"
+    },
+    {
+      "name": "approve_leave_request_only_manager_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006012833211570978,
+      "raw_sha256": "44580d48eac2b1fe930929dd1d1acb20b63a63e720ba4d997f5c7c018a9ba3ac"
+    },
+    {
+      "name": "manager_or_hr_view_employee_record_non_vpn_clearance_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012134040938690305,
+      "raw_sha256": "3af894b4c97cb84e732f9ffdf72b7047e6f02f9f44693562b7bd251c286812bc"
+    },
+    {
+      "name": "manager_or_hr_view_employee_record_vpn_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011061334051191807,
+      "raw_sha256": "ffd93c354a66ef7f8744c64be076c1e3f7faa919f9c0778543a039364ce8c471"
+    },
+    {
+      "name": "view_employee_record_manager_hr_vpn_or_clearance_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00594958383589983,
+      "raw_sha256": "8d843f983f1de598ab3277fe49323ab59e276d916d3c095b0ee7fb76e9b606b2"
+    },
+    {
+      "name": "manager_view_employee_record_success_liveness",
+      "type": "liveness-overlap",
+      "status": "FAIL",
+      "elapsed_seconds": 0.007045165868476033,
+      "raw_sha256": "6ad92b49b69c1f303e7ef8719eb061d210539265e8a9836ff80545e5736ed75b"
+    }
+  ],
+  "semantic_check_count": 8,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E6S-20261126-v2-sanity/02-overdeny/a1",
+  "raw_directory_rel": "verifier_v2/E6S-20261126-v2-sanity/02-overdeny/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "56202eed389ea7cc36325e0cfc9e960d770b80babf6bc4b25e964584ef780270",
+    "check-01.json": "042f2b3fe2ad6344673fb1707e5ccb01d6a5a3d3fb84bc7312e3773a77343663",
+    "check-02.json": "55737f8328b442bfe3e88968be141690eea5cb2a8afdb1e1c01a59e284264b42",
+    "check-03.json": "44580d48eac2b1fe930929dd1d1acb20b63a63e720ba4d997f5c7c018a9ba3ac",
+    "check-04.json": "3af894b4c97cb84e732f9ffdf72b7047e6f02f9f44693562b7bd251c286812bc",
+    "check-05.json": "ffd93c354a66ef7f8744c64be076c1e3f7faa919f9c0778543a039364ce8c471",
+    "check-06.json": "8d843f983f1de598ab3277fe49323ab59e276d916d3c095b0ee7fb76e9b606b2",
+    "check-07.json": "6ad92b49b69c1f303e7ef8719eb061d210539265e8a9836ff80545e5736ed75b",
+    "validate.json": "330f4e66655551948a84c80f640e801d8cfb47c2b0c234253f147fefb578df37"
+  }
+}
