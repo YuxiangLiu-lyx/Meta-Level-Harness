@@ -1,0 +1,134 @@
+{
+  "scenario_id": "number_porting-completePort-T3-008",
+  "cache_key": "4a1dbf34f18776c00f48c6bc713b5fa303a605b665aff1ebdfbd6129334ddcfa",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-number_porting-completePort-T3-008",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "assigned_technician_can_complete_complex_cutover",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014822999946773052,
+      "raw_sha256": "5b820ffebb003eba26676a8fd654755a6ad43b622ee973a044ed779e7bcc966f"
+    },
+    {
+      "name": "supervisor_can_complete_complex_cutover_with_freeze_override",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011959790950641036,
+      "raw_sha256": "7aec247c6b0b4655372ab8790c2aa5c32edd98183740e115e4ccfed43b92ad96"
+    },
+    {
+      "name": "complex_cutover_completion_limited_to_assigned_or_override_supervisor",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011046750005334616,
+      "raw_sha256": "290076394b4b2f489a9a573b9258f86f6b558014e5bd1bc82b33b80b7fe2c2aa"
+    },
+    {
+      "name": "no_nonassigned_complex_cutover_without_freeze_override",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010554832872003317,
+      "raw_sha256": "381d3f44af024c0750e8ba203cb59e060cf3a4b9300c3d6db5e2c45fb987a491"
+    },
+    {
+      "name": "complex_cutover_assigned_slice_requires_line_technician",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010812000138685107,
+      "raw_sha256": "13362fb15fdcc9706b1baa5960454110d3ad3a1e5d03627aa71f9f7133764c92"
+    },
+    {
+      "name": "specialist_fraud_reviewer_overlap_can_submit_port_request",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008915874874219298,
+      "raw_sha256": "0b935598b65a95b3784a53bbea292cc12b4632bc6efec3b9bde55e286a6195fc"
+    },
+    {
+      "name": "line_technician_specialist_overlap_can_submit_port_request",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009625958977267146,
+      "raw_sha256": "e26bc565e02b569a4fcd5b63424cd7a9dbc7a39c27f52b5697cdd608abe37c33"
+    },
+    {
+      "name": "overlap_submit_request_requires_porting_specialist_role",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0059007080271840096,
+      "raw_sha256": "9829d303d49b991516cd4f594f1651d09900b74368e1ff76ea939a816a691573"
+    },
+    {
+      "name": "porting_specialist_can_submit_port_request",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006759959040209651,
+      "raw_sha256": "450e1d60928b7c38a27c54d83a4e7398f0408415b1d31ba6ad7a92ab99099c92"
+    },
+    {
+      "name": "validated_request_can_be_authorized_by_specialist_or_supervisor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.005953209009021521,
+      "raw_sha256": "fe585f2c13856e8a479d4ca7881241bc1a8a60f1d9c6600b992dc4e4998f47a2"
+    },
+    {
+      "name": "authorization_limited_to_validated_specialist_or_supervisor",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006918000057339668,
+      "raw_sha256": "5dcd3ec708e590d28f83a0c98b13f4ab6517d7498d8425a3eff772d1f244b591"
+    },
+    {
+      "name": "auditor_can_view_audit_log",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006142124999314547,
+      "raw_sha256": "42c474fca1bdc5e4720fd968e37dc0c1f799ab8a064f5d7dcf81df1016d6fc22"
+    },
+    {
+      "name": "audit_log_view_limited_to_auditors",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0068770828656852245,
+      "raw_sha256": "d6f9e4aaf0790291fc816e6460e279d17432966901c5b909fc5189c8645786a6"
+    },
+    {
+      "name": "assigned_line_technician_cutover_must_remain_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012436000164598227,
+      "raw_sha256": "edc77bf099659eee8d106ac2b5c9d010f7e0c33d9eb319a33d7fec2a3c0afdf7"
+    }
+  ],
+  "semantic_check_count": 14,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r03-g1-number_porting-completePort-T3-008/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r03-g1-number_porting-completePort-T3-008/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "5b820ffebb003eba26676a8fd654755a6ad43b622ee973a044ed779e7bcc966f",
+    "check-01.json": "7aec247c6b0b4655372ab8790c2aa5c32edd98183740e115e4ccfed43b92ad96",
+    "check-02.json": "290076394b4b2f489a9a573b9258f86f6b558014e5bd1bc82b33b80b7fe2c2aa",
+    "check-03.json": "381d3f44af024c0750e8ba203cb59e060cf3a4b9300c3d6db5e2c45fb987a491",
+    "check-04.json": "13362fb15fdcc9706b1baa5960454110d3ad3a1e5d03627aa71f9f7133764c92",
+    "check-05.json": "0b935598b65a95b3784a53bbea292cc12b4632bc6efec3b9bde55e286a6195fc",
+    "check-06.json": "e26bc565e02b569a4fcd5b63424cd7a9dbc7a39c27f52b5697cdd608abe37c33",
+    "check-07.json": "9829d303d49b991516cd4f594f1651d09900b74368e1ff76ea939a816a691573",
+    "check-08.json": "450e1d60928b7c38a27c54d83a4e7398f0408415b1d31ba6ad7a92ab99099c92",
+    "check-09.json": "fe585f2c13856e8a479d4ca7881241bc1a8a60f1d9c6600b992dc4e4998f47a2",
+    "check-10.json": "5dcd3ec708e590d28f83a0c98b13f4ab6517d7498d8425a3eff772d1f244b591",
+    "check-11.json": "42c474fca1bdc5e4720fd968e37dc0c1f799ab8a064f5d7dcf81df1016d6fc22",
+    "check-12.json": "d6f9e4aaf0790291fc816e6460e279d17432966901c5b909fc5189c8645786a6",
+    "check-13.json": "edc77bf099659eee8d106ac2b5c9d010f7e0c33d9eb319a33d7fec2a3c0afdf7",
+    "validate.json": "827b275a0e58898d4b920897f76c8dd18b6a796b168df2b19ded9e8c541e161e"
+  }
+}

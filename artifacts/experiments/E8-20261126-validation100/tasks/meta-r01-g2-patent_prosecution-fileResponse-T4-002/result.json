@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10044,
+  "cached_input_tokens": 7552,
+  "output_tokens": 466,
+  "reasoning_output_tokens": 195,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-patent_prosecution-fileResponse-T4-002",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "d4bee593754c00bb55861a55f577bbcf38e12a36882cc2c0cec041bee1706504",
+  "elapsed_seconds": 13.22625666600652,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795728937.920414,
+  "wall_ended_unix": 1795728951.1466188,
+  "wall_elapsed_seconds": 13.226204872131348,
+  "wall_minus_monotonic_seconds": -5.179387517273426e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-patent_prosecution-fileResponse-T4-002/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"fileResponse\\\",\\n    resource is Filing\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PatentAttorney\\\") &&\\n    principal == resource.application.prosecutingAttorneyOfRecord &&\\n    resource.status == \\\"draft\\\" &&\\n    (resource.application.docketTeam.contains(principal) || context.mfaUsed)\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"fileResponse\\\",\\n    resource is Filing\\n)\\nwhen {\\n    !principal.roles.contains(Role::\\\"PatentAttorney\\\") ||\\n    principal != resource.application.prosecutingAttorneyOfRecord\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"fileResponse\\\",\\n    resource is Filing\\n)\\nwhen {\\n    resource.status != \\\"draft\\\"\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"fileResponse\\\",\\n    resource is Filing\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PatentAttorney\\\") &&\\n    !resource.application.docketTeam.contains(principal) &&\\n    !context.mfaUsed\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "eaee038a9e1c73b608be40df81049bb2f7c4e6673fdb6b83a75e8a09361e9132",
+    "final.txt": "84f3669f490c782bc7080f652cfae321b3a4936285ff16c205981d2454d106a7",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

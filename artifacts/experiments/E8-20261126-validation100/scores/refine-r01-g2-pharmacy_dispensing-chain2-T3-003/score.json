@@ -1,0 +1,102 @@
+{
+  "scenario_id": "pharmacy_dispensing-chain2-T3-003",
+  "cache_key": "39afb29e32bc0f63fb1bbe21151482cf9fe1af66a37da32dbeb83fe2f1be57c9",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-pharmacy_dispensing-chain2-T3-003",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "staff_or_pic_may_verify_received_threshold_prescription_repair",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015222250018268824,
+      "raw_sha256": "0df709fbfdb0fd3cf13bff816fdc9f6451f9b052522a63108ebf5ee9554a18ba"
+    },
+    {
+      "name": "verify_prescription_only_staff_or_pic_received",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01168325007893145,
+      "raw_sha256": "f4800b8a9f4231a3b9337b716872d3bc3ac7f6d351f2a0f58b827d8aae18735e"
+    },
+    {
+      "name": "same_pic_may_authorize_refill",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013930957997217774,
+      "raw_sha256": "57218b49a77b7bcd931e7e9c15892e71bb4815f17bd18ccc6180713e64510794"
+    },
+    {
+      "name": "authorize_refill_only_same_pic_verifier",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012453541858121753,
+      "raw_sha256": "62f63b69db4c843d2e9eed11ebb8edaeaed8301c25b5c4ce78da2ef3fda52222"
+    },
+    {
+      "name": "different_verifier_cannot_authorize_refill",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011329540982842445,
+      "raw_sha256": "a444a8d878192bbaf8f391ff298fb7d6b85989a24c54c77e055cfb68b3995433"
+    },
+    {
+      "name": "verify_prescription_disallow_non_threshold_refills",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009818916907534003,
+      "raw_sha256": "5829e09decc767f926ecaa265e928cb4f4bd4a495dbf75ac0d1c2934881a7ff2"
+    },
+    {
+      "name": "staff_or_pic_may_verify_received_threshold_prescription",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009180375142022967,
+      "raw_sha256": "ef6e8178982d2f36a5cbe3f9e077b55d5051300a597ecbded69821347244de34"
+    },
+    {
+      "name": "verify_prescription_only_staff_or_pic_received_threshold",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00933475000783801,
+      "raw_sha256": "c2ead548c012eb0f3306f3239e2b45f8938a02665ab8d80f0e6bc2e9b735f594"
+    },
+    {
+      "name": "verify_prescription_received_threshold_safety_for_refill_workflow",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008294499944895506,
+      "raw_sha256": "7e8c011c8eb35eac0787cf8402fce05d7f0f25d5f617534b66ca268cecc8a7ea"
+    },
+    {
+      "name": "successful_workflow_authorize_refill_only_same_pic_verifier",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011038041906431317,
+      "raw_sha256": "d77610a576dcd35c82f72a65f95e7e3458560488e1b5a10ce7c0589a2cb0b2ce"
+    }
+  ],
+  "semantic_check_count": 10,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-pharmacy_dispensing-chain2-T3-003/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-pharmacy_dispensing-chain2-T3-003/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "0df709fbfdb0fd3cf13bff816fdc9f6451f9b052522a63108ebf5ee9554a18ba",
+    "check-01.json": "f4800b8a9f4231a3b9337b716872d3bc3ac7f6d351f2a0f58b827d8aae18735e",
+    "check-02.json": "57218b49a77b7bcd931e7e9c15892e71bb4815f17bd18ccc6180713e64510794",
+    "check-03.json": "62f63b69db4c843d2e9eed11ebb8edaeaed8301c25b5c4ce78da2ef3fda52222",
+    "check-04.json": "a444a8d878192bbaf8f391ff298fb7d6b85989a24c54c77e055cfb68b3995433",
+    "check-05.json": "5829e09decc767f926ecaa265e928cb4f4bd4a495dbf75ac0d1c2934881a7ff2",
+    "check-06.json": "ef6e8178982d2f36a5cbe3f9e077b55d5051300a597ecbded69821347244de34",
+    "check-07.json": "c2ead548c012eb0f3306f3239e2b45f8938a02665ab8d80f0e6bc2e9b735f594",
+    "check-08.json": "7e8c011c8eb35eac0787cf8402fce05d7f0f25d5f617534b66ca268cecc8a7ea",
+    "check-09.json": "d77610a576dcd35c82f72a65f95e7e3458560488e1b5a10ce7c0589a2cb0b2ce",
+    "validate.json": "cc3af97679182a8470a31de0518537112c8aec4964c32fb0432dc4028693468f"
+  }
+}

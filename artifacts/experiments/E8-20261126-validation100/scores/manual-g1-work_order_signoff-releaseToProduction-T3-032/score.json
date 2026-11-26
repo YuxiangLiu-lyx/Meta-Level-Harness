@@ -1,0 +1,94 @@
+{
+  "scenario_id": "work_order_signoff-releaseToProduction-T3-032",
+  "cache_key": "2e955b57699871b7cf52266739c744bc2f2c2e134991f1534071290d18bb0860",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-work_order_signoff-releaseToProduction-T3-032",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_operator_inspector_can_still_release",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016959458123892546,
+      "raw_sha256": "8561b857a577f11b12021d8a1adf234f4b467fab7595ed80aeddfc1865190648"
+    },
+    {
+      "name": "dual_inspector_quality_manager_can_still_release",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014112708158791065,
+      "raw_sha256": "c82ca5cd0710bfc8f7eecfbcb8fcfad071378a20cc44e35896c364c240fa4576"
+    },
+    {
+      "name": "release_limited_to_approved_zero_defect_union",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013097750023007393,
+      "raw_sha256": "a367ec014c336f455aa9e04e2c2167746fc548b446c011fc2ae6aceb40612c6c"
+    },
+    {
+      "name": "release_record_released_by_requester",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012394458055496216,
+      "raw_sha256": "866fb2685d3c1c5b2cdd251f66fb0dd045f1ddfebf37d3a5b24e6c9ef8d990e5"
+    },
+    {
+      "name": "release_requires_inspected_status",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008996665943413973,
+      "raw_sha256": "8970b30b120b6496d334f8f60ad8638a5579d892a9f49eac45b842b8afce8808"
+    },
+    {
+      "name": "release_requires_acceptable_part_code",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009544083150103688,
+      "raw_sha256": "a2e7e5cf40a06f817e15ca81b26b432a514a27c50d58777d1d1c3a3e35f14777"
+    },
+    {
+      "name": "release_zero_defect_inspector_success",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00927508412860334,
+      "raw_sha256": "fc5af538b1739ba4363314268bdf35cebb623f9ad2bc30122520df6c4517a15c"
+    },
+    {
+      "name": "release_requires_zero_defects",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009138667024672031,
+      "raw_sha256": "df32508b45671088a3fabd7706f940dcce804c026a7110f1db7a0f7ecbb39f80"
+    },
+    {
+      "name": "inspector_zero_defect_release_remains_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01101566688157618,
+      "raw_sha256": "89fe8f10e30544ef881cbd1bfa5296f52551e432504632dde4fbe1e893202ff1"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-work_order_signoff-releaseToProduction-T3-032/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-work_order_signoff-releaseToProduction-T3-032/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "8561b857a577f11b12021d8a1adf234f4b467fab7595ed80aeddfc1865190648",
+    "check-01.json": "c82ca5cd0710bfc8f7eecfbcb8fcfad071378a20cc44e35896c364c240fa4576",
+    "check-02.json": "a367ec014c336f455aa9e04e2c2167746fc548b446c011fc2ae6aceb40612c6c",
+    "check-03.json": "866fb2685d3c1c5b2cdd251f66fb0dd045f1ddfebf37d3a5b24e6c9ef8d990e5",
+    "check-04.json": "8970b30b120b6496d334f8f60ad8638a5579d892a9f49eac45b842b8afce8808",
+    "check-05.json": "a2e7e5cf40a06f817e15ca81b26b432a514a27c50d58777d1d1c3a3e35f14777",
+    "check-06.json": "fc5af538b1739ba4363314268bdf35cebb623f9ad2bc30122520df6c4517a15c",
+    "check-07.json": "df32508b45671088a3fabd7706f940dcce804c026a7110f1db7a0f7ecbb39f80",
+    "check-08.json": "89fe8f10e30544ef881cbd1bfa5296f52551e432504632dde4fbe1e893202ff1",
+    "validate.json": "54a8c6ace136c43e1b163a0caafd8d5672c2f6743faf2ce5ffa5cc193c8e5f35"
+  }
+}

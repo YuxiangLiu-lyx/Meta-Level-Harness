@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9976,
+  "cached_input_tokens": 7552,
+  "output_tokens": 295,
+  "reasoning_output_tokens": 154,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-payroll-approvePayroll-T3-034",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "0c500405557cf853fe35e3ff2e249e51a6c7bb0807d9e08f746e70e62983fbe9",
+  "elapsed_seconds": 9.385464375140145,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795727842.419563,
+  "wall_ended_unix": 1795727851.805092,
+  "wall_elapsed_seconds": 9.385529041290283,
+  "wall_minus_monotonic_seconds": 6.46661501377821e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r02-g1-payroll-approvePayroll-T3-034/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approvePayrollRun\\\",\\n    resource is PayrollRun\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"manager\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approvePayrollRun\\\",\\n    resource is PayrollRun\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"manager\\\") &&\\n    !principal.roles.contains(Role::\\\"payrollAdmin\\\") &&\\n    resource.amount > resource.organization.moneyThreshold &&\\n    resource.status != \\\"submitted\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "711372807308c2a6f5c7a15ba03283d9287fa0735f4b4af7b04cf2977289af35",
+    "final.txt": "bfdd405e3d5a58eb6da6a397d8dd9930a911b5ccc9e7fb647307ecca793375f8",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9612,
+  "cached_input_tokens": 7552,
+  "output_tokens": 258,
+  "reasoning_output_tokens": 105,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-cicd_pipeline-approveDeployment-T3-037",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "2caeaaf8a8b424238433092e774c5886955e7251dbbf9a1020e9773f9b94f707",
+  "elapsed_seconds": 9.4785304160323,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795727416.137641,
+  "wall_ended_unix": 1795727425.616239,
+  "wall_elapsed_seconds": 9.47859811782837,
+  "wall_minus_monotonic_seconds": 6.770179606974125e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-cicd_pipeline-approveDeployment-T3-037/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approveDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    principal.isApprover || principal.isReleaseManager\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    principal == resource.committer\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    resource.changeRisk > context.extraScrutinyThreshold &&\\n    !resource.submittedForReview\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "0290eaa76a088faaad1138842e9546e5c56ebdfc3b30f90027b3ad7a5565fd90",
+    "final.txt": "18cec2849d412b4083cb23e05f9fb70b58103cdff9d65c389fe7519a917a67af",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

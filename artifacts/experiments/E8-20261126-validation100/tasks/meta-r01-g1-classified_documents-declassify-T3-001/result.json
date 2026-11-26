@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10019,
+  "cached_input_tokens": 7552,
+  "output_tokens": 377,
+  "reasoning_output_tokens": 145,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-classified_documents-declassify-T3-001",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "20ff56da946f0e8f3c623b1295ac1f2f303c007b7cf18cefbf30b32880c1c94f",
+  "elapsed_seconds": 11.02445725002326,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795728365.1497788,
+  "wall_ended_unix": 1795728376.1743119,
+  "wall_elapsed_seconds": 11.024533033370972,
+  "wall_minus_monotonic_seconds": 7.578334771096706e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g1-classified_documents-declassify-T3-001/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is SecurityAdmin,\\n    action == Action::\\\"declassifyDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.user != resource.writer &&\\n    context.documentStatus == DocumentStatus::\\\"PendingDeclassificationReview\\\" &&\\n    context.requesterBadgeExpirationTime > context.requestTime\\n};\\n\\nforbid (\\n    principal is SecurityAdmin,\\n    action == Action::\\\"declassifyDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.user == resource.writer\\n};\\n\\nforbid (\\n    principal is SecurityAdmin,\\n    action == Action::\\\"declassifyDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    context.documentStatus != DocumentStatus::\\\"PendingDeclassificationReview\\\"\\n};\\n\\nforbid (\\n    principal is SecurityAdmin,\\n    action == Action::\\\"declassifyDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    context.requesterBadgeExpirationTime <= context.requestTime\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "5b3474c52575e318ad2c372e38cec31b2a37cc1a0e107feecdd97b9c7898aad3",
+    "final.txt": "1587690860ed5d99af4e741533290e95976ec4dadcbcabc923954a4544ee18dd",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

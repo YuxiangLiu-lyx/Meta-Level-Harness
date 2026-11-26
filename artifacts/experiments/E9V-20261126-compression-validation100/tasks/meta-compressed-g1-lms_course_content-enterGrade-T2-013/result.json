@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9678,
+  "cached_input_tokens": 7552,
+  "output_tokens": 314,
+  "reasoning_output_tokens": 95,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-lms_course_content-enterGrade-T2-013",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "e929becc1db1e4dc4b4ab887a23e993d26ac109a7fc1891821b15aada03152fc",
+  "elapsed_seconds": 9.999489082954824,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730731.26837,
+  "wall_ended_unix": 1795730741.267753,
+  "wall_elapsed_seconds": 9.999382972717285,
+  "wall_minus_monotonic_seconds": -0.00010611023753881454,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-lms_course_content-enterGrade-T2-013/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"enterGrade\\\",\\n    resource is GradeEntry\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"InstructorOfRecord\\\") ||\\n     principal.roles.contains(Role::\\\"TeachingAssistant\\\")) &&\\n    resource.status == \\\"draft\\\"\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"enterGrade\\\",\\n    resource is GradeEntry\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"InstructorOfRecord\\\") ||\\n     principal.roles.contains(Role::\\\"TeachingAssistant\\\")) &&\\n    resource.status != \\\"draft\\\"\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"enterGrade\\\",\\n    resource is GradeEntry\\n)\\nwhen {\\n    !principal.roles.contains(Role::\\\"InstructorOfRecord\\\") &&\\n    !principal.roles.contains(Role::\\\"TeachingAssistant\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "52e03f38a234ea40825aa3d8b301d60f9ab668d097c4fe16ea72380c6c86f1e1",
+    "final.txt": "e4c78d7c7a4d8fddfac25eac810bfae609f3cb2d5bb3a761b6915cdb467c8e1a",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

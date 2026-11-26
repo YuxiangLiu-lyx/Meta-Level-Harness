@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10104,
+  "cached_input_tokens": 0,
+  "output_tokens": 361,
+  "reasoning_output_tokens": 203,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-claim_adjudication-chain2-T3-016",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "8f21eda6b429456a51657b2ac03a9d59ce6c4101ceb3f3acb209c407d0161dc2",
+  "elapsed_seconds": 11.51124362507835,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795717082.830592,
+  "wall_ended_unix": 1795717094.341737,
+  "wall_elapsed_seconds": 11.511145114898682,
+  "wall_minus_monotonic_seconds": -9.851017966866493e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-claim_adjudication-chain2-T3-016/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"approveClaim\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"Reviewer\\\") ||\\n     principal.roles.contains(Role::\\\"ClaimsManager\\\")) &&\\n    principal != resource.adjuster\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"issuePayout\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"PayoutOfficer\\\") ||\\n     principal.roles.contains(Role::\\\"ClaimsManager\\\")) &&\\n    (principal != resource.claim.approver ||\\n     resource.amount == resource.claim.netPayable)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "ff6e694a7fd3634ab578e2179e10a30c4443995e4cc7c97c79ab893111839c0f",
+    "final.txt": "c91b31bdfb393d3ca4bcc4601e56403abe99a0b88194e57c8241517174d7a1c5",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

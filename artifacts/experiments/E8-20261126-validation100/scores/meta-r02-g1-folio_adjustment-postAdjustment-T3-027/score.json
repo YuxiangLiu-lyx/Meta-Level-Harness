@@ -1,0 +1,62 @@
+{
+  "scenario_id": "folio_adjustment-postAdjustment-T3-027",
+  "cache_key": "ba604d781ddb0295e64471c41827704595acbc4c70508d869726dd0db9caaae9",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-folio_adjustment-postAdjustment-T3-027",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_front_desk_night_auditor_post_adjustment_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010944749927148223,
+      "raw_sha256": "004546cdce3d7116a11562073d7b8eb1e5874e02e8552e8ed77de5c74893736e"
+    },
+    {
+      "name": "front_desk_or_night_auditor_post_adjustment_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.017063291976228356,
+      "raw_sha256": "fb37b92105418fa050db0fd2aa650803719748dc65424222cca83439b7880587"
+    },
+    {
+      "name": "front_desk_or_night_auditor_open_nonthreshold_adjustment_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.018372833030298352,
+      "raw_sha256": "62e9b943bead94318bb010cb48ee1ba6535d73df2cc95df2e5d842707bcef2d4"
+    },
+    {
+      "name": "front_desk_or_night_auditor_nonthreshold_open_folio_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010994707932695746,
+      "raw_sha256": "97f6842ef9e27c8cfae3fa11ba0cce91cea89ccd1fa15fcba854dcd8633ba203"
+    },
+    {
+      "name": "front_desk_agent_post_adjustment_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.015655666822567582,
+      "raw_sha256": "d70f97156d9d77ef5da0050646e61c198f68d0cf2b670dac38d24e12118ca347"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r02-g1-folio_adjustment-postAdjustment-T3-027/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r02-g1-folio_adjustment-postAdjustment-T3-027/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "004546cdce3d7116a11562073d7b8eb1e5874e02e8552e8ed77de5c74893736e",
+    "check-01.json": "fb37b92105418fa050db0fd2aa650803719748dc65424222cca83439b7880587",
+    "check-02.json": "62e9b943bead94318bb010cb48ee1ba6535d73df2cc95df2e5d842707bcef2d4",
+    "check-03.json": "97f6842ef9e27c8cfae3fa11ba0cce91cea89ccd1fa15fcba854dcd8633ba203",
+    "check-04.json": "d70f97156d9d77ef5da0050646e61c198f68d0cf2b670dac38d24e12118ca347",
+    "validate.json": "ff7e83478501bf24b5f925d2f644ae3e0c91f849e14f63e6e472b1300f58f152"
+  }
+}

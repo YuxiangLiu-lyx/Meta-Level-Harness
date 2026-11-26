@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9967,
+  "cached_input_tokens": 7552,
+  "output_tokens": 355,
+  "reasoning_output_tokens": 73,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-comp_authorization-authorizeComp-T3-067",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "1939a681cb249e24017d91fa6ceb9103cbdb1a8f88773bc668d211e12821c6e2",
+  "elapsed_seconds": 11.044087291928008,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795718820.578155,
+  "wall_ended_unix": 1795718831.6222851,
+  "wall_elapsed_seconds": 11.044130086898804,
+  "wall_minus_monotonic_seconds": 4.27949707955122e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-comp_authorization-authorizeComp-T3-067/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is FrontDeskAgent,\\n    action == Action::\\\"requestComp\\\",\\n    resource is CompAuthorization\\n);\\n\\npermit (\\n    principal is GuestServicesHost,\\n    action == Action::\\\"requestComp\\\",\\n    resource is CompAuthorization\\n);\\n\\npermit (\\n    principal is ShiftManager,\\n    action == Action::\\\"authorizeComp\\\",\\n    resource is CompAuthorization\\n);\\n\\npermit (\\n    principal is FrontOfficeManager,\\n    action == Action::\\\"authorizeComp\\\",\\n    resource is CompAuthorization\\n);\\n\\nforbid (\\n    principal is ShiftManager,\\n    action == Action::\\\"authorizeComp\\\",\\n    resource is CompAuthorization\\n)\\nwhen {\\n    principal.person == resource.requestedBy &&\\n    resource.hasRestrictedPerk\\n};\\n\\nforbid (\\n    principal is FrontOfficeManager,\\n    action == Action::\\\"authorizeComp\\\",\\n    resource is CompAuthorization\\n)\\nwhen {\\n    principal.person == resource.requestedBy &&\\n    resource.hasRestrictedPerk &&\\n    !context.vipEscalationDeclared\\n};\\n\\npermit (\\n    principal is Auditor,\\n    action == Action::\\\"viewCompLog\\\",\\n    resource is CompLog\\n);\"}",
+  "raw_sha256": {
+    "events.jsonl": "2b45326ac5730d1235becc7d21023a6dbbef3fadc32bcf3e7b6ef461ad2c2952",
+    "final.txt": "6b78d6c43d383a44f09269849261738113d70654c3d2b39610800f512b359b70",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

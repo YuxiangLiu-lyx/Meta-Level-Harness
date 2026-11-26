@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9775,
+  "cached_input_tokens": 7552,
+  "output_tokens": 151,
+  "reasoning_output_tokens": 45,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-document_management-viewDocument-T4-004",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "574f631cc504760fe1ac77e46d17ea562dd077fb315fb075ab6d1d4c7e78f270",
+  "elapsed_seconds": 6.904984541004524,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730628.148373,
+  "wall_ended_unix": 1795730635.0532858,
+  "wall_elapsed_seconds": 6.904912948608398,
+  "wall_minus_monotonic_seconds": -7.159239612519741e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-document_management-viewDocument-T4-004/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"viewDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Author\\\") &&\\n    principal.clearanceLevel >= resource.classificationLevel &&\\n    resource.labels.contains(DocumentLabel::\\\"ExternalShareApproved\\\") &&\\n    resource.lifecycleStatus == DocumentStatus::\\\"Published\\\" &&\\n    context.onCorporateNetwork\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "d02a99b177e9761ecd63867153221419ca7378aa48ce784ecfc0c8304e613041",
+    "final.txt": "e75a4c2f26a98c4fe0c37757e221ee4ef8348c876eeb792e14bcef02691a1818",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "scenario_id": "work_order_signoff-chain2-T4-018",
+  "cache_key": "a6f80b4ff8cf5f7e662345cddbaf6b91954e087bd2a397b60f4d7d4d2eb5504a",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-work_order_signoff-chain2-T4-018",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_operator_inspector_not_disqualified_from_signoff_other_work",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011129708960652351,
+      "raw_sha256": "f39e67d58df0ba334ec405a0d39ae95c53984e0aa027c9fa36d3eda24d3c1836"
+    },
+    {
+      "name": "dual_inspector_quality_manager_not_disqualified_from_signoff",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010573541978374124,
+      "raw_sha256": "fb659fa799fa94c945775acb8a1e627d73a37ac9be07d2af91a58eb9c607a032"
+    },
+    {
+      "name": "dual_inspector_quality_manager_not_disqualified_from_release",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011748916003853083,
+      "raw_sha256": "81c5d7e29c4da5bea550074b89161564df30c35597c332171cc8289b29cfa063"
+    },
+    {
+      "name": "signoff_full_role_union_with_deviation_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012354832841083407,
+      "raw_sha256": "68d7ba72ba3cafe4b73798450ce6f16f83eb48600fd89c530ca3242c63e4deb0"
+    },
+    {
+      "name": "inspector_or_quality_manager_same_signoff_release_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010884416988119483,
+      "raw_sha256": "d3c26deb8b34ae341d71053ff420d5bc0389f9dbd574d6501b5cec65cf29b78a"
+    },
+    {
+      "name": "signoff_refuses_off_plant_network",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010811832966282964,
+      "raw_sha256": "06a67672308db7fe30632ca13be574c9fdbbe730e872ab65914db878715ef48b"
+    },
+    {
+      "name": "quality_manager_deviation_allows_operator_signoff",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01150570809841156,
+      "raw_sha256": "c1f16a726381bbbcf6e1e7d98db3835bb77535ed113b27cd9cb871f5a1ceac06"
+    },
+    {
+      "name": "operator_signoff_requires_authorized_deviation",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010711624985560775,
+      "raw_sha256": "6970e3b023f0c021306f2baca5e87b4f4ee9032f40e199de3aa4140b5b19b6b0"
+    },
+    {
+      "name": "inspector_or_quality_manager_nonoperator_signoff_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01100108283571899,
+      "raw_sha256": "d9ef58ad554451e9827b3483d42e1456bae65992e76433603913469ca8a9808f"
+    },
+    {
+      "name": "inspector_or_quality_manager_same_signoff_release_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012606750009581447,
+      "raw_sha256": "4bc4860c36578b2842f76a4117b42a37ceee2913a764859ba2779c54cade8e6f"
+    },
+    {
+      "name": "release_limited_to_inspector_or_quality_manager_same_signoff",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011161207919940352,
+      "raw_sha256": "7624e7b34cb772150a979d07de1fa882ebd0f27b184e203feb67d40ff40c5809"
+    }
+  ],
+  "semantic_check_count": 11,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-work_order_signoff-chain2-T4-018/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-work_order_signoff-chain2-T4-018/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "f39e67d58df0ba334ec405a0d39ae95c53984e0aa027c9fa36d3eda24d3c1836",
+    "check-01.json": "fb659fa799fa94c945775acb8a1e627d73a37ac9be07d2af91a58eb9c607a032",
+    "check-02.json": "81c5d7e29c4da5bea550074b89161564df30c35597c332171cc8289b29cfa063",
+    "check-03.json": "68d7ba72ba3cafe4b73798450ce6f16f83eb48600fd89c530ca3242c63e4deb0",
+    "check-04.json": "d3c26deb8b34ae341d71053ff420d5bc0389f9dbd574d6501b5cec65cf29b78a",
+    "check-05.json": "06a67672308db7fe30632ca13be574c9fdbbe730e872ab65914db878715ef48b",
+    "check-06.json": "c1f16a726381bbbcf6e1e7d98db3835bb77535ed113b27cd9cb871f5a1ceac06",
+    "check-07.json": "6970e3b023f0c021306f2baca5e87b4f4ee9032f40e199de3aa4140b5b19b6b0",
+    "check-08.json": "d9ef58ad554451e9827b3483d42e1456bae65992e76433603913469ca8a9808f",
+    "check-09.json": "4bc4860c36578b2842f76a4117b42a37ceee2913a764859ba2779c54cade8e6f",
+    "check-10.json": "7624e7b34cb772150a979d07de1fa882ebd0f27b184e203feb67d40ff40c5809",
+    "validate.json": "dda9ab17e8a18d6a5b10b0a516e79ddb53be075c7df5bcb4d1e9c970c73ada9f"
+  }
+}

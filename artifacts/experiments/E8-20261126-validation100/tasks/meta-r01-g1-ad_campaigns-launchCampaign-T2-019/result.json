@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9946,
+  "cached_input_tokens": 7552,
+  "output_tokens": 229,
+  "reasoning_output_tokens": 79,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-ad_campaigns-launchCampaign-T2-019",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "22bbbaaff52a89a99d893d2d4381c20726fb0eaa22db49de8af7ecbdbb8ff261",
+  "elapsed_seconds": 8.347548625199124,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795723210.663831,
+  "wall_ended_unix": 1795723219.0113,
+  "wall_elapsed_seconds": 8.347469091415405,
+  "wall_minus_monotonic_seconds": -7.95337837189436e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g1-ad_campaigns-launchCampaign-T2-019/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"launchCampaign\\\",\\n    resource is Campaign\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"AccountManager\\\") &&\\n    (resource.budgetApproved || context.trustedDevice)\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"launchCampaign\\\",\\n    resource is Campaign\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"AccountManager\\\") ||\\n     principal.roles.contains(Role::\\\"CampaignDirector\\\")) &&\\n    !resource.budgetApproved &&\\n    !context.trustedDevice\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "cf72eeddc49da9b55405c3dafc77fd29b1582b756ced179059a9fd5f6471d3ce",
+    "final.txt": "64b71340e8027c5e6ecea1a172b5725f0c7eebd64c95c403bd5524c41dc3c5c1",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

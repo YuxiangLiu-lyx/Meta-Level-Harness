@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9847,
+  "cached_input_tokens": 7552,
+  "output_tokens": 265,
+  "reasoning_output_tokens": 73,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r02-g1-content_streaming-moderate-T3-056",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "74974fdd5b9aadd02a7d81ccf4caae41be3be3e02fbc54afaa7e1d0a40bce4a8",
+  "elapsed_seconds": 8.821696458151564,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795722702.025721,
+  "wall_ended_unix": 1795722710.847336,
+  "wall_elapsed_seconds": 8.821614980697632,
+  "wall_minus_monotonic_seconds": -8.14774539321661e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r02-g1-content_streaming-moderate-T3-056/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"moderateContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Moderator\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"moderateContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    resource.publisher == principal &&\\n    !resource.labels.contains(context.namedModerationLabel)\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"moderateContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Moderator\\\") &&\\n    resource.publisher == principal &&\\n    resource.labels.contains(context.namedModerationLabel) &&\\n    !principal.roles.contains(Role::\\\"Editor\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "3778a51527eae3836616dad20bcca3d9ae3daf72c5e9cd8a86eada7d55817acd",
+    "final.txt": "eee72cbbf2d0a741a7d3917d10b92f08266d3cf47c12ae6d4442abbd143f32c3",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

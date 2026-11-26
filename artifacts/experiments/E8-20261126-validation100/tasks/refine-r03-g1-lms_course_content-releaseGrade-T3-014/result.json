@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10004,
+  "cached_input_tokens": 7552,
+  "output_tokens": 163,
+  "reasoning_output_tokens": 65,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-lms_course_content-releaseGrade-T3-014",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "6670ef60d5547b42442e41e96b909a1ab95390432b5d4e502ad5c39c3c52181a",
+  "elapsed_seconds": 6.927264374913648,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795721792.7272651,
+  "wall_ended_unix": 1795721799.654569,
+  "wall_elapsed_seconds": 6.927303791046143,
+  "wall_minus_monotonic_seconds": 3.941613249480724e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r03-g1-lms_course_content-releaseGrade-T3-014/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"releaseGrade\\\",\\n    resource is GradeEntry\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"InstructorOfRecord\\\") &&\\n    (\\n        resource.postingInstructor == principal ||\\n        principal.roles.contains(Role::\\\"DesignatedException\\\") ||\\n        context.fromInstitutionNetwork\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "1ba822d8225ddb54b90827ea1bf255d2e8603aae6ac9115bc9c17dccab312526",
+    "final.txt": "1560e9dab2e0465de7205a0e8ccc0fdeb56fde2ae8a0449c1960028dadfd3497",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

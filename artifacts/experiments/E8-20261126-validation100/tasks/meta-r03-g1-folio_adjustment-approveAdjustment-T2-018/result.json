@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10042,
+  "cached_input_tokens": 7552,
+  "output_tokens": 364,
+  "reasoning_output_tokens": 260,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-folio_adjustment-approveAdjustment-T2-018",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "95ad08aa8037ff32054f0b4b156cca69cb135e3f9207f0953398f8daa6663105",
+  "elapsed_seconds": 10.846702083013952,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795720777.9002292,
+  "wall_ended_unix": 1795720788.746973,
+  "wall_elapsed_seconds": 10.846743822097778,
+  "wall_minus_monotonic_seconds": 4.17390838265419e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-folio_adjustment-approveAdjustment-T2-018/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approveAdjustment\\\",\\n    resource is Folio\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"AccountingClerk\\\") ||\\n     principal.roles.contains(Role::\\\"RevenueManager\\\")) &&\\n    (!context.resultingBalanceCrossesThreshold ||\\n     resource.status == FolioStatus::\\\"adjustment_posted\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "ec4072819a0b647102427cbb3457adee30adefd915c11a9e42448b4939c50a2c",
+    "final.txt": "e1f3e649df6ffbcb624ec4d2a923a5a86f0959e8a474787576f757b220fa18ba",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9574,
+  "cached_input_tokens": 7552,
+  "output_tokens": 366,
+  "reasoning_output_tokens": 217,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-content_streaming-watchContent-T3-037",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "cb8a2150d08389a37073b697838efab95f6ae41cab9ee3d776a3899235d2d3e1",
+  "elapsed_seconds": 11.19287041714415,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730877.9026601,
+  "wall_ended_unix": 1795730889.095412,
+  "wall_elapsed_seconds": 11.19275188446045,
+  "wall_minus_monotonic_seconds": -0.0001185326837003231,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-content_streaming-watchContent-T3-037/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"watchContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"subscriber\\\") &&\\n    principal.subscriptionTier >= resource.requiredTier &&\\n    (context.currentTime > resource.embargoTime ||\\n     resource.labels.contains(context.embargoExceptionLabel))\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"watchContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"subscriber\\\") &&\\n    principal.subscriptionTier < resource.requiredTier\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "636683c17daefcfe716334f9bf9fe0cd3e0b5594fbd6d83f080ce12d002179a9",
+    "final.txt": "49d771bcb5ce6422a6835b4da63b5cb873438e8c6742925a304681ee3c327b8d",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

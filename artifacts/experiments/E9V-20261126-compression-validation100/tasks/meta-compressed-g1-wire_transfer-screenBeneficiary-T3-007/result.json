@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9800,
+  "cached_input_tokens": 7552,
+  "output_tokens": 467,
+  "reasoning_output_tokens": 294,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-wire_transfer-screenBeneficiary-T3-007",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "164d05de6ee566eb50bfe4d22d7fa5c0bc8645084717624ac72ee51774d2a18a",
+  "elapsed_seconds": 13.920012542046607,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730635.1638532,
+  "wall_ended_unix": 1795730649.083719,
+  "wall_elapsed_seconds": 13.919865846633911,
+  "wall_minus_monotonic_seconds": -0.00014669541269540787,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-wire_transfer-screenBeneficiary-T3-007/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"screenBeneficiary\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"complianceReviewer\\\") ||\\n    principal.roles.contains(Role::\\\"treasuryOfficer\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"clearBeneficiaryScreening\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"complianceReviewer\\\") ||\\n     principal.roles.contains(Role::\\\"treasuryOfficer\\\")) &&\\n    principal != resource.screeningOpenedBy &&\\n    !resource.account.allowedBeneficiaries.contains(resource.beneficiary) &&\\n    !context.currencyMatchesSanctionedWatchlistPrefix\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "6a9ed8ee39ce29010d43116cfdabe2c26cf0ee1e9d4343a642a59253be42d524",
+    "final.txt": "f270bd1bd3c499bf0a1cd724e6c9914b90a6f54de773119a58cd19421bc711db",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

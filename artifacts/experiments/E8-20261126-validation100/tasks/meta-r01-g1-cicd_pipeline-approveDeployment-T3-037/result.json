@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9940,
+  "cached_input_tokens": 7552,
+  "output_tokens": 245,
+  "reasoning_output_tokens": 109,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-cicd_pipeline-approveDeployment-T3-037",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "203e068e352e88fee659ed3e478cb9a189addee567de9d69370a40d608f8dfd5",
+  "elapsed_seconds": 8.361137999920174,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795727425.733668,
+  "wall_ended_unix": 1795727434.094864,
+  "wall_elapsed_seconds": 8.361195802688599,
+  "wall_minus_monotonic_seconds": 5.780276842415333e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g1-cicd_pipeline-approveDeployment-T3-037/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approveDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    (principal.isApprover || principal.isReleaseManager) &&\\n    (resource.changeRisk <= context.extraScrutinyThreshold || resource.submittedForReview)\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    (principal.isApprover || principal.isReleaseManager) &&\\n    principal == resource.committer\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "bed320911e426ae4892cf71dcaded7432c481a514290b724a1c8a9b6aa92620f",
+    "final.txt": "2f3268852cd3a53afe4943cf72b902bb22878c102dfc7a0522655c652b0ab7c9",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

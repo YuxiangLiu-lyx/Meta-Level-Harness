@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9874,
+  "cached_input_tokens": 7552,
+  "output_tokens": 516,
+  "reasoning_output_tokens": 320,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-policy_underwriting-bindPolicy-T5-016",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "7ffe975af5b94cdb05af16e265d24eda89705a0db7e3fd4de5691241b6a61acc",
+  "elapsed_seconds": 14.448239874793217,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729739.445919,
+  "wall_ended_unix": 1795729753.894104,
+  "wall_elapsed_seconds": 14.448184967041016,
+  "wall_minus_monotonic_seconds": -5.490775220096111e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-policy_underwriting-bindPolicy-T5-016/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    (\\n        principal.roles.contains(Role::\\\"Underwriter\\\") ||\\n        principal.roles.contains(Role::\\\"SeniorUnderwriter\\\") ||\\n        principal.roles.contains(Role::\\\"UnderwritingManager\\\")\\n    ) &&\\n    (\\n        principal.authorityLevel >= resource.application.riskTier ||\\n        principal.roles.contains(Role::\\\"SeniorUnderwriter\\\") ||\\n        principal.roles.contains(Role::\\\"UnderwritingManager\\\") ||\\n        principal.roles.contains(Role::\\\"ChiefUnderwriter\\\")\\n    ) &&\\n    resource.application.hasControlledOrExcessAndSurplusLine &&\\n    resource.application.segment.isMonitored &&\\n    resource.application.premium.greaterThan(context.premiumThreshold)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "a14cc302c0994ab604c1de489e6f277abcaf5abd497b0bda0f8cad85bf3e89bb",
+    "final.txt": "f4748c8cf3e025bca5f4ce1c20aa31133b47099b65c81ad5c583971f55a7d34d",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

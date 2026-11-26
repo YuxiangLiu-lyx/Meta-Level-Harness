@@ -1,0 +1,70 @@
+{
+  "scenario_id": "knowledge_base-reviewPage-T2-011",
+  "cache_key": "9baf734fe91f23267be6af579f03d9e92313c0af1af871d3c270cca1e60da948",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-knowledge_base-reviewPage-T2-011",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "reviewer_review_non_authored_page_within_window_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014603707939386368,
+      "raw_sha256": "c744e43f30ef94f979086ed0237b2a2046c8895202bb5134dd948a80925bbccc"
+    },
+    {
+      "name": "space_admin_review_non_authored_page_within_window_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014789832988753915,
+      "raw_sha256": "1ada0c4ea2342381161f0d5dcccc9cfc6b94881fa2cca0048f31da1762d0d9a4"
+    },
+    {
+      "name": "review_page_only_reviewer_or_space_admin_non_author_within_window_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011519249994307756,
+      "raw_sha256": "a09d8b72384f2beda91b19401a48e4d1ad920b9119d15f746b9fc2f19c53eb22"
+    },
+    {
+      "name": "outside_review_window_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010219374904409051,
+      "raw_sha256": "82e7006cf515e2f88efa1af6ec7b78ad8ba1b9e8573097e5415a89aa998e5490"
+    },
+    {
+      "name": "page_author_self_review_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00989983300678432,
+      "raw_sha256": "76e98e05a07821f18289abd198ea610dd186cf35e5fac04e91d050d91b39a017"
+    },
+    {
+      "name": "reviewer_success_request_within_prohibitions_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009715708903968334,
+      "raw_sha256": "48d249bd034b9991e64512236cdca8aade094fdd50dbe90c777c77fbe2425324"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r02-g1-knowledge_base-reviewPage-T2-011/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r02-g1-knowledge_base-reviewPage-T2-011/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "c744e43f30ef94f979086ed0237b2a2046c8895202bb5134dd948a80925bbccc",
+    "check-01.json": "1ada0c4ea2342381161f0d5dcccc9cfc6b94881fa2cca0048f31da1762d0d9a4",
+    "check-02.json": "a09d8b72384f2beda91b19401a48e4d1ad920b9119d15f746b9fc2f19c53eb22",
+    "check-03.json": "82e7006cf515e2f88efa1af6ec7b78ad8ba1b9e8573097e5415a89aa998e5490",
+    "check-04.json": "76e98e05a07821f18289abd198ea610dd186cf35e5fac04e91d050d91b39a017",
+    "check-05.json": "48d249bd034b9991e64512236cdca8aade094fdd50dbe90c777c77fbe2425324",
+    "validate.json": "db7f31d9097e054379d69859aa6c55036ba2e09d13c2c1abe804a78d0c265069"
+  }
+}

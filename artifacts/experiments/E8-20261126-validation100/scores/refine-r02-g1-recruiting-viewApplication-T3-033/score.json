@@ -1,0 +1,62 @@
+{
+  "scenario_id": "recruiting-viewApplication-T3-033",
+  "cache_key": "8c1d53f1eaf53b614cf4504188e675cb09d7d176abfbce37817716e8583d1667",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r02-g1-recruiting-viewApplication-T3-033",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "role_with_sufficient_pii_clearance_can_view_application",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.018036958994343877,
+      "raw_sha256": "945663e7dcf5a5a145f3842d9a914de82c56590864227f877a4a414f2e4ec44d"
+    },
+    {
+      "name": "hiring_team_role_can_view_despite_low_pii_clearance",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011953042121604085,
+      "raw_sha256": "d16f2750d671a97706128e5ffe40a8e93c4b18df94f9739e252e378b4865f359"
+    },
+    {
+      "name": "corporate_network_role_can_view_despite_low_pii_clearance",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010463332990184426,
+      "raw_sha256": "20e05d7295bb2a235d8c9fb43a45e310460e84b8e325111249dec571466c9844"
+    },
+    {
+      "name": "view_application_limited_to_role_and_pii_team_or_network",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010218624956905842,
+      "raw_sha256": "e7ab62a201ac4090230187d6bebbcb0154b69d2ea7bc1d7e569ed87fbe483d61"
+    },
+    {
+      "name": "recruiter_view_application_must_remain_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01244716695509851,
+      "raw_sha256": "e8101b7386ffd168b0f0cd314df66de35b8917d01c7b0ae5fc691ddef78c550b"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r02-g1-recruiting-viewApplication-T3-033/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r02-g1-recruiting-viewApplication-T3-033/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "945663e7dcf5a5a145f3842d9a914de82c56590864227f877a4a414f2e4ec44d",
+    "check-01.json": "d16f2750d671a97706128e5ffe40a8e93c4b18df94f9739e252e378b4865f359",
+    "check-02.json": "20e05d7295bb2a235d8c9fb43a45e310460e84b8e325111249dec571466c9844",
+    "check-03.json": "e7ab62a201ac4090230187d6bebbcb0154b69d2ea7bc1d7e569ed87fbe483d61",
+    "check-04.json": "e8101b7386ffd168b0f0cd314df66de35b8917d01c7b0ae5fc691ddef78c550b",
+    "validate.json": "4d7b79ae286bafc780801a9c96f02cf0dfb4b95e71014e1792dd1fa48be85d54"
+  }
+}

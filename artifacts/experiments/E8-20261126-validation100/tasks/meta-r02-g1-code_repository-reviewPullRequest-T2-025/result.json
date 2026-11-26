@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10001,
+  "cached_input_tokens": 7552,
+  "output_tokens": 296,
+  "reasoning_output_tokens": 158,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-code_repository-reviewPullRequest-T2-025",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "2a063acb18e87001ef161c03317539a77c6e01c83f17f88df012152ae535d2f2",
+  "elapsed_seconds": 9.232775375014171,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795722855.576949,
+  "wall_ended_unix": 1795722864.809639,
+  "wall_elapsed_seconds": 9.23269009590149,
+  "wall_minus_monotonic_seconds": -8.527911268174648e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r02-g1-code_repository-reviewPullRequest-T2-025/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"reviewPullRequest\\\",\\n    resource is PullRequest\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Reviewer\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"reviewPullRequest\\\",\\n    resource is PullRequest\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"Reviewer\\\") ||\\n     principal.roles.contains(Role::\\\"Maintainer\\\")) &&\\n    resource.requiresSecurityReview &&\\n    resource.status != \\\"open\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "94ffc4c8f61acac9b43d2744fa98ec4be7afc61a27a341c2e1f0e8afc47afc6d",
+    "final.txt": "02a08698b549d4628b31add8c5cb723136e750d8b7f5338750bd5e6da4136ad2",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

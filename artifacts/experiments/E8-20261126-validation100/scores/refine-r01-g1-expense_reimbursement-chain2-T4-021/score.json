@@ -1,0 +1,78 @@
+{
+  "scenario_id": "expense_reimbursement-chain2-T4-021",
+  "cache_key": "6561410709d57facd7e0abce2bd0db77450be971888fc7f93d473bd0540d1d99",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-expense_reimbursement-chain2-T4-021",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "approve_report_role_and_tier_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.013823291985318065,
+      "raw_sha256": "f6be5e5df887b39e53cacc83f21da7d788643cddc2d326c1191744e38ed65034"
+    },
+    {
+      "name": "approve_report_only_role_and_tier_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011241041822358966,
+      "raw_sha256": "14f45ddcd535f7b418b4abbb411d7cbe580e87947d0c3ee8c1c411da75ed43ea"
+    },
+    {
+      "name": "controller_disburse_approved_report_workflow_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0255899999756366,
+      "raw_sha256": "fc0ca57226f60e2a2b11717bf4bfdf0bcb8b7059221db00d076bdc21afdefdf8"
+    },
+    {
+      "name": "controller_disburse_approved_report_workflow_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.020918583031743765,
+      "raw_sha256": "c2525b21810bfebc14846eb8ec473cdfa11cb8065b8b7aebbf0f779ffdad16bc"
+    },
+    {
+      "name": "disburse_reimbursement_above_threshold_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01923537510447204,
+      "raw_sha256": "8e64abd704d1f612b41a3c04ad063c1590837e016ff4ac31d3b74c5f40903463"
+    },
+    {
+      "name": "disburse_reimbursement_approver_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010938042076304555,
+      "raw_sha256": "0864a6be7180ee90d8fb9fcb7b00b2a8449437127872312c8662a3098612c14b"
+    },
+    {
+      "name": "disburse_reimbursement_outside_business_hours_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0094649160746485,
+      "raw_sha256": "31f104192dd929e2d06e8a6f2ea611d44e710b79d76a78c334edaed61fb1f56f"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-expense_reimbursement-chain2-T4-021/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-expense_reimbursement-chain2-T4-021/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "f6be5e5df887b39e53cacc83f21da7d788643cddc2d326c1191744e38ed65034",
+    "check-01.json": "14f45ddcd535f7b418b4abbb411d7cbe580e87947d0c3ee8c1c411da75ed43ea",
+    "check-02.json": "fc0ca57226f60e2a2b11717bf4bfdf0bcb8b7059221db00d076bdc21afdefdf8",
+    "check-03.json": "c2525b21810bfebc14846eb8ec473cdfa11cb8065b8b7aebbf0f779ffdad16bc",
+    "check-04.json": "8e64abd704d1f612b41a3c04ad063c1590837e016ff4ac31d3b74c5f40903463",
+    "check-05.json": "0864a6be7180ee90d8fb9fcb7b00b2a8449437127872312c8662a3098612c14b",
+    "check-06.json": "31f104192dd929e2d06e8a6f2ea611d44e710b79d76a78c334edaed61fb1f56f",
+    "validate.json": "a4ac49e3d829716a6af9acd691abf94ed01bb5f3a08bd5794b2f9f00d200cc4b"
+  }
+}

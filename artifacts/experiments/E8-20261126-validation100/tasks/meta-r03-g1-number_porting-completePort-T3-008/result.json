@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10207,
+  "cached_input_tokens": 7552,
+  "output_tokens": 527,
+  "reasoning_output_tokens": 260,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-number_porting-completePort-T3-008",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "384fbd98534ef1df2268d32734e442bcdec1c07fa51a00242276ac4bb7686bb9",
+  "elapsed_seconds": 14.34383179107681,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795717873.589522,
+  "wall_ended_unix": 1795717887.933231,
+  "wall_elapsed_seconds": 14.343709230422974,
+  "wall_minus_monotonic_seconds": -0.00012256065383553505,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-number_porting-completePort-T3-008/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"submitPortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PortingSpecialist\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"authorizePortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"PortingSpecialist\\\") ||\\n     principal.roles.contains(Role::\\\"PortingSupervisor\\\")) &&\\n    resource.subscriberOwnershipValidated\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"completeCutover\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"LineTechnician\\\") &&\\n     principal == resource.assignedTechnician) ||\\n    (principal.roles.contains(Role::\\\"PortingSupervisor\\\") &&\\n     resource.portFreezeOverrideDeclared)\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"viewAuditLog\\\",\\n    resource is AuditLog\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Auditor\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "d4acef25469abedd903ce2712f7097b1801987eebc0d541c77c414157f3c4be5",
+    "final.txt": "7dd22f1d7449349230364eef321508d061f878f565f728d3f6474db0385f635a",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

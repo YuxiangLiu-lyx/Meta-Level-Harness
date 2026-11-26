@@ -1,0 +1,54 @@
+{
+  "scenario_id": "ad_campaigns-launchCampaign-T2-019",
+  "cache_key": "c2d2f92ba2e1d247f599648d1fe58f5ea0e68908653522e1d1e8272cce68f371",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-ad_campaigns-launchCampaign-T2-019",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "launch_campaign_untrusted_budget_approved_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.018677124986425042,
+      "raw_sha256": "ac30268f45c5155e28755f5241a7fc53b985a39be8b3acb1daee00b1958f3bf2"
+    },
+    {
+      "name": "launch_campaign_trusted_device_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014911958016455173,
+      "raw_sha256": "7c175a84415c6fdbff8e82d5c9b1a48f50fccf19aa0a83a87bc371f4c0240f9e"
+    },
+    {
+      "name": "launch_campaign_role_and_budget_device_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010521624935790896,
+      "raw_sha256": "bdc2b8ff46a5d0c0229ce3eaee4ac439dc45297b585fa73089817d62f1f13e8c"
+    },
+    {
+      "name": "launch_campaign_account_manager_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013304041000083089,
+      "raw_sha256": "14e11c60bfdc9ba39713310d253092c72f185ff866924d6f5d5de46992aabf5c"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "ac30268f45c5155e28755f5241a7fc53b985a39be8b3acb1daee00b1958f3bf2",
+    "check-01.json": "7c175a84415c6fdbff8e82d5c9b1a48f50fccf19aa0a83a87bc371f4c0240f9e",
+    "check-02.json": "bdc2b8ff46a5d0c0229ce3eaee4ac439dc45297b585fa73089817d62f1f13e8c",
+    "check-03.json": "14e11c60bfdc9ba39713310d253092c72f185ff866924d6f5d5de46992aabf5c",
+    "validate.json": "34f89cf33f936cca2c53eb6a756a5cfac6d52fe019cc1385c68a572e8296c1f3"
+  }
+}

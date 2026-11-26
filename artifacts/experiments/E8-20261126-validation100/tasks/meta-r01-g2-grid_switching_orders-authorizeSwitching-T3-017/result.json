@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10025,
+  "cached_input_tokens": 7552,
+  "output_tokens": 651,
+  "reasoning_output_tokens": 381,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-grid_switching_orders-authorizeSwitching-T3-017",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "aee160944d899178acebb1714f9053184ca0e3d16b7c6f88e9f29faa251fc57b",
+  "elapsed_seconds": 16.91940112505108,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795722602.1350558,
+  "wall_ended_unix": 1795722619.054297,
+  "wall_elapsed_seconds": 16.919241189956665,
+  "wall_minus_monotonic_seconds": -0.0001599350944161415,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-grid_switching_orders-authorizeSwitching-T3-017/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"authorizeSwitchingOrder\\\",\\n    resource is SwitchingOrder\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Planner\\\") &&\\n    resource.status == \\\"planned\\\" &&\\n    context.lockoutTagoutVerified &&\\n    (!resource.voltageLevel.greaterThan(context.shiftSupervisorVoltageThreshold) ||\\n     principal.roles.contains(Role::\\\"ShiftSupervisor\\\"))\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizeSwitchingOrder\\\",\\n    resource is SwitchingOrder\\n)\\nwhen {\\n    resource.status != \\\"planned\\\"\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizeSwitchingOrder\\\",\\n    resource is SwitchingOrder\\n)\\nwhen {\\n    !context.lockoutTagoutVerified\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizeSwitchingOrder\\\",\\n    resource is SwitchingOrder\\n)\\nwhen {\\n    resource.voltageLevel.greaterThan(context.shiftSupervisorVoltageThreshold) &&\\n    !principal.roles.contains(Role::\\\"ShiftSupervisor\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "e0602b669ccad99fd6cc9e347acb2e710466b85036d29d399e84f608d0748352",
+    "final.txt": "586922290d2a40cf4d9ed72f524aa71b1ab5bf821a840473437bc7fe906b7a82",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

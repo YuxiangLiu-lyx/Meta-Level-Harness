@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10121,
+  "cached_input_tokens": 7552,
+  "output_tokens": 415,
+  "reasoning_output_tokens": 121,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-lease_execution-chain2-T3-015",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "2e11d40578eaedacaa626ab369b9b75d9407065982c756b0de810e705bb5591f",
+  "elapsed_seconds": 11.723116500070319,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730591.617035,
+  "wall_ended_unix": 1795730603.3400278,
+  "wall_elapsed_seconds": 11.722992897033691,
+  "wall_minus_monotonic_seconds": -0.00012360303662717342,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-lease_execution-chain2-T3-015/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"draftLease\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"LeasingAgent\\\")\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"viewAuditLog\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Auditor\\\")\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"reviewLease\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Broker\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"reviewLease\\\",\\n    resource\\n)\\nwhen {\\n    resource.crossesReviewThreshold && resource.status != \\\"drafted\\\"\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"executeLease\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Broker\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"executeLease\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"Broker\\\") ||\\n     principal.roles.contains(Role::\\\"ComplianceOfficer\\\")) &&\\n    !(resource has reviewedBy && resource.reviewedBy == principal)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "e64e8e2dfe140901e9ee1a82bd5c937b4ee68ba383f32a74e3bd52cdc33b9d69",
+    "final.txt": "42266a070b7256a3b8056a60e5314b2a38a43381b89d816d74ff3e092e4c3aaf",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

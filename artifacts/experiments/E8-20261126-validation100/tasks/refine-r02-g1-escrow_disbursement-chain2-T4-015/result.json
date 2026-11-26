@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10549,
+  "cached_input_tokens": 7552,
+  "output_tokens": 481,
+  "reasoning_output_tokens": 246,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r02-g1-escrow_disbursement-chain2-T4-015",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "2ccc3febd5fa3219211a8f68aa17d340013be335b24891aba478f2b0de5ee834",
+  "elapsed_seconds": 13.527800374897197,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795721128.3573241,
+  "wall_ended_unix": 1795721141.8851998,
+  "wall_elapsed_seconds": 13.527875661849976,
+  "wall_minus_monotonic_seconds": 7.528695277869701e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r02-g1-escrow_disbursement-chain2-T4-015/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"approveClearToClose\\\",\\n    resource is EscrowFile\\n)\\nwhen {\\n    resource.funded\\n};\\n\\npermit (\\n    principal is Person,\\n    action == Action::\\\"authorizeDisbursement\\\",\\n    resource is Disbursement\\n)\\nwhen {\\n    resource.amount.lessThanOrEqual(resource.escrowFile.amountHeldInEscrow)\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"authorizeDisbursement\\\",\\n    resource is Disbursement\\n)\\nwhen {\\n    (principal.isSeniorEscrowOfficer || principal.isEscrowManager) &&\\n    principal.grantedAuthorityLevel < resource.escrowFile.disbursementTier &&\\n    !context.settlementEmergencyDeclared\\n};\\n\\npermit (\\n    principal is Person,\\n    action == Action::\\\"viewAuditLog\\\",\\n    resource is AuditLog\\n)\\nwhen {\\n    principal.isAuditor\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "730af7b78e5a0802c5e2830a62f0e221614c6691e40c83ef5eaad0fb9a5fad1d",
+    "final.txt": "85cec47d1fa542a256181a8a1743ab2ea694721820001b1bb4a91b904734b158",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "scenario_id": "datacenter_access-chain2-T5-013",
+  "cache_key": "c5e7ef87bb2080da38f9364f89e266922549b6c9ac2d7d033857a56bd62ac223",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-datacenter_access-chain2-T5-013",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_technician_maintenance_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015366957988590002,
+      "raw_sha256": "aa85e7684d169b738a0748d5c1dd1d2cc3b73bde4c9865629a5effda9f40d387"
+    },
+    {
+      "name": "dual_role_technician_maintenance_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015127083053812385,
+      "raw_sha256": "804f0bbbe584e884dea860370a10274a70e25596f744269f7b4fea950094b280"
+    },
+    {
+      "name": "site_zone_work_order_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010599834145978093,
+      "raw_sha256": "6b67149aa4a271cac97c00158a76a18d63f7c9bcfa95c14e0490271b683e8bfe"
+    },
+    {
+      "name": "site_zone_work_order_approval_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010353791993111372,
+      "raw_sha256": "0e64803eca27110c54b98afea0ffd94088361e12b1f8bdd9205a6b8795e123eb"
+    },
+    {
+      "name": "maintenance_requires_approved_work_order",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009663166012614965,
+      "raw_sha256": "2927df7453a81c5d6576ae9d1efa1df422ee2aecc1c04771704c7c8782519180"
+    },
+    {
+      "name": "maintenance_requires_work_order_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009425665950402617,
+      "raw_sha256": "e9dcac889bea6cd16cf53c0bb5b761fb6789b49a95a5ea937c5647dc54f92999"
+    },
+    {
+      "name": "approval_separation_from_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009599999990314245,
+      "raw_sha256": "ea03e1f0d656a0fd0b491c826af8f420ba3f9bb876ba474aa12b0f1469d7dc99"
+    },
+    {
+      "name": "maintenance_requires_escort_required_cage",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008245500037446618,
+      "raw_sha256": "948e10480b43fdc765073f714845f2ce9dae016f9dbee7fc698ce538fb196dc4"
+    },
+    {
+      "name": "approval_requires_security_operations_staff",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0090938750654459,
+      "raw_sha256": "190c48c8d66bc07e01c0a4a77688b6930728401a88a860d13e44a77c68770695"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r02-g1-datacenter_access-chain2-T5-013/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r02-g1-datacenter_access-chain2-T5-013/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "aa85e7684d169b738a0748d5c1dd1d2cc3b73bde4c9865629a5effda9f40d387",
+    "check-01.json": "804f0bbbe584e884dea860370a10274a70e25596f744269f7b4fea950094b280",
+    "check-02.json": "6b67149aa4a271cac97c00158a76a18d63f7c9bcfa95c14e0490271b683e8bfe",
+    "check-03.json": "0e64803eca27110c54b98afea0ffd94088361e12b1f8bdd9205a6b8795e123eb",
+    "check-04.json": "2927df7453a81c5d6576ae9d1efa1df422ee2aecc1c04771704c7c8782519180",
+    "check-05.json": "e9dcac889bea6cd16cf53c0bb5b761fb6789b49a95a5ea937c5647dc54f92999",
+    "check-06.json": "ea03e1f0d656a0fd0b491c826af8f420ba3f9bb876ba474aa12b0f1469d7dc99",
+    "check-07.json": "948e10480b43fdc765073f714845f2ce9dae016f9dbee7fc698ce538fb196dc4",
+    "check-08.json": "190c48c8d66bc07e01c0a4a77688b6930728401a88a860d13e44a77c68770695",
+    "validate.json": "5e91a5a1d2b129f084c8cd1980cfe26e94cc9526daaf501c3440539df9e253a4"
+  }
+}

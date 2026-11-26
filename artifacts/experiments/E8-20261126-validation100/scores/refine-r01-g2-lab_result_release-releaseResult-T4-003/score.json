@@ -1,0 +1,78 @@
+{
+  "scenario_id": "lab_result_release-releaseResult-T4-003",
+  "cache_key": "775a5efa04a19b23528d22979d630af287320ac9f9ddb7e4ebf01a19d8bd09fe",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-lab_result_release-releaseResult-T4-003",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "verified_result_release_floor_for_pathologist_or_ordering_provider",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01806808286346495,
+      "raw_sha256": "7e494c26318056ba280051b0e58c3449283e15e3ccfcc16d7f5ed10d32e18656"
+    },
+    {
+      "name": "release_limited_to_verified_non_self_verified_role_slices",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013113790890201926,
+      "raw_sha256": "1e702e1ac977a67a6e9d5c6966c8db543869f61117927a0eb5852cc6cf3f2727"
+    },
+    {
+      "name": "self_verifying_releaser_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011981624877080321,
+      "raw_sha256": "edc447099758e8b7c2df1df4e9d379ed16f2c608508a7f37215fd396dfcaded5"
+    },
+    {
+      "name": "restricted_critical_result_release_floor_for_ordering_provider",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012692125048488379,
+      "raw_sha256": "505eceedc1f347eb82d548f6f4079991cea41fec2826df5cdd48d542ecaaa1d2"
+    },
+    {
+      "name": "release_limited_by_restricted_sensitivity_gate",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011647542007267475,
+      "raw_sha256": "296c28eb85c157aaa2be51d55ba02169f260baf361cce557863a5ede0d2b2a57"
+    },
+    {
+      "name": "ordering_provider_restricted_noncritical_release_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010181250050663948,
+      "raw_sha256": "800a689a9043be9f9640cd30a1fdbca35ced87d24e1561aa5eefa7a305b20f32"
+    },
+    {
+      "name": "pathologist_unrestricted_verified_release_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012271750019863248,
+      "raw_sha256": "fca4be533be4ff53c9fce1016311bfc0faae37a1baeae6c3400efe5ad635274f"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-lab_result_release-releaseResult-T4-003/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-lab_result_release-releaseResult-T4-003/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "7e494c26318056ba280051b0e58c3449283e15e3ccfcc16d7f5ed10d32e18656",
+    "check-01.json": "1e702e1ac977a67a6e9d5c6966c8db543869f61117927a0eb5852cc6cf3f2727",
+    "check-02.json": "edc447099758e8b7c2df1df4e9d379ed16f2c608508a7f37215fd396dfcaded5",
+    "check-03.json": "505eceedc1f347eb82d548f6f4079991cea41fec2826df5cdd48d542ecaaa1d2",
+    "check-04.json": "296c28eb85c157aaa2be51d55ba02169f260baf361cce557863a5ede0d2b2a57",
+    "check-05.json": "800a689a9043be9f9640cd30a1fdbca35ced87d24e1561aa5eefa7a305b20f32",
+    "check-06.json": "fca4be533be4ff53c9fce1016311bfc0faae37a1baeae6c3400efe5ad635274f",
+    "validate.json": "43279e5b58bde007e3a050643a04477fa040180f927a18dd46afc5a2cb2e7749"
+  }
+}

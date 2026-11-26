@@ -1,0 +1,102 @@
+{
+  "scenario_id": "patent_prosecution-fileResponse-T4-002",
+  "cache_key": "221f66a87d4ed6c8788a786dbc405c1af7c42f2253c45d0fd3285c414bf9cf1e",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-patent_prosecution-fileResponse-T4-002",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_attorney_of_record_on_docket_team_can_file_draft_response",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012592125218361616,
+      "raw_sha256": "316c7fb04edfa21aa35d29bd9be535fad89ba232f933217838f339c7599eb697"
+    },
+    {
+      "name": "patent_attorney_file_response_requires_docket_team_or_mfa",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011916207848116755,
+      "raw_sha256": "48dedeef49da7bb9dbf7eca7e7db5f2731be064c29d89122ccfbdf56c9b63231"
+    },
+    {
+      "name": "prosecuting_attorney_of_record_can_file_draft_response_with_gate",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011772665893658996,
+      "raw_sha256": "766b975c1c0d05c518a1a866d41f3a060f16151a838a99aabec6f34ffe0a0f2c"
+    },
+    {
+      "name": "file_response_limited_to_prosecuting_attorney_of_record",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011673292145133018,
+      "raw_sha256": "9a06cc7b94b40d19b63a22a63cdfb13a6d9144d441fd4fdc1231645e2abc3ae3"
+    },
+    {
+      "name": "file_response_disallows_non_draft_filing",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012963457964360714,
+      "raw_sha256": "cf543fc8b99d2793d9336f0adeb45f180bd958bc6aede7709a091f1c88a1f401"
+    },
+    {
+      "name": "non_docket_attorney_of_record_with_mfa_can_file_draft_response",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01260929205454886,
+      "raw_sha256": "b3b9e5eec130684b0e596389bc9774a281e08e660e2ba27b84237d1869d8581a"
+    },
+    {
+      "name": "attorney_of_record_on_docket_team_can_file_draft_response",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011938082985579967,
+      "raw_sha256": "c5f80772f897c043e37e6d83175480fc830baab6639adf83d38fe340be5d2f90"
+    },
+    {
+      "name": "file_response_limited_to_draft_attorney_record_gate",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008436458883807063,
+      "raw_sha256": "3d3acbfdea66daae6e69dfe9790d4ad7062357d3cfda04a4512968071a67c4a9"
+    },
+    {
+      "name": "dual_role_file_response_limited_to_draft_attorney_record_gate",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008417374920099974,
+      "raw_sha256": "ec23bacdf092150f1c8db3dba0fb644cbc1fbe806f1b4540395e21fbf7e9bf7a"
+    },
+    {
+      "name": "draft_response_filing_success_remains_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01511400006711483,
+      "raw_sha256": "ff6b0920a8cc76db7ed841758ae796d30b738e268439da2f82de1a214232249d"
+    }
+  ],
+  "semantic_check_count": 10,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-patent_prosecution-fileResponse-T4-002/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-patent_prosecution-fileResponse-T4-002/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "316c7fb04edfa21aa35d29bd9be535fad89ba232f933217838f339c7599eb697",
+    "check-01.json": "48dedeef49da7bb9dbf7eca7e7db5f2731be064c29d89122ccfbdf56c9b63231",
+    "check-02.json": "766b975c1c0d05c518a1a866d41f3a060f16151a838a99aabec6f34ffe0a0f2c",
+    "check-03.json": "9a06cc7b94b40d19b63a22a63cdfb13a6d9144d441fd4fdc1231645e2abc3ae3",
+    "check-04.json": "cf543fc8b99d2793d9336f0adeb45f180bd958bc6aede7709a091f1c88a1f401",
+    "check-05.json": "b3b9e5eec130684b0e596389bc9774a281e08e660e2ba27b84237d1869d8581a",
+    "check-06.json": "c5f80772f897c043e37e6d83175480fc830baab6639adf83d38fe340be5d2f90",
+    "check-07.json": "3d3acbfdea66daae6e69dfe9790d4ad7062357d3cfda04a4512968071a67c4a9",
+    "check-08.json": "ec23bacdf092150f1c8db3dba0fb644cbc1fbe806f1b4540395e21fbf7e9bf7a",
+    "check-09.json": "ff6b0920a8cc76db7ed841758ae796d30b738e268439da2f82de1a214232249d",
+    "validate.json": "7c68930b6afec56dfd17a749e7738060717ccc0f85045a029676ae3db300f132"
+  }
+}

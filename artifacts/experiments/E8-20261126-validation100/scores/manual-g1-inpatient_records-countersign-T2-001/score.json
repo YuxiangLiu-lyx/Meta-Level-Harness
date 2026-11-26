@@ -1,0 +1,62 @@
+{
+  "scenario_id": "inpatient_records-countersign-T2-001",
+  "cache_key": "732a50b5ae9ff0570c62afba8a69bfe511968f9566a9a76785869230f9e49835",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-inpatient_records-countersign-T2-001",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "attending_pharmacist_prescriber_pending_countersign_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014300790848210454,
+      "raw_sha256": "b5ea49e7842ac5ee6ea2318a36427d9c2a2f093bfe97f98f0fe9c3667d52abf6"
+    },
+    {
+      "name": "countersign_only_attending_prescriber_pending_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0083406250923872,
+      "raw_sha256": "0b462d78fcdc12cd270f2077fa1c0263b318fb03979546f474857f421cf77db3"
+    },
+    {
+      "name": "attending_prescriber_pending_countersign_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010964457876980305,
+      "raw_sha256": "f73e39608afd7a48af01e66395136fbdb682dcd4afff3f879829467f1c951379"
+    },
+    {
+      "name": "prescription_prescriber_status_countersign_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0064807499293237925,
+      "raw_sha256": "a4992926e0c3b6b3b18ad22229b98c29ebfd02bcc170e40c2bdecf92a7eb794f"
+    },
+    {
+      "name": "no_countersign_after_pending_status_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010491082910448313,
+      "raw_sha256": "5c5160d4d90cff4a8b53a8b31ecc0486f59dbd3a04902ca2712a194446cdd2ba"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-inpatient_records-countersign-T2-001/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-inpatient_records-countersign-T2-001/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "b5ea49e7842ac5ee6ea2318a36427d9c2a2f093bfe97f98f0fe9c3667d52abf6",
+    "check-01.json": "0b462d78fcdc12cd270f2077fa1c0263b318fb03979546f474857f421cf77db3",
+    "check-02.json": "f73e39608afd7a48af01e66395136fbdb682dcd4afff3f879829467f1c951379",
+    "check-03.json": "a4992926e0c3b6b3b18ad22229b98c29ebfd02bcc170e40c2bdecf92a7eb794f",
+    "check-04.json": "5c5160d4d90cff4a8b53a8b31ecc0486f59dbd3a04902ca2712a194446cdd2ba",
+    "validate.json": "b58eced55b5d4f23c96c80a4fe24b96a666e05551c37ff4cdd9feb79a79a6100"
+  }
+}

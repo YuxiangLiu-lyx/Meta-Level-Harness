@@ -1,0 +1,70 @@
+{
+  "scenario_id": "datacenter_access-approveWorkOrder-T2-013",
+  "cache_key": "cd6a1898f3a094831eef228de3dee319deae9d4d04460305c473fbc63db9efe2",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r02-g1-datacenter_access-approveWorkOrder-T2-013",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "security_ops_can_approve_open_non_self_work_orders_repaired",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011268124915659428,
+      "raw_sha256": "a3fc9f5c14ff41250e99e0c931459182857739433420b8364a3e6978f5ed95c4"
+    },
+    {
+      "name": "approve_work_order_only_security_ops_open",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011232458986341953,
+      "raw_sha256": "3d142e4a16a3f4a00ed5be398f1c62608639248523584ca5fca32cf4056efcff"
+    },
+    {
+      "name": "security_ops_cannot_approve_non_open_work_orders",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009451000019907951,
+      "raw_sha256": "d265af2f283d61c26b4bea081de91a72b369cd9dbed591105411a4e2743b6d04"
+    },
+    {
+      "name": "raiser_cannot_approve_own_work_order",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010803750017657876,
+      "raw_sha256": "96a0d181d1485f1ed99b7dd51dc23a10cda92dc4105a7af9791bdacd56cdd70a"
+    },
+    {
+      "name": "security_ops_can_approve_open_non_self_work_orders",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012248999904841185,
+      "raw_sha256": "1d08634c42c655c32c3c7356cff8cf1ca5a620c8e1215bdcc43471229ca54aa3"
+    },
+    {
+      "name": "approve_work_order_only_security_ops_open_non_self",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012273750035092235,
+      "raw_sha256": "ca6dea6faabeacdcea7abe5f6a64a15ccf1c4711f0d0c230027b7fa6ab8a9aff"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r02-g1-datacenter_access-approveWorkOrder-T2-013/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r02-g1-datacenter_access-approveWorkOrder-T2-013/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "a3fc9f5c14ff41250e99e0c931459182857739433420b8364a3e6978f5ed95c4",
+    "check-01.json": "3d142e4a16a3f4a00ed5be398f1c62608639248523584ca5fca32cf4056efcff",
+    "check-02.json": "d265af2f283d61c26b4bea081de91a72b369cd9dbed591105411a4e2743b6d04",
+    "check-03.json": "96a0d181d1485f1ed99b7dd51dc23a10cda92dc4105a7af9791bdacd56cdd70a",
+    "check-04.json": "1d08634c42c655c32c3c7356cff8cf1ca5a620c8e1215bdcc43471229ca54aa3",
+    "check-05.json": "ca6dea6faabeacdcea7abe5f6a64a15ccf1c4711f0d0c230027b7fa6ab8a9aff",
+    "validate.json": "4b9af9132c484632decbce8e4cf7c1b1f392b1e6a5e811d967beb32b80be77cc"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10300,
+  "cached_input_tokens": 7552,
+  "output_tokens": 256,
+  "reasoning_output_tokens": 117,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-marketplace_seller-chain2-T3-018",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "50d1aa61fd1222b51af3115b2096503527ca5682cba1bd294783fd05f67c396c",
+  "elapsed_seconds": 8.900003417162225,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795719041.293246,
+  "wall_ended_unix": 1795719050.1932852,
+  "wall_elapsed_seconds": 8.900039196014404,
+  "wall_minus_monotonic_seconds": 3.577885217964649e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r03-g1-marketplace_seller-chain2-T3-018/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"financeApprover\\\") &&\\n    principal != resource.initiatedBy\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"disbursePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"payoutAgent\\\") &&\\n    principal == resource.initiatedBy &&\\n    context.mfaUsed\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "020e3b1a271c1c3fa75216d0be96fe564e8b2bae67feb295f88c173e699df9be",
+    "final.txt": "52d687a3ecdb2e9c7a160baee273dfb49f11b6acfd04f3b04cc4e570ddc2ed4d",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "scenario_id": "invoice_approval-chain2-T3-007",
+  "cache_key": "8e1b773ef114b2a1e11950e8f56fcde408ddd4274c95f2d31fda4c54f67c968a",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "direct-r03-g1-invoice_approval-chain2-T3-007",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "finance_manager_may_issue_emergency_self_approved_payment",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.018550541019067168,
+      "raw_sha256": "78d1eba3625914e51b0c41a58ce8fb53d70aa64cf5b969b02b6993e259ebadf9"
+    },
+    {
+      "name": "issue_payment_limited_to_finance_manager_approved_invoice_split_or_emergency",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.019129249965772033,
+      "raw_sha256": "dbee92b5e2d51a5867875c7deeabc4cefa9ad5cb3fc8af405e31f420e2c8b005"
+    },
+    {
+      "name": "no_self_approved_payment_without_emergency",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012901833979412913,
+      "raw_sha256": "0f4bc5fc1ab630757e9d47cffd5d0174374b1dd219777d3ca3e18861a35d4a74"
+    },
+    {
+      "name": "approver_or_finance_manager_may_approve_submitted_invoice",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011996708111837506,
+      "raw_sha256": "63f30ef1be0ae64331c4df832ef7f6f260e337c895b8032ec2a43a07e8482588"
+    },
+    {
+      "name": "approve_invoice_limited_to_approver_or_finance_manager_submitted_invoice",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010594540974125266,
+      "raw_sha256": "a122a8406338d70a39d4f70da939e6b791a8920bb74b56916f33680dd6c28e5d"
+    },
+    {
+      "name": "no_approval_of_unsubmitted_invoice",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011043542064726353,
+      "raw_sha256": "cb6ba26c115d3fdf342c1dc744509fa88edc44129b86604c77fb73a120c74c01"
+    },
+    {
+      "name": "finance_manager_may_issue_non_emergency_split_payment",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.018619833048433065,
+      "raw_sha256": "ddc50e2e64cc005c882437d7198807a2da12d452d520ae827918b501ba91acbe"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/direct-r03-g1-invoice_approval-chain2-T3-007/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/direct-r03-g1-invoice_approval-chain2-T3-007/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "78d1eba3625914e51b0c41a58ce8fb53d70aa64cf5b969b02b6993e259ebadf9",
+    "check-01.json": "dbee92b5e2d51a5867875c7deeabc4cefa9ad5cb3fc8af405e31f420e2c8b005",
+    "check-02.json": "0f4bc5fc1ab630757e9d47cffd5d0174374b1dd219777d3ca3e18861a35d4a74",
+    "check-03.json": "63f30ef1be0ae64331c4df832ef7f6f260e337c895b8032ec2a43a07e8482588",
+    "check-04.json": "a122a8406338d70a39d4f70da939e6b791a8920bb74b56916f33680dd6c28e5d",
+    "check-05.json": "cb6ba26c115d3fdf342c1dc744509fa88edc44129b86604c77fb73a120c74c01",
+    "check-06.json": "ddc50e2e64cc005c882437d7198807a2da12d452d520ae827918b501ba91acbe",
+    "validate.json": "1e79e947ed570053f02006b7488774ae0a83bbaefe7e71787f77b46510f42c12"
+  }
+}

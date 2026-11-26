@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10187,
+  "cached_input_tokens": 7552,
+  "output_tokens": 236,
+  "reasoning_output_tokens": 56,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-comp_authorization-chain2-T3-009",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "cc08a8a4f3e64056e45ddb7b2d7ad9cbdb023b4cfe547e7b9893128e37b5e0d1",
+  "elapsed_seconds": 8.164508125046268,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795717754.692553,
+  "wall_ended_unix": 1795717762.856993,
+  "wall_elapsed_seconds": 8.164439916610718,
+  "wall_minus_monotonic_seconds": -6.820843555033207e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r04-g1-comp_authorization-chain2-T3-009/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"authorizeComp\\\",\\n    resource is CompAuthorization\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"ShiftManager\\\") ||\\n     principal.roles.contains(Role::\\\"FrontOfficeManager\\\")) &&\\n    resource.status == \\\"requested\\\" &&\\n    principal.loyaltyGroupScope.contains(resource.guestLoyaltyGroup)\\n};\\n\\npermit (\\n    principal is Person,\\n    action == Action::\\\"applyCompToGuestFolio\\\",\\n    resource is CompVoucher\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"FrontDeskAgent\\\") ||\\n     principal.roles.contains(Role::\\\"GuestServicesHost\\\")) &&\\n    resource.authorization.requestedBy == principal\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "5dc2df774e7d9055fd3e46109a488ba7f715939930148d7b6d94d3411c608cb8",
+    "final.txt": "7f3ff1d5e298a23c289a0e13fe64c2da90901b2e6fe2583ff4c4f00ad304f445",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

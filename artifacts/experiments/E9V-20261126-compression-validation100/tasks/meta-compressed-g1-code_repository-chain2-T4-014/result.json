@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9775,
+  "cached_input_tokens": 7552,
+  "output_tokens": 364,
+  "reasoning_output_tokens": 170,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-code_repository-chain2-T4-014",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "229432e98a20827903c44d90c4073400b2f527836bd10c2ce837bc3bd30de9b7",
+  "elapsed_seconds": 10.922236416023225,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729901.6972969,
+  "wall_ended_unix": 1795729912.619491,
+  "wall_elapsed_seconds": 10.922194242477417,
+  "wall_minus_monotonic_seconds": -4.217354580760002e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-code_repository-chain2-T4-014/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action in [Action::\\\"reviewPullRequest\\\", Action::\\\"mergePullRequest\\\"],\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Reviewer\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"reviewPullRequest\\\",\\n    resource\\n)\\nwhen {\\n    !principal.roles.contains(resource.designatedRole)\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"reviewPullRequest\\\",\\n    resource\\n)\\nwhen {\\n    principal == resource.author &&\\n    resource.linesChanged < context.extraScrutinyLineThreshold\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"mergePullRequest\\\",\\n    resource\\n)\\nwhen {\\n    principal == resource.author\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "c078fc14c2c12e7853f5b577d15ef1d9a1bf73f0f7566ef4932b7bd237627546",
+    "final.txt": "c77972ecc4ebc40673f757deec1629ef310503800a0965072cffeb4497e8025f",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

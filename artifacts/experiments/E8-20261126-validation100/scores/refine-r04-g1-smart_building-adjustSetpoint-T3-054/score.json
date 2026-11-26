@@ -1,0 +1,46 @@
+{
+  "scenario_id": "smart_building-adjustSetpoint-T3-054",
+  "cache_key": "485ba64bb9698754b82244d6c71ee5334dbe7138ce3556de28458d0f9ea9cb8c",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-smart_building-adjustSetpoint-T3-054",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "adjust_setpoint_allowed_for_tagged_online_nonmember_actuator_enum_status",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011669417144730687,
+      "raw_sha256": "edbc8abdb08afe4dc50b91a1abbc20e20965648f731f4b5408522af5b774f1d4"
+    },
+    {
+      "name": "adjust_setpoint_limited_to_tagged_online_nonmember_actuator_enum_status",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01334875007160008,
+      "raw_sha256": "b8db4d95148b66d49ddd825486eaf6a3121a7d1aa62ee5c9bc4b69c6e8e6b8bf"
+    },
+    {
+      "name": "adjust_setpoint_liveness_for_zone_controller_safe_request",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013804166810587049,
+      "raw_sha256": "d01534d24ae9aee1d0065e203c854f535f7432e72c4a91f1ab19471e2a2e9a51"
+    }
+  ],
+  "semantic_check_count": 3,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-smart_building-adjustSetpoint-T3-054/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-smart_building-adjustSetpoint-T3-054/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "edbc8abdb08afe4dc50b91a1abbc20e20965648f731f4b5408522af5b774f1d4",
+    "check-01.json": "b8db4d95148b66d49ddd825486eaf6a3121a7d1aa62ee5c9bc4b69c6e8e6b8bf",
+    "check-02.json": "d01534d24ae9aee1d0065e203c854f535f7432e72c4a91f1ab19471e2a2e9a51",
+    "validate.json": "a19d07d783a0766e2277d8869fa1dadfb381f5e7c9eb1bb6e9c5d85a426b7f5e"
+  }
+}

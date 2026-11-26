@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10034,
+  "cached_input_tokens": 7552,
+  "output_tokens": 587,
+  "reasoning_output_tokens": 407,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-contract_lifecycle-reviewContract-T1-002",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "8d472eb438c8b320045dff4a4d125c0ef9473e12b18ea8a9491042a3b118cfb0",
+  "elapsed_seconds": 15.722646958893165,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795721295.767114,
+  "wall_ended_unix": 1795721311.489849,
+  "wall_elapsed_seconds": 15.722735166549683,
+  "wall_minus_monotonic_seconds": 8.820765651762486e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-contract_lifecycle-reviewContract-T1-002/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal in Drafter::\\\"drafter\\\",\\n    action == Action::\\\"draftContract\\\",\\n    resource\\n);\\n\\npermit (\\n    principal in Reviewer::\\\"reviewer\\\",\\n    action == Action::\\\"reviewContract\\\",\\n    resource\\n)\\nwhen {\\n    resource.status == ContractStatus::\\\"draft\\\"\\n};\\n\\npermit (\\n    principal in Signatory::\\\"signatory\\\",\\n    action == Action::\\\"signContract\\\",\\n    resource\\n)\\nwhen {\\n    resource.status == ContractStatus::\\\"review\\\"\\n};\\n\\npermit (\\n    principal in ContractAdmin::\\\"contractAdmin\\\",\\n    action == Action::\\\"executeContract\\\",\\n    resource\\n)\\nwhen {\\n    resource.allRequiredSignaturesCollected\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "7024f4b2668b0167723de94a676580e5330d235f682bf8099df425644e5c7854",
+    "final.txt": "66b874a24f6617a85d5b0c32d28835b6aa71bca98d14bb6c23932e67e3a13012",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

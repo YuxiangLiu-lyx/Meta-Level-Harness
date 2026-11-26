@@ -1,0 +1,62 @@
+{
+  "scenario_id": "network_change_approval-approveChange-T3-072",
+  "cache_key": "c7983b1fcfe958615391dbb7d8f4cc8b207f1353df39d3282446ea1935f5eada",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-network_change_approval-approveChange-T3-072",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "change_manager_may_approve_low_cost_non_core_transport",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01639841590076685,
+      "raw_sha256": "2473db0556c6f49ccb6e3e0227d402f5b39b6055ad99e279b6894925d47c9360"
+    },
+    {
+      "name": "core_transport_approval_requires_assessment",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011476750019937754,
+      "raw_sha256": "89e25668d39ce69fdeac1ee90b7af5ec74e35711f7a59c1ef84b8e626933fa1a"
+    },
+    {
+      "name": "high_cost_approval_requires_cab_approver",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.017858666134998202,
+      "raw_sha256": "a76cbe2bfb5d145b75d9b100499804d4fbc7b8c1d361dcb37f39e9b7605ca4a6"
+    },
+    {
+      "name": "approval_limited_to_change_manager_or_cab_approver",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01652666600421071,
+      "raw_sha256": "a98e8224c62d69701f821bbe702fdd3888ce6895f1b1b8b404cbabf01ae78ba0"
+    },
+    {
+      "name": "change_manager_or_cab_may_approve_assessed_core_transport",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015016375109553337,
+      "raw_sha256": "68a7f454136e19d487846bc7549753a108ba57d66fa7a6803f15e0253e175782"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-network_change_approval-approveChange-T3-072/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-network_change_approval-approveChange-T3-072/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "2473db0556c6f49ccb6e3e0227d402f5b39b6055ad99e279b6894925d47c9360",
+    "check-01.json": "89e25668d39ce69fdeac1ee90b7af5ec74e35711f7a59c1ef84b8e626933fa1a",
+    "check-02.json": "a76cbe2bfb5d145b75d9b100499804d4fbc7b8c1d361dcb37f39e9b7605ca4a6",
+    "check-03.json": "a98e8224c62d69701f821bbe702fdd3888ce6895f1b1b8b404cbabf01ae78ba0",
+    "check-04.json": "68a7f454136e19d487846bc7549753a108ba57d66fa7a6803f15e0253e175782",
+    "validate.json": "fe0e69cd16694d2ae9fcad04ea373860eeb1b7b01a5aa5de6e40913a8af11c36"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "scenario_id": "classified_documents-declassify-T3-001",
+  "cache_key": "d28e6ba992ea4ce1bf6fd7059afde601adf1416d441466132ad0139857dafd6c",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-classified_documents-declassify-T3-001",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "qualified_security_admin_declassify_document_repaired_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.013473167084157467,
+      "raw_sha256": "73085581e6ae22726aae280c99148cb7efa40d9e86f5f36dfc792034327834bd"
+    },
+    {
+      "name": "security_admin_declassify_document_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007659167051315308,
+      "raw_sha256": "ac5d4a43ccf39343010e5f42a25c235b7f9d955be0a10a426c99949a08b084fa"
+    },
+    {
+      "name": "expired_badge_cannot_declassify_document",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010617250110954046,
+      "raw_sha256": "c8bf33d0cd8a382f7a2238edac5a09a4fabfb5495adce6138bc085a12fde34ab"
+    },
+    {
+      "name": "qualified_security_admin_declassify_document_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009958500042557716,
+      "raw_sha256": "a7abbf843163d3eaf2424d0e8f2a33f3dca9410e43cd8b037e25a414d09a6672"
+    },
+    {
+      "name": "writer_security_admin_cannot_declassify_own_document",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00981174991466105,
+      "raw_sha256": "00d26e33b9efaca3a9eb6c24c5905e72ff380befff3efd50e3d326c65882f573"
+    },
+    {
+      "name": "non_pending_review_document_cannot_be_declassified",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009488875046372414,
+      "raw_sha256": "b2c33fef954bbef021bb38646cb5a5d7ab2cb8f060f33eea9ff858a1e99ac1d2"
+    },
+    {
+      "name": "qualified_security_admin_declassify_document_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00953099993057549,
+      "raw_sha256": "a67593cecf12fc86b3e753a077bd3c62c84514658726b6c64cffe8cc474115e3"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-classified_documents-declassify-T3-001/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-classified_documents-declassify-T3-001/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "73085581e6ae22726aae280c99148cb7efa40d9e86f5f36dfc792034327834bd",
+    "check-01.json": "ac5d4a43ccf39343010e5f42a25c235b7f9d955be0a10a426c99949a08b084fa",
+    "check-02.json": "c8bf33d0cd8a382f7a2238edac5a09a4fabfb5495adce6138bc085a12fde34ab",
+    "check-03.json": "a7abbf843163d3eaf2424d0e8f2a33f3dca9410e43cd8b037e25a414d09a6672",
+    "check-04.json": "00d26e33b9efaca3a9eb6c24c5905e72ff380befff3efd50e3d326c65882f573",
+    "check-05.json": "b2c33fef954bbef021bb38646cb5a5d7ab2cb8f060f33eea9ff858a1e99ac1d2",
+    "check-06.json": "a67593cecf12fc86b3e753a077bd3c62c84514658726b6c64cffe8cc474115e3",
+    "validate.json": "07beba8e23880731bcd071466790bc9ecee3a9f331e7149ca53b374e706e4cf9"
+  }
+}

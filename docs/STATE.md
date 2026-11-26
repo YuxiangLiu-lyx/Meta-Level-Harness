@@ -8,16 +8,29 @@
   - 30 distinct threads;
   - 16 harnesses saved unedited in `artifacts/harnesses_v2/`;
   - freeze `53ab6755…`.
-- **E8-20261126-validation100** (PAUSED AT G1). 1,140 planned generations (plan `904fd10c…`, freeze `d03f8261…`, still valid). It paused as designed after 100 new attempts.
-  - Status: 100/1,140 entries completed (9 scenarios), all generations COMPLETED.
-  - Retries, timeouts, tool events, and unresolved evaluations: all 0.
-  - Each evaluation has its own verifier directory (100 distinct).
-  - Wall time 1,259 s, or 12.6 s per entry.
-  - Tokens, all known: input 1,009,917 (cached 400,256), output 41,812, reasoning 17,844.
-  - Resume with `scripts/launch_v2.sh E8-20261126-validation100 scripts/run_policies_v2.py --experiment E8-20261126-validation100`; cached entries are reused.
-- **Ledger.** The v2 ledger stood at 33/4,500 before E8 and is 133/4,500 at G1.
-- **G1 decision (user, 2026-11-26; `E8/g1_decision.json`).** Continue with no reduction. The user chose not to calibrate against the usage meter and to continue as planned. No fallback was applied.
-- **Next.** Resume E8 with the same ID, then E9 compression (1 stage) and E9V (100 evaluations), then the validation analysis. Stop at G2.
+- **E8-20261126-validation100** (EXECUTED, ANALYZED). 1,140/1,140 generations COMPLETED and evaluated (plan `904fd10c…`, freeze `d03f8261…`, valid at completion).
+  - **G1 pause.** The run paused at G1 after 100 attempts. **G1 decision** (user, 2026-11-26; `E8/g1_decision.json`): the user chose not to calibrate against the usage meter and to continue as planned. No fallback was applied. The run resumed with the same ID from the cache.
+  - Retries, timeouts, tool events, unresolved evaluations, and stragglers: all 0.
+  - `integrity.json` passed: raw re-hash, 1,140 distinct verifier directories, the ledger matches one to one, materials are unchanged, the 40 M0 bytecode files are unchanged, and the freeze is valid.
+  - Scores: PASS 385, SEMANTIC_FAIL 720, SCHEMA_FAIL 29, SYNTAX_FAIL 6.
+  - Tokens, all known: input 11,450,958 (cached 7,944,704), output 471,023, reasoning 225,838.
+- **E9-20261126-compression** (EXECUTED, ANALYZED).
+  - The source was selected mechanically: Meta r03 (34/100; r02 32, r01 28), 353 words, limit 176.
+  - 1/1 stage VALID on a1 with 0 DESIGN_INVALID; the output has 155 words (ratio 0.439).
+  - Saved unedited as `artifacts/harnesses_v2/meta-compressed.json` (`4b434de3…`). Freeze `eb9f7eb3…`.
+- **E9V-20261126-compression-validation100** (EXECUTED, ANALYZED). 100/100 completed with 0 retries, timeouts, tool events, or unresolved evaluations; integrity passed; freeze `10fa77b9…`. Result: 29/100, a retention of −5 pp against the source's 34/100.
+- **E8A-20261126-validation-analysis** (ANALYZED, 0 calls).
+  - Variance: S2_Meta 14.25 pp², S2_Refine 28.67 pp², V_gen 2.00 pp², **sigma_h 4.41 pp** (preregistered descriptive interval [1.95, 7.42]).
+  - **Decision: Option A.** 18 units (Manual, Meta r01-r08, Refine r01-r08, meta-compressed) on `option_A`: 150 IDs, `75462915…`, 2,700 generations.
+  - The proposed configuration is in `E8A/test_configuration_proposed.json`. It is **not frozen**.
+  - The supplementary S2/V_gen intervals were requested at G1 and are not preregistered.
+- **Ledger.** The v2 ledger is 1,274/4,500 (E7S 3, E7 30, E8 1,140, E9 1, E9V 100). Option A would add 2,700 attempts plus any retries, giving about 3,974.
+- **Phase 1 totals.** 1,274 attempts. Tokens: input 12,817,897 (cached 8,747,136), output 533,466, reasoning 251,290; none missing.
+- **Known issue (not fixed; awaiting the user).** 80/81 tests pass. `test_raw_store.ExportFromMovedStore` fails with "Duplicate result identity".
+  - Cause: the v1 P1 exporter `scripts/export_review_bundle.py` indexes every `result.json` under `artifacts/experiments` by `task_id` alone. E7S reuses the E0 smoke task IDs `smoke-01..03` by design, with the exact E0 prompts.
+  - Impact: the v1 review-bundle exporter only. No v2 run uses it, and v2 cache and ledger identities include the experiment ID.
+  - The fix would edit a file that is inside the E7S-E9V freezes, so it was deferred to the user.
+- **Gate.** Stopped at **G2**. No held-out content was opened, and no test call was made. Waiting for approval before the test freeze and held-out extraction.
 
 ## Protocol v2 Phase 0 (E6-20261126-v2-infra): G0 approved 2026-11-26; Phase 1 starting
 

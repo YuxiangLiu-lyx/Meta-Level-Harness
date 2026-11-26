@@ -1,0 +1,70 @@
+{
+  "scenario_id": "document_management-viewDocument-T4-004",
+  "cache_key": "b79ccb9735735df39d5bb58e3dbad3e6d651856d3a9728ad838181c015aa2fec",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-document_management-viewDocument-T4-004",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "view_document_allowed_when_all_gates_pass",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.019009958021342754,
+      "raw_sha256": "35cfd4960545de88c140eeeaa5de95fa71cacd8bde78e1380c7f0e3969abf7af"
+    },
+    {
+      "name": "view_document_requires_sufficient_clearance",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011558916885405779,
+      "raw_sha256": "647cb0dddf8abadae25a2b08f600df446b2667478774d949c3a68c0aa56408ff"
+    },
+    {
+      "name": "view_document_requires_external_share_approved_label",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0103003338444978,
+      "raw_sha256": "7ae7ba1bf42cb28428da12ea0ff88e4d437c6c49e9dfe1476397edc5f17d4bb8"
+    },
+    {
+      "name": "view_document_requires_published_status",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01012266706675291,
+      "raw_sha256": "0562f45f06ffcedc2215cb7fd468ecef662331ffa42d87edc2b4e620fc33ee90"
+    },
+    {
+      "name": "view_document_requires_corporate_network",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008967250119894743,
+      "raw_sha256": "b6f56f47e041cf6736661cd2e9368dbdccd3264982b740284505c853b5b07ad1"
+    },
+    {
+      "name": "view_document_liveness_when_all_gates_pass",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01183045911602676,
+      "raw_sha256": "85146eff3170f9cd96c2983a4f8a7b22dea8bb51819ceecb10b7e3ffac893d5c"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-document_management-viewDocument-T4-004/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-document_management-viewDocument-T4-004/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "35cfd4960545de88c140eeeaa5de95fa71cacd8bde78e1380c7f0e3969abf7af",
+    "check-01.json": "647cb0dddf8abadae25a2b08f600df446b2667478774d949c3a68c0aa56408ff",
+    "check-02.json": "7ae7ba1bf42cb28428da12ea0ff88e4d437c6c49e9dfe1476397edc5f17d4bb8",
+    "check-03.json": "0562f45f06ffcedc2215cb7fd468ecef662331ffa42d87edc2b4e620fc33ee90",
+    "check-04.json": "b6f56f47e041cf6736661cd2e9368dbdccd3264982b740284505c853b5b07ad1",
+    "check-05.json": "85146eff3170f9cd96c2983a4f8a7b22dea8bb51819ceecb10b7e3ffac893d5c",
+    "validate.json": "0bf1e1776b10543ae320566f673e551449a5da9516ddf3ab07430dc90c7a7b9b"
+  }
+}

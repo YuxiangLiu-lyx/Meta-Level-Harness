@@ -1,0 +1,134 @@
+{
+  "scenario_id": "claim_adjudication-approveClaim-T1-015",
+  "cache_key": "8aaa017c716cb92c3bd5388b084b0e02c832f763190a7d153435d6506c306485",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-claim_adjudication-approveClaim-T1-015",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "reviewer_or_manager_can_approve_reviewed_claim",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015054791932925582,
+      "raw_sha256": "2a2a7a2be6e7f9bd5f2acec11751f972f56208659bdba7bf837ec750a17736ab"
+    },
+    {
+      "name": "approve_claim_limited_to_reviewer_or_manager_reviewed_claim",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00882654101587832,
+      "raw_sha256": "555f63a5a0238e53e21e0bbc958b3d3a43d6d0fdef690b3da84820bd945ab349"
+    },
+    {
+      "name": "no_approve_claim_before_reviewed",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011489166878163815,
+      "raw_sha256": "92e049cdf7100db940eeaa6867896d8844b540ea9055ec890c323c00871f2b57"
+    },
+    {
+      "name": "adjuster_reviewer_can_file_claim",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011037625139579177,
+      "raw_sha256": "745c4cedacfc57b9e8797d2cee0c678c6eab1fcb161bb52f72eb348bedf9caa0"
+    },
+    {
+      "name": "reviewer_payout_officer_can_issue_approved_payout",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01058275019749999,
+      "raw_sha256": "5cb52f512967f30bbb706e2a4e682216a09268df522ff4641803b3d189ff03af"
+    },
+    {
+      "name": "file_claim_limited_to_adjusters_including_reviewer_overlap",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007944459095597267,
+      "raw_sha256": "8d7776ab7384a9d66f35d6fde49717908e9f026cac041ae95a33bf1f366bf7bb"
+    },
+    {
+      "name": "issue_payout_limited_to_payout_officers_for_approved_claims",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006858541863039136,
+      "raw_sha256": "e004b5c9dd2580ef1c7cc33abbe28ef66ac6c998575db3f4d2ae2c95b25b625f"
+    },
+    {
+      "name": "adjuster_can_file_claim",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.007479584077373147,
+      "raw_sha256": "47a3db8b91dfdaeba6e74d5645d88c3dc6da0c0107d185b1ca27583b54995699"
+    },
+    {
+      "name": "reviewer_can_review_claim",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008146458072587848,
+      "raw_sha256": "87e757d0542c4539b9551160f6a86ea64dd4bf2c5f40a0bcdb0671fff74c7c57"
+    },
+    {
+      "name": "review_claim_limited_to_reviewers",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007401874987408519,
+      "raw_sha256": "f9d7a96a3cd16a087cc9fae12bf28a79cfff218df0ff59bbb16c87f5366e746e"
+    },
+    {
+      "name": "payout_officer_can_issue_approved_payout",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.007109500002115965,
+      "raw_sha256": "20819c53a1d698b2749c844bc76cbf732938356094cac4309a8bae43a65e2251"
+    },
+    {
+      "name": "auditor_can_view_audit_log",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006087291985750198,
+      "raw_sha256": "5d72b78470cd7890ba669ce2f58f50795c83fc9a053b751ebb6acff75f807892"
+    },
+    {
+      "name": "view_audit_log_limited_to_auditors",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00696862512268126,
+      "raw_sha256": "e3765e4ebc63e4a68d195283f65f55300a6776873561606e22d96ff1372f9396"
+    },
+    {
+      "name": "reviewer_approve_reviewed_claim_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012966041918843985,
+      "raw_sha256": "fd60b5bc0e7774a6a9fb544ac312ffaabb62a2310ce1fc052cf1064794c72e1d"
+    }
+  ],
+  "semantic_check_count": 14,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-claim_adjudication-approveClaim-T1-015/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-claim_adjudication-approveClaim-T1-015/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "2a2a7a2be6e7f9bd5f2acec11751f972f56208659bdba7bf837ec750a17736ab",
+    "check-01.json": "555f63a5a0238e53e21e0bbc958b3d3a43d6d0fdef690b3da84820bd945ab349",
+    "check-02.json": "92e049cdf7100db940eeaa6867896d8844b540ea9055ec890c323c00871f2b57",
+    "check-03.json": "745c4cedacfc57b9e8797d2cee0c678c6eab1fcb161bb52f72eb348bedf9caa0",
+    "check-04.json": "5cb52f512967f30bbb706e2a4e682216a09268df522ff4641803b3d189ff03af",
+    "check-05.json": "8d7776ab7384a9d66f35d6fde49717908e9f026cac041ae95a33bf1f366bf7bb",
+    "check-06.json": "e004b5c9dd2580ef1c7cc33abbe28ef66ac6c998575db3f4d2ae2c95b25b625f",
+    "check-07.json": "47a3db8b91dfdaeba6e74d5645d88c3dc6da0c0107d185b1ca27583b54995699",
+    "check-08.json": "87e757d0542c4539b9551160f6a86ea64dd4bf2c5f40a0bcdb0671fff74c7c57",
+    "check-09.json": "f9d7a96a3cd16a087cc9fae12bf28a79cfff218df0ff59bbb16c87f5366e746e",
+    "check-10.json": "20819c53a1d698b2749c844bc76cbf732938356094cac4309a8bae43a65e2251",
+    "check-11.json": "5d72b78470cd7890ba669ce2f58f50795c83fc9a053b751ebb6acff75f807892",
+    "check-12.json": "e3765e4ebc63e4a68d195283f65f55300a6776873561606e22d96ff1372f9396",
+    "check-13.json": "fd60b5bc0e7774a6a9fb544ac312ffaabb62a2310ce1fc052cf1064794c72e1d",
+    "validate.json": "5d92a7b23eb7fd51c9d7b9d3eb90afc4d29bb9fbcb6f0d803bbc22ac82b07a70"
+  }
+}

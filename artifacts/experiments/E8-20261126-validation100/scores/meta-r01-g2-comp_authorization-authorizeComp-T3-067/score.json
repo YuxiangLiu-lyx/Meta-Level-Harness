@@ -1,0 +1,94 @@
+{
+  "scenario_id": "comp_authorization-authorizeComp-T3-067",
+  "cache_key": "940485b13d633353e438f12ed5f588402c38e91a53b7f745d09b902e6a67d434",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-comp_authorization-authorizeComp-T3-067",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "front_desk_or_guest_services_may_request_comp",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00994512508623302,
+      "raw_sha256": "f6d92ed63a34350c639569cb0e1ee966979b9d2ea97402906ef2cd61d086842d"
+    },
+    {
+      "name": "request_comp_limited_to_front_desk_or_guest_services",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008913999889045954,
+      "raw_sha256": "0955d03a583c48af6945ef1a1a79e6765020461c28c5d938d919dcda635f86aa"
+    },
+    {
+      "name": "self_requested_unrestricted_comp_may_be_authorized_by_managers",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010807250160723925,
+      "raw_sha256": "a3bfadfc8b64e85e0daa67373486d1d734542f57cb395adeecc6a2adc9330ebe"
+    },
+    {
+      "name": "front_office_manager_vip_self_requested_restricted_comp_may_be_authorized",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011137499939650297,
+      "raw_sha256": "f92d92d1a3c868759f9cc5bf7cb8c689021cc8ff37de2c1349d218e9d1a8e2ec"
+    },
+    {
+      "name": "restricted_self_requested_comp_authorization_requires_vip_front_office_exception",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008559833047911525,
+      "raw_sha256": "fd43dabcfad215efd46ea3547ca7cc062312d999b09ff02eb8af8a2d1de128cb"
+    },
+    {
+      "name": "authorize_comp_limited_to_approved_self_requested_manager_slices",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012040457921102643,
+      "raw_sha256": "a32af9b03a9e16a2ff76a5e3d2c975f2c6737a10dea5bb952e3decd34530ddd0"
+    },
+    {
+      "name": "auditor_may_view_comp_log",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.0066982910502702,
+      "raw_sha256": "4ea9148606c67eef5839df99e7826fb52152478223b8bbad0f0ea8fd49c8e97d"
+    },
+    {
+      "name": "view_comp_log_limited_to_auditors",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006782915908843279,
+      "raw_sha256": "fd228b468fcbc1bb198249c7771b67422f5459f828db93d3cf2a21fac3269934"
+    },
+    {
+      "name": "shift_manager_safe_comp_authorization_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.010755500057712197,
+      "raw_sha256": "7c0fbc02933cdeb238d70031d52133c222d8ecc195cd097955530dbc03781737"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g2-comp_authorization-authorizeComp-T3-067/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g2-comp_authorization-authorizeComp-T3-067/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "f6d92ed63a34350c639569cb0e1ee966979b9d2ea97402906ef2cd61d086842d",
+    "check-01.json": "0955d03a583c48af6945ef1a1a79e6765020461c28c5d938d919dcda635f86aa",
+    "check-02.json": "a3bfadfc8b64e85e0daa67373486d1d734542f57cb395adeecc6a2adc9330ebe",
+    "check-03.json": "f92d92d1a3c868759f9cc5bf7cb8c689021cc8ff37de2c1349d218e9d1a8e2ec",
+    "check-04.json": "fd43dabcfad215efd46ea3547ca7cc062312d999b09ff02eb8af8a2d1de128cb",
+    "check-05.json": "a32af9b03a9e16a2ff76a5e3d2c975f2c6737a10dea5bb952e3decd34530ddd0",
+    "check-06.json": "4ea9148606c67eef5839df99e7826fb52152478223b8bbad0f0ea8fd49c8e97d",
+    "check-07.json": "fd228b468fcbc1bb198249c7771b67422f5459f828db93d3cf2a21fac3269934",
+    "check-08.json": "7c0fbc02933cdeb238d70031d52133c222d8ecc195cd097955530dbc03781737",
+    "validate.json": "5c9e1494ffd55a227ff534ccb81fdd0c5349634caf1e640a78b5eb2bad67ced0"
+  }
+}

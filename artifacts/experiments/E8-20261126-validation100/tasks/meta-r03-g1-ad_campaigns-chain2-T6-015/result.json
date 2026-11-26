@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10108,
+  "cached_input_tokens": 7552,
+  "output_tokens": 560,
+  "reasoning_output_tokens": 341,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-ad_campaigns-chain2-T6-015",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "948bd0f38df208670f3f281d4e3065721aaf29865ec24140ae18e396ef358516",
+  "elapsed_seconds": 14.5097178327851,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795720692.442158,
+  "wall_ended_unix": 1795720706.9519308,
+  "wall_elapsed_seconds": 14.509772777557373,
+  "wall_minus_monotonic_seconds": 5.494477227330208e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-ad_campaigns-chain2-T6-015/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"approveBudget\\\",\\n    resource\\n)\\nwhen {\\n    context.mfaUsed &&\\n    (\\n        (\\n            principal.roles.contains(Role::\\\"CampaignDirector\\\") &&\\n            principal != resource.preparedBy\\n        ) ||\\n        (\\n            principal == resource.preparedBy &&\\n            (\\n                principal.roles.contains(Role::\\\"AccountManager\\\") ||\\n                principal.roles.contains(Role::\\\"CampaignDirector\\\")\\n            ) &&\\n            resource.budget + resource.contingency <= context.budgetContingencyThreshold\\n        )\\n    )\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"launchCampaign\\\",\\n    resource\\n)\\nwhen {\\n    principal == resource.advertiser &&\\n    resource.status == CampaignStatus::\\\"BudgetApproved\\\" &&\\n    resource.riskLabels.contains(context.requiredRiskLabel)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "c44bf3033aa9c6b3de3a3fe442186d58861fe3c8aeecff053f3223f085de8bf6",
+    "final.txt": "9094410fb23510a3ee1ab0c461c786ddbcb973bd5fb9b43a1c9753f46874c703",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

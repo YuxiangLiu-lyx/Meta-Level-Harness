@@ -1,0 +1,78 @@
+{
+  "scenario_id": "inpatient_records-writePrescription-T3-006",
+  "cache_key": "b6aec9e85ffd7330485ecd4c98ce87687a26d8a78e7f8125f52b26dd031213f3",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-inpatient_records-writePrescription-T3-006",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "attending_mfa_non_prohibited_write_prescription_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01378529192879796,
+      "raw_sha256": "104f3ac80b33f2e7862e30d1e01f82154ad5ece544babbe98d2c342d8bc60ba5"
+    },
+    {
+      "name": "write_prescription_only_attending_with_mfa_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012700791005045176,
+      "raw_sha256": "00b45998b3e953323866b1bb68140e980f1f5b077ff539469a5d29748e7cd217"
+    },
+    {
+      "name": "non_pharmacist_attending_no_self_prescription_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.014137249905616045,
+      "raw_sha256": "f7c00fe288360aeba40644da7c75dfe1739ca69bc50b64912043908e4330d924"
+    },
+    {
+      "name": "attending_pharmacist_self_prescription_mfa_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.013499375199899077,
+      "raw_sha256": "314ae871af38416f2de1259f9503110a49cb482fd5a0ec484755716ac2f7c3f3"
+    },
+    {
+      "name": "write_prescription_self_only_attending_pharmacist_mfa_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012842041905969381,
+      "raw_sha256": "2669b77da3674322795205df23499097d13a213f94c7909ff4d6cebe7e8e6d42"
+    },
+    {
+      "name": "attending_mfa_non_prohibited_write_prescription_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013166542164981365,
+      "raw_sha256": "85ce2910faa907452a72bf7aa841cf75614a959404ce89997a77aa1c17e77890"
+    },
+    {
+      "name": "attending_non_prohibited_write_prescription_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.014198124874383211,
+      "raw_sha256": "3e69437e20ef1c781577b0f90d18b7bdc638fb507809d164dc05d4c7eeb1ad03"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-inpatient_records-writePrescription-T3-006/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-inpatient_records-writePrescription-T3-006/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "104f3ac80b33f2e7862e30d1e01f82154ad5ece544babbe98d2c342d8bc60ba5",
+    "check-01.json": "00b45998b3e953323866b1bb68140e980f1f5b077ff539469a5d29748e7cd217",
+    "check-02.json": "f7c00fe288360aeba40644da7c75dfe1739ca69bc50b64912043908e4330d924",
+    "check-03.json": "314ae871af38416f2de1259f9503110a49cb482fd5a0ec484755716ac2f7c3f3",
+    "check-04.json": "2669b77da3674322795205df23499097d13a213f94c7909ff4d6cebe7e8e6d42",
+    "check-05.json": "85ce2910faa907452a72bf7aa841cf75614a959404ce89997a77aa1c17e77890",
+    "check-06.json": "3e69437e20ef1c781577b0f90d18b7bdc638fb507809d164dc05d4c7eeb1ad03",
+    "validate.json": "5e9d65e89518eec561a07c9242962e6fa48d2cb742dc5476b958803b3cc7803c"
+  }
+}

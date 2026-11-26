@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9630,
+  "cached_input_tokens": 7552,
+  "output_tokens": 155,
+  "reasoning_output_tokens": 30,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-matter_files-purgeDocument-T3-009",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "1707a2b81d9ea4a2c9938a6168b735827e976d5501e6ceb6ae105c9ca48ec561",
+  "elapsed_seconds": 7.271944625070319,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730518.38993,
+  "wall_ended_unix": 1795730525.661773,
+  "wall_elapsed_seconds": 7.271842956542969,
+  "wall_minus_monotonic_seconds": -0.00010166852734982967,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-matter_files-purgeDocument-T3-009/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"purgeDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.isRecordsManager\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"purgeDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.isRecordsManager &&\\n    resource.matter.legalHold &&\\n    resource.matter.status != \\\"archived\\\" &&\\n    resource.author != principal\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "402b24b98e1fdc029c736c582af653c7cc12845ec3a56e38beb5ed855bc4f94b",
+    "final.txt": "0b09fb85e00de1be85add49ec81a1ea888ff54a855d671d457448fed392557f1",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

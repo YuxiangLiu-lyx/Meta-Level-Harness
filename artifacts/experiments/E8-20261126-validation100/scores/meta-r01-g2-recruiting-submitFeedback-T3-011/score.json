@@ -1,0 +1,62 @@
+{
+  "scenario_id": "recruiting-submitFeedback-T3-011",
+  "cache_key": "4baf5f8c8e444830b132b013e8ef50ce894aabe4e9321c83feaf9caf5f807a56",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-recruiting-submitFeedback-T3-011",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "interviewer_non_team_scheduled_submit_feedback_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.023255041101947427,
+      "raw_sha256": "9d1a9d9f80577e12531070de671d7aa3c7bed13f9e7b41cc50459e1c2a5d5099"
+    },
+    {
+      "name": "interviewer_team_submit_feedback_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012138458900153637,
+      "raw_sha256": "c36aeda215705ae2ae719956e37b33cbdb249fdb1df7b1d9b12e1b3d3eb7902d"
+    },
+    {
+      "name": "submit_feedback_interviewer_union_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016188666922971606,
+      "raw_sha256": "38b2c004ce4b20a2cca26bd741bb2afd61536ef035e677d72d0570557b8360e7"
+    },
+    {
+      "name": "non_team_unscheduled_feedback_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01535083306953311,
+      "raw_sha256": "2af338e2fe14737025ce72b04bdaa76186f40b228b3271220f87a82ac6734589"
+    },
+    {
+      "name": "submit_feedback_allowed_request_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.015339291887357831,
+      "raw_sha256": "f741dc16508dfbbc0d10d628900f4a47d817e630bd02b150eb05aaedd39f98bb"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g2-recruiting-submitFeedback-T3-011/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g2-recruiting-submitFeedback-T3-011/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "9d1a9d9f80577e12531070de671d7aa3c7bed13f9e7b41cc50459e1c2a5d5099",
+    "check-01.json": "c36aeda215705ae2ae719956e37b33cbdb249fdb1df7b1d9b12e1b3d3eb7902d",
+    "check-02.json": "38b2c004ce4b20a2cca26bd741bb2afd61536ef035e677d72d0570557b8360e7",
+    "check-03.json": "2af338e2fe14737025ce72b04bdaa76186f40b228b3271220f87a82ac6734589",
+    "check-04.json": "f741dc16508dfbbc0d10d628900f4a47d817e630bd02b150eb05aaedd39f98bb",
+    "validate.json": "fcf539f8b75190cbc2dc7260889dd98207828170c6f27ee1edb2cb01089ea367"
+  }
+}

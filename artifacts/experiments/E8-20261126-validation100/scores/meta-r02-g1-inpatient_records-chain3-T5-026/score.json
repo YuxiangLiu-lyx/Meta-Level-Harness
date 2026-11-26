@@ -1,0 +1,142 @@
+{
+  "scenario_id": "inpatient_records-chain3-T5-026",
+  "cache_key": "752389441464f4951237632139b1fa2e8a109358234ff24c0a9dcc358a66971b",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-inpatient_records-chain3-T5-026",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "attending_can_write_non_self_prescription",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013900707941502333,
+      "raw_sha256": "19ba0661034de0a5e60c8293f41b998526262a0d557e5e7883a9cc28fed8313f"
+    },
+    {
+      "name": "no_attending_self_prescription_write",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012196040945127606,
+      "raw_sha256": "3105ea6c66d0ebb2d1121855fad755456e879207d981b26788708269a6380bf1"
+    },
+    {
+      "name": "prescribing_attending_can_countersign_written_prescription",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012076083105057478,
+      "raw_sha256": "06b44288e65aed2763dc1989c62b4f567b57fc34fcdf6386bf2949bd93daa4e5"
+    },
+    {
+      "name": "attending_countersign_only_for_ordinary_prescriber_or_exception_non_prescriber",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010960625018924475,
+      "raw_sha256": "55cdca31a07d0123bdd58a701c40a583f710fbda1278256475d124a44b2024d8"
+    },
+    {
+      "name": "attending_pharmacist_can_dispense_own_countersigned_non_self_prescription",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009985666954889894,
+      "raw_sha256": "d02b63b9c3b9b81669d69245cb5eef5e462cf635466b6b88a1ff3790dca7712c"
+    },
+    {
+      "name": "pharmacist_dispense_only_countersigned_prescriptions",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00927875004708767,
+      "raw_sha256": "c307cf41bfea9006f8af228a04296705e4565f8b430d40c71023d1f1afcc11a8"
+    },
+    {
+      "name": "attending_non_prescriber_can_countersign_exception_prescription",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01029075006954372,
+      "raw_sha256": "bacd9766c88eb29ca18cc80654f4a9aa49ee79213a0c579ba0b550785d4b0b7c"
+    },
+    {
+      "name": "countersign_only_by_attending_for_written_or_exception_slices",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010903541930019855,
+      "raw_sha256": "699e23fc714b7bb6dd394c913eda83917fedebfd97b81666ace8b9cb084ccd2a"
+    },
+    {
+      "name": "write_prescription_only_by_attending_prescriber_for_non_self_patient",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010210667038336396,
+      "raw_sha256": "b5a35dba4cd65dea612ccaed0e7d71274ed70165be20b0960961475ca34706b4"
+    },
+    {
+      "name": "write_prescription_workflow_entry_only_attending_non_self_prescriber",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010284709045663476,
+      "raw_sha256": "312b9583d609eebff57e2a414ebd7aa16d730151958e50f5435c1adde7a2fa4c"
+    },
+    {
+      "name": "ordinary_countersign_only_by_prescribing_attending_or_exception_attending",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010540833929553628,
+      "raw_sha256": "604fdddc1362d0db40e9e72279098a9296e260e2fdc8d59109faa96d999e3e66"
+    },
+    {
+      "name": "countersign_requires_mfa",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009859584039077163,
+      "raw_sha256": "1e1fb97299b1d1e2125ecd08372e1308f498ee5b17aea13910a9b9124ee0910e"
+    },
+    {
+      "name": "pharmacist_can_dispense_countersigned_prescription",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.009932667016983032,
+      "raw_sha256": "5fec4244fe7801911bb3663ecb0a1006731ec2d4a095f3f402abf6610e851ce2"
+    },
+    {
+      "name": "dispense_only_by_pharmacist_after_countersignature",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00948187499307096,
+      "raw_sha256": "3362c877a8f0305248f11464288f9c7791e19cbe0cb3f50e5edc9941056ec58e"
+    },
+    {
+      "name": "no_dispense_before_countersignature",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009333624970167875,
+      "raw_sha256": "6aac54f0ca881e269f6f055dd7586e3442b52c26123f3c4ffc085a24aa188cdc"
+    }
+  ],
+  "semantic_check_count": 15,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r02-g1-inpatient_records-chain3-T5-026/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r02-g1-inpatient_records-chain3-T5-026/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "19ba0661034de0a5e60c8293f41b998526262a0d557e5e7883a9cc28fed8313f",
+    "check-01.json": "3105ea6c66d0ebb2d1121855fad755456e879207d981b26788708269a6380bf1",
+    "check-02.json": "06b44288e65aed2763dc1989c62b4f567b57fc34fcdf6386bf2949bd93daa4e5",
+    "check-03.json": "55cdca31a07d0123bdd58a701c40a583f710fbda1278256475d124a44b2024d8",
+    "check-04.json": "d02b63b9c3b9b81669d69245cb5eef5e462cf635466b6b88a1ff3790dca7712c",
+    "check-05.json": "c307cf41bfea9006f8af228a04296705e4565f8b430d40c71023d1f1afcc11a8",
+    "check-06.json": "bacd9766c88eb29ca18cc80654f4a9aa49ee79213a0c579ba0b550785d4b0b7c",
+    "check-07.json": "699e23fc714b7bb6dd394c913eda83917fedebfd97b81666ace8b9cb084ccd2a",
+    "check-08.json": "b5a35dba4cd65dea612ccaed0e7d71274ed70165be20b0960961475ca34706b4",
+    "check-09.json": "312b9583d609eebff57e2a414ebd7aa16d730151958e50f5435c1adde7a2fa4c",
+    "check-10.json": "604fdddc1362d0db40e9e72279098a9296e260e2fdc8d59109faa96d999e3e66",
+    "check-11.json": "1e1fb97299b1d1e2125ecd08372e1308f498ee5b17aea13910a9b9124ee0910e",
+    "check-12.json": "5fec4244fe7801911bb3663ecb0a1006731ec2d4a095f3f402abf6610e851ce2",
+    "check-13.json": "3362c877a8f0305248f11464288f9c7791e19cbe0cb3f50e5edc9941056ec58e",
+    "check-14.json": "6aac54f0ca881e269f6f055dd7586e3442b52c26123f3c4ffc085a24aa188cdc",
+    "validate.json": "d2f316e988a088b0524040866bdfa0cf1471cacadda9e6d3a5a06e6fc8971b37"
+  }
+}

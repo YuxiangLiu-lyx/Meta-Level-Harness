@@ -1,0 +1,54 @@
+{
+  "scenario_id": "ad_campaigns-launchCampaign-T2-019",
+  "cache_key": "ef885820eee67a9561b34d2767e8f12fbf0eba6b943768f54cde50b00cb23dd3",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r02-g1-ad_campaigns-launchCampaign-T2-019",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "launch_campaign_untrusted_budget_approved_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014645708026364446,
+      "raw_sha256": "f890f6bc8ccf9156dc468f7aa0439a245509588518a2c19133d1b26faf1043d3"
+    },
+    {
+      "name": "launch_campaign_trusted_device_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01579670887440443,
+      "raw_sha256": "45d55c78eeef9a59d35f98f961ce466e5961393b4fd23ed005b4482d9570c950"
+    },
+    {
+      "name": "launch_campaign_role_and_budget_device_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010692832991480827,
+      "raw_sha256": "de7339982a56f5b68af63fa014c52393558cead38f4b23f2a683bf5bfa0f1f3d"
+    },
+    {
+      "name": "launch_campaign_account_manager_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013768207980319858,
+      "raw_sha256": "0631ac3c5e38d5b654b918b27a0045262e093c9a066a55e7481ce53d08af8840"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r02-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r02-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "f890f6bc8ccf9156dc468f7aa0439a245509588518a2c19133d1b26faf1043d3",
+    "check-01.json": "45d55c78eeef9a59d35f98f961ce466e5961393b4fd23ed005b4482d9570c950",
+    "check-02.json": "de7339982a56f5b68af63fa014c52393558cead38f4b23f2a683bf5bfa0f1f3d",
+    "check-03.json": "0631ac3c5e38d5b654b918b27a0045262e093c9a066a55e7481ce53d08af8840",
+    "validate.json": "e642d4382f20e486e9a7238edfe6fa9e870f3fd3b0c1659052bde1a313fc61bd"
+  }
+}

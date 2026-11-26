@@ -1,0 +1,70 @@
+{
+  "scenario_id": "datacenter_access-enterCage-T3-080",
+  "cache_key": "e779a2a10c6c9e0dece5852d7e2b5e63ffc3131b8831394eddf29b92a3480e69",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-datacenter_access-enterCage-T3-080",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_facility_tech_escort_entry_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014876750065013766,
+      "raw_sha256": "9ccbb83dddc6a90138d007c5348d66743bcff36ab70c742b22c010c6eddeae74"
+    },
+    {
+      "name": "dual_facility_tech_escort_entry_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014390750089660287,
+      "raw_sha256": "45a83df6828fcd2f585d3239339f295a400e8441976b1c65bf78774f7b23b086"
+    },
+    {
+      "name": "occupant_clearance_failure_entry_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011034375056624413,
+      "raw_sha256": "bcb530145277b4ddb23dfdc708e122da156b6413eb21bbc76008736e26932caf"
+    },
+    {
+      "name": "role_based_cleared_non_escort_entry_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012489999877288938,
+      "raw_sha256": "ebc0915ef49ff0e10d786502dda69c100839b4d60ef38f72aa10efc5a8485a07"
+    },
+    {
+      "name": "role_based_entry_clearance_and_no_escort_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012234958121553063,
+      "raw_sha256": "b18963e86fdb146e52e40480e3dc1eb06c05a841aa8d24fcf4037a97a5249300"
+    },
+    {
+      "name": "facility_tech_entry_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.011910166125744581,
+      "raw_sha256": "b9b8b9c774fcf5ca98fc82fcf3df034829b9f14910c03d9694145408cda8ff4d"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r03-g1-datacenter_access-enterCage-T3-080/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r03-g1-datacenter_access-enterCage-T3-080/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "9ccbb83dddc6a90138d007c5348d66743bcff36ab70c742b22c010c6eddeae74",
+    "check-01.json": "45a83df6828fcd2f585d3239339f295a400e8441976b1c65bf78774f7b23b086",
+    "check-02.json": "bcb530145277b4ddb23dfdc708e122da156b6413eb21bbc76008736e26932caf",
+    "check-03.json": "ebc0915ef49ff0e10d786502dda69c100839b4d60ef38f72aa10efc5a8485a07",
+    "check-04.json": "b18963e86fdb146e52e40480e3dc1eb06c05a841aa8d24fcf4037a97a5249300",
+    "check-05.json": "b9b8b9c774fcf5ca98fc82fcf3df034829b9f14910c03d9694145408cda8ff4d",
+    "validate.json": "43346c3090e3833f773e671ff10e91af7e26202479de3329ab086526f1765656"
+  }
+}

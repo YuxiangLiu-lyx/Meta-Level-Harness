@@ -1,0 +1,86 @@
+{
+  "scenario_id": "lms_course_content-releaseGrade-T3-014",
+  "cache_key": "a987c0fee6da48a5515557658cfb41f2022613d58274425048baf29b8ebcedcb",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-lms_course_content-releaseGrade-T3-014",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "designated_exception_instructor_can_release_other_instructors_grade_from_network",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012085125083103776,
+      "raw_sha256": "0f722ada375232273bea3c7ccc3a4a1cf4ea8100c96366726638d41db7b3cb5f"
+    },
+    {
+      "name": "release_grade_limited_to_posting_instructor_or_institution_network_or_designated_exception",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01579100009985268,
+      "raw_sha256": "af454b3128db0ff75c4ddee68f50ad2bcd46392311ae1f751f72017a484cc1a4"
+    },
+    {
+      "name": "institution_network_instructor_can_release_other_instructors_grade",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014543999917805195,
+      "raw_sha256": "89a490c885ca1525da5e19799cef5d2d19b0efec0d0e1ed25bb3ec8885ff57db"
+    },
+    {
+      "name": "designated_exception_instructor_can_release_other_instructors_grade",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0143328330013901,
+      "raw_sha256": "25894547db9bc5241c4881c4dce257cdcd156b7ab0dca08cb010a3087ede8154"
+    },
+    {
+      "name": "release_grade_limited_to_posting_instructor_network_or_designated_exception",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015333166113123298,
+      "raw_sha256": "545d2b3110057c569dcf7c2e0dc21da21e50a61aafd9ead6c4fec121eaa144e3"
+    },
+    {
+      "name": "posting_instructor_can_release_own_grade_off_network",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011364583857357502,
+      "raw_sha256": "35a03828f9e39db1c7670be95080ab26a56e203042b4623ead19edba6c68a2e6"
+    },
+    {
+      "name": "posting_instructor_can_release_own_grade",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011347541119903326,
+      "raw_sha256": "216305405af7fcace349aab35a8ea24defb6f733471f62fa49446c743d4d7d0b"
+    },
+    {
+      "name": "release_grade_request_must_remain_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01487058401107788,
+      "raw_sha256": "8df0ad0271a3da00026c79bfde5114ab4cde16f010629c80c0c29d170794ea33"
+    }
+  ],
+  "semantic_check_count": 8,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-lms_course_content-releaseGrade-T3-014/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-lms_course_content-releaseGrade-T3-014/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "0f722ada375232273bea3c7ccc3a4a1cf4ea8100c96366726638d41db7b3cb5f",
+    "check-01.json": "af454b3128db0ff75c4ddee68f50ad2bcd46392311ae1f751f72017a484cc1a4",
+    "check-02.json": "89a490c885ca1525da5e19799cef5d2d19b0efec0d0e1ed25bb3ec8885ff57db",
+    "check-03.json": "25894547db9bc5241c4881c4dce257cdcd156b7ab0dca08cb010a3087ede8154",
+    "check-04.json": "545d2b3110057c569dcf7c2e0dc21da21e50a61aafd9ead6c4fec121eaa144e3",
+    "check-05.json": "35a03828f9e39db1c7670be95080ab26a56e203042b4623ead19edba6c68a2e6",
+    "check-06.json": "216305405af7fcace349aab35a8ea24defb6f733471f62fa49446c743d4d7d0b",
+    "check-07.json": "8df0ad0271a3da00026c79bfde5114ab4cde16f010629c80c0c29d170794ea33",
+    "validate.json": "ca26381b97d65b5bfa9323945c68506e3ee58a2ae1030173d43ab3e027a75d67"
+  }
+}

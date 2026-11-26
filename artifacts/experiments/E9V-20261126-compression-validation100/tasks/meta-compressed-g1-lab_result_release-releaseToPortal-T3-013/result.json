@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9789,
+  "cached_input_tokens": 7552,
+  "output_tokens": 519,
+  "reasoning_output_tokens": 299,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-lab_result_release-releaseToPortal-T3-013",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "2abbd4e21a2a49f205fac1720aec1c3b85a688b4836eede04b7d250e765c1ca0",
+  "elapsed_seconds": 13.757564082974568,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730717.4187741,
+  "wall_ended_unix": 1795730731.176193,
+  "wall_elapsed_seconds": 13.757418870925903,
+  "wall_minus_monotonic_seconds": -0.00014521204866468906,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-lab_result_release-releaseToPortal-T3-013/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"releaseResultToPatientPortal\\\",\\n    resource is LabResult\\n)\\nwhen {\\n    context.currentTime >= resource.portalReleaseTime\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"releaseResultToPatientPortal\\\",\\n    resource is LabResult\\n)\\nwhen {\\n    (principal is Pathologist && principal.credentialLevel < resource.sensitivity) ||\\n    (principal is LabDirector && principal.credentialLevel < resource.sensitivity)\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"releaseResultToPatientPortal\\\",\\n    resource is LabResult\\n)\\nwhen {\\n    !resource.releasedToChart\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"releaseResultToPatientPortal\\\",\\n    resource is LabResult\\n)\\nwhen {\\n    context.currentTime < resource.portalReleaseTime\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "bb6e0e55bb1c14b163e9797c1ad9e2799757b014ecd502d7e7f51f2b030578b2",
+    "final.txt": "0a2b91580d16c2eace64c0c4e7e0b1e6227cd5451f4d0e0abe945ecf0e4e7abd",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

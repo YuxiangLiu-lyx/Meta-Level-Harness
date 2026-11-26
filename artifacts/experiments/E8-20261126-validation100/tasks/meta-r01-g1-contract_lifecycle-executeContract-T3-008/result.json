@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10132,
+  "cached_input_tokens": 7552,
+  "output_tokens": 261,
+  "reasoning_output_tokens": 127,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-contract_lifecycle-executeContract-T3-008",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "1f22ecd0a777b3d7418cfd0c3e3c869fb343b480ce72a2c624a7abf03d610e64",
+  "elapsed_seconds": 8.62976804189384,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795724142.4438431,
+  "wall_ended_unix": 1795724151.073623,
+  "wall_elapsed_seconds": 8.629779815673828,
+  "wall_minus_monotonic_seconds": 1.177377998828888e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g1-contract_lifecycle-executeContract-T3-008/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"executeContract\\\",\\n    resource is Contract\\n)\\nwhen {\\n    principal.isContractAdmin\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"executeContract\\\",\\n    resource is Contract\\n)\\nwhen {\\n    principal.isContractAdmin &&\\n    resource.status != ContractStatus::\\\"Signed\\\" &&\\n    (\\n        resource.contractValue.greaterThan(resource.requiredAuthority) ||\\n        context.onCorporateNetwork\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "02daa05fe98d193aef3dbe7aaf5d667a7f213699f95e956adf43f576136c7aa3",
+    "final.txt": "37d560f6822ecc25807aa5dd6fef78a38d14cbf59415abcbc2204924bfe0ff31",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

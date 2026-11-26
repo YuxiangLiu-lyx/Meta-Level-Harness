@@ -1,0 +1,94 @@
+{
+  "scenario_id": "ad_campaigns-approveBudget-T4-002",
+  "cache_key": "3d7c7d7c0b156a1da3b79625fe989e088f34c362d5c4b7867ec77c5fa2be192e",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-ad_campaigns-approveBudget-T4-002",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "enterprise_director_budget_approval_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015397042036056519,
+      "raw_sha256": "e4eac104244749ff811c9052f91df3fc87c2a7dfa7fe4999dd843d73c0798232"
+    },
+    {
+      "name": "below_enterprise_manager_or_director_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011158165987581015,
+      "raw_sha256": "f641bc957e81e4d915138e702033f63049fa8a5c262bd53c0143d3184680f06a"
+    },
+    {
+      "name": "budget_approval_role_and_tier_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01097337482497096,
+      "raw_sha256": "8951b9b2321497beb5d1189f4686d743b5cb68223ab354f7a26edab38292fc70"
+    },
+    {
+      "name": "prepared_campaign_budget_approval_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014708333881571889,
+      "raw_sha256": "d352f5184fd9b99304d3f35d5b7274dd9bdb4256d94324ff0f0bb61ea3725ac4"
+    },
+    {
+      "name": "emergency_director_self_prepared_budget_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011143000097945333,
+      "raw_sha256": "d65e553cc7da1f7b2df3e87ebb35faceb960b04eaa2e75e8f3cacc6a3257aa82"
+    },
+    {
+      "name": "high_value_self_prepared_budget_approval_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015369333093985915,
+      "raw_sha256": "1367bebe26ba9420759759d02709697370d03af2f3276e4c726d8e77ee0a81a0"
+    },
+    {
+      "name": "below_threshold_self_prepared_budget_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009925707941874862,
+      "raw_sha256": "69084aef981af2ba42a3db176a5a66b4ea97f0bffd6a82c3bf314d88cf1c0840"
+    },
+    {
+      "name": "self_prepared_budget_approval_threshold_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015717333182692528,
+      "raw_sha256": "709687c1b666250d8f2e16990ee29c4a50892d6b730bd5a781742d7eb7c9735d"
+    },
+    {
+      "name": "campaign_director_budget_approval_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01473762490786612,
+      "raw_sha256": "c37a4d7f4d9e559b61a412e9961074ab29a0a38d88a0ee33b72f519a1389f2d4"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-ad_campaigns-approveBudget-T4-002/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-ad_campaigns-approveBudget-T4-002/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "e4eac104244749ff811c9052f91df3fc87c2a7dfa7fe4999dd843d73c0798232",
+    "check-01.json": "f641bc957e81e4d915138e702033f63049fa8a5c262bd53c0143d3184680f06a",
+    "check-02.json": "8951b9b2321497beb5d1189f4686d743b5cb68223ab354f7a26edab38292fc70",
+    "check-03.json": "d352f5184fd9b99304d3f35d5b7274dd9bdb4256d94324ff0f0bb61ea3725ac4",
+    "check-04.json": "d65e553cc7da1f7b2df3e87ebb35faceb960b04eaa2e75e8f3cacc6a3257aa82",
+    "check-05.json": "1367bebe26ba9420759759d02709697370d03af2f3276e4c726d8e77ee0a81a0",
+    "check-06.json": "69084aef981af2ba42a3db176a5a66b4ea97f0bffd6a82c3bf314d88cf1c0840",
+    "check-07.json": "709687c1b666250d8f2e16990ee29c4a50892d6b730bd5a781742d7eb7c9735d",
+    "check-08.json": "c37a4d7f4d9e559b61a412e9961074ab29a0a38d88a0ee33b72f519a1389f2d4",
+    "validate.json": "15080b91496d0f678a78d729bc295947029d3f4301a783fe467becf55358eaa2"
+  }
+}

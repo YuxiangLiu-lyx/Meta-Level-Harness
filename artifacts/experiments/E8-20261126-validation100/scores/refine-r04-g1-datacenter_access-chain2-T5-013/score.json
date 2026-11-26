@@ -1,0 +1,94 @@
+{
+  "scenario_id": "datacenter_access-chain2-T5-013",
+  "cache_key": "ffc499e8b30c3b36912c5311532cc17eb14b8c3ce275b7c9e2e35250563ee273",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-datacenter_access-chain2-T5-013",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_technician_maintenance_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01105445809662342,
+      "raw_sha256": "45cf06a5ce9e993bb9ed6c836ce97066abdb3609727da04003fb5320ffa56ac7"
+    },
+    {
+      "name": "dual_role_technician_maintenance_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01469508302398026,
+      "raw_sha256": "70893eb95c58690f51bedf69e718600fba6ece25656b94a0bd4e1556b999d9ff"
+    },
+    {
+      "name": "site_zone_work_order_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011128375073894858,
+      "raw_sha256": "0b8b218eeea808933822e1593e22de3683648159af307936698e3ab6c9bec57a"
+    },
+    {
+      "name": "site_zone_work_order_approval_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01198691688477993,
+      "raw_sha256": "a0a34638408d356e3fb346ded2fce1b082a3e5f6b9900dfce58ae1438822b6a1"
+    },
+    {
+      "name": "maintenance_requires_approved_work_order",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011975166155025363,
+      "raw_sha256": "947e3e72a63c546dd0eaa0def085109ffb8ebe08d8c0277bb828dd7d68051a40"
+    },
+    {
+      "name": "maintenance_requires_work_order_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011342375073581934,
+      "raw_sha256": "00a4a1e1f893ea60c44b8651df9ad459555cc3ebbbe8ea477739e3b0f37a645a"
+    },
+    {
+      "name": "approval_separation_from_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011178666027262807,
+      "raw_sha256": "e60fa1aa4018c9c68877c1693fdae13c2cc796e8a2823edbb0967642f6ed3636"
+    },
+    {
+      "name": "maintenance_requires_escort_required_cage",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010681875050067902,
+      "raw_sha256": "e1d6e80c6265f140ba0fee7d81b9eb8b0fd4cf58a2cc6650a8587e06803c9289"
+    },
+    {
+      "name": "approval_requires_security_operations_staff",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011384957935661077,
+      "raw_sha256": "260a9d993bbaa9e182ea0257c56c03327c0b852c330e924462e250fcd278713d"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-datacenter_access-chain2-T5-013/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-datacenter_access-chain2-T5-013/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "45cf06a5ce9e993bb9ed6c836ce97066abdb3609727da04003fb5320ffa56ac7",
+    "check-01.json": "70893eb95c58690f51bedf69e718600fba6ece25656b94a0bd4e1556b999d9ff",
+    "check-02.json": "0b8b218eeea808933822e1593e22de3683648159af307936698e3ab6c9bec57a",
+    "check-03.json": "a0a34638408d356e3fb346ded2fce1b082a3e5f6b9900dfce58ae1438822b6a1",
+    "check-04.json": "947e3e72a63c546dd0eaa0def085109ffb8ebe08d8c0277bb828dd7d68051a40",
+    "check-05.json": "00a4a1e1f893ea60c44b8651df9ad459555cc3ebbbe8ea477739e3b0f37a645a",
+    "check-06.json": "e60fa1aa4018c9c68877c1693fdae13c2cc796e8a2823edbb0967642f6ed3636",
+    "check-07.json": "e1d6e80c6265f140ba0fee7d81b9eb8b0fd4cf58a2cc6650a8587e06803c9289",
+    "check-08.json": "260a9d993bbaa9e182ea0257c56c03327c0b852c330e924462e250fcd278713d",
+    "validate.json": "9bb375b91d4e684e816d229c1bd271c7e4fd1a5373e52d3edf6ba9049889367c"
+  }
+}

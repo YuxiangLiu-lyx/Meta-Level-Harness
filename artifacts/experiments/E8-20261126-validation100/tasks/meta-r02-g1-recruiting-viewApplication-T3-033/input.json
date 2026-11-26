@@ -1,0 +1,72 @@
+{
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-recruiting-viewApplication-T3-033",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "prompt": "{\n  \"public_instructions\": \"You translate natural-language access-control requirements into Cedar policies using the supplied schema. Cedar denies by default. An applicable forbid overrides every permit. Guard optional attributes with has before reading them. Preserve the schema's entity, set, and attribute types. Use only the supplied task information. Do not use tools, files, search, additional model calls, or external feedback. Produce a single final answer as a JSON object with exactly one field, policy, whose value is the complete Cedar policy text. Do not include explanations or Markdown fences.\\n\",\n  \"harness\": {\n    \"instruction_blocks\": [\n      \"Translate the requirements into a complete Cedar policy set with faithful permission boundaries. Distinguish affirmative grants, necessary conditions, prohibitions, exceptions, and explicit success guarantees. Preserve each statement's action, principal population, resource type, and conditions.\",\n      \"Treat 'only when' and 'must not unless' as prerequisites, not automatic grants to everyone meeting them. Identify positive authorization separately. An explicit success guarantee supplies authorization for its stated population, subject to applicable restrictions; do not extend it to other roles mentioned nearby. Default denial does not justify omitting required permissions.\",\n      \"Keep each exception attached to the restriction it qualifies. An exception removes or weakens that restriction; it neither grants access independently nor expands eligible principals nor waives unrelated prerequisites. Where an exception provides an alternative way to satisfy a prerequisite, preserve that alternative within the original scope. Read related statements together so an explicit exception qualifies the corresponding general restriction.\",\n      \"Account for overlapping roles and simultaneous rule applicability. A requester can receive a permit through one role while remaining subject to a prohibition through another. Preserve those interactions without treating roles as exclusive. Use forbids when the requirements demand overriding denial across applicable grants; do not mechanically turn every negative sentence into a broadly scoped forbid. Keep differing action conditions separate unless combining them preserves eligibility and restrictions.\",\n      \"Use the schema as a vocabulary and type contract. Include ownership, assignment, membership, clearance, and other relationships when the requirements demand them; their presence in the schema alone creates no authorization condition. Do not infer extra role restrictions from surrounding descriptions or domain conventions. Preserve explicitly stated relationships without guessing additional ones.\",\n      \"Use exact schema identifiers and compatible entity, attribute, set, and context types. Distinguish entity equality, set membership, and hierarchical membership. Use Cedar operations appropriate to each representation, including enum entity literals and extension values. Scope actions and resource types correctly, guard optional reads with has, and access attributes only where their types support them.\"\n    ],\n    \"input_order\": [\n      \"requirements\",\n      \"schema\"\n    ],\n    \"checklist\": [\n      \"Each affirmative grant and success guarantee has its required eligible population and conditions.\",\n      \"Prerequisites constrain permissions without becoming unintended grants.\",\n      \"Denial boundaries preserve their stated populations, actions, resources, and conditions.\",\n      \"Exceptions affect only their qualifying restrictions and preserve unrelated prerequisites.\",\n      \"Overlapping roles and permit-forbid precedence preserve all applicable requirements.\",\n      \"No required permission is omitted, and no unstated eligibility or restriction is added.\",\n      \"Identifiers, types, membership operations, optional guards, action compatibility, and Cedar syntax are correct.\"\n    ]\n  },\n  \"requirements\": \"The system manages recruiting applications in an applicant tracking process.\\n\\nThe people involved are recruiters, hiring managers, interviewers, and coordinators. One person may hold both the recruiter and interviewer roles or both the recruiter and hiring manager roles at the same time.\\n\\nThe resources are applications, interview feedback, and offers. Every application records its candidate, who referred the candidate, its hiring team, req code, PII sensitivity, and status.\\n\\nEach requester carries PII clearance.\\n\\nEach request carries whether it is on the corporate network, the current time, and whether executive approval is present.\\n\\nA recruiter, hiring manager, interviewer, or coordinator may view an application only when their PII clearance is at least as high as the application's PII sensitivity.\\n\\nA recruiter, hiring manager, interviewer, or coordinator who is on the application's hiring team may view it even when their PII clearance is lower than the application's PII sensitivity.\\n\\nA recruiter, hiring manager, interviewer, or coordinator making the request on the corporate network may view the application even when their PII clearance is lower than the application's PII sensitivity.\\n\\nA recruiter, hiring manager, interviewer, or coordinator must not view an application when their PII clearance is lower than the application's PII sensitivity, they are not on its hiring team, and the request is not on the corporate network.\\n\\nA request by a recruiter to view an application that does not trip any prohibition above must be able to succeed.\",\n  \"schema\": \"entity Role enum [\\\"recruiter\\\", \\\"hiringManager\\\", \\\"interviewer\\\", \\\"coordinator\\\"];\\n\\nentity User {\\n    roles: Set<Role>,\\n    piiClearance: Long,\\n};\\n\\nentity Candidate;\\n\\nentity Application {\\n    candidate: Candidate,\\n    referredBy: User,\\n    hiringTeam: Set<User>,\\n    reqCode: String,\\n    piiSensitivity: Long,\\n    status: String,\\n};\\n\\nentity InterviewFeedback;\\n\\nentity Offer;\\n\\naction viewApplication appliesTo {\\n    principal: [User],\\n    resource: [Application],\\n    context: {\\n        onCorporateNetwork: Bool,\\n        currentTime: datetime,\\n        executiveApprovalPresent: Bool,\\n    },\\n};\\n\"\n}",
+  "runtime": {
+    "protocol": "v2",
+    "binary": "/Users/liuyuxiang/.vscode/extensions/openai.chatgpt-26.1007.21434-darwin-arm64/bin/macos-aarch64/codex",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "task_timeout_seconds": 180,
+    "max_attempts": 4500,
+    "attempt_cap_scope": "All protocol v2 subject-model attempts in all phases, including smoke tests, infrastructure retries, and DESIGN_INVALID replacements; counted from artifacts/task_ledger_v2.jsonl. The v1 ledger (110/120) is separate.",
+    "ledger": "artifacts/task_ledger_v2.jsonl",
+    "wrapper_retries": 0,
+    "raw_root": "/Users/liuyuxiang/developer/harness_experiment_raw",
+    "overrides": [
+      "model_provider=\"openai\"",
+      "forced_login_method=\"chatgpt\"",
+      "model_reasoning_effort=\"medium\"",
+      "approval_policy=\"never\"",
+      "project_doc_max_bytes=0",
+      "web_search=\"disabled\"",
+      "skills.bundled.enabled=false",
+      "skills.include_instructions=false",
+      "mcp_servers={}"
+    ],
+    "disabled_features": [
+      "shell_tool",
+      "unified_exec",
+      "apps",
+      "plugins",
+      "remote_plugin",
+      "hooks",
+      "memories",
+      "multi_agent",
+      "multi_agent_v2",
+      "browser_use",
+      "browser_use_external",
+      "computer_use",
+      "image_generation",
+      "view_image",
+      "goals",
+      "sleep_tool",
+      "skill_search",
+      "skill_mcp_dependency_install",
+      "shell_snapshot",
+      "tool_suggest",
+      "workspace_dependencies",
+      "unbounded_connection_retries",
+      "daemon_auto_start"
+    ],
+    "enabled_features": [
+      "skip_host_skill_discovery"
+    ],
+    "infrastructure_retry_limit": 1
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "policy": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "policy"
+    ],
+    "additionalProperties": false
+  }
+}

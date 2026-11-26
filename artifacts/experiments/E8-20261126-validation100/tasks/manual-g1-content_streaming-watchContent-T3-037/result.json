@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9496,
+  "cached_input_tokens": 7552,
+  "output_tokens": 315,
+  "reasoning_output_tokens": 133,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-content_streaming-watchContent-T3-037",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "5d04783ad4869e66bb8cc807c5246b04d53bee23ae53d5f7fc5e1467471ddf7d",
+  "elapsed_seconds": 9.729153332998976,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795728594.3348138,
+  "wall_ended_unix": 1795728604.0640352,
+  "wall_elapsed_seconds": 9.72922134399414,
+  "wall_minus_monotonic_seconds": 6.801099516451359e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-content_streaming-watchContent-T3-037/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"watchContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"subscriber\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"watchContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"subscriber\\\") &&\\n    principal.subscriptionTier < resource.requiredTier\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"watchContent\\\",\\n    resource is Content\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"subscriber\\\") &&\\n    context.currentTime < resource.embargoTime &&\\n    !resource.labels.contains(context.embargoExceptionLabel)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "43aa47b0214a8f069914ceb90ca1aff4108e781375d01dcbac41ef71c1ffcc6f",
+    "final.txt": "821f2b4dbffd9235aa1bcdbf2888ce19f37b95e34304e60eaef3a20083fa6a86",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

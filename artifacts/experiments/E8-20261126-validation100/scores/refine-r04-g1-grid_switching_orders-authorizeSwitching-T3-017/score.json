@@ -1,0 +1,94 @@
+{
+  "scenario_id": "grid_switching_orders-authorizeSwitching-T3-017",
+  "cache_key": "af8283d5901f839cee2f6afca994ba720e35432fc7897fee8a1b4bc35df2b376",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-grid_switching_orders-authorizeSwitching-T3-017",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_planner_shift_supervisor_authorize_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01417295797728002,
+      "raw_sha256": "c4bd8276c0cb6bac33349c9b12693fd3d6701898cc3a70d0873af576735f86a6"
+    },
+    {
+      "name": "authorize_switching_order_role_state_verification_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01709595788270235,
+      "raw_sha256": "4a1867b8c4fffbc72315230a62ded853c1dc6a7706ea5ebde64c76fee0e15f1f"
+    },
+    {
+      "name": "planner_below_threshold_authorize_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015764708165079355,
+      "raw_sha256": "65af3c9eb003275fc0e0e138f649728f12caf10aeb7bf8bb45b6163e6de4cd87"
+    },
+    {
+      "name": "switching_order_voltage_threshold_authorize_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014633749844506383,
+      "raw_sha256": "9d91fc1bb70d85e398d1eed7c12426a1f8cd1408a3422230fff7c8dc7fcd0350"
+    },
+    {
+      "name": "authorize_requires_control_network_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015969499945640564,
+      "raw_sha256": "36e3f1a34edf8ccfdc9de232f61f5dcfdc3779a71e2edeb5bbeb31581f18f987"
+    },
+    {
+      "name": "shift_supervisor_above_threshold_authorize_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0135707079898566,
+      "raw_sha256": "4309f7688abde28ed30d2e1047acbbe0f334ff86e2b00214086b9664392c5b41"
+    },
+    {
+      "name": "authorize_requires_lockout_verified_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009044625097885728,
+      "raw_sha256": "3dae1dcbb35b41bf3fea49ac2f1f892faab780eef2eda784a4e140442cf1b294"
+    },
+    {
+      "name": "planner_compliant_authorize_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01358816702850163,
+      "raw_sha256": "00ddf5f9968ef09da09f39277c16d9a927365f3995dea4b3221babd63015a73b"
+    },
+    {
+      "name": "planner_compliant_authorize_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013924999861046672,
+      "raw_sha256": "5a8d8d07fc611ef89564be2474ee97349bf2da3c48a7bd4b28c37170b5313a0a"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-grid_switching_orders-authorizeSwitching-T3-017/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-grid_switching_orders-authorizeSwitching-T3-017/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "c4bd8276c0cb6bac33349c9b12693fd3d6701898cc3a70d0873af576735f86a6",
+    "check-01.json": "4a1867b8c4fffbc72315230a62ded853c1dc6a7706ea5ebde64c76fee0e15f1f",
+    "check-02.json": "65af3c9eb003275fc0e0e138f649728f12caf10aeb7bf8bb45b6163e6de4cd87",
+    "check-03.json": "9d91fc1bb70d85e398d1eed7c12426a1f8cd1408a3422230fff7c8dc7fcd0350",
+    "check-04.json": "36e3f1a34edf8ccfdc9de232f61f5dcfdc3779a71e2edeb5bbeb31581f18f987",
+    "check-05.json": "4309f7688abde28ed30d2e1047acbbe0f334ff86e2b00214086b9664392c5b41",
+    "check-06.json": "3dae1dcbb35b41bf3fea49ac2f1f892faab780eef2eda784a4e140442cf1b294",
+    "check-07.json": "00ddf5f9968ef09da09f39277c16d9a927365f3995dea4b3221babd63015a73b",
+    "check-08.json": "5a8d8d07fc611ef89564be2474ee97349bf2da3c48a7bd4b28c37170b5313a0a",
+    "validate.json": "058a4d663b327696804713a6b56801689a68c7c2c4e5bb080ddc594a33bc4660"
+  }
+}

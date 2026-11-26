@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10210,
+  "cached_input_tokens": 7552,
+  "output_tokens": 550,
+  "reasoning_output_tokens": 250,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-policy_underwriting-bindPolicy-T5-016",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "fa64f35ca10a33feeefb6413e02d3ea690500472a448a6c8b4f387e61df58fa2",
+  "elapsed_seconds": 14.581864833133295,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795725703.574087,
+  "wall_ended_unix": 1795725718.155937,
+  "wall_elapsed_seconds": 14.581850051879883,
+  "wall_minus_monotonic_seconds": -1.4781253412365913e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r01-g1-policy_underwriting-bindPolicy-T5-016/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Underwriter\\\") ||\\n    principal.roles.contains(Role::\\\"SeniorUnderwriter\\\") ||\\n    principal.roles.contains(Role::\\\"UnderwritingManager\\\")\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Underwriter\\\") &&\\n    !principal.roles.contains(Role::\\\"SeniorUnderwriter\\\") &&\\n    principal.authorityLevel < resource.application.riskTier\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    !resource.application.hasControlledOrExcessAndSurplusLine\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    !resource.application.segment.isMonitored\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    !resource.application.premium.greaterThan(context.premiumThreshold)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "2261ceb1d0f3592065d231b61b7d8612eb7e4d55f86fa0080f506b1edbf24488",
+    "final.txt": "3914b974ed7c008f23ffbf9d4e6946bfd4459dcbd18ae598f26ba170cd3cd290",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

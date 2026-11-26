@@ -1,0 +1,78 @@
+{
+  "scenario_id": "contract_lifecycle-chain2-T3-004",
+  "cache_key": "870a5a20a1a5b82d1e6ec6f6c378fa224d940a05cba196cebd01c1795fcc527f",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-contract_lifecycle-chain2-T3-004",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "reviewer_can_review_draft_contract",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.013778666965663433,
+      "raw_sha256": "1b696dfce380645a85f217d1edc1c83282d3ac32ed4bb9719238e9ef79ecce33"
+    },
+    {
+      "name": "review_limited_to_reviewer_draft_contracts",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007633165922015905,
+      "raw_sha256": "d41a0320d464d13157c503153f1b79a91f8ccb9157a10535bceb63729e8ef2ad"
+    },
+    {
+      "name": "non_draft_contracts_not_reviewable",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01049645897001028,
+      "raw_sha256": "46edb4c958d4fa020f1ac2ff95f5f0b5ff42665c5601c26eaf9aa7403c67bd11"
+    },
+    {
+      "name": "signatory_or_admin_can_sign_contract",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009998457971960306,
+      "raw_sha256": "d4eef763e64ca517556fe86b3de19b834381a4c009bd27b4d7e7eb31805980f1"
+    },
+    {
+      "name": "signing_limited_to_signatory_or_admin",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011191583005711436,
+      "raw_sha256": "b9044228bdca409cfb5a95d0ce7b71979f5f440d1232069aea9e15f6d528331e"
+    },
+    {
+      "name": "authorized_signatory_or_admin_can_sign_contract",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00992320803925395,
+      "raw_sha256": "951b0767a3277e8d2f088119c64fa787204e2c9e3f757b8bb73571068560e11d"
+    },
+    {
+      "name": "signing_requires_sufficient_authority",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01233683293685317,
+      "raw_sha256": "45ee178a45df79fa8ac90a8480e8b4a5d6d798a044d6020f020b8bade905c9c9"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-contract_lifecycle-chain2-T3-004/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-contract_lifecycle-chain2-T3-004/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "1b696dfce380645a85f217d1edc1c83282d3ac32ed4bb9719238e9ef79ecce33",
+    "check-01.json": "d41a0320d464d13157c503153f1b79a91f8ccb9157a10535bceb63729e8ef2ad",
+    "check-02.json": "46edb4c958d4fa020f1ac2ff95f5f0b5ff42665c5601c26eaf9aa7403c67bd11",
+    "check-03.json": "d4eef763e64ca517556fe86b3de19b834381a4c009bd27b4d7e7eb31805980f1",
+    "check-04.json": "b9044228bdca409cfb5a95d0ce7b71979f5f440d1232069aea9e15f6d528331e",
+    "check-05.json": "951b0767a3277e8d2f088119c64fa787204e2c9e3f757b8bb73571068560e11d",
+    "check-06.json": "45ee178a45df79fa8ac90a8480e8b4a5d6d798a044d6020f020b8bade905c9c9",
+    "validate.json": "e5b605172e3419af57c5262aadc6dbb27575b18939ad785b6cf548afb4c2d9fc"
+  }
+}

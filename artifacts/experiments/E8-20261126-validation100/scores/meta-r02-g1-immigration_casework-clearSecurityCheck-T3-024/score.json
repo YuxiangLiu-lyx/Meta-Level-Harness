@@ -1,0 +1,62 @@
+{
+  "scenario_id": "immigration_casework-clearSecurityCheck-T3-024",
+  "cache_key": "88c949a44b46c8bd435583260c73dcdecfdb6decbca57fa9c3b9cfc46e94825f",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-immigration_casework-clearSecurityCheck-T3-024",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "investigator_or_supervisor_clear_security_check_in_window_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011707584140822291,
+      "raw_sha256": "44ac21fe0ca435cb4a3e9536ce624803b5192291a9538c9977bb1e0f80e608a9"
+    },
+    {
+      "name": "clear_security_check_limited_to_authorized_roles_and_window",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011411999817937613,
+      "raw_sha256": "3f4c8c62de5465c5efcbad0c550460f095b5f07e6de557fe38a456e0288be2d1"
+    },
+    {
+      "name": "clear_security_check_outside_window_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010532874846830964,
+      "raw_sha256": "daa3e7a88173e4588a9cff8d26b6b7ebbce961c45871aea573aa6a45dc448e87"
+    },
+    {
+      "name": "background_investigator_non_pending_clear_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010410374961793423,
+      "raw_sha256": "7782f018e595a60b97451ca4dbcc62a98c396f578310fe92ce223d399696cb83"
+    },
+    {
+      "name": "background_investigator_pending_clear_security_check_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01563475001603365,
+      "raw_sha256": "430bfddacc2ef8d713dec690c24759143115c632e7624f9a85eff5e21a01dba2"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r02-g1-immigration_casework-clearSecurityCheck-T3-024/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r02-g1-immigration_casework-clearSecurityCheck-T3-024/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "44ac21fe0ca435cb4a3e9536ce624803b5192291a9538c9977bb1e0f80e608a9",
+    "check-01.json": "3f4c8c62de5465c5efcbad0c550460f095b5f07e6de557fe38a456e0288be2d1",
+    "check-02.json": "daa3e7a88173e4588a9cff8d26b6b7ebbce961c45871aea573aa6a45dc448e87",
+    "check-03.json": "7782f018e595a60b97451ca4dbcc62a98c396f578310fe92ce223d399696cb83",
+    "check-04.json": "430bfddacc2ef8d713dec690c24759143115c632e7624f9a85eff5e21a01dba2",
+    "validate.json": "a334a949b477502b07e37dce62c2059371819cbe8231cc6e10b93236bcc3dbea"
+  }
+}

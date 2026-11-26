@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9666,
+  "cached_input_tokens": 7552,
+  "output_tokens": 213,
+  "reasoning_output_tokens": 100,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-work_order_signoff-releaseToProduction-T3-032",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "d5adb8439e9cc2065b313f8ac318035c5276ae3e529e4350a4bce37c7e136558",
+  "elapsed_seconds": 7.517871750053018,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795723403.694061,
+  "wall_ended_unix": 1795723411.211862,
+  "wall_elapsed_seconds": 7.51780104637146,
+  "wall_minus_monotonic_seconds": -7.070368155837059e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-work_order_signoff-releaseToProduction-T3-032/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"releaseWorkOrderToProduction\\\",\\n    resource is ProductionRelease\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"inspector\\\") ||\\n     principal.roles.contains(Role::\\\"qualityManager\\\")) &&\\n    resource.workOrder.status == \\\"inspected\\\" &&\\n    resource.workOrder.partCodeAcceptable &&\\n    resource.workOrder.defectCount == 0\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "95b0828d51801cd9ea5eeafcda6d02a61daee7a8e0872706aedbdc669fcdb781",
+    "final.txt": "2d79d33601e69645921aa4aef7831aea2bc41ecaefe0c017afd12503985e4356",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

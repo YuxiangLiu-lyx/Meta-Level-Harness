@@ -1,0 +1,142 @@
+{
+  "scenario_id": "network_change_approval-chain2-T4-026",
+  "cache_key": "840087d2d7567987586856d98b1a319d236015f32157ad194a0521219da92268",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "direct-r03-g1-network_change_approval-chain2-T4-026",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_engineer_can_implement_schedule_compliant_approved_change",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014641332905739546,
+      "raw_sha256": "07f3dc790eb6ed4909ad97291fae0af0a739e694e35bc0d74cf3ab3c9e44cb41"
+    },
+    {
+      "name": "engineers_cannot_implement_unapproved_changes",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012307124910876155,
+      "raw_sha256": "6dfa2de35fc785f122dd35dd131ea5cb4880bcb429ad352e8318cdcae3048181"
+    },
+    {
+      "name": "emergency_change_can_be_implemented_before_window",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011173791950568557,
+      "raw_sha256": "9b438d7135ffb2866ea4ec357c666c9afa3e13007ffe1717a1682145d17e1a91"
+    },
+    {
+      "name": "non_emergency_changes_follow_standard_window",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01024666684679687,
+      "raw_sha256": "f7ec513b9c0a3e7daacf139c60498d50a5a844f30845a5a553576ac4c6ffd655"
+    },
+    {
+      "name": "cost_aware_authorized_approvers_can_approve_changes",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.018291082931682467,
+      "raw_sha256": "6918bf9279d3bbe9c7dcc57f922a1608f55fe70f7959510407051c2da269981a"
+    },
+    {
+      "name": "approval_limited_to_role_and_risk_authority",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010200832970440388,
+      "raw_sha256": "03805d88477e5acd7ac041fc019d20ccd89d66cc786238f76ea8a0ac869142fa"
+    },
+    {
+      "name": "changes_cannot_be_implemented_before_approval",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010707749985158443,
+      "raw_sha256": "9d08f8ec74a70da6a2277c04d9b431c389e020be01716f966156956249de9d12"
+    },
+    {
+      "name": "high_cost_approvals_require_cab_signoff_cents",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015145375160500407,
+      "raw_sha256": "a383fa62f1385acaef2551c30265e705edb9ef16f235a1a8eb3b21fc1c560d63"
+    },
+    {
+      "name": "cost_aware_approval_grant_is_bounded",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01675683306530118,
+      "raw_sha256": "ed1c45776342c637f988d210d573469d3adf735d8357f91e21c69646ea29fef4"
+    },
+    {
+      "name": "non_emergency_approved_change_can_be_implemented_in_window",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009496291168034077,
+      "raw_sha256": "5287c35f04b4dfe6e196e9d742d375c9ce027f07512f6d60886db4e220748ed3"
+    },
+    {
+      "name": "implementation_schedule_grant_is_bounded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008438165998086333,
+      "raw_sha256": "26f766bb503fc0c7c8fcfef2c7b17b7d7e5910a1c6a654366e075804d27c63b0"
+    },
+    {
+      "name": "scheduled_implementation_approval_grant_is_bounded",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013146582990884781,
+      "raw_sha256": "ee6c2b97dcadae651b09b978853075f1832282921d104a260c524cb4e0801521"
+    },
+    {
+      "name": "network_engineer_can_implement_schedule_compliant_approved_change",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008645249996334314,
+      "raw_sha256": "77883fd747faebe5086ee39d7a7b9e33d173c19fb389e507f7118a37fb1fd40d"
+    },
+    {
+      "name": "focus_workflow_approval_grant_is_bounded",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012796957977116108,
+      "raw_sha256": "010d0b8dad1bb81dd0b8be06cacac62905d274fd06fe853aafe66bc7b9ad121a"
+    },
+    {
+      "name": "focus_workflow_implementation_grant_is_bounded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006007874850183725,
+      "raw_sha256": "a66d1cda36b9aacefef9ecc2576b29dba6c6e9040e85b7590346f0bc69ad413c"
+    }
+  ],
+  "semantic_check_count": 15,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/direct-r03-g1-network_change_approval-chain2-T4-026/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/direct-r03-g1-network_change_approval-chain2-T4-026/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "07f3dc790eb6ed4909ad97291fae0af0a739e694e35bc0d74cf3ab3c9e44cb41",
+    "check-01.json": "6dfa2de35fc785f122dd35dd131ea5cb4880bcb429ad352e8318cdcae3048181",
+    "check-02.json": "9b438d7135ffb2866ea4ec357c666c9afa3e13007ffe1717a1682145d17e1a91",
+    "check-03.json": "f7ec513b9c0a3e7daacf139c60498d50a5a844f30845a5a553576ac4c6ffd655",
+    "check-04.json": "6918bf9279d3bbe9c7dcc57f922a1608f55fe70f7959510407051c2da269981a",
+    "check-05.json": "03805d88477e5acd7ac041fc019d20ccd89d66cc786238f76ea8a0ac869142fa",
+    "check-06.json": "9d08f8ec74a70da6a2277c04d9b431c389e020be01716f966156956249de9d12",
+    "check-07.json": "a383fa62f1385acaef2551c30265e705edb9ef16f235a1a8eb3b21fc1c560d63",
+    "check-08.json": "ed1c45776342c637f988d210d573469d3adf735d8357f91e21c69646ea29fef4",
+    "check-09.json": "5287c35f04b4dfe6e196e9d742d375c9ce027f07512f6d60886db4e220748ed3",
+    "check-10.json": "26f766bb503fc0c7c8fcfef2c7b17b7d7e5910a1c6a654366e075804d27c63b0",
+    "check-11.json": "ee6c2b97dcadae651b09b978853075f1832282921d104a260c524cb4e0801521",
+    "check-12.json": "77883fd747faebe5086ee39d7a7b9e33d173c19fb389e507f7118a37fb1fd40d",
+    "check-13.json": "010d0b8dad1bb81dd0b8be06cacac62905d274fd06fe853aafe66bc7b9ad121a",
+    "check-14.json": "a66d1cda36b9aacefef9ecc2576b29dba6c6e9040e85b7590346f0bc69ad413c",
+    "validate.json": "a314357d220b37f7789b909164a2dc4b6f659ce1d38872c9979ca5c470e3ba38"
+  }
+}

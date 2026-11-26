@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10067,
+  "cached_input_tokens": 7552,
+  "output_tokens": 236,
+  "reasoning_output_tokens": 66,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-immigration_casework-adjudicateCase-T2-064",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "4a9e2f9e617057686847be79cd84c87342b1ba94c50a3de38729eb797779cc99",
+  "elapsed_seconds": 8.193103416124359,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795726667.127337,
+  "wall_ended_unix": 1795726675.320472,
+  "wall_elapsed_seconds": 8.193135023117065,
+  "wall_minus_monotonic_seconds": 3.1606992706656456e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r03-g1-immigration_casework-adjudicateCase-T2-064/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"adjudicateCase\\\",\\n    resource is Case\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"AdjudicationOfficer\\\") &&\\n    (principal == resource.applicant || resource.securityCheck.status == \\\"cleared\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"adjudicateCase\\\",\\n    resource is Case\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"AdjudicationOfficer\\\") ||\\n     principal.roles.contains(Role::\\\"SupervisoryOfficer\\\")) &&\\n    principal != resource.applicant &&\\n    resource.securityCheck.status != \\\"cleared\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "e46bbbd1b241be02a71dde4e114af23fd5c9138271a7d54786f306d4a67ccf8e",
+    "final.txt": "eaefb2b168facc9c87d1265fa456478c2a0a721af331693328f0253ff9bc4e56",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

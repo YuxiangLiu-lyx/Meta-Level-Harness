@@ -1,0 +1,62 @@
+{
+  "scenario_id": "code_repository-reviewPullRequest-T2-025",
+  "cache_key": "9e5cf3e4dd7b42c0159bfd197a56fbd5d44cf417482290ceda54dc175e9d4960",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-code_repository-reviewPullRequest-T2-025",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "reviewer_or_maintainer_may_review_open_security_pr",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01134229195304215,
+      "raw_sha256": "fed2e8b52e0d8fd614a5bac941c98839ec27d4cb0c63f6470883358e2b1274e4"
+    },
+    {
+      "name": "no_review_of_nonopen_security_pr",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010624707909300923,
+      "raw_sha256": "dc0a3406806849854a27a50ff255c8c8cba181a9670f628d2991f5be979a18ec"
+    },
+    {
+      "name": "review_pull_request_union_ceiling_for_approved_slices",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013407208025455475,
+      "raw_sha256": "2016b841cb22d1422f582490040ac55203a6e4536474f16732bf290c9244f7a4"
+    },
+    {
+      "name": "reviewer_may_review_unprohibited_pr",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010780290933325887,
+      "raw_sha256": "967b4beb0fef59be14b86762690308eea7bc86d6e1353f2da9c1b3c1cee944f5"
+    },
+    {
+      "name": "reviewer_unprohibited_pr_review_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013574165990576148,
+      "raw_sha256": "687b27eec690b0a262ea84dc80fbd45a67ee0f1cd9d308243ce8f678b854d210"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-code_repository-reviewPullRequest-T2-025/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-code_repository-reviewPullRequest-T2-025/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "fed2e8b52e0d8fd614a5bac941c98839ec27d4cb0c63f6470883358e2b1274e4",
+    "check-01.json": "dc0a3406806849854a27a50ff255c8c8cba181a9670f628d2991f5be979a18ec",
+    "check-02.json": "2016b841cb22d1422f582490040ac55203a6e4536474f16732bf290c9244f7a4",
+    "check-03.json": "967b4beb0fef59be14b86762690308eea7bc86d6e1353f2da9c1b3c1cee944f5",
+    "check-04.json": "687b27eec690b0a262ea84dc80fbd45a67ee0f1cd9d308243ce8f678b854d210",
+    "validate.json": "2fed833de3e9eb1b5d4eedb25f38ad8b73bbba09e22c3644d2eb36f051c8010e"
+  }
+}

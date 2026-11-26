@@ -1,0 +1,102 @@
+{
+  "scenario_id": "policy_underwriting-bindPolicy-T5-016",
+  "cache_key": "ff08a4d1a1dc221eb422ae5ed0d3c1fd6eb9aa6e6b81f5a261afb2a6de089d7f",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-policy_underwriting-bindPolicy-T5-016",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_underwriter_senior_bind_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01610962487757206,
+      "raw_sha256": "c3f11b4c9e8d83e30ec7b2cfea79bcd7543dfcdf827b033db8880c8c4285da47"
+    },
+    {
+      "name": "bind_policy_authorized_roles_union_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.020172999938949943,
+      "raw_sha256": "b55b713f99b9881e138e5e089474e4362c0c2299747d64e0b7c53a491cdc57ff"
+    },
+    {
+      "name": "authorized_roles_bind_policy_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.021363541949540377,
+      "raw_sha256": "0f40750f9ca3db9fa66912fbda63c07b05b799c7301811bd72292313e8cdfbf9"
+    },
+    {
+      "name": "authorized_roles_bind_policy_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01951687503606081,
+      "raw_sha256": "64f4de84162f1f061053bba775166d25ca7d214462a78691d35271c7e798869b"
+    },
+    {
+      "name": "non_senior_underwriter_risk_tier_authority_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01119995815679431,
+      "raw_sha256": "d88a735849192eb83ecdbde609caa776d283a98e365022a5123e3d76307fb91c"
+    },
+    {
+      "name": "no_controlled_line_bind_policy_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011160084046423435,
+      "raw_sha256": "acb675a825de649fddba3098d8dabb8797fead0db3a16dc8cf11563554c55e67"
+    },
+    {
+      "name": "unmonitored_segment_bind_policy_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011246334062889218,
+      "raw_sha256": "f8739caf03631d1d3ca74064b04df0801d72f7bab83c046fefb64fa71613f3c0"
+    },
+    {
+      "name": "at_or_below_threshold_bind_policy_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.02034987509250641,
+      "raw_sha256": "897d3733c556fb0e84a0af57da6b9216ea971428a154a6b4b0beacc9567a0344"
+    },
+    {
+      "name": "senior_underwriter_monitored_controlled_above_threshold_bind_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015770417172461748,
+      "raw_sha256": "0241acd3135e1eea4d579999b7a6d6e38a828f81d10e7df9ab9868dda370200c"
+    },
+    {
+      "name": "senior_underwriter_bind_policy_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.014862541109323502,
+      "raw_sha256": "64c15c44df93f56d5cdf6a81afbacc76d2034f571f3a999b434d73597cf8963b"
+    }
+  ],
+  "semantic_check_count": 10,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-policy_underwriting-bindPolicy-T5-016/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-policy_underwriting-bindPolicy-T5-016/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "c3f11b4c9e8d83e30ec7b2cfea79bcd7543dfcdf827b033db8880c8c4285da47",
+    "check-01.json": "b55b713f99b9881e138e5e089474e4362c0c2299747d64e0b7c53a491cdc57ff",
+    "check-02.json": "0f40750f9ca3db9fa66912fbda63c07b05b799c7301811bd72292313e8cdfbf9",
+    "check-03.json": "64f4de84162f1f061053bba775166d25ca7d214462a78691d35271c7e798869b",
+    "check-04.json": "d88a735849192eb83ecdbde609caa776d283a98e365022a5123e3d76307fb91c",
+    "check-05.json": "acb675a825de649fddba3098d8dabb8797fead0db3a16dc8cf11563554c55e67",
+    "check-06.json": "f8739caf03631d1d3ca74064b04df0801d72f7bab83c046fefb64fa71613f3c0",
+    "check-07.json": "897d3733c556fb0e84a0af57da6b9216ea971428a154a6b4b0beacc9567a0344",
+    "check-08.json": "0241acd3135e1eea4d579999b7a6d6e38a828f81d10e7df9ab9868dda370200c",
+    "check-09.json": "64c15c44df93f56d5cdf6a81afbacc76d2034f571f3a999b434d73597cf8963b",
+    "validate.json": "31ae1cfb1e88d50c44139dccd3f16ae920f1e8111c4dd893e5f3239cb7d0a8ec"
+  }
+}

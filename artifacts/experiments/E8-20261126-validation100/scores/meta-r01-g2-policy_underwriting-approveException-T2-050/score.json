@@ -1,0 +1,62 @@
+{
+  "scenario_id": "policy_underwriting-approveException-T2-050",
+  "cache_key": "9167229fbdfb1e088e15345c5b28c52d65edd2e3b058095a2073a21948686448",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-policy_underwriting-approveException-T2-050",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_underwriter_senior_can_approve_referred_exception",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011219375068321824,
+      "raw_sha256": "47cb3bd11598823e0e32b4de370fafebcfddd41d6fd99a456b304912e9bbaa37"
+    },
+    {
+      "name": "authority_exception_approval_role_and_state_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011041375109925866,
+      "raw_sha256": "92ae5c8d357c21adfaa2c5115f2b3022c9e548d63d888176d91cbb3fa21610ca"
+    },
+    {
+      "name": "approved_roles_can_approve_referred_exception",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014492582995444536,
+      "raw_sha256": "044bbd4585ac97b0db2169810f23fc3a836fbb5ec703578aa1b24dea71977f3d"
+    },
+    {
+      "name": "senior_can_approve_heightened_segment_outside_referred",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01160891680046916,
+      "raw_sha256": "4e2e944dd9f30255a15c85707e08c900daf37abe0eedb6f64d81277d285dd974"
+    },
+    {
+      "name": "senior_exception_success_visible_prohibitions_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012362916953861713,
+      "raw_sha256": "65bf6b3b87a636f0d244607e01dd08704116b0ef74eef8b65d016b1dabc2b93d"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g2-policy_underwriting-approveException-T2-050/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g2-policy_underwriting-approveException-T2-050/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "47cb3bd11598823e0e32b4de370fafebcfddd41d6fd99a456b304912e9bbaa37",
+    "check-01.json": "92ae5c8d357c21adfaa2c5115f2b3022c9e548d63d888176d91cbb3fa21610ca",
+    "check-02.json": "044bbd4585ac97b0db2169810f23fc3a836fbb5ec703578aa1b24dea71977f3d",
+    "check-03.json": "4e2e944dd9f30255a15c85707e08c900daf37abe0eedb6f64d81277d285dd974",
+    "check-04.json": "65bf6b3b87a636f0d244607e01dd08704116b0ef74eef8b65d016b1dabc2b93d",
+    "validate.json": "dde70b7ccd93ed0c0886e4de6d74f0dca4042c98e0df6438293f678745c5f5ed"
+  }
+}

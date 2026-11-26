@@ -1,0 +1,70 @@
+{
+  "scenario_id": "inpatient_records-dispense-T1-001",
+  "cache_key": "f09c18c0746d3a47cc155361fc7be5e0a3d526462422d187aee853bef2fa5ae3",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-inpatient_records-dispense-T1-001",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "attending_pharmacist_can_dispense_countersigned",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014540040865540504,
+      "raw_sha256": "2fcdb477d7d7fcaf925c003d92702109b3d9be95189d56bb8ddfa7ec71a6e810"
+    },
+    {
+      "name": "resident_pharmacist_can_dispense_countersigned",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011667792219668627,
+      "raw_sha256": "d0a450e335468b7e6e0258a190ca0c33139d8961a6f7c42161341a64cc265943"
+    },
+    {
+      "name": "pharmacist_dispense_countersigned_only",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010627374984323978,
+      "raw_sha256": "2544cdf76be7bb3f496626f73bcbcf9a06c7b468b748b391a0ec7728d00cd12f"
+    },
+    {
+      "name": "pharmacist_cannot_dispense_not_countersigned",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010269667021930218,
+      "raw_sha256": "725cd374ad766961019ac7b24402a976d07041e4b7bf3446a1202b9675c850a6"
+    },
+    {
+      "name": "pharmacist_can_dispense_countersigned",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009797083912417293,
+      "raw_sha256": "063e08943563e3d1129ccd57602e8994cdbb3e4332141cabd7edebebf341471b"
+    },
+    {
+      "name": "pharmacist_dispense_countersigned_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.010113707976415753,
+      "raw_sha256": "870473709f00af95cd1e1d10fc67e2fabb4a7227cf3254a1edbab350a9eab8a0"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-inpatient_records-dispense-T1-001/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-inpatient_records-dispense-T1-001/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "2fcdb477d7d7fcaf925c003d92702109b3d9be95189d56bb8ddfa7ec71a6e810",
+    "check-01.json": "d0a450e335468b7e6e0258a190ca0c33139d8961a6f7c42161341a64cc265943",
+    "check-02.json": "2544cdf76be7bb3f496626f73bcbcf9a06c7b468b748b391a0ec7728d00cd12f",
+    "check-03.json": "725cd374ad766961019ac7b24402a976d07041e4b7bf3446a1202b9675c850a6",
+    "check-04.json": "063e08943563e3d1129ccd57602e8994cdbb3e4332141cabd7edebebf341471b",
+    "check-05.json": "870473709f00af95cd1e1d10fc67e2fabb4a7227cf3254a1edbab350a9eab8a0",
+    "validate.json": "3ab0364748aa20df01ee7ab372c1dee25fe09a91dfa5342269e186942a09ce41"
+  }
+}

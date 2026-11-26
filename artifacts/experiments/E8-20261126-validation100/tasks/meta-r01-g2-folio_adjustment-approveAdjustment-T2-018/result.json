@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10050,
+  "cached_input_tokens": 7552,
+  "output_tokens": 213,
+  "reasoning_output_tokens": 34,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-folio_adjustment-approveAdjustment-T2-018",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "9583b4066c15ac61ebe0873a1ba0e43b3ac7d67458d0896e1a1eb45657fddc0f",
+  "elapsed_seconds": 7.770717917010188,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795720814.484433,
+  "wall_ended_unix": 1795720822.255181,
+  "wall_elapsed_seconds": 7.770748138427734,
+  "wall_minus_monotonic_seconds": 3.0221417546272278e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-folio_adjustment-approveAdjustment-T2-018/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approveAdjustment\\\",\\n    resource is Folio\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"AccountingClerk\\\") &&\\n    (!context.resultingBalanceCrossesThreshold ||\\n     resource.status == FolioStatus::\\\"adjustment_posted\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveAdjustment\\\",\\n    resource is Folio\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"AccountingClerk\\\") ||\\n     principal.roles.contains(Role::\\\"RevenueManager\\\")) &&\\n    context.resultingBalanceCrossesThreshold &&\\n    resource.status != FolioStatus::\\\"adjustment_posted\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "f937a3429704862d64d41cc11f952e59373e2b8e6a60eed0abc7bccb45d94333",
+    "final.txt": "605ebc199369f3727b6270d47a199c780b581c0580f52b521ac4573263eb164e",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scenario_id": "smart_building-adjustSetpoint-T3-054",
+  "cache_key": "5fdb8ddd84b7cdc7234dd948cf673b595e532c9a68a705399ad1770cfb280211",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-smart_building-adjustSetpoint-T3-054",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "adjust_setpoint_allowed_for_tagged_online_nonmember_actuator_enum_status",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.11431854194961488,
+      "raw_sha256": "c2c720cbdf158fcdbf4d0623b3d030f0214a92365662bee19fa4500354a5df8d"
+    },
+    {
+      "name": "adjust_setpoint_limited_to_tagged_online_nonmember_actuator_enum_status",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.03638862515799701,
+      "raw_sha256": "b1d3a97ff2c8e7d38c8d614041780562eb1b33fa40cbfb2e70b6bb147184a742"
+    },
+    {
+      "name": "adjust_setpoint_liveness_for_zone_controller_safe_request",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.03439491614699364,
+      "raw_sha256": "1a8c6243875c4c2b9967a8735842b3a6984e944b5d19c1642fd1e97169790e31"
+    }
+  ],
+  "semantic_check_count": 3,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-smart_building-adjustSetpoint-T3-054/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-smart_building-adjustSetpoint-T3-054/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "c2c720cbdf158fcdbf4d0623b3d030f0214a92365662bee19fa4500354a5df8d",
+    "check-01.json": "b1d3a97ff2c8e7d38c8d614041780562eb1b33fa40cbfb2e70b6bb147184a742",
+    "check-02.json": "1a8c6243875c4c2b9967a8735842b3a6984e944b5d19c1642fd1e97169790e31",
+    "validate.json": "2fe85d8280671d3acaad0bf66f09a9be27b20862c2512b1e827f708fc1ed95d9"
+  }
+}

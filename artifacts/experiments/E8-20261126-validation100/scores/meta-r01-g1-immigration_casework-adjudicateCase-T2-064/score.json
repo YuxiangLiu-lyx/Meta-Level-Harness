@@ -1,0 +1,70 @@
+{
+  "scenario_id": "immigration_casework-adjudicateCase-T2-064",
+  "cache_key": "9a4b2d90c6b4b499dfc9075245de8e604cae61c2e5b60d67a6bf5600e64f9a78",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-immigration_casework-adjudicateCase-T2-064",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "officers_may_adjudicate_cleared_cases",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.017053207848221064,
+      "raw_sha256": "04a18045182b57a7283c00c5d373ae5998cf1b7576dd1223a46fcfa2b122143c"
+    },
+    {
+      "name": "adjudication_limited_to_officers_and_clearance_or_applicant",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012424000073224306,
+      "raw_sha256": "f1a0b787e7118f393ea649f89a5c4c26c32f1c30d9b8ede5b374f46a76b0ff96"
+    },
+    {
+      "name": "officers_cannot_adjudicate_uncleared_non_applicant_cases",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010723416227847338,
+      "raw_sha256": "3f51d814043ebc9de5bed8093d62cf4762a3005cc3d0c89b12aed972b12965f7"
+    },
+    {
+      "name": "officer_applicants_may_adjudicate_own_cases_without_security_timing",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010909833014011383,
+      "raw_sha256": "d68695841b535182d53d95692b8f788a89213863429beeec3efa86da2f0b175a"
+    },
+    {
+      "name": "adjudication_applicant_exception_bounded_to_recorded_applicant_or_cleared_cases",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009748707991093397,
+      "raw_sha256": "39a8c9ecd8d68950c900bb80594ad394210cac93ce6ee7a2edf71148b76d24a7"
+    },
+    {
+      "name": "adjudication_officer_case_adjudication_must_remain_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.010723709128797054,
+      "raw_sha256": "f433ec409e13e609500d44543d7a8cae75c72ab8f0d3c36f930e98c4a561f239"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g1-immigration_casework-adjudicateCase-T2-064/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g1-immigration_casework-adjudicateCase-T2-064/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "04a18045182b57a7283c00c5d373ae5998cf1b7576dd1223a46fcfa2b122143c",
+    "check-01.json": "f1a0b787e7118f393ea649f89a5c4c26c32f1c30d9b8ede5b374f46a76b0ff96",
+    "check-02.json": "3f51d814043ebc9de5bed8093d62cf4762a3005cc3d0c89b12aed972b12965f7",
+    "check-03.json": "d68695841b535182d53d95692b8f788a89213863429beeec3efa86da2f0b175a",
+    "check-04.json": "39a8c9ecd8d68950c900bb80594ad394210cac93ce6ee7a2edf71148b76d24a7",
+    "check-05.json": "f433ec409e13e609500d44543d7a8cae75c72ab8f0d3c36f930e98c4a561f239",
+    "validate.json": "dfba47fe8e3f683c00dd2068ad90c750ea8171d6efe07970d63b05cdaa624ec2"
+  }
+}

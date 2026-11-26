@@ -1,0 +1,62 @@
+{
+  "scenario_id": "matter_files-purgeDocument-T3-009",
+  "cache_key": "4475805c5b9590c4aee5af78ada5f31dc40fc7869fef7923e57cb5583aa34999",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-matter_files-purgeDocument-T3-009",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "records_manager_may_purge_archived_legal_hold_document",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01559862494468689,
+      "raw_sha256": "7cf1e8e80d1d94e2d73cad8b9af37d661fb7bf1501fcfbf946cb29ba4774131f"
+    },
+    {
+      "name": "records_manager_author_may_purge_unarchived_legal_hold_document",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012421624967828393,
+      "raw_sha256": "941d261efc73d9ad3be6018857537b8acf49821d7510d4b81b9fd4efed1670a2"
+    },
+    {
+      "name": "purge_legal_hold_documents_only_archived_or_author_exception",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01112729194574058,
+      "raw_sha256": "a4aa9efffd8a03ab82af859c163c5f94b8e31b4cbb6f70015123cfe6d32b7625"
+    },
+    {
+      "name": "records_manager_may_purge_document_without_legal_hold",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010789165971800685,
+      "raw_sha256": "9543da036c91100c703a8171a28e3c0317fc35cf27db05363755d2b20768e17e"
+    },
+    {
+      "name": "purge_document_only_when_no_visible_prohibition",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010035709012299776,
+      "raw_sha256": "53df0e86e6149474d9ed061d3a2cb4977cc2c8a2a7c554e1223734bcf01562d7"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g1-matter_files-purgeDocument-T3-009/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g1-matter_files-purgeDocument-T3-009/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "7cf1e8e80d1d94e2d73cad8b9af37d661fb7bf1501fcfbf946cb29ba4774131f",
+    "check-01.json": "941d261efc73d9ad3be6018857537b8acf49821d7510d4b81b9fd4efed1670a2",
+    "check-02.json": "a4aa9efffd8a03ab82af859c163c5f94b8e31b4cbb6f70015123cfe6d32b7625",
+    "check-03.json": "9543da036c91100c703a8171a28e3c0317fc35cf27db05363755d2b20768e17e",
+    "check-04.json": "53df0e86e6149474d9ed061d3a2cb4977cc2c8a2a7c554e1223734bcf01562d7",
+    "validate.json": "8023ea4e1a8b8cc2590b77c3e54cf330e8b420508388a6a2ac445124925603da"
+  }
+}

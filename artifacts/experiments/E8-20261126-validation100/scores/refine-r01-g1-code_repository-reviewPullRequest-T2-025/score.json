@@ -1,0 +1,62 @@
+{
+  "scenario_id": "code_repository-reviewPullRequest-T2-025",
+  "cache_key": "4ff015d3b38516fd3a65fa493daa36242f5952f8f7c1be0b6063fd2f3e1f15f4",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-code_repository-reviewPullRequest-T2-025",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "reviewer_or_maintainer_may_review_open_security_pr",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010777916992083192,
+      "raw_sha256": "77309178c2441089307a321ef112af436b94d20847fea3043df4d6feec1378b9"
+    },
+    {
+      "name": "no_review_of_nonopen_security_pr",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010462458012625575,
+      "raw_sha256": "faac463edf57d1b02679fd040250d4c786cd597ed4d0ee248b072c48a0c0a136"
+    },
+    {
+      "name": "review_pull_request_union_ceiling_for_approved_slices",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01336774998344481,
+      "raw_sha256": "7a27189e932061b363a7626791d9c5448117adf0f047f18f11ac54341f1d7f94"
+    },
+    {
+      "name": "reviewer_may_review_unprohibited_pr",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01099229184910655,
+      "raw_sha256": "7bd3f31e18e9ac9bd867a3acd39a4929888ebfcfbcd98f13c07eded4db94eebd"
+    },
+    {
+      "name": "reviewer_unprohibited_pr_review_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012863625073805451,
+      "raw_sha256": "facd7f128c49b4573afa60a538a95a37ffb75066e85a8da741f9d8f30dd76724"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-code_repository-reviewPullRequest-T2-025/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-code_repository-reviewPullRequest-T2-025/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "77309178c2441089307a321ef112af436b94d20847fea3043df4d6feec1378b9",
+    "check-01.json": "faac463edf57d1b02679fd040250d4c786cd597ed4d0ee248b072c48a0c0a136",
+    "check-02.json": "7a27189e932061b363a7626791d9c5448117adf0f047f18f11ac54341f1d7f94",
+    "check-03.json": "7bd3f31e18e9ac9bd867a3acd39a4929888ebfcfbcd98f13c07eded4db94eebd",
+    "check-04.json": "facd7f128c49b4573afa60a538a95a37ffb75066e85a8da741f9d8f30dd76724",
+    "validate.json": "3ba33d00d3e6175d3ac872db7e129a35ed6c038199d7424a978210d6e0d707e2"
+  }
+}

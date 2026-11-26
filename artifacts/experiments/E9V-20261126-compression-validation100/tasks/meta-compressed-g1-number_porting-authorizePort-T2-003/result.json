@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9852,
+  "cached_input_tokens": 7552,
+  "output_tokens": 193,
+  "reasoning_output_tokens": 61,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-number_porting-authorizePort-T2-003",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "cc633a267a570ff11ea0831dfec80d3098a2f3f52451caad22f7e908e3ab2153",
+  "elapsed_seconds": 8.296021375106648,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729912.716036,
+  "wall_ended_unix": 1795729921.012025,
+  "wall_elapsed_seconds": 8.295989036560059,
+  "wall_minus_monotonic_seconds": -3.2338546589016914e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-number_porting-authorizePort-T2-003/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"authorizePortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    principal.isPortingSpecialist\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizePortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    (principal.isPortingSpecialist || principal.isPortingSupervisor) &&\\n    principal == resource.initiatedBy &&\\n    !resource.includesFlaggedOrHighValueLine\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "e5547f340fb0f51248332e6b64ee685add6bdab89c6a02f4f32a9618c27f3d32",
+    "final.txt": "573a9499c1b0225dfc3497c3f66afdab2998fa21264e1212677649c3aba77aa3",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

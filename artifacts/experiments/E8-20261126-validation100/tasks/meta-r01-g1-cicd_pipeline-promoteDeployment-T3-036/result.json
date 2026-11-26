@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9908,
+  "cached_input_tokens": 7552,
+  "output_tokens": 364,
+  "reasoning_output_tokens": 151,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-cicd_pipeline-promoteDeployment-T3-036",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "53cd298508f6b8b98568a71754021d755de0e48aa328857cb609a9eb372b21df",
+  "elapsed_seconds": 10.929134584031999,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795725814.029719,
+  "wall_ended_unix": 1795725824.959192,
+  "wall_elapsed_seconds": 10.929472923278809,
+  "wall_minus_monotonic_seconds": 0.0003383392468094826,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g1-cicd_pipeline-promoteDeployment-T3-036/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"promoteDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"ReleaseManager\\\") &&\\n    principal.authorizedDeployTier >= resource.targetEnvironment.deployTierLevel &&\\n    (context.fromAllowedNetworkRange || resource.status == DeploymentStatus::\\\"Approved\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"promoteDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"ReleaseManager\\\") &&\\n    principal.authorizedDeployTier < resource.targetEnvironment.deployTierLevel\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"promoteDeployment\\\",\\n    resource is Deployment\\n)\\nwhen {\\n    !context.fromAllowedNetworkRange &&\\n    resource.status != DeploymentStatus::\\\"Approved\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "f3ef005468bd362d36ca577c9dc3910c769f7c89472c5557f2bb989a4bf33042",
+    "final.txt": "9d73a806eadd4fadb193b51cce55dda79d4773e399c6819e42174ffbd33e1411",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

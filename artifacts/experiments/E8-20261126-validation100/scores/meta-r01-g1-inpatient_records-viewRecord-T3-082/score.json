@@ -1,0 +1,86 @@
+{
+  "scenario_id": "inpatient_records-viewRecord-T3-082",
+  "cache_key": "d787d8c731ea4ec74269648db867543c1b3a092b223355251e1b409585e1fe03",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-inpatient_records-viewRecord-T3-082",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "overlapping_physician_pharmacists_may_view_with_clearance",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013532625045627356,
+      "raw_sha256": "5bcf273db549b685d5dd844eebe70b70f4fe601614ec5112475a4c864c83fbba"
+    },
+    {
+      "name": "clinical_view_limited_to_roles_and_sealed_clearance",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010685416869819164,
+      "raw_sha256": "273db29867a57ee938d5f7f9eb3d7de4c4d2e05decaf53aa9842f31e4807c485"
+    },
+    {
+      "name": "clinical_roles_may_view_with_sufficient_clearance",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013577458215877414,
+      "raw_sha256": "ac07c9b629662e723684c4cf5995bf3651e5709ede6ce2b2f53bfbcad85fe353"
+    },
+    {
+      "name": "clinical_view_limited_to_roles_and_unsealed_or_cleared",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011109584011137486,
+      "raw_sha256": "f1fa1b4bdf20a4c9969e06407212c4508c73aefde6de10f702effb4d772034a7"
+    },
+    {
+      "name": "sealed_medical_records_disallow_insufficient_clearance",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011507292045280337,
+      "raw_sha256": "0d8cbc33f700d080bb3f8b30038c113fa64ceeebdd35536c4c9a1cd52570c516"
+    },
+    {
+      "name": "clinical_roles_may_view_unsealed_without_clearance",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012367499992251396,
+      "raw_sha256": "465eb5bd1461ee90736d5597775cde05e6305e772c0dcee790dcd594bbcf7ab0"
+    },
+    {
+      "name": "clinical_view_bound_sealed_clearance_or_unsealed",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010467207990586758,
+      "raw_sha256": "7a1a66366795d6b6bd29c4a14a3324383553406a411bedbab7889167d01704f7"
+    },
+    {
+      "name": "attending_physician_view_must_remain_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01311654201708734,
+      "raw_sha256": "2c561eab064e9517ab196edb1fc7a0efd93d05c51af593c2320d97b2ede48afc"
+    }
+  ],
+  "semantic_check_count": 8,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g1-inpatient_records-viewRecord-T3-082/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g1-inpatient_records-viewRecord-T3-082/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "5bcf273db549b685d5dd844eebe70b70f4fe601614ec5112475a4c864c83fbba",
+    "check-01.json": "273db29867a57ee938d5f7f9eb3d7de4c4d2e05decaf53aa9842f31e4807c485",
+    "check-02.json": "ac07c9b629662e723684c4cf5995bf3651e5709ede6ce2b2f53bfbcad85fe353",
+    "check-03.json": "f1fa1b4bdf20a4c9969e06407212c4508c73aefde6de10f702effb4d772034a7",
+    "check-04.json": "0d8cbc33f700d080bb3f8b30038c113fa64ceeebdd35536c4c9a1cd52570c516",
+    "check-05.json": "465eb5bd1461ee90736d5597775cde05e6305e772c0dcee790dcd594bbcf7ab0",
+    "check-06.json": "7a1a66366795d6b6bd29c4a14a3324383553406a411bedbab7889167d01704f7",
+    "check-07.json": "2c561eab064e9517ab196edb1fc7a0efd93d05c51af593c2320d97b2ede48afc",
+    "validate.json": "044473ad2a171ac6de44927ceab8c1ab750ea883dcbc53a01297a58f715503a2"
+  }
+}

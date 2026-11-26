@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10075,
+  "cached_input_tokens": 7552,
+  "output_tokens": 372,
+  "reasoning_output_tokens": 144,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-immigration_casework-clearSecurityCheck-T3-024",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "fe6f43434344654e7a64ce60463335c6ff82b48a14255b2ba07482f39d40aa11",
+  "elapsed_seconds": 10.646554542006925,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795723422.759834,
+  "wall_ended_unix": 1795723433.406288,
+  "wall_elapsed_seconds": 10.646453857421875,
+  "wall_minus_monotonic_seconds": -0.00010068458504974842,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r03-g1-immigration_casework-clearSecurityCheck-T3-024/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"clearSecurityCheck\\\",\\n    resource is SecurityCheck\\n)\\nwhen {\\n    context.currentTime >= resource.permittedWindowStart &&\\n    context.currentTime <= resource.permittedWindowEnd &&\\n    (\\n        principal.roles.contains(Role::\\\"SupervisoryOfficer\\\") ||\\n        (\\n            principal.roles.contains(Role::\\\"BackgroundInvestigator\\\") &&\\n            resource.status == \\\"pending\\\"\\n        )\\n    )\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"clearSecurityCheck\\\",\\n    resource is SecurityCheck\\n)\\nwhen {\\n    (\\n        principal.roles.contains(Role::\\\"BackgroundInvestigator\\\") ||\\n        principal.roles.contains(Role::\\\"SupervisoryOfficer\\\")\\n    ) &&\\n    (\\n        context.currentTime < resource.permittedWindowStart ||\\n        context.currentTime > resource.permittedWindowEnd\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "669cdbd156bb80abf395a475764acc3da1ef1f61a011f92ca111416981292dba",
+    "final.txt": "cf7366de3f57c13131ceb3d795270ed2a13cd7caff1c0a1e125854012dc21585",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

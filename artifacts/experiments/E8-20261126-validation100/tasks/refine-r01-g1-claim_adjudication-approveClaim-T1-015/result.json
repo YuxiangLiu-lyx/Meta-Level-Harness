@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10220,
+  "cached_input_tokens": 7552,
+  "output_tokens": 409,
+  "reasoning_output_tokens": 56,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-claim_adjudication-approveClaim-T1-015",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "8b6604f69f7a8b4a61fb8d690e2408cd6fc50e3caa82feed5850523d847fe0e2",
+  "elapsed_seconds": 11.719535584095865,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795718371.575346,
+  "wall_ended_unix": 1795718383.305811,
+  "wall_elapsed_seconds": 11.730464935302734,
+  "wall_minus_monotonic_seconds": 0.010929351206868887,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r01-g1-claim_adjudication-approveClaim-T1-015/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"fileClaim\\\",\\n    resource is Claim\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Adjuster\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"reviewClaim\\\",\\n    resource is Claim\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Reviewer\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"approveClaim\\\",\\n    resource is Claim\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"Reviewer\\\") ||\\n     principal.roles.contains(Role::\\\"ClaimsManager\\\")) &&\\n    resource.status == ClaimStatus::\\\"Reviewed\\\"\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveClaim\\\",\\n    resource is Claim\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"Reviewer\\\") ||\\n     principal.roles.contains(Role::\\\"ClaimsManager\\\")) &&\\n    resource.status != ClaimStatus::\\\"Reviewed\\\"\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"issuePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PayoutOfficer\\\") &&\\n    resource.claim.status == ClaimStatus::\\\"Approved\\\"\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"viewAuditLog\\\",\\n    resource is AuditLog\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Auditor\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "e960ff54de8a1c3078f02c4b007d1134ba57bb5010868cbd502b4f015a89f404",
+    "final.txt": "277a8a09af96b7643fabe34fdebaba7c149e7ff4f16d659319a2c6bd98f4c3b1",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

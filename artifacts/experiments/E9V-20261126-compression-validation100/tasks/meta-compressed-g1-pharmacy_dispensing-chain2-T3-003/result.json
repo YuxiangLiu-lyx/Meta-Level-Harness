@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9747,
+  "cached_input_tokens": 7552,
+  "output_tokens": 473,
+  "reasoning_output_tokens": 272,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-pharmacy_dispensing-chain2-T3-003",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "86926e95399b323224e35517a526ca56c5f70584ac278d08216307c18a9653fc",
+  "elapsed_seconds": 13.822807708987966,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729754.087817,
+  "wall_ended_unix": 1795729767.910572,
+  "wall_elapsed_seconds": 13.822755098342896,
+  "wall_minus_monotonic_seconds": -5.2610645070672035e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-pharmacy_dispensing-chain2-T3-003/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action in [Action::\\\"verifyPrescription\\\", Action::\\\"authorizeRefill\\\"],\\n    resource is Prescription\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"StaffPharmacist\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"verifyPrescription\\\",\\n    resource is Prescription\\n)\\nwhen {\\n    resource.status != \\\"received\\\" ||\\n    !context.refillsRemainingCrossesThreshold\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizeRefill\\\",\\n    resource is Prescription\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PharmacistInCharge\\\") &&\\n    (!(resource has verifiedBy) ||\\n     (resource has verifiedBy && resource.verifiedBy != principal))\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "ac61970820c9c27528a4fbe393896a1c694dbdc9b4136aee8d2e6cfa68584157",
+    "final.txt": "f5d3850a09909bef8efafd48fd10efe06f419dceaea81454de9c17e1d166acd7",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

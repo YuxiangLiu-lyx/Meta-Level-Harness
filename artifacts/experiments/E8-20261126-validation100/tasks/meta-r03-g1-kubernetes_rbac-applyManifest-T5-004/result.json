@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9999,
+  "cached_input_tokens": 7552,
+  "output_tokens": 215,
+  "reasoning_output_tokens": 100,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-kubernetes_rbac-applyManifest-T5-004",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "c843fe955354ab6b580ae51699133aa3cc81f8762e8ec98db11e7fce999899b0",
+  "elapsed_seconds": 8.212505541974679,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795719156.1029,
+  "wall_ended_unix": 1795719164.315438,
+  "wall_elapsed_seconds": 8.212538003921509,
+  "wall_minus_monotonic_seconds": 3.2461946830153465e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-kubernetes_rbac-applyManifest-T5-004/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Requester,\\n    action == Action::\\\"applyManifest\\\",\\n    resource is Workload\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Deployer\\\") &&\\n    resource.namespace.members.contains(principal) &&\\n    principal.grantedVerbScope.contains(resource.requiredVerb) &&\\n    resource.labels.contains(\\\"release-ready\\\") &&\\n    principal.groups.contains(resource.namespace.teamGroup) &&\\n    principal != resource.creator\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "87c88c7719d26ec3cc88cf6f8ba621b1bae685cf94d45ab4d439af14ae2c03db",
+    "final.txt": "cbb12ecd0f50dc3d944ba9b7f25c4685d6fdd8d4c9a57ff1645ed29c27371c41",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

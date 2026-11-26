@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10079,
+  "cached_input_tokens": 7552,
+  "output_tokens": 876,
+  "reasoning_output_tokens": 544,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-ad_campaigns-approveBudget-T4-002",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "dd6d759a3f825db65cee2675409bc70f22b8015fdc214cddaa4ccf9f2f55a13f",
+  "elapsed_seconds": 20.8109103331808,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795725398.0616472,
+  "wall_ended_unix": 1795725418.8725362,
+  "wall_elapsed_seconds": 20.81088900566101,
+  "wall_minus_monotonic_seconds": -2.1327519789338112e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-ad_campaigns-approveBudget-T4-002/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approveBudget\\\",\\n    resource is Campaign\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"CampaignDirector\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"approveBudget\\\",\\n    resource is Campaign\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"AccountManager\\\") &&\\n    resource.budgetTier != \\\"enterprise\\\"\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveBudget\\\",\\n    resource is Campaign\\n)\\nwhen {\\n    resource.budgetTier == \\\"enterprise\\\" &&\\n    principal.roles.contains(Role::\\\"AccountManager\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveBudget\\\",\\n    resource is Campaign\\n)\\nwhen {\\n    resource.preparedBy == principal &&\\n    resource.budgetPlusContingencyExceeds500000 &&\\n    (principal.roles.contains(Role::\\\"AccountManager\\\") ||\\n     principal.roles.contains(Role::\\\"CampaignDirector\\\")) &&\\n    !context.emergencyLaunchDeclared\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveBudget\\\",\\n    resource is Campaign\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"CampaignDirector\\\") &&\\n    resource.preparedBy == principal &&\\n    !context.emergencyLaunchDeclared\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "44205f80f067e283278900b6a231ee6801ee4aeaf812da4e9f083f22c9309594",
+    "final.txt": "4c2f816be072ca52ec1c5ec8d566fd4fc092a9cf5df68cda1eeb4eb3857548bd",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

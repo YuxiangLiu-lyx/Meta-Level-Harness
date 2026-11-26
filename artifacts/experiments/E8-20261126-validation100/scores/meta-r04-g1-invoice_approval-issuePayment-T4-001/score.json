@@ -1,0 +1,94 @@
+{
+  "scenario_id": "invoice_approval-issuePayment-T4-001",
+  "cache_key": "4838ed6d10bd12dc8b11bb8707b4df8f26b70dd7c2f5097164ff15023d6c807d",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-invoice_approval-issuePayment-T4-001",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "finance_manager_emergency_self_approved_payment_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.027449749875813723,
+      "raw_sha256": "6b9cdc57c68781fbded56f5a6ace9c6e2c98a3783ee1cc580b2681483b399674"
+    },
+    {
+      "name": "finance_manager_self_approved_payment_requires_emergency_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.020112707978114486,
+      "raw_sha256": "ad1fead6d54e9675b58648d99a0346eed4002dc9f650424270505baa6c645046"
+    },
+    {
+      "name": "finance_manager_non_prohibited_payment_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01937666698358953,
+      "raw_sha256": "33961c7459c7d2d6b0575064af44e176506c3f5a80eadabb9fff388cf3642017"
+    },
+    {
+      "name": "finance_manager_non_prohibited_or_after_hours_payment_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012860332848504186,
+      "raw_sha256": "5ad80a97081712815cb42e3c247334b220f63cf833222fe89a5b205fd4ef11fd"
+    },
+    {
+      "name": "finance_manager_outside_business_hours_self_approved_payment_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01830175006762147,
+      "raw_sha256": "e169eec811d58bb7d3c0869b5e9b397581122cee7b1d97d01f8cde418ce18858"
+    },
+    {
+      "name": "finance_manager_payment_business_hours_boundary_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012660417007282376,
+      "raw_sha256": "2c602bcb6d69621987f105c0d86a52347937b71ef75561ed81c6e2ea5bf7bc55"
+    },
+    {
+      "name": "self_approved_payment_prohibition_business_hours_only_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011092959204688668,
+      "raw_sha256": "314f62d68de2f2c6b11e1f31657ced91c5714c42d198890beaf94063e2f5727e"
+    },
+    {
+      "name": "non_finance_manager_must_not_issue_payment_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010584666859358549,
+      "raw_sha256": "b7b31b2c6144549ea83ab8fa84e7792ad88f92a0b2d5839eb9fa2dc10231b422"
+    },
+    {
+      "name": "finance_manager_non_prohibited_payment_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.017666040919721127,
+      "raw_sha256": "73ae30bf6dd7debf15f12ffdc51565c7ecd418b19be425bb59485d8434ea54a5"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-invoice_approval-issuePayment-T4-001/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-invoice_approval-issuePayment-T4-001/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "6b9cdc57c68781fbded56f5a6ace9c6e2c98a3783ee1cc580b2681483b399674",
+    "check-01.json": "ad1fead6d54e9675b58648d99a0346eed4002dc9f650424270505baa6c645046",
+    "check-02.json": "33961c7459c7d2d6b0575064af44e176506c3f5a80eadabb9fff388cf3642017",
+    "check-03.json": "5ad80a97081712815cb42e3c247334b220f63cf833222fe89a5b205fd4ef11fd",
+    "check-04.json": "e169eec811d58bb7d3c0869b5e9b397581122cee7b1d97d01f8cde418ce18858",
+    "check-05.json": "2c602bcb6d69621987f105c0d86a52347937b71ef75561ed81c6e2ea5bf7bc55",
+    "check-06.json": "314f62d68de2f2c6b11e1f31657ced91c5714c42d198890beaf94063e2f5727e",
+    "check-07.json": "b7b31b2c6144549ea83ab8fa84e7792ad88f92a0b2d5839eb9fa2dc10231b422",
+    "check-08.json": "73ae30bf6dd7debf15f12ffdc51565c7ecd418b19be425bb59485d8434ea54a5",
+    "validate.json": "ed75c7032bc0b00bb7ed30114c93efa8db5fe7319b7e11a9dda69534a48154ce"
+  }
+}

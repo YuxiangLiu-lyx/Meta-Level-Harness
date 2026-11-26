@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9995,
+  "cached_input_tokens": 7552,
+  "output_tokens": 226,
+  "reasoning_output_tokens": 76,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-immigration_casework-adjudicateCase-T2-064",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "93ea2dcc8930b57549eb1f79165217cec67c1c0dab022a1961210cc390379a71",
+  "elapsed_seconds": 8.468445708975196,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795726692.4983559,
+  "wall_ended_unix": 1795726700.9668329,
+  "wall_elapsed_seconds": 8.468477010726929,
+  "wall_minus_monotonic_seconds": 3.130175173282623e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-immigration_casework-adjudicateCase-T2-064/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"adjudicateCase\\\",\\n    resource is Case\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"AdjudicationOfficer\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"adjudicateCase\\\",\\n    resource is Case\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"AdjudicationOfficer\\\") ||\\n     principal.roles.contains(Role::\\\"SupervisoryOfficer\\\")) &&\\n    principal != resource.applicant &&\\n    resource.securityCheck.status != \\\"cleared\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "c6c5e420094fdfd922030d5b969a70ff453fd036c41d583c1a5f1ab8d87c5358",
+    "final.txt": "2276ffc3834851299273ee88dffd198cfbc75716b8b75dc2d4d89cd7f0f2a0b5",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

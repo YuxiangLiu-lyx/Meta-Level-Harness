@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10048,
+  "cached_input_tokens": 7552,
+  "output_tokens": 148,
+  "reasoning_output_tokens": 47,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-patent_prosecution-fileResponse-T4-002",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "c49bb57c2a5b6725a69117b661e53173d4e50691d6cb11480d54db9ae6faba4c",
+  "elapsed_seconds": 6.301653999835253,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729008.388236,
+  "wall_ended_unix": 1795729014.689866,
+  "wall_elapsed_seconds": 6.301630020141602,
+  "wall_minus_monotonic_seconds": -2.397969365119934e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-patent_prosecution-fileResponse-T4-002/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"fileResponse\\\",\\n    resource is Filing\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PatentAttorney\\\") &&\\n    principal == resource.application.prosecutingAttorneyOfRecord &&\\n    resource.status == \\\"draft\\\" &&\\n    (resource.application.docketTeam.contains(principal) || context.mfaUsed)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "cbedc921bfe69c8c73f871cc90e91abb146e2fe07ce7d7276d39e691b8f6a552",
+    "final.txt": "08afae58e6ead8d1515dae43adfb03807ca676bb4465860240d675f3b2d11e7d",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10223,
+  "cached_input_tokens": 7552,
+  "output_tokens": 800,
+  "reasoning_output_tokens": 629,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-policy_underwriting-chain2-T3-025",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "f6945337e77db35edd2c4ccd63d00b343cf6de6f1b6e2aa693e2e0dcbdd5322f",
+  "elapsed_seconds": 20.054669708013535,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795718082.571456,
+  "wall_ended_unix": 1795718102.625953,
+  "wall_elapsed_seconds": 20.054497003555298,
+  "wall_minus_monotonic_seconds": -0.00017270445823669434,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r04-g1-policy_underwriting-chain2-T3-025/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource\\n)\\nwhen {\\n    principal in [Underwriter::\\\"Underwriter\\\", SeniorUnderwriter::\\\"SeniorUnderwriter\\\", UnderwritingManager::\\\"UnderwritingManager\\\"] &&\\n    principal.authorityLevel >= resource.application.riskTier\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"approveAuthorityException\\\",\\n    resource\\n)\\nwhen {\\n    principal == resource.assignedUnderwriter\\n};\\n\\npermit (\\n    principal in UnderwritingManager::\\\"UnderwritingManager\\\",\\n    action == Action::\\\"approveAuthorityException\\\",\\n    resource\\n)\\nwhen {\\n    context.staffingEmergencyDeclared\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "b9c83db41a41749d559ffb6675efb97cbd3f6377d0bc0cb28dbdb77faed48eb1",
+    "final.txt": "8a583233d3930ed68e2e6d2f2a1e12d510c0590763c5d78716682ec9cc7f9412",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

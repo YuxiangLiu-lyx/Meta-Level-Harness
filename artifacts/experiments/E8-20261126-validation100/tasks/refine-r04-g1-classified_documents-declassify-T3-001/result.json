@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10066,
+  "cached_input_tokens": 7552,
+  "output_tokens": 271,
+  "reasoning_output_tokens": 181,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-classified_documents-declassify-T3-001",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "4f881338a3cfdaca923c6136b21a3b5ac88871cfe4304b21fa6299a950bb2b5d",
+  "elapsed_seconds": 8.757760750129819,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795728330.423317,
+  "wall_ended_unix": 1795728339.181139,
+  "wall_elapsed_seconds": 8.757822036743164,
+  "wall_minus_monotonic_seconds": 6.128661334514618e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r04-g1-classified_documents-declassify-T3-001/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is SecurityAdmin,\\n    action == Action::\\\"declassifyDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.user != resource.writer &&\\n    context.documentStatus == DocumentStatus::\\\"PendingDeclassificationReview\\\" &&\\n    context.requesterBadgeExpirationTime.greaterThan(context.requestTime)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "8227c6d3451c14cd184e09a035e52b1309daf17aac8f78cb51e43017e3275fc0",
+    "final.txt": "976db85cd3158745bb6d90f113b902b71989da9a31d909e7bcf564dd36153c5e",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

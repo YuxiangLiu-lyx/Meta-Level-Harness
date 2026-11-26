@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10047,
+  "cached_input_tokens": 7552,
+  "output_tokens": 324,
+  "reasoning_output_tokens": 209,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-code_repository-cloneRepository-T3-001",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "8f333b0aa3d9869afcddeed78f617dee4b6ebd04462d3c0664cf6b2505193d03",
+  "elapsed_seconds": 9.488756582839414,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795722327.5897841,
+  "wall_ended_unix": 1795722337.078594,
+  "wall_elapsed_seconds": 9.488809823989868,
+  "wall_minus_monotonic_seconds": 5.3241150453686714e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-code_repository-cloneRepository-T3-001/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"cloneRepository\\\",\\n    resource is Repository\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"developer\\\") &&\\n    principal.clearanceLevel == ClearanceLevel::\\\"confidential\\\" &&\\n    resource.sensitivityClassification == ClearanceLevel::\\\"confidential\\\" &&\\n    resource.topicTags.contains(\\\"regulated-data\\\") &&\\n    resource.lifecycleStatus == RepositoryLifecycleStatus::\\\"active\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "3ded6c3cd95db140e9faa17a5fc5cfbce0ba417aafce4b718c9c7b926d5d6ca5",
+    "final.txt": "312f4d6ee80a93526d15fb6245f7fbcb11e280ce174186d1f4e311ad34d9deda",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

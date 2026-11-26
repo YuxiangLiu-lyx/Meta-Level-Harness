@@ -1,0 +1,62 @@
+{
+  "scenario_id": "recruiting-submitFeedback-T3-011",
+  "cache_key": "fc54debd2d126982bef07a078fc3077c10153ef991d4b21f3ccf83c37ddee561",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-recruiting-submitFeedback-T3-011",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "interviewer_non_team_scheduled_submit_feedback_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.02127920789644122,
+      "raw_sha256": "b72115a8a5fd52fc93a6586cb854dfc1f52d4da9b4b22859e0477effb75598b0"
+    },
+    {
+      "name": "interviewer_team_submit_feedback_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011529458919540048,
+      "raw_sha256": "a0fcc18f52db89f854fdb12c91558397c055392e422ed31b97624fa8ad097750"
+    },
+    {
+      "name": "submit_feedback_interviewer_union_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016932292142882943,
+      "raw_sha256": "4e7353128a50407292b5f6a638a9ba51d0a1c6311bc7d1bd0d0d8fc0d2b6d5f0"
+    },
+    {
+      "name": "non_team_unscheduled_feedback_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015063167084008455,
+      "raw_sha256": "29dca3b78a80f1df500068ab34f168f71060d05036d632f816b899bd8f934f54"
+    },
+    {
+      "name": "submit_feedback_allowed_request_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.014386374969035387,
+      "raw_sha256": "770660f9881a25a36993808e2fd43eccebee840de9843b3c76b77097409269a2"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-recruiting-submitFeedback-T3-011/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-recruiting-submitFeedback-T3-011/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "b72115a8a5fd52fc93a6586cb854dfc1f52d4da9b4b22859e0477effb75598b0",
+    "check-01.json": "a0fcc18f52db89f854fdb12c91558397c055392e422ed31b97624fa8ad097750",
+    "check-02.json": "4e7353128a50407292b5f6a638a9ba51d0a1c6311bc7d1bd0d0d8fc0d2b6d5f0",
+    "check-03.json": "29dca3b78a80f1df500068ab34f168f71060d05036d632f816b899bd8f934f54",
+    "check-04.json": "770660f9881a25a36993808e2fd43eccebee840de9843b3c76b77097409269a2",
+    "validate.json": "fd91652c0e79984fec0733ae0d43f9e6df2008c94ed01de3e45a6b35487a06fc"
+  }
+}

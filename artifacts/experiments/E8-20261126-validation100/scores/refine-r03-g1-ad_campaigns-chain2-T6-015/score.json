@@ -1,0 +1,118 @@
+{
+  "scenario_id": "ad_campaigns-chain2-T6-015",
+  "cache_key": "d9bd133ee6e7de1d126327e1aca162c87fc2e280385e91411fd30bd9123c4e30",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-ad_campaigns-chain2-T6-015",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "preparer_may_approve_budget_at_or_below_threshold_safe_arithmetic",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.2920783329755068,
+      "raw_sha256": "84af590f2fe3f3cb0a245545f637680c99eac18e134a4f15b33e326f79527bb9"
+    },
+    {
+      "name": "preparer_over_threshold_budget_approval_excluded_safe_arithmetic",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.40798608283512294,
+      "raw_sha256": "6e55c53e49dd51c06a0f58813b380e7a22e5e638fdd5334abfdb6c8fc81bd19e"
+    },
+    {
+      "name": "owning_advertiser_may_launch_campaign",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011959082912653685,
+      "raw_sha256": "72f525138e8fbdd27ff53d0b69521db6bb272b91969ba14b26b4fd9b8f7fda8b"
+    },
+    {
+      "name": "launch_campaign_only_by_owning_advertiser",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014062500093132257,
+      "raw_sha256": "4b3c2aad9d66fe79b3d0caceb3767b9219abada9d7d48645ae68923ae32e98bd"
+    },
+    {
+      "name": "non_owning_manager_or_director_launch_excluded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011271415976807475,
+      "raw_sha256": "a5e73960f31b088b584bba7b91b91dabec415fbeb0bfd5e6d84b836d27feb312"
+    },
+    {
+      "name": "non_preparing_director_with_mfa_may_approve_budget",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012750416994094849,
+      "raw_sha256": "87aef04e5d4b6ae0750f87948631849c90b8c20185559bd633399f3f8baef260"
+    },
+    {
+      "name": "owning_advertiser_may_launch_budget_approved_campaign_with_required_risk_label",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009238708997145295,
+      "raw_sha256": "bc43eb284bd04b1d2e002e642e37b40ad8dc39e331a281d7743fd78812266e7e"
+    },
+    {
+      "name": "approve_budget_only_for_approved_workflow_slices",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.4253454999998212,
+      "raw_sha256": "be143af38137e094318d62b5a09bc8a1376cceb22f2a7034d03c05542286a01f"
+    },
+    {
+      "name": "launch_campaign_workflow_safety_boundary",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01560229086317122,
+      "raw_sha256": "a98b17a7f5cdefe5ccc1d6951812c36b1f460b5b51569985e4d7023effd1c3d3"
+    },
+    {
+      "name": "approve_budget_without_mfa_excluded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01191066694445908,
+      "raw_sha256": "aa5f06309e7be2e46e74bd0d0500a4249ee9c4850fa621e66366b3e16d37607e"
+    },
+    {
+      "name": "launch_without_budget_approval_excluded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010228500002995133,
+      "raw_sha256": "b8afda223e152c5934451e25945c3aa595a4bc54ac2479c31cdcb4691bb0d4b8"
+    },
+    {
+      "name": "launch_without_required_risk_label_excluded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011102834017947316,
+      "raw_sha256": "2b446e7fe44e70078f6d6e85e67e89d11bc99d80e7de409a65abab7dde3c39ac"
+    }
+  ],
+  "semantic_check_count": 12,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r03-g1-ad_campaigns-chain2-T6-015/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r03-g1-ad_campaigns-chain2-T6-015/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "84af590f2fe3f3cb0a245545f637680c99eac18e134a4f15b33e326f79527bb9",
+    "check-01.json": "6e55c53e49dd51c06a0f58813b380e7a22e5e638fdd5334abfdb6c8fc81bd19e",
+    "check-02.json": "72f525138e8fbdd27ff53d0b69521db6bb272b91969ba14b26b4fd9b8f7fda8b",
+    "check-03.json": "4b3c2aad9d66fe79b3d0caceb3767b9219abada9d7d48645ae68923ae32e98bd",
+    "check-04.json": "a5e73960f31b088b584bba7b91b91dabec415fbeb0bfd5e6d84b836d27feb312",
+    "check-05.json": "87aef04e5d4b6ae0750f87948631849c90b8c20185559bd633399f3f8baef260",
+    "check-06.json": "bc43eb284bd04b1d2e002e642e37b40ad8dc39e331a281d7743fd78812266e7e",
+    "check-07.json": "be143af38137e094318d62b5a09bc8a1376cceb22f2a7034d03c05542286a01f",
+    "check-08.json": "a98b17a7f5cdefe5ccc1d6951812c36b1f460b5b51569985e4d7023effd1c3d3",
+    "check-09.json": "aa5f06309e7be2e46e74bd0d0500a4249ee9c4850fa621e66366b3e16d37607e",
+    "check-10.json": "b8afda223e152c5934451e25945c3aa595a4bc54ac2479c31cdcb4691bb0d4b8",
+    "check-11.json": "2b446e7fe44e70078f6d6e85e67e89d11bc99d80e7de409a65abab7dde3c39ac",
+    "validate.json": "016241eff046d56e8caf91abe81788f7e3d7e3420602b2bdfe3adeb823db6f23"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9737,
+  "cached_input_tokens": 7552,
+  "output_tokens": 159,
+  "reasoning_output_tokens": 53,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-cicd_pipeline-signArtifact-T4-003",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "707e4daa365faa05ec000683703682013abeca751a3305dd182790813fb885cc",
+  "elapsed_seconds": 8.537750750081614,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730903.7992132,
+  "wall_ended_unix": 1795730912.336874,
+  "wall_elapsed_seconds": 8.537660837173462,
+  "wall_minus_monotonic_seconds": -8.99129081517458e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-cicd_pipeline-signArtifact-T4-003/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"signArtifact\\\",\\n    resource is Artifact\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"committer\\\") &&\\n    resource.builtBy == principal &&\\n    resource.buildSucceeded &&\\n    resource.status == \\\"built\\\" &&\\n    resource.buildTags.contains(\\\"production-release\\\") &&\\n    context.sourceNetworkIsCorporateVpn\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "f6db264d6a7e12d6926742a2d8e0cfe6453753a571d5010741ad199ee435adc0",
+    "final.txt": "b397dacd0b5369ed421325a81d903490022e8d4cb291434386661c6a5dfe5c8d",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

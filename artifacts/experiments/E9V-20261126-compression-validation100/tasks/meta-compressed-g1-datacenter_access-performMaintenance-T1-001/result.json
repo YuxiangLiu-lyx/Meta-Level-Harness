@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9728,
+  "cached_input_tokens": 7552,
+  "output_tokens": 324,
+  "reasoning_output_tokens": 176,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-datacenter_access-performMaintenance-T1-001",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "be65cb126260eb59ad52a3815ce5ab2ef52281e7ea02e493a45bcdc1e97f6226",
+  "elapsed_seconds": 10.02550550014712,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729704.143075,
+  "wall_ended_unix": 1795729714.1685429,
+  "wall_elapsed_seconds": 10.025467872619629,
+  "wall_minus_monotonic_seconds": -3.762752749025822e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-datacenter_access-performMaintenance-T1-001/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"performMaintenance\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"facilityTech\\\") ||\\n    principal.roles.contains(Role::\\\"tenantEngineer\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"performMaintenance\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"facilityTech\\\") ||\\n     principal.roles.contains(Role::\\\"tenantEngineer\\\")) &&\\n    (context.workOrder.cage != resource ||\\n     context.workOrder.status != \\\"approved\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "747242f30f4467c673c8c5bc73520a6c38f0fe8f9d20ee73b5f7ed3e0c379b36",
+    "final.txt": "3d240e19005bc905bf0ca9fe7d379a3e94703cb35facedbc7702867607084a7e",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "scenario_id": "ad_campaigns-launchCampaign-T2-019",
+  "cache_key": "821ff36ace7e5536106c672008ebc15fae9d8f69e3396d9d0a6d174bff368541",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-ad_campaigns-launchCampaign-T2-019",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "launch_campaign_untrusted_budget_approved_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.019153333036229014,
+      "raw_sha256": "cfd5e8df3a3641e83d41e12a9fa480e17b4cf511909728b57c08972ba2a2ada8"
+    },
+    {
+      "name": "launch_campaign_trusted_device_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014620292000472546,
+      "raw_sha256": "058b88634ca587aa894151ac36dd64e7d4e2a06be9a43ad6f1e022d16bf4607d"
+    },
+    {
+      "name": "launch_campaign_role_and_budget_device_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010194000089541078,
+      "raw_sha256": "3fc6371d0cab3445d9f703be555d0e9fcc2b1a22d3119ed54e90905fea113ece"
+    },
+    {
+      "name": "launch_campaign_account_manager_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013277542078867555,
+      "raw_sha256": "f234c5dc6ec812805c6ecc19ac80493cae37646a7de275570a8f75b33e936bdc"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "cfd5e8df3a3641e83d41e12a9fa480e17b4cf511909728b57c08972ba2a2ada8",
+    "check-01.json": "058b88634ca587aa894151ac36dd64e7d4e2a06be9a43ad6f1e022d16bf4607d",
+    "check-02.json": "3fc6371d0cab3445d9f703be555d0e9fcc2b1a22d3119ed54e90905fea113ece",
+    "check-03.json": "f234c5dc6ec812805c6ecc19ac80493cae37646a7de275570a8f75b33e936bdc",
+    "validate.json": "3deaed2e4693793bcd8a26188e374edb9252c6a8d7de71c2aef5c47482546d0e"
+  }
+}

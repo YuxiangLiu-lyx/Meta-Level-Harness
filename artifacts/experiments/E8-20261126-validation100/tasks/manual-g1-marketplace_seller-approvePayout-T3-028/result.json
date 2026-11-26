@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9769,
+  "cached_input_tokens": 7552,
+  "output_tokens": 264,
+  "reasoning_output_tokens": 117,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-marketplace_seller-approvePayout-T3-028",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "cca9be040644c7fdf0f3fdada62cefd85e3013bc82d599a9631a4dddf4f8bfe2",
+  "elapsed_seconds": 8.486103374976665,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795719757.108611,
+  "wall_ended_unix": 1795719765.594748,
+  "wall_elapsed_seconds": 8.48613691329956,
+  "wall_minus_monotonic_seconds": 3.3538322895765305e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-marketplace_seller-approvePayout-T3-028/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is FinanceApprover,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n);\\n\\nforbid (\\n    principal is FinanceApprover,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    !context.mfaUsed\\n};\\n\\nforbid (\\n    principal is FinanceApprover,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.user == resource.initiatedBy &&\\n    !context.payoutEmergencyDeclared\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "eabc2ce5e4035bf22536d544b4577f0fde2eeb159d9fe8ff5a22725e70bf73e1",
+    "final.txt": "d97b96061e96259d20a84bc109866e166a05f401b56ac23695f5505967a42484",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

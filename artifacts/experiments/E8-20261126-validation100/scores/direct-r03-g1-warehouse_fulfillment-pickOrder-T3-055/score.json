@@ -1,0 +1,62 @@
+{
+  "scenario_id": "warehouse_fulfillment-pickOrder-T3-055",
+  "cache_key": "bf7a59041329e7cbbfa035ab38f46e65f03b1055defa8f096e9ccd0c61201e6a",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "direct-r03-g1-warehouse_fulfillment-pickOrder-T3-055",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "badged_picker_or_forklift_may_pick_non_self_order",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010490375105291605,
+      "raw_sha256": "f44d05bece56bbc5145ce987a21af8bd1158834155ce7e8339e24e533224079b"
+    },
+    {
+      "name": "pick_order_ceiling_badged_roles_self_bulk_bridge",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01065024989657104,
+      "raw_sha256": "25a256939825778eace1bde9c9682cef67ee313bbd4fe6128e4ea96b40739252"
+    },
+    {
+      "name": "unbadged_worker_must_not_pick_order",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010597625048831105,
+      "raw_sha256": "2997664a50ef4b65b152b60da802eade304db682045efb00352e642514434a44"
+    },
+    {
+      "name": "badged_picker_must_be_able_to_pick_allowed_order",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010265582939609885,
+      "raw_sha256": "630c6e6ff1e94049a07b279890fae0b6814d21c0b62eb4c7d2d4905c6f129b5c"
+    },
+    {
+      "name": "picker_success_path_ceiling_badged_roles_self_bulk",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011352958157658577,
+      "raw_sha256": "47ede85a2fd52f69edfeae1c21a32e64de3522cbe0ca4b5337b97166e909a6a9"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/direct-r03-g1-warehouse_fulfillment-pickOrder-T3-055/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/direct-r03-g1-warehouse_fulfillment-pickOrder-T3-055/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "f44d05bece56bbc5145ce987a21af8bd1158834155ce7e8339e24e533224079b",
+    "check-01.json": "25a256939825778eace1bde9c9682cef67ee313bbd4fe6128e4ea96b40739252",
+    "check-02.json": "2997664a50ef4b65b152b60da802eade304db682045efb00352e642514434a44",
+    "check-03.json": "630c6e6ff1e94049a07b279890fae0b6814d21c0b62eb4c7d2d4905c6f129b5c",
+    "check-04.json": "47ede85a2fd52f69edfeae1c21a32e64de3522cbe0ca4b5337b97166e909a6a9",
+    "validate.json": "a300174be34657f59ff06b881808497ead4582518573da6dd741dac053ce1b92"
+  }
+}

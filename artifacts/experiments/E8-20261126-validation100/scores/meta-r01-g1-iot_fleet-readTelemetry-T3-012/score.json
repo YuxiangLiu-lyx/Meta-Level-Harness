@@ -1,0 +1,70 @@
+{
+  "scenario_id": "iot_fleet-readTelemetry-T3-012",
+  "cache_key": "ca9428fbac506f7a35238df2578ca27d2573280ed91af6dde575147d05db7444",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-iot_fleet-readTelemetry-T3-012",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "read_telemetry_owner_site_group_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01807774999178946,
+      "raw_sha256": "b176dda0b6f607adc6f6fc54e7c66a8c6ae8753e2cbf105f4f233c0298972ed7"
+    },
+    {
+      "name": "read_telemetry_non_owner_clearance_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015026708133518696,
+      "raw_sha256": "7b48cfd12005e1495aec8e4cce0a8bbb2f4dec51f35611e7267b8a7f1934b473"
+    },
+    {
+      "name": "read_telemetry_operator_admin_allowed_slice_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013705749996006489,
+      "raw_sha256": "adbd11c6b81d2274d6e587e2615350142e4e923a566d69bb973cddbb0e266fe5"
+    },
+    {
+      "name": "read_telemetry_outside_site_group_disjoint",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012704042019322515,
+      "raw_sha256": "30993e77060f204853d18ef0354a841083bfa37aa27e82a0955358ad693c4f2f"
+    },
+    {
+      "name": "read_telemetry_non_owner_below_clearance_disjoint",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00997183402068913,
+      "raw_sha256": "362a18c59e8c07c01ada12a7fa786f869078b538ccf4c4fa617b1f7c483c6ad1"
+    },
+    {
+      "name": "read_telemetry_operator_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012098666978999972,
+      "raw_sha256": "d730f344129d0142f5ca639aa2ebab40f8d73f22d2a72de9075e48a8c176bce6"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g1-iot_fleet-readTelemetry-T3-012/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g1-iot_fleet-readTelemetry-T3-012/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "b176dda0b6f607adc6f6fc54e7c66a8c6ae8753e2cbf105f4f233c0298972ed7",
+    "check-01.json": "7b48cfd12005e1495aec8e4cce0a8bbb2f4dec51f35611e7267b8a7f1934b473",
+    "check-02.json": "adbd11c6b81d2274d6e587e2615350142e4e923a566d69bb973cddbb0e266fe5",
+    "check-03.json": "30993e77060f204853d18ef0354a841083bfa37aa27e82a0955358ad693c4f2f",
+    "check-04.json": "362a18c59e8c07c01ada12a7fa786f869078b538ccf4c4fa617b1f7c483c6ad1",
+    "check-05.json": "d730f344129d0142f5ca639aa2ebab40f8d73f22d2a72de9075e48a8c176bce6",
+    "validate.json": "d70e7f3df05f212125ca0bf8a4241d4ae74eb13b1e334b3f020ff3139237efac"
+  }
+}

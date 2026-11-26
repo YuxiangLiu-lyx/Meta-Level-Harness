@@ -1,0 +1,78 @@
+{
+  "scenario_id": "folio_adjustment-approveAdjustment-T2-018",
+  "cache_key": "1a916a5e1040df36beca39d1fd56665bcd3f7d9ac2d1e82a14d597019246e36f",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-folio_adjustment-approveAdjustment-T2-018",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_accounting_revenue_manager_can_approve_posted_threshold_adjustment",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015639124903827906,
+      "raw_sha256": "c9acd3a5f59a35e59ce76f6e48acb44da6edebc0a6a7dcfea501f597b27162a3"
+    },
+    {
+      "name": "accounting_or_revenue_threshold_aware_approval_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011566084111109376,
+      "raw_sha256": "9f8ef3986534897fd7582edca9b4884260f7230d4b3233975756b2722495f601"
+    },
+    {
+      "name": "accounting_or_revenue_can_approve_posted_threshold_adjustment",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01654266705736518,
+      "raw_sha256": "59083659d9832739c0d9b225b3cac1da93a477e4bb49da627c9b38d0072628f9"
+    },
+    {
+      "name": "accounting_revenue_no_unposted_threshold_approval",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009949791012331843,
+      "raw_sha256": "412d57bc34b4480410456c4de841619fd29a85eb3399246bde2a9e3ab3fbaa66"
+    },
+    {
+      "name": "accounting_clerk_can_approve_nonthreshold_adjustment",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009519249899312854,
+      "raw_sha256": "2c539e0b46d4feddc465772c0ee2c9cc5d203063306b65214093262696ff8ae2"
+    },
+    {
+      "name": "accounting_revenue_threshold_or_nonthreshold_approval_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009265667060390115,
+      "raw_sha256": "f3c6b7d2661686b171b27be814c448f2e3678d7a96fa8e7b9151e617eff4b05f"
+    },
+    {
+      "name": "accounting_clerk_nonthreshold_approval_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013435750035569072,
+      "raw_sha256": "4a4266b2c9ab96fd9c6690e1dcd5eb54617082369deb8a9bc426f3d960b991ae"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-folio_adjustment-approveAdjustment-T2-018/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-folio_adjustment-approveAdjustment-T2-018/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "c9acd3a5f59a35e59ce76f6e48acb44da6edebc0a6a7dcfea501f597b27162a3",
+    "check-01.json": "9f8ef3986534897fd7582edca9b4884260f7230d4b3233975756b2722495f601",
+    "check-02.json": "59083659d9832739c0d9b225b3cac1da93a477e4bb49da627c9b38d0072628f9",
+    "check-03.json": "412d57bc34b4480410456c4de841619fd29a85eb3399246bde2a9e3ab3fbaa66",
+    "check-04.json": "2c539e0b46d4feddc465772c0ee2c9cc5d203063306b65214093262696ff8ae2",
+    "check-05.json": "f3c6b7d2661686b171b27be814c448f2e3678d7a96fa8e7b9151e617eff4b05f",
+    "check-06.json": "4a4266b2c9ab96fd9c6690e1dcd5eb54617082369deb8a9bc426f3d960b991ae",
+    "validate.json": "0d36de5a86d2244873ac2ba531e21b7fdfb4d55c4100b098350501d81d34a3ce"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "scenario_id": "datacenter_access-chain2-T5-013",
+  "cache_key": "9e945aaf8749d1d21a4d9ca12cdfa633a952430e8ec2af9f27fabcf9e3ac24aa",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-datacenter_access-chain2-T5-013",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_technician_maintenance_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010841708863154054,
+      "raw_sha256": "56a753f73912046bed3d699af0343ac95368bff7f3fd5a9a499005867d2fa781"
+    },
+    {
+      "name": "dual_role_technician_maintenance_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013732250081375241,
+      "raw_sha256": "3e2e0e09a68fe0766e871d4c7c24211708b80468de55cd3c32267d8717c600ab"
+    },
+    {
+      "name": "site_zone_work_order_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010946332942694426,
+      "raw_sha256": "f0106c419bfa626a2dc68045702ef70d3c9d84d77c6bbad38976d1c1dec6a807"
+    },
+    {
+      "name": "site_zone_work_order_approval_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010675375116989017,
+      "raw_sha256": "ad4a6507dfe4d8f16e3a8968cb42e4ff36f8d7d1a740e19f37aa9ab569bde3be"
+    },
+    {
+      "name": "maintenance_requires_approved_work_order",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010369958123192191,
+      "raw_sha256": "cc03efcd430ed1fcd87230baf9a8f4844ff27604e3627ada1f409defc1181e86"
+    },
+    {
+      "name": "maintenance_requires_work_order_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010544332908466458,
+      "raw_sha256": "63ecdde46196fd7c652f64798550f75a958a3c9f00e1a136147b02daeb4417e7"
+    },
+    {
+      "name": "approval_separation_from_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01045549986883998,
+      "raw_sha256": "e7da2aff3fa5ecc50e53d759e5241f2169e34f0e2d9b60a6891286c353bcb7f3"
+    },
+    {
+      "name": "maintenance_requires_escort_required_cage",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01075350004248321,
+      "raw_sha256": "3c505502cfda96c94ae007677a545e918590f3567218d6c0cc6c2d45f8c87fa2"
+    },
+    {
+      "name": "approval_requires_security_operations_staff",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01058133295737207,
+      "raw_sha256": "300093ff457a0ac1a58e4630e3885f4503d223a16680ba95a92c5ea1a41e84bb"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-datacenter_access-chain2-T5-013/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-datacenter_access-chain2-T5-013/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "56a753f73912046bed3d699af0343ac95368bff7f3fd5a9a499005867d2fa781",
+    "check-01.json": "3e2e0e09a68fe0766e871d4c7c24211708b80468de55cd3c32267d8717c600ab",
+    "check-02.json": "f0106c419bfa626a2dc68045702ef70d3c9d84d77c6bbad38976d1c1dec6a807",
+    "check-03.json": "ad4a6507dfe4d8f16e3a8968cb42e4ff36f8d7d1a740e19f37aa9ab569bde3be",
+    "check-04.json": "cc03efcd430ed1fcd87230baf9a8f4844ff27604e3627ada1f409defc1181e86",
+    "check-05.json": "63ecdde46196fd7c652f64798550f75a958a3c9f00e1a136147b02daeb4417e7",
+    "check-06.json": "e7da2aff3fa5ecc50e53d759e5241f2169e34f0e2d9b60a6891286c353bcb7f3",
+    "check-07.json": "3c505502cfda96c94ae007677a545e918590f3567218d6c0cc6c2d45f8c87fa2",
+    "check-08.json": "300093ff457a0ac1a58e4630e3885f4503d223a16680ba95a92c5ea1a41e84bb",
+    "validate.json": "cc54aef90ba5146a09ab7025d47f28c08d3e8949701bce42f56889454adb1266"
+  }
+}

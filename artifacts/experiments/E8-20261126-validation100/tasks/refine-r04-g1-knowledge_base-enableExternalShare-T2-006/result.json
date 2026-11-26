@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9920,
+  "cached_input_tokens": 0,
+  "output_tokens": 287,
+  "reasoning_output_tokens": 85,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-knowledge_base-enableExternalShare-T2-006",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "7d78bff2288eaefb4dd4faa2c6953e0a190afb3006264fa5d939cf94ec2f5ced",
+  "elapsed_seconds": 8.970767041901127,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795718430.458817,
+  "wall_ended_unix": 1795718439.429821,
+  "wall_elapsed_seconds": 8.971004009246826,
+  "wall_minus_monotonic_seconds": 0.00023696734569966793,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r04-g1-knowledge_base-enableExternalShare-T2-006/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"enableExternalSharing\\\",\\n    resource is Page\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"SpaceAdmin\\\") &&\\n    resource.status == \\\"published\\\" &&\\n    resource.classification.level <= Classification::\\\"internal\\\".level\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"enableExternalSharing\\\",\\n    resource is Page\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"SpaceAdmin\\\") &&\\n    resource.status != \\\"published\\\"\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"enableExternalSharing\\\",\\n    resource is Page\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"SpaceAdmin\\\") &&\\n    resource.classification.level > Classification::\\\"internal\\\".level\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "ea64e2fa753ebc478de76f0fef558f8726ed29e7d61679cd1a0a8a50f0ccd4f7",
+    "final.txt": "5ae08f4d0bf8da9caabac10c8e489bb1cea3a7248933c2356360f4667d9f863d",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

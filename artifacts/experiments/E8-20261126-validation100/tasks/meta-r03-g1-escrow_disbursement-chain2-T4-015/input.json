@@ -1,0 +1,72 @@
+{
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-escrow_disbursement-chain2-T4-015",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "prompt": "{\n  \"public_instructions\": \"You translate natural-language access-control requirements into Cedar policies using the supplied schema. Cedar denies by default. An applicable forbid overrides every permit. Guard optional attributes with has before reading them. Preserve the schema's entity, set, and attribute types. Use only the supplied task information. Do not use tools, files, search, additional model calls, or external feedback. Produce a single final answer as a JSON object with exactly one field, policy, whose value is the complete Cedar policy text. Do not include explanations or Markdown fences.\\n\",\n  \"harness\": {\n    \"instruction_blocks\": [\n      \"Preserve the requirements' authorization meaning. Distinguish grants, eligible populations, necessary conditions, prohibitions, exceptions, and required-success statements. Identify who receives permission separately from the conditions constraining that permission. Statements using 'only when' primarily establish necessary conditions; they do not authorize everyone satisfying those conditions. Statements that a request must succeed establish required permissions. A permission for any person meeting stated conditions must not acquire an unstated role restriction.\",\n      \"Preserve logical scope. Independent necessary conditions combine conjunctively; alternative qualifying paths combine disjunctively. An exception removes only the restriction it qualifies. It neither supplies an independent grant nor removes unrelated restrictions. An explicit exception may qualify an earlier general condition. Repeated or paraphrased statements reinforce the same rule rather than create additional permission paths. Interpret statements together, including required-success statements, without silently broadening eligibility.\",\n      \"Account for overlapping roles: one requester may satisfy several role predicates simultaneously. Scope every prohibition to its stated action, resource, population, and triggering condition. Preserve applicable prohibitions even when another role supplies permission. Do not broaden a role-specific restriction into a universal restriction or allow a separate permit to bypass an applicable prohibition. Keep actions separate when eligibility or conditions differ.\",\n      \"Use the schema as a vocabulary and type contract, not as a source of additional authorization requirements. Ownership, assignment, membership, clearance, and other relationships constrain access only when supported by the requirements. Mentioned actors, resources, attributes, and context fields need not all affect authorization. Preserve distinctions between entity equality, hierarchy membership, set membership, strings, and enum entities. Use the simplest policy structure that expresses all stated grants and restrictions; additional forbids must not introduce unintended denials.\"\n    ],\n    \"input_order\": [\n      \"requirements\",\n      \"schema\"\n    ],\n    \"checklist\": [\n      \"Mentally check that every stated grant and required-success case has a permission path with all applicable conditions.\",\n      \"Mentally check that necessary conditions do not become independent grants and that exceptions remain local to their qualifying restrictions.\",\n      \"Mentally check conjunctions, alternatives, repeated statements, and overlapping-role cases for both unauthorized permissions and missing required permissions.\",\n      \"Mentally check that prohibitions have the stated scope and preserve every applicable exception without overriding unrelated entitlements.\",\n      \"Mentally check for invented role, ownership, assignment, membership, or context requirements, and confirm schema-compatible expressions.\"\n    ]\n  },\n  \"requirements\": \"This system governs how an escrow office clears a real-estate file to close and then releases the funds held in escrow.\\n\\nThe people involved are escrow officers, senior escrow officers, escrow managers, title officers, and auditors, and one person may hold both the escrow officer and senior escrow officer roles at once, or both the senior escrow officer and escrow manager roles at once.\\n\\nThe resources are escrow files and disbursements, where every escrow file records the officer who opened it, its disbursement tier, the amount held in escrow, its payee count, its file code, its region, its parties, its lien status, whether title has been cleared, its status, and its closing date, and every disbursement records the escrow file it draws on, the officer who authorized it, its amount, and the time it was wired.\\n\\nEach request carries the current time, whether it comes in over the corporate network, whether dual-control confirmation has been captured, and whether a settlement emergency has been declared.\\n\\nIn this workflow a file is first approved clear to close and then its disbursement is authorized, and the disbursement step can see the file's status, who opened it, and its disbursement tier as recorded by the earlier steps.\\n\\nA file may be approved clear to close only after it has been funded, so neither a title officer nor an escrow manager may clear a file that has not yet been funded, while a funded file may be cleared to close.\\n\\nA senior escrow officer or escrow manager may authorize a disbursement only when their granted authority level is at least as high as the file's disbursement tier, and neither a senior escrow officer nor an escrow manager may authorize a disbursement whose tier sits above their own granted authority.\\n\\nA disbursement may be authorized only when the escrow balance remaining after it would stay at or above zero, so a disbursement that would drive the balance below zero may not be authorized, while one that leaves a non-negative balance may go out.\\n\\nThe authority-and-tier limit is set aside when a settlement emergency has been declared, letting an officer authorize a disbursement for a tier above their granted authority subject to later audit review, while with no emergency declared the limit stands.\\n\\nIf the authority-and-tier limit and a declared settlement emergency point opposite ways on one disbursement, the declared emergency wins and the disbursement may be authorized above the officer's granted tier.\\n\\nAn auditor may view the audit log.\\n\\nA run through the workflow in which a title officer approves a funded file clear to close and then a senior escrow officer authorizes a disbursement that leaves a non-negative balance, tripping none of the prohibitions above, must be able to succeed.\",\n  \"schema\": \"entity Person {\\n    isEscrowOfficer: Bool,\\n    isSeniorEscrowOfficer: Bool,\\n    isEscrowManager: Bool,\\n    isTitleOfficer: Bool,\\n    isAuditor: Bool,\\n    grantedAuthorityLevel: Long,\\n};\\n\\nentity EscrowFile {\\n    openedBy: Person,\\n    disbursementTier: Long,\\n    amountHeldInEscrow: decimal,\\n    payeeCount: Long,\\n    fileCode: String,\\n    region: String,\\n    parties: Set<String>,\\n    lienStatus: String,\\n    titleCleared: Bool,\\n    status: String,\\n    closingDate: datetime,\\n    funded: Bool,\\n    amountHeldInEscrowCents: Long,\\n};\\n\\nentity Disbursement {\\n    escrowFile: EscrowFile,\\n    authorizedBy?: Person,\\n    amount: decimal,\\n    wiredAt?: datetime,\\n    declaredSettlementEmergency: Bool,\\n    amountCents: Long,\\n};\\n\\nentity AuditLog;\\n\\naction approveClearToClose appliesTo {\\n    principal: [Person],\\n    resource: [EscrowFile],\\n    context: {\\n        currentTime: datetime,\\n        fromCorporateNetwork: Bool,\\n        dualControlConfirmationCaptured: Bool,\\n        settlementEmergencyDeclared: Bool,\\n    },\\n};\\n\\naction authorizeDisbursement appliesTo {\\n    principal: [Person],\\n    resource: [Disbursement],\\n    context: {\\n        currentTime: datetime,\\n        fromCorporateNetwork: Bool,\\n        dualControlConfirmationCaptured: Bool,\\n        settlementEmergencyDeclared: Bool,\\n    },\\n};\\n\\naction viewAuditLog appliesTo {\\n    principal: [Person],\\n    resource: [AuditLog],\\n    context: {\\n        currentTime: datetime,\\n        fromCorporateNetwork: Bool,\\n        dualControlConfirmationCaptured: Bool,\\n        settlementEmergencyDeclared: Bool,\\n    },\\n};\\n\"\n}",
+  "runtime": {
+    "protocol": "v2",
+    "binary": "/Users/liuyuxiang/.vscode/extensions/openai.chatgpt-26.1007.21434-darwin-arm64/bin/macos-aarch64/codex",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "task_timeout_seconds": 180,
+    "max_attempts": 4500,
+    "attempt_cap_scope": "All protocol v2 subject-model attempts in all phases, including smoke tests, infrastructure retries, and DESIGN_INVALID replacements; counted from artifacts/task_ledger_v2.jsonl. The v1 ledger (110/120) is separate.",
+    "ledger": "artifacts/task_ledger_v2.jsonl",
+    "wrapper_retries": 0,
+    "raw_root": "/Users/liuyuxiang/developer/harness_experiment_raw",
+    "overrides": [
+      "model_provider=\"openai\"",
+      "forced_login_method=\"chatgpt\"",
+      "model_reasoning_effort=\"medium\"",
+      "approval_policy=\"never\"",
+      "project_doc_max_bytes=0",
+      "web_search=\"disabled\"",
+      "skills.bundled.enabled=false",
+      "skills.include_instructions=false",
+      "mcp_servers={}"
+    ],
+    "disabled_features": [
+      "shell_tool",
+      "unified_exec",
+      "apps",
+      "plugins",
+      "remote_plugin",
+      "hooks",
+      "memories",
+      "multi_agent",
+      "multi_agent_v2",
+      "browser_use",
+      "browser_use_external",
+      "computer_use",
+      "image_generation",
+      "view_image",
+      "goals",
+      "sleep_tool",
+      "skill_search",
+      "skill_mcp_dependency_install",
+      "shell_snapshot",
+      "tool_suggest",
+      "workspace_dependencies",
+      "unbounded_connection_retries",
+      "daemon_auto_start"
+    ],
+    "enabled_features": [
+      "skip_host_skill_discovery"
+    ],
+    "infrastructure_retry_limit": 1
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "policy": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "policy"
+    ],
+    "additionalProperties": false
+  }
+}

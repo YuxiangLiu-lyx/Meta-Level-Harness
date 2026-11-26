@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9892,
+  "cached_input_tokens": 7552,
+  "output_tokens": 244,
+  "reasoning_output_tokens": 116,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-equipment_calibration-approveReturnToService-T2-047",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "100bbf7c2b376a76901a1bbb83f5c5bcfce2080fcc5f9e0f57d7d2a9f25e248d",
+  "elapsed_seconds": 8.709812958957627,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795727201.405473,
+  "wall_ended_unix": 1795727210.1171699,
+  "wall_elapsed_seconds": 8.711696863174438,
+  "wall_minus_monotonic_seconds": 0.001883904216811061,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-equipment_calibration-approveReturnToService-T2-047/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"approveReturnToService\\\",\\n    resource\\n)\\nwhen {\\n    principal.isQualityInspector || principal.isMetrologyManager\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"approveReturnToService\\\",\\n    resource\\n)\\nwhen {\\n    (principal.isQualityInspector || principal.isMetrologyManager) &&\\n    principal == context.calibrationRecord.technician &&\\n    resource.hazardousMaterialAdditionalSignoffRequired\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "0d5741251964fc09ad1fe500a117a84f8e7cfa8f8df9bb36cb560df3a3983a43",
+    "final.txt": "534f4ee07e661bc377c654f3097b5419bd93636bcc93aef388bea85921c2485a",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

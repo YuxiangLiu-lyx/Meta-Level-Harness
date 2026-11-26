@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10130,
+  "cached_input_tokens": 7552,
+  "output_tokens": 255,
+  "reasoning_output_tokens": 82,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-work_order_signoff-chain2-T4-018",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "c9f160f963096c313c05d22721d9b1bbaa8e227d3740543160888efdf8e2a33a",
+  "elapsed_seconds": 9.342453374993056,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795717214.102844,
+  "wall_ended_unix": 1795717223.4452171,
+  "wall_elapsed_seconds": 9.342373132705688,
+  "wall_minus_monotonic_seconds": -8.024228736758232e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-work_order_signoff-chain2-T4-018/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"signOffWorkOrder\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"inspector\\\") ||\\n     principal.roles.contains(Role::\\\"qualityManager\\\")) &&\\n    context.fromPlantNetwork &&\\n    (principal != resource.operator || context.deviationAuthorized)\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"releaseToProduction\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"inspector\\\") ||\\n     principal.roles.contains(Role::\\\"qualityManager\\\")) &&\\n    resource.workOrder has signedOffBy &&\\n    resource.workOrder.signedOffBy == principal\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "bb960c57cc8eb5218e3584d7ca8ad1be4f4cd7408954329d0c2ed20eff4ad931",
+    "final.txt": "76eb015bfc6be9073214031b07f55c1819f286259dfae79265dc5e9db298a573",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

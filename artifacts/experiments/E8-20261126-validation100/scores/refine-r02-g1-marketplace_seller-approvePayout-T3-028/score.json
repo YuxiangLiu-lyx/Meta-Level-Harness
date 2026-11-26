@@ -1,0 +1,70 @@
+{
+  "scenario_id": "marketplace_seller-approvePayout-T3-028",
+  "cache_key": "65cc63337fa6b66c2c5d940b5cc1c0bc5346dba390185ac0df5d5e8441598f93",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r02-g1-marketplace_seller-approvePayout-T3-028",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_finance_approver_non_initiator_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012159415986388922,
+      "raw_sha256": "9dcd041278572b89fb833440a35a6c4b978668d2c3305966a6e10b23760c913d"
+    },
+    {
+      "name": "no_non_emergency_self_initiated_payout_approval",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011299708159640431,
+      "raw_sha256": "6884029bfb918b2493a75b6f3e554f1120b3e69f8c3c6fe04677f5030e292276"
+    },
+    {
+      "name": "approve_payout_requires_mfa",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010457125026732683,
+      "raw_sha256": "d04d959751651ddc412f4cbae170108cab8bcf5684047f415ab6dce4f00ae758"
+    },
+    {
+      "name": "emergency_self_initiated_payout_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010132000083103776,
+      "raw_sha256": "362e3350a544c1d0c315780bbba15f153d17c1e63686d31ebe51b5fad7353429"
+    },
+    {
+      "name": "approve_payout_initiator_emergency_boundary_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009728166973218322,
+      "raw_sha256": "bfc542e8fb64ee579d76811f03e54ce2c5f1cace48ed16c3837c8b141b93d017"
+    },
+    {
+      "name": "finance_approver_valid_payout_approval_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.011878750054165721,
+      "raw_sha256": "1c3fa7a27f74d39db863656342bb0f71f7d976810696c39f3bc7e8da07e5a83b"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r02-g1-marketplace_seller-approvePayout-T3-028/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r02-g1-marketplace_seller-approvePayout-T3-028/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "9dcd041278572b89fb833440a35a6c4b978668d2c3305966a6e10b23760c913d",
+    "check-01.json": "6884029bfb918b2493a75b6f3e554f1120b3e69f8c3c6fe04677f5030e292276",
+    "check-02.json": "d04d959751651ddc412f4cbae170108cab8bcf5684047f415ab6dce4f00ae758",
+    "check-03.json": "362e3350a544c1d0c315780bbba15f153d17c1e63686d31ebe51b5fad7353429",
+    "check-04.json": "bfc542e8fb64ee579d76811f03e54ce2c5f1cace48ed16c3837c8b141b93d017",
+    "check-05.json": "1c3fa7a27f74d39db863656342bb0f71f7d976810696c39f3bc7e8da07e5a83b",
+    "validate.json": "4f8d3b4becd8dd8bbe88b868d300759a5d7c8497b84dca2bc8dc73c9effdc8f7"
+  }
+}

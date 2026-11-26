@@ -1,0 +1,118 @@
+{
+  "scenario_id": "warehouse_fulfillment-accessZone-T3-045",
+  "cache_key": "bb03d6e9451da0338a00860596270c13ec6650a8ea3833168ef784d35633fa15",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-warehouse_fulfillment-accessZone-T3-045",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "both_picker_forklift_may_enter_open_unrestricted_zone",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015369124943390489,
+      "raw_sha256": "dd51d392ea393673c7a99ef149ad3c750915796079b533fcc37d8e3b575606cb"
+    },
+    {
+      "name": "both_picker_forklift_entry_limited_to_open_unrestricted_when_not_supervisor",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011508750030770898,
+      "raw_sha256": "1e6a829b1c58d3ed926879bdde428d4128d63b2d0684e25f9521fa0b69a4e596"
+    },
+    {
+      "name": "zone_entry_excludes_physical_lockout",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010587667115032673,
+      "raw_sha256": "8ea4b9245ce78be396c52bd2818897daad0f6adea894b4b655c6f4ddb2b61fc0"
+    },
+    {
+      "name": "zone_supervisor_may_enter_open_unlocked_zone",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0117127092089504,
+      "raw_sha256": "19a85c13c3d3732b455270e30cc52046d397c90fb712e68558a74fa6ed692190"
+    },
+    {
+      "name": "role_zone_entry_excludes_non_open_status",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009556833887472749,
+      "raw_sha256": "f3bbe5682f8cff8cbad5c145e5fd8bb3865b18c27bb6c9da4d012d439311b710"
+    },
+    {
+      "name": "single_picker_or_forklift_may_enter_open_unrestricted_unlocked_zone",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011145541910082102,
+      "raw_sha256": "2d52be8ad5ee7a291028d5a55bf7d37c04a497f4f2f0353d9f138279d7cdfc5a"
+    },
+    {
+      "name": "single_picker_or_forklift_entry_limited_to_open_unrestricted_unlocked_zone",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009556458098813891,
+      "raw_sha256": "5cbcaf1b2154851b215286e72a0323d0c6d6e728c08d8cd1258e1b845067fc11"
+    },
+    {
+      "name": "warehouse_manager_may_release_order",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006268374854698777,
+      "raw_sha256": "a5e7b84312610335f67ad04443dead7d7b242f77783d7e1361f1bffe392e4456"
+    },
+    {
+      "name": "release_order_limited_to_warehouse_managers",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006664583925157785,
+      "raw_sha256": "1a6574ac193ca7ab0dfaceea8e21d89512fb2fd041c51dfb42471c2b3a3285e8"
+    },
+    {
+      "name": "security_officer_may_view_access_log",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.0065469578839838505,
+      "raw_sha256": "2208ce30f5baaf522b8c103a1129f2d7661226042a57bf27a4a5871a1a5338a1"
+    },
+    {
+      "name": "view_access_log_limited_to_security_officers",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008448167005553842,
+      "raw_sha256": "e3bdf5b276e15dd5afcf0bd1b1f8f44ec4754dfd3ee8e52a4a7765374ed66ae4"
+    },
+    {
+      "name": "picker_zone_entry_must_remain_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01198058295994997,
+      "raw_sha256": "64d69afb55022bdd37b81021434bca2da703d2008c5f0fc97e75ced877087d1d"
+    }
+  ],
+  "semantic_check_count": 12,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-warehouse_fulfillment-accessZone-T3-045/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-warehouse_fulfillment-accessZone-T3-045/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "dd51d392ea393673c7a99ef149ad3c750915796079b533fcc37d8e3b575606cb",
+    "check-01.json": "1e6a829b1c58d3ed926879bdde428d4128d63b2d0684e25f9521fa0b69a4e596",
+    "check-02.json": "8ea4b9245ce78be396c52bd2818897daad0f6adea894b4b655c6f4ddb2b61fc0",
+    "check-03.json": "19a85c13c3d3732b455270e30cc52046d397c90fb712e68558a74fa6ed692190",
+    "check-04.json": "f3bbe5682f8cff8cbad5c145e5fd8bb3865b18c27bb6c9da4d012d439311b710",
+    "check-05.json": "2d52be8ad5ee7a291028d5a55bf7d37c04a497f4f2f0353d9f138279d7cdfc5a",
+    "check-06.json": "5cbcaf1b2154851b215286e72a0323d0c6d6e728c08d8cd1258e1b845067fc11",
+    "check-07.json": "a5e7b84312610335f67ad04443dead7d7b242f77783d7e1361f1bffe392e4456",
+    "check-08.json": "1a6574ac193ca7ab0dfaceea8e21d89512fb2fd041c51dfb42471c2b3a3285e8",
+    "check-09.json": "2208ce30f5baaf522b8c103a1129f2d7661226042a57bf27a4a5871a1a5338a1",
+    "check-10.json": "e3bdf5b276e15dd5afcf0bd1b1f8f44ec4754dfd3ee8e52a4a7765374ed66ae4",
+    "check-11.json": "64d69afb55022bdd37b81021434bca2da703d2008c5f0fc97e75ced877087d1d",
+    "validate.json": "4e9afeb2d1ad92b13792d6d22042f81b4e1103d0673eeba9c47c8cedf08c2abf"
+  }
+}

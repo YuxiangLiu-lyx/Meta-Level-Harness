@@ -1,0 +1,62 @@
+{
+  "scenario_id": "content_streaming-watchContent-T3-037",
+  "cache_key": "92efa066ea531e6c61c482419f06a3c695c27c91e6c48116e840cdc2d5afc243",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-content_streaming-watchContent-T3-037",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "subscriber_watch_after_embargo_tier_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.02181495795957744,
+      "raw_sha256": "71002c9b4ae0e76b89fbc395f2b7df712baf999d99c771e72fc725faaa8d3649"
+    },
+    {
+      "name": "subscriber_watch_tier_and_embargo_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01351687521673739,
+      "raw_sha256": "70b3fb461d7248a4dc962f2b4cee211dfc0498ae50c6eadedb1fc4cf77c3f674"
+    },
+    {
+      "name": "pre_embargo_without_exception_disjoint",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012788832886144519,
+      "raw_sha256": "c35924acbec60b8174f83e685798d2f985593ff6df1a1e4a409af8dd3f8de8c9"
+    },
+    {
+      "name": "subscriber_watch_pre_embargo_exception_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00978916697204113,
+      "raw_sha256": "9d2ba67b534d7096104345dd42539131f9b6a32835b0f7d66ab5b00a6ce1edd2"
+    },
+    {
+      "name": "subscriber_watch_non_prohibited_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012137790909036994,
+      "raw_sha256": "672a035c8741b14a47bd64ec6b74c117fcdb8c710437c796bc8ba73d2c66a91a"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-content_streaming-watchContent-T3-037/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-content_streaming-watchContent-T3-037/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "71002c9b4ae0e76b89fbc395f2b7df712baf999d99c771e72fc725faaa8d3649",
+    "check-01.json": "70b3fb461d7248a4dc962f2b4cee211dfc0498ae50c6eadedb1fc4cf77c3f674",
+    "check-02.json": "c35924acbec60b8174f83e685798d2f985593ff6df1a1e4a409af8dd3f8de8c9",
+    "check-03.json": "9d2ba67b534d7096104345dd42539131f9b6a32835b0f7d66ab5b00a6ce1edd2",
+    "check-04.json": "672a035c8741b14a47bd64ec6b74c117fcdb8c710437c796bc8ba73d2c66a91a",
+    "validate.json": "4996b4ccee43578facf5877191d68db9fc421340bfa383ae4a02f24fc1afbf8a"
+  }
+}

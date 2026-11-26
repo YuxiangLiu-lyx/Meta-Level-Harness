@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9929,
+  "cached_input_tokens": 7552,
+  "output_tokens": 1336,
+  "reasoning_output_tokens": 1015,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-warehouse_fulfillment-chain2-T5-030",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "913f28140fde9631cc3a8c3f56d7883c8ad49630ae03c110ad22a12488c17d4b",
+  "elapsed_seconds": 31.065724874846637,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730302.9179451,
+  "wall_ended_unix": 1795730333.983548,
+  "wall_elapsed_seconds": 31.065602779388428,
+  "wall_minus_monotonic_seconds": -0.00012209545820951462,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-warehouse_fulfillment-chain2-T5-030/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Associate,\\n    action == Action::\\\"pickOrder\\\",\\n    resource is Order\\n)\\nwhen {\\n    principal.isPicker &&\\n    principal.isForkliftOperator &&\\n    ((resource has releasedAt) || resource.hasControlledOrHazardousSku)\\n};\\n\\nforbid (\\n    principal is Associate,\\n    action == Action::\\\"pickOrder\\\",\\n    resource is Order\\n)\\nwhen {\\n    !principal.isPicker || !principal.isForkliftOperator\\n};\\n\\nforbid (\\n    principal is Associate,\\n    action == Action::\\\"pickOrder\\\",\\n    resource is Order\\n)\\nwhen {\\n    !(resource has releasedAt) &&\\n    !resource.hasControlledOrHazardousSku\\n};\\n\\npermit (\\n    principal is Associate,\\n    action == Action::\\\"accessZone\\\",\\n    resource is Zone\\n)\\nwhen {\\n    principal.isZoneSupervisor ||\\n    (principal.isPicker &&\\n     principal.badgeClearanceLevel >= resource.sensitivityLevel)\\n};\\n\\nforbid (\\n    principal is Associate,\\n    action == Action::\\\"accessZone\\\",\\n    resource is Zone\\n)\\nwhen {\\n    (principal.isPicker || principal.isForkliftOperator || principal.isZoneSupervisor) &&\\n    principal.badgeClearanceLevel < resource.sensitivityLevel &&\\n    !principal.isZoneSupervisor\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "60197aed07918aa47dfd9476266201ebc81615b139ee83060a5c6fb2b9ef1ec3",
+    "final.txt": "17d899a578e3f53eb876674d1b96eb4fd453b87a754c4c268c827d1b876edf7c",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

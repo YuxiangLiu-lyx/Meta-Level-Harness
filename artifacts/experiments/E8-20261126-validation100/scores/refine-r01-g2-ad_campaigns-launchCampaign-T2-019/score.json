@@ -1,0 +1,54 @@
+{
+  "scenario_id": "ad_campaigns-launchCampaign-T2-019",
+  "cache_key": "56b5e212720cd5af40553b6408d3f3ac63d11f2f62f1f963a6fa9e62ca1bef9d",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-ad_campaigns-launchCampaign-T2-019",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "launch_campaign_untrusted_budget_approved_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01688537490554154,
+      "raw_sha256": "42ec55e743db80570bab6e839ca4e2faf85d48ad40f6cd2921b9dd33b9641823"
+    },
+    {
+      "name": "launch_campaign_trusted_device_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016577041009441018,
+      "raw_sha256": "042fbeb7a44ef156244b666bf06b5caac3f9867a2a564f48882a31d68bcfe1d7"
+    },
+    {
+      "name": "launch_campaign_role_and_budget_device_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011376915965229273,
+      "raw_sha256": "3f5c0330c98cf44ef9ae8b7905e1879aad627d121aac732a2e73561ef02b6569"
+    },
+    {
+      "name": "launch_campaign_account_manager_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.014010250102728605,
+      "raw_sha256": "1c8b98c3ff1ae92f0b9796abd4904e0fe14741759cfc59ae308c2fdedc80d28b"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-ad_campaigns-launchCampaign-T2-019/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-ad_campaigns-launchCampaign-T2-019/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "42ec55e743db80570bab6e839ca4e2faf85d48ad40f6cd2921b9dd33b9641823",
+    "check-01.json": "042fbeb7a44ef156244b666bf06b5caac3f9867a2a564f48882a31d68bcfe1d7",
+    "check-02.json": "3f5c0330c98cf44ef9ae8b7905e1879aad627d121aac732a2e73561ef02b6569",
+    "check-03.json": "1c8b98c3ff1ae92f0b9796abd4904e0fe14741759cfc59ae308c2fdedc80d28b",
+    "validate.json": "0f7f6c98c1e9e7615ad02e6328b9906de75729c44acba6ec35d8e6e2e1cbf4a9"
+  }
+}

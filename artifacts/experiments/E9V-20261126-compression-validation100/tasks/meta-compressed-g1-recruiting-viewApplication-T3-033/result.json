@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9689,
+  "cached_input_tokens": 7552,
+  "output_tokens": 331,
+  "reasoning_output_tokens": 158,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-recruiting-viewApplication-T3-033",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "bc242282cf68e6a153356c92547f8f576bdda9e503fca6029ebd0c92a90fc41a",
+  "elapsed_seconds": 10.187104457989335,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730394.067235,
+  "wall_ended_unix": 1795730404.2542999,
+  "wall_elapsed_seconds": 10.18706488609314,
+  "wall_minus_monotonic_seconds": -3.957189619541168e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-recruiting-viewApplication-T3-033/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"viewApplication\\\",\\n    resource is Application\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"recruiter\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"viewApplication\\\",\\n    resource is Application\\n)\\nwhen {\\n    principal.roles.containsAny([\\n        Role::\\\"recruiter\\\",\\n        Role::\\\"hiringManager\\\",\\n        Role::\\\"interviewer\\\",\\n        Role::\\\"coordinator\\\"\\n    ]) &&\\n    principal.piiClearance < resource.piiSensitivity &&\\n    !resource.hiringTeam.contains(principal) &&\\n    !context.onCorporateNetwork\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "6d30cd1e58567bb62747b1efd7c2d40c11d2e6210d1878a30ceb28028e99f5e4",
+    "final.txt": "e00a52a9aa20b198e7599b0fc21dec159e146278d523b8b6cdcb8bea9f3664d0",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

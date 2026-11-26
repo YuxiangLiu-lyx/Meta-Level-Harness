@@ -1,0 +1,62 @@
+{
+  "scenario_id": "policy_underwriting-chain2-T3-025",
+  "cache_key": "76126eab1cdf1529f55cc0335226b6f66a5b6821fe0c3c56ee1dc54a91cca785",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-policy_underwriting-chain2-T3-025",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "assigned_underwriter_exception_approval_allows_role_overlap",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.020259249955415726,
+      "raw_sha256": "54c04229a0d2eab08577517b0465b6d2890535e0b854d1ea682c1cf6fd435674"
+    },
+    {
+      "name": "assigned_underwriter_exception_approval_role_overlap_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016087333904579282,
+      "raw_sha256": "0941afb5a409a5f3ef8c678138f6e9a8e3943eb35278a96b013d7aab1c66ecbd"
+    },
+    {
+      "name": "bound_policy_authority_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014562209136784077,
+      "raw_sha256": "ce3d9d788d98a2702032bfc71417787d11d2115cbc7d0e2b138d4006a77795f2"
+    },
+    {
+      "name": "bound_policy_authority_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016537792049348354,
+      "raw_sha256": "7aea72a5ca38fc4e87a1e064322851919c972b3d65d12baa33224fa2529a043b"
+    },
+    {
+      "name": "exception_approval_assigned_or_emergency_manager_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010839250171557069,
+      "raw_sha256": "09443dc7c830bc05d5776b0ba07f94ae78f659abadb96aa1335e4948e228e514"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-policy_underwriting-chain2-T3-025/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-policy_underwriting-chain2-T3-025/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "54c04229a0d2eab08577517b0465b6d2890535e0b854d1ea682c1cf6fd435674",
+    "check-01.json": "0941afb5a409a5f3ef8c678138f6e9a8e3943eb35278a96b013d7aab1c66ecbd",
+    "check-02.json": "ce3d9d788d98a2702032bfc71417787d11d2115cbc7d0e2b138d4006a77795f2",
+    "check-03.json": "7aea72a5ca38fc4e87a1e064322851919c972b3d65d12baa33224fa2529a043b",
+    "check-04.json": "09443dc7c830bc05d5776b0ba07f94ae78f659abadb96aa1335e4948e228e514",
+    "validate.json": "e2929f82d8731a02eab4e626ab7d0e2682599e504cf0a3a5fa75589e3f9b79a3"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9632,
+  "cached_input_tokens": 7552,
+  "output_tokens": 516,
+  "reasoning_output_tokens": 295,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-matter_files-viewDocument-T3-055",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "5bd4493d5cc1bf77bbc89655c66370832c14edb773643aa25c3333ca495cbab2",
+  "elapsed_seconds": 14.425717832986265,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730460.515543,
+  "wall_ended_unix": 1795730474.939379,
+  "wall_elapsed_seconds": 14.42383599281311,
+  "wall_minus_monotonic_seconds": -0.0018818401731550694,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-matter_files-viewDocument-T3-055/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"viewDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"attorney\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"viewDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"recordsManager\\\") &&\\n    resource.isPrivileged &&\\n    resource.status == DocumentStatus::\\\"sealed\\\" &&\\n    !resource.isFiled\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"viewDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"attorney\\\") ||\\n     principal.roles.contains(Role::\\\"paralegal\\\")) &&\\n    resource.isPrivileged &&\\n    resource.status == DocumentStatus::\\\"sealed\\\" &&\\n    !resource.isFiled\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "45dcfc94e5d92e36f62bf108bbdd9ae1d182c0b9f8d7fb6e64c9d165cc6e97c4",
+    "final.txt": "6c85fec32afd92e92b33dfb12d3702d824a54c74b357b2f45f893cbfcb8c5566",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

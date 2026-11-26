@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9996,
+  "cached_input_tokens": 7552,
+  "output_tokens": 204,
+  "reasoning_output_tokens": 123,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-inpatient_records-viewRecord-T3-082",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "60f65b48af4de457ab746f3f8ab2b61e01d1422d2b6459c0c2637e37f7c0d6bd",
+  "elapsed_seconds": 7.438882832881063,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795720932.0450718,
+  "wall_ended_unix": 1795720939.484093,
+  "wall_elapsed_seconds": 7.439021110534668,
+  "wall_minus_monotonic_seconds": 0.00013827765360474586,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-inpatient_records-viewRecord-T3-082/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"viewMedicalRecord\\\",\\n    resource is MedicalRecord\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"attendingPhysician\\\") &&\\n    (!resource.isSealed || principal.clearedLevel >= resource.sensitivity)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "c4b253f4ff909737e5ab81e012f895e96ef8fbc6129fde3d12751e36caae5708",
+    "final.txt": "d84311704f4bd3d2cef3622a667d674e05d76e48e0552de6b5ef2f2a72c8ce83",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

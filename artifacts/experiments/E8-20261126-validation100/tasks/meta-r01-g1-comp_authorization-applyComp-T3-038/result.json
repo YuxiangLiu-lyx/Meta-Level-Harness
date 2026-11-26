@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10038,
+  "cached_input_tokens": 7552,
+  "output_tokens": 634,
+  "reasoning_output_tokens": 409,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-comp_authorization-applyComp-T3-038",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "1351d9587f33eef5b38cbc2bece93a953a33a9f84393e1dd1e46c0cc6ab16b23",
+  "elapsed_seconds": 16.66246766713448,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729288.66957,
+  "wall_ended_unix": 1795729305.3319738,
+  "wall_elapsed_seconds": 16.66240382194519,
+  "wall_minus_monotonic_seconds": -6.384518928825855e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g1-comp_authorization-applyComp-T3-038/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"applyCompToGuestFolio\\\",\\n    resource is CompAuthorization\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"frontDeskAgent\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"applyCompToGuestFolio\\\",\\n    resource is CompAuthorization\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"frontDeskAgent\\\") ||\\n     principal.roles.contains(Role::\\\"guestServicesHost\\\")) &&\\n    resource.compType.isControlled &&\\n    principal != resource.requestedBy\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"applyCompToGuestFolio\\\",\\n    resource is CompAuthorization\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"frontDeskAgent\\\") ||\\n     principal.roles.contains(Role::\\\"guestServicesHost\\\")) &&\\n    resource.blackoutFlag\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "6a226194c24c8e7a788e3156c34d9b018c89370422313608d19e93e5f47ce552",
+    "final.txt": "b1d62335c6bb2d4b36bb7e6b67658a9ade2f0d5d920e732c3c0e6beb8329a67a",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9994,
+  "cached_input_tokens": 7552,
+  "output_tokens": 150,
+  "reasoning_output_tokens": 24,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-wire_transfer-releaseWire-T1-001",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "cd509c955edc35207c40bd9a0c5a54a9c4dec61d70b59e369d26ffb72c516fca",
+  "elapsed_seconds": 6.746230500051752,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795722727.4740639,
+  "wall_ended_unix": 1795722734.2202308,
+  "wall_elapsed_seconds": 6.746166944503784,
+  "wall_minus_monotonic_seconds": -6.355554796755314e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r04-g1-wire_transfer-releaseWire-T1-001/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"releaseWireTransfer\\\",\\n    resource is WireTransfer\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"TreasuryOfficer\\\") &&\\n    resource has verifiedBy\\n};\\n\\nforbid (\\n    principal is Person,\\n    action == Action::\\\"releaseWireTransfer\\\",\\n    resource is WireTransfer\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"TreasuryOfficer\\\") &&\\n    !(resource has verifiedBy)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "020ddc385c00ccd7102dd221d2fefc65216e5fc93ccd7dd93a4cf6168cbcc6a0",
+    "final.txt": "7de5c084bca26f34f058f60211a80269e884c3e9c3774277ee9bed676a48b49e",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

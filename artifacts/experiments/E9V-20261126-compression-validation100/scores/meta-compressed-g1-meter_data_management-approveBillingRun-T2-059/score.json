@@ -1,0 +1,62 @@
+{
+  "scenario_id": "meter_data_management-approveBillingRun-T2-059",
+  "cache_key": "1498a812ed6ce18334404cb97c5e7fd987b3d93ca4b31f2e714d27d032d3f89e",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-meter_data_management-approveBillingRun-T2-059",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "billing_manager_can_approve_submitted_billing_run",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014090915909036994,
+      "raw_sha256": "f42104f553485befab40019cfbc07289d9726b7a0867e3e47142b7525c88d58a"
+    },
+    {
+      "name": "approve_billing_run_manager_submitted_or_analyst_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00717112491838634,
+      "raw_sha256": "fb195c131fa184908bc2275beeab5cf37c1b7cbbc840e6f60295d4233b1dea5f"
+    },
+    {
+      "name": "billing_analyst_can_approve_without_submitted_stage",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00729395798407495,
+      "raw_sha256": "13ba61a4919cd2972b2bb2dd5e8b301b6e3d3909b94d440847b85c8f0a2823e7"
+    },
+    {
+      "name": "approve_billing_run_manager_submitted_or_analyst",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00744820898398757,
+      "raw_sha256": "87de2491613b24d4d81ac34881b376b701402434417ffcffedee6f6b6c764474"
+    },
+    {
+      "name": "billing_analyst_approval_request_remains_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.006787166930735111,
+      "raw_sha256": "ba2cecba13131d168cdba041cdfcb9d6e08308ca053f62dc01d6b531fc8c81c2"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-meter_data_management-approveBillingRun-T2-059/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-meter_data_management-approveBillingRun-T2-059/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "f42104f553485befab40019cfbc07289d9726b7a0867e3e47142b7525c88d58a",
+    "check-01.json": "fb195c131fa184908bc2275beeab5cf37c1b7cbbc840e6f60295d4233b1dea5f",
+    "check-02.json": "13ba61a4919cd2972b2bb2dd5e8b301b6e3d3909b94d440847b85c8f0a2823e7",
+    "check-03.json": "87de2491613b24d4d81ac34881b376b701402434417ffcffedee6f6b6c764474",
+    "check-04.json": "ba2cecba13131d168cdba041cdfcb9d6e08308ca053f62dc01d6b531fc8c81c2",
+    "validate.json": "897c668f9928bd06ade45a947f0bc9c535d41cff24728b8e1c664af472df17ec"
+  }
+}

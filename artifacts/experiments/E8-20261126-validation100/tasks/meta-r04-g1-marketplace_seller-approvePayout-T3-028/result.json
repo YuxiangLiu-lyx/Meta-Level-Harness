@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10125,
+  "cached_input_tokens": 7552,
+  "output_tokens": 317,
+  "reasoning_output_tokens": 241,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-marketplace_seller-approvePayout-T3-028",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "b9ae40d182181211ab691f49d49b3d46cb270407279cebaf7c0eaa77a5fc7891",
+  "elapsed_seconds": 10.733985875034705,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795719714.565592,
+  "wall_ended_unix": 1795719725.299619,
+  "wall_elapsed_seconds": 10.734026908874512,
+  "wall_minus_monotonic_seconds": 4.103383980691433e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r04-g1-marketplace_seller-approvePayout-T3-028/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is FinanceApprover,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    context.mfaUsed &&\\n    (context.payoutEmergencyDeclared || principal.user != resource.initiatedBy)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "c8ad3844f408ec49a119c808b63a99d6d3aee77e6e3cbfd1532df2e0aad36367",
+    "final.txt": "f116b02ab932208439d123e6044ed3256c618df8d55943db860ac4f84424eb16",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

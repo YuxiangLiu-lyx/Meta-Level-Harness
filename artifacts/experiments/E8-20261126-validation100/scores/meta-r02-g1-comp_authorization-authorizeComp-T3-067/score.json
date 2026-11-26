@@ -1,0 +1,94 @@
+{
+  "scenario_id": "comp_authorization-authorizeComp-T3-067",
+  "cache_key": "6a5efbea795d0761fc96390f02ba574bdcdffe41c3bdd9044282aeca1457c237",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r02-g1-comp_authorization-authorizeComp-T3-067",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "front_desk_or_guest_services_may_request_comp",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010131916962563992,
+      "raw_sha256": "f828ce55937206140ff7def4609787716fc4ab876709493dc976615de4ff0951"
+    },
+    {
+      "name": "request_comp_limited_to_front_desk_or_guest_services",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009348999941721559,
+      "raw_sha256": "0a1365cc85a177c8e7953c72d6d5fb48a3a3ce92768d44c5489f0d3b526d267c"
+    },
+    {
+      "name": "self_requested_unrestricted_comp_may_be_authorized_by_managers",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011603291844949126,
+      "raw_sha256": "24937d0b5a3656b6a13fd6a8e436830c4fefd822e6b27c23ed687e82ff150c90"
+    },
+    {
+      "name": "front_office_manager_vip_self_requested_restricted_comp_may_be_authorized",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010745833162218332,
+      "raw_sha256": "b115556a7be7c305c20716ea620619d633280cfdaf48736e77aa3b3e5e10f930"
+    },
+    {
+      "name": "restricted_self_requested_comp_authorization_requires_vip_front_office_exception",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007603917038068175,
+      "raw_sha256": "323297b78e644c729ffa9d3730b856fcb0a15c5d6c14c64ea8e8f770dedb8710"
+    },
+    {
+      "name": "authorize_comp_limited_to_approved_self_requested_manager_slices",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0123130411375314,
+      "raw_sha256": "e19d10b816a43b46ef5a60109b299691606699eba89789e1356aa746c920e289"
+    },
+    {
+      "name": "auditor_may_view_comp_log",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006617541890591383,
+      "raw_sha256": "dd0ee0454651cc2265a135fba53b1d57bdab10bf93546833dae5d2185808979b"
+    },
+    {
+      "name": "view_comp_log_limited_to_auditors",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00701695797033608,
+      "raw_sha256": "cc8d1d23396bed7e25cf61e1af8e6c6e7349c1a7416ceb42bda1d99aa8fca22c"
+    },
+    {
+      "name": "shift_manager_safe_comp_authorization_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.010794166009873152,
+      "raw_sha256": "4956a98245816ad001e4a68d2929206b3496529e0f901c5c97e7c060ea42736d"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r02-g1-comp_authorization-authorizeComp-T3-067/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r02-g1-comp_authorization-authorizeComp-T3-067/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "f828ce55937206140ff7def4609787716fc4ab876709493dc976615de4ff0951",
+    "check-01.json": "0a1365cc85a177c8e7953c72d6d5fb48a3a3ce92768d44c5489f0d3b526d267c",
+    "check-02.json": "24937d0b5a3656b6a13fd6a8e436830c4fefd822e6b27c23ed687e82ff150c90",
+    "check-03.json": "b115556a7be7c305c20716ea620619d633280cfdaf48736e77aa3b3e5e10f930",
+    "check-04.json": "323297b78e644c729ffa9d3730b856fcb0a15c5d6c14c64ea8e8f770dedb8710",
+    "check-05.json": "e19d10b816a43b46ef5a60109b299691606699eba89789e1356aa746c920e289",
+    "check-06.json": "dd0ee0454651cc2265a135fba53b1d57bdab10bf93546833dae5d2185808979b",
+    "check-07.json": "cc8d1d23396bed7e25cf61e1af8e6c6e7349c1a7416ceb42bda1d99aa8fca22c",
+    "check-08.json": "4956a98245816ad001e4a68d2929206b3496529e0f901c5c97e7c060ea42736d",
+    "validate.json": "90c29f5d1e51551ea45a3880d7a8b0ac3b3ed02a437c110e847bc04797a3ba8a"
+  }
+}

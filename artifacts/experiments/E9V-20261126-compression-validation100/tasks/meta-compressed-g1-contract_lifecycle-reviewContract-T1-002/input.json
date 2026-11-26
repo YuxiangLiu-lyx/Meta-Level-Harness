@@ -1,0 +1,72 @@
+{
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-contract_lifecycle-reviewContract-T1-002",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "prompt": "{\n  \"public_instructions\": \"You translate natural-language access-control requirements into Cedar policies using the supplied schema. Cedar denies by default. An applicable forbid overrides every permit. Guard optional attributes with has before reading them. Preserve the schema's entity, set, and attribute types. Use only the supplied task information. Do not use tools, files, search, additional model calls, or external feedback. Produce a single final answer as a JSON object with exactly one field, policy, whose value is the complete Cedar policy text. Do not include explanations or Markdown fences.\\n\",\n  \"harness\": {\n    \"instruction_blocks\": [\n      \"Preserve authorization meaning: distinguish grants, eligible populations, necessary conditions, prohibitions, exceptions, and required-success statements. 'Only when' establishes a necessary condition, not an independent grant. Required-success statements establish permissions. Do not add unstated role or relationship restrictions.\",\n      \"Combine independent necessary conditions conjunctively and alternative qualifying paths disjunctively. Exceptions remove only their qualifying restrictions; they neither grant permission independently nor remove unrelated restrictions. Explicit exceptions may qualify earlier general conditions. Repeated statements do not create additional permission paths.\",\n      \"Account for overlapping roles. Scope prohibitions to their stated actions, resources, populations, and triggers; another role's permit cannot bypass an applicable prohibition. Keep actions separate when conditions differ. Treat the schema as vocabulary and types, not additional authorization requirements. Preserve entity equality, hierarchy membership, set membership, string, and enum distinctions.\"\n    ],\n    \"input_order\": [\n      \"requirements\",\n      \"schema\"\n    ],\n    \"checklist\": [\n      \"Mentally check required permissions, necessary conditions, local exceptions, and overlapping roles for overgrant and overdeny.\",\n      \"Confirm prohibition scope, absence of invented restrictions, guarded optional reads, and schema-compatible Cedar syntax.\"\n    ]\n  },\n  \"requirements\": \"The system manages the lifecycle of legal contracts from drafting through execution.\\n\\nThe people involved are drafters, reviewers, signatories, and contract admins. One person may hold both the drafter and reviewer roles at the same time, and one person may hold both the reviewer and signatory roles at the same time.\\n\\nThe resources are contracts and signatures. Every contract records its drafter, its reviewer, its counterparty, its contract value, its required signing authority, its effective date, and its status.\\n\\nEvery signature records the contract it belongs to, who signed it, and the amount it was signed for.\\n\\nA drafter may draft a contract.\\n\\nA reviewer may review a contract only while that contract is still in draft status.\\n\\nOnce a contract has moved past draft status, whether into review, signed, or executed, a reviewer may no longer review it.\\n\\nA signatory may sign a contract once its review is complete.\\n\\nA contract admin may execute a contract once all required signatures have been collected.\\n\\nA reviewer must not review a contract that is no longer in draft status.\\n\\nA request by a reviewer to review a contract that is still in draft, with no other prohibition standing in the way, must be able to succeed.\",\n  \"schema\": \"entity Drafter {\\n    user: User,\\n};\\n\\nentity Reviewer {\\n    user: User,\\n};\\n\\nentity Signatory {\\n    user: User,\\n};\\n\\nentity ContractAdmin;\\n\\nentity User in [Drafter, Reviewer, Signatory, ContractAdmin];\\n\\nentity Counterparty;\\n\\nentity ContractStatus enum [\\\"draft\\\", \\\"review\\\", \\\"signed\\\", \\\"executed\\\"];\\n\\nentity Contract {\\n    drafter: User,\\n    reviewer: User,\\n    counterparty: Counterparty,\\n    contractValue: decimal,\\n    requiredSigningAuthority: decimal,\\n    effectiveDate: datetime,\\n    status: ContractStatus,\\n    allRequiredSignaturesCollected: Bool,\\n    signatory: User,\\n};\\n\\nentity Signature {\\n    contract: Contract,\\n    signer: User,\\n    signedAmount: decimal,\\n};\\n\\naction draftContract appliesTo {\\n    principal: [User],\\n    resource: [Contract],\\n};\\n\\naction reviewContract appliesTo {\\n    principal: [User],\\n    resource: [Contract],\\n};\\n\\naction signContract appliesTo {\\n    principal: [User],\\n    resource: [Contract],\\n};\\n\\naction executeContract appliesTo {\\n    principal: [User],\\n    resource: [Contract],\\n};\\n\"\n}",
+  "runtime": {
+    "protocol": "v2",
+    "binary": "/Users/liuyuxiang/.vscode/extensions/openai.chatgpt-26.1007.21434-darwin-arm64/bin/macos-aarch64/codex",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "task_timeout_seconds": 180,
+    "max_attempts": 4500,
+    "attempt_cap_scope": "All protocol v2 subject-model attempts in all phases, including smoke tests, infrastructure retries, and DESIGN_INVALID replacements; counted from artifacts/task_ledger_v2.jsonl. The v1 ledger (110/120) is separate.",
+    "ledger": "artifacts/task_ledger_v2.jsonl",
+    "wrapper_retries": 0,
+    "raw_root": "/Users/liuyuxiang/developer/harness_experiment_raw",
+    "overrides": [
+      "model_provider=\"openai\"",
+      "forced_login_method=\"chatgpt\"",
+      "model_reasoning_effort=\"medium\"",
+      "approval_policy=\"never\"",
+      "project_doc_max_bytes=0",
+      "web_search=\"disabled\"",
+      "skills.bundled.enabled=false",
+      "skills.include_instructions=false",
+      "mcp_servers={}"
+    ],
+    "disabled_features": [
+      "shell_tool",
+      "unified_exec",
+      "apps",
+      "plugins",
+      "remote_plugin",
+      "hooks",
+      "memories",
+      "multi_agent",
+      "multi_agent_v2",
+      "browser_use",
+      "browser_use_external",
+      "computer_use",
+      "image_generation",
+      "view_image",
+      "goals",
+      "sleep_tool",
+      "skill_search",
+      "skill_mcp_dependency_install",
+      "shell_snapshot",
+      "tool_suggest",
+      "workspace_dependencies",
+      "unbounded_connection_retries",
+      "daemon_auto_start"
+    ],
+    "enabled_features": [
+      "skip_host_skill_discovery"
+    ],
+    "infrastructure_retry_limit": 1
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "policy": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "policy"
+    ],
+    "additionalProperties": false
+  }
+}

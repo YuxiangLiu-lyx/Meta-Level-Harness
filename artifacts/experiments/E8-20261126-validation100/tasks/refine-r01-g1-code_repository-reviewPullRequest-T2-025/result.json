@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10048,
+  "cached_input_tokens": 7552,
+  "output_tokens": 212,
+  "reasoning_output_tokens": 43,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-code_repository-reviewPullRequest-T2-025",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "ef73dcccddeca783ac6e772f5d6ee774b29272ebaf8946001e9ff56753e755bb",
+  "elapsed_seconds": 10.208597665885463,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795722845.292162,
+  "wall_ended_unix": 1795722855.500664,
+  "wall_elapsed_seconds": 10.208502054214478,
+  "wall_minus_monotonic_seconds": -9.561167098581791e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r01-g1-code_repository-reviewPullRequest-T2-025/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"reviewPullRequest\\\",\\n    resource is PullRequest\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"Reviewer\\\") ||\\n     principal.roles.contains(Role::\\\"Maintainer\\\")) &&\\n    (!resource.requiresSecurityReview || resource.status == \\\"open\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"reviewPullRequest\\\",\\n    resource is PullRequest\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"Reviewer\\\") ||\\n     principal.roles.contains(Role::\\\"Maintainer\\\")) &&\\n    resource.requiresSecurityReview &&\\n    resource.status != \\\"open\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "b53116505965482c4b58c8713c9c616596ae7c04b36cb83f5ad1c737c69289ab",
+    "final.txt": "88e85c6d1838696db07e96b0894c94d5ccc1b04a54a2a2d91bdeb902e3a74627",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

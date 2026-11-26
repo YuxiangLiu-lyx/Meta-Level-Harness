@@ -1,0 +1,54 @@
+{
+  "scenario_id": "ad_campaigns-launchCampaign-T2-019",
+  "cache_key": "2cb4f539eda04e326e4a11b7013f799e467f846e59f788cbc30f8a0b5c1b9ea2",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-ad_campaigns-launchCampaign-T2-019",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "launch_campaign_untrusted_budget_approved_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013948292005807161,
+      "raw_sha256": "d602cf6de8bf27440d8c5fa0cee16adc6eab56b7758ac4277896a58bad30a211"
+    },
+    {
+      "name": "launch_campaign_trusted_device_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014905166113749146,
+      "raw_sha256": "4a87536c5104418db69f69c0c14f509cf4e54bf258e2483b001e096ce98b6bd1"
+    },
+    {
+      "name": "launch_campaign_role_and_budget_device_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011626417050138116,
+      "raw_sha256": "7a981e17f5de75e4afe0cbafcd67972798f1cf6b720f2beb009fe316ab699b56"
+    },
+    {
+      "name": "launch_campaign_account_manager_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013077457901090384,
+      "raw_sha256": "188d36a0ceee1c50c704d0f7dcf2a5e92c6a49271800584ad190aa2e4746a8c1"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r03-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r03-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "d602cf6de8bf27440d8c5fa0cee16adc6eab56b7758ac4277896a58bad30a211",
+    "check-01.json": "4a87536c5104418db69f69c0c14f509cf4e54bf258e2483b001e096ce98b6bd1",
+    "check-02.json": "7a981e17f5de75e4afe0cbafcd67972798f1cf6b720f2beb009fe316ab699b56",
+    "check-03.json": "188d36a0ceee1c50c704d0f7dcf2a5e92c6a49271800584ad190aa2e4746a8c1",
+    "validate.json": "c23a8374585a4539af24752724ab0c672e4010d33c7240a3a7a76b7a9dbda5f8"
+  }
+}

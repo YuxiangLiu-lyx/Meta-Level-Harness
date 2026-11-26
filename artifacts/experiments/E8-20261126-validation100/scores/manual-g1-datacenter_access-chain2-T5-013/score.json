@@ -1,0 +1,94 @@
+{
+  "scenario_id": "datacenter_access-chain2-T5-013",
+  "cache_key": "c206620c2bbc8ff19ff50c3ee22cef0e7386057ef5fcc5331eabad6ebdb6e11d",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-datacenter_access-chain2-T5-013",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_technician_maintenance_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01062158402055502,
+      "raw_sha256": "9d9db31226baac6ca9da0a660c2e7dc1c2e570503fa6fd11caafd4440812c616"
+    },
+    {
+      "name": "dual_role_technician_maintenance_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013548166956752539,
+      "raw_sha256": "a8b342870c464de89b18ffaf1bcd07d1c26c87041fc3256c350b44e407db3051"
+    },
+    {
+      "name": "site_zone_work_order_approval_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01071808417327702,
+      "raw_sha256": "fd0326e4573f675e760baa8053db4124cec7d1431b1d64febea3ffaa3bec5f71"
+    },
+    {
+      "name": "site_zone_work_order_approval_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010604792041704059,
+      "raw_sha256": "6ced0c2cf6ad3e53ef4cdb39fb2f51ad6b1c30b0af8e8976ba990186473a45c2"
+    },
+    {
+      "name": "maintenance_requires_approved_work_order",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010611375095322728,
+      "raw_sha256": "e845199b66242b9148f5531783f8f8b711e2f3237c5f8e2a3f85af728550b1a9"
+    },
+    {
+      "name": "maintenance_requires_work_order_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01031037513166666,
+      "raw_sha256": "5139c40913946c62d0b5dc137dae2b0920c5f1e9d104788da98adf98c45f787e"
+    },
+    {
+      "name": "approval_separation_from_raiser",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010966416914016008,
+      "raw_sha256": "f21b96fe307ca63376f3c74d233dd82b67c8e6135c22c80de0fb21d9a14f95aa"
+    },
+    {
+      "name": "maintenance_requires_escort_required_cage",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010782624827697873,
+      "raw_sha256": "2f366cbcca2cbfd4b695eb56bfb6a67fe5b8e00bd24999dedda952a2978df88d"
+    },
+    {
+      "name": "approval_requires_security_operations_staff",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01261958316899836,
+      "raw_sha256": "cb04d9d484dfbb3ad94cdef1ae46653aa66a9ecba9fd8e9a0c12fb613d83ae5e"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-datacenter_access-chain2-T5-013/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-datacenter_access-chain2-T5-013/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "9d9db31226baac6ca9da0a660c2e7dc1c2e570503fa6fd11caafd4440812c616",
+    "check-01.json": "a8b342870c464de89b18ffaf1bcd07d1c26c87041fc3256c350b44e407db3051",
+    "check-02.json": "fd0326e4573f675e760baa8053db4124cec7d1431b1d64febea3ffaa3bec5f71",
+    "check-03.json": "6ced0c2cf6ad3e53ef4cdb39fb2f51ad6b1c30b0af8e8976ba990186473a45c2",
+    "check-04.json": "e845199b66242b9148f5531783f8f8b711e2f3237c5f8e2a3f85af728550b1a9",
+    "check-05.json": "5139c40913946c62d0b5dc137dae2b0920c5f1e9d104788da98adf98c45f787e",
+    "check-06.json": "f21b96fe307ca63376f3c74d233dd82b67c8e6135c22c80de0fb21d9a14f95aa",
+    "check-07.json": "2f366cbcca2cbfd4b695eb56bfb6a67fe5b8e00bd24999dedda952a2978df88d",
+    "check-08.json": "cb04d9d484dfbb3ad94cdef1ae46653aa66a9ecba9fd8e9a0c12fb613d83ae5e",
+    "validate.json": "a7b8c7350892a5ba294c38a5f3cecd3c878b0506f12ab0d03f0d10afb52d90da"
+  }
+}

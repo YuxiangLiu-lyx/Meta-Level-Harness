@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10555,
+  "cached_input_tokens": 7552,
+  "output_tokens": 418,
+  "reasoning_output_tokens": 213,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-escrow_disbursement-chain2-T4-015",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "30b141a5713336c42c03be913720f81e5633585ba2b9c8680f33dc72eb92f97a",
+  "elapsed_seconds": 11.585164624964818,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795720997.59762,
+  "wall_ended_unix": 1795721009.182851,
+  "wall_elapsed_seconds": 11.585231065750122,
+  "wall_minus_monotonic_seconds": 6.644078530371189e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r03-g1-escrow_disbursement-chain2-T4-015/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"approveClearToClose\\\",\\n    resource is EscrowFile\\n)\\nwhen {\\n    resource.funded\\n};\\n\\npermit (\\n    principal is Person,\\n    action == Action::\\\"authorizeDisbursement\\\",\\n    resource is Disbursement\\n)\\nwhen {\\n    resource.amount.lessThanOrEqual(resource.escrowFile.amountHeldInEscrow) &&\\n    (\\n        !(principal.isSeniorEscrowOfficer || principal.isEscrowManager) ||\\n        context.settlementEmergencyDeclared ||\\n        principal.grantedAuthorityLevel >= resource.escrowFile.disbursementTier\\n    )\\n};\\n\\npermit (\\n    principal is Person,\\n    action == Action::\\\"viewAuditLog\\\",\\n    resource is AuditLog\\n)\\nwhen {\\n    principal.isAuditor\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "d1ef667ab20e0b7539d82e7f34beb730561cbd8a5a6977c928d79e4e2d173fc2",
+    "final.txt": "4a01885f20bb8c6d42d8b413c8332425ca23962212aa3b1a9f54c68746e04d39",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

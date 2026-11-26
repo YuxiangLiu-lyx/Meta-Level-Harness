@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9999,
+  "cached_input_tokens": 7552,
+  "output_tokens": 826,
+  "reasoning_output_tokens": 350,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-number_porting-chain2-T6-008",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "e52d3269e345fdf079fd86b3586aefbebafc4d9e34050e3ba9d4020a4fd578a4",
+  "elapsed_seconds": 20.461299000075087,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795728761.5027788,
+  "wall_ended_unix": 1795728781.960232,
+  "wall_elapsed_seconds": 20.45745325088501,
+  "wall_minus_monotonic_seconds": -0.0038457491900771856,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-number_porting-chain2-T6-008/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"submitPortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PortingSpecialist\\\") &&\\n    resource.initiatedBy == principal\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"authorizePortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PortingSpecialist\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"authorizePortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"PortingSpecialist\\\") &&\\n    resource.initiatedBy == principal &&\\n    resource.overCarrierOperationsNetwork &&\\n    resource.numberBlockSize > context.bulkPortThreshold\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"completePortCutover\\\",\\n    resource is PortCompletion\\n)\\nwhen {\\n    resource.request has authorizedBy &&\\n    principal == resource.request.assignedTechnician &&\\n    resource.completedBy == principal &&\\n    (\\n        principal.roles.contains(Role::\\\"LineTechnician\\\") ||\\n        principal.roles.contains(Role::\\\"PortingSupervisor\\\")\\n    )\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"completePortCutover\\\",\\n    resource is PortCompletion\\n)\\nwhen {\\n    principal != resource.request.assignedTechnician\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"completePortCutover\\\",\\n    resource is PortCompletion\\n)\\nwhen {\\n    resource.request.numberBlockSize > context.supervisorCompletionThreshold &&\\n    resource.request.regulatorEscalationFlagPresent &&\\n    !principal.roles.contains(Role::\\\"PortingSupervisor\\\")\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"viewAuditLog\\\",\\n    resource is AuditLog\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"Auditor\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "b8c9fb89863662c3601d704f531ad82338a88201dbbe6021496d021aa06bd7be",
+    "final.txt": "58b54c1e21652d117525449eb897e22cdb88b1a6a153d7d84cfa1b55c3ef30ea",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

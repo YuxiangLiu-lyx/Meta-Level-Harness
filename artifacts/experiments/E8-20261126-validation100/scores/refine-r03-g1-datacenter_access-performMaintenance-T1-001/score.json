@@ -1,0 +1,62 @@
+{
+  "scenario_id": "datacenter_access-performMaintenance-T1-001",
+  "cache_key": "430d5a85f45602f161ecb279adfebe4b79a509a364b3afe95d4bd25c18dd0fc7",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-datacenter_access-performMaintenance-T1-001",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "facility_or_tenant_engineer_approved_work_order_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.013614666881039739,
+      "raw_sha256": "71d74d1145f26978d7fe5198cc3d7992a6e3179efc6526b9bccc88a58ad40925"
+    },
+    {
+      "name": "maintenance_only_facility_or_tenant_with_approved_work_order_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0163676249794662,
+      "raw_sha256": "8044894a5eb7b8996eb3b4c2ac6d59f9cd9cc7d3ae90fa3e9c18d640162de19c"
+    },
+    {
+      "name": "no_maintenance_before_work_order_approval",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010584583971649408,
+      "raw_sha256": "473208fe917d202b34e5ae0caf7a1fb37b5b676e0c396ac77a5f6ee60030187c"
+    },
+    {
+      "name": "approved_work_order_no_prohibition_maintenance_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014309542020782828,
+      "raw_sha256": "942eb2c755f0d42d3e043ef582e972fd6f7283bab97a9dbdb2eb7a1799213637"
+    },
+    {
+      "name": "facility_tech_maintenance_request_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013785749906674027,
+      "raw_sha256": "704f1982cb3379a8037bf50dce1c9f399d9b1ef1da62b526e36862ba4bb3459b"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r03-g1-datacenter_access-performMaintenance-T1-001/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r03-g1-datacenter_access-performMaintenance-T1-001/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "71d74d1145f26978d7fe5198cc3d7992a6e3179efc6526b9bccc88a58ad40925",
+    "check-01.json": "8044894a5eb7b8996eb3b4c2ac6d59f9cd9cc7d3ae90fa3e9c18d640162de19c",
+    "check-02.json": "473208fe917d202b34e5ae0caf7a1fb37b5b676e0c396ac77a5f6ee60030187c",
+    "check-03.json": "942eb2c755f0d42d3e043ef582e972fd6f7283bab97a9dbdb2eb7a1799213637",
+    "check-04.json": "704f1982cb3379a8037bf50dce1c9f399d9b1ef1da62b526e36862ba4bb3459b",
+    "validate.json": "aceab070159f884f289d1b55051ba8322a1a46fcdf3d08e11b9a7631ed79ff6a"
+  }
+}

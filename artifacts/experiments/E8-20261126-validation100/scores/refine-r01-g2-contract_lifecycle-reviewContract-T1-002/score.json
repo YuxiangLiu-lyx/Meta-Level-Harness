@@ -1,0 +1,94 @@
+{
+  "scenario_id": "contract_lifecycle-reviewContract-T1-002",
+  "cache_key": "b8d1d16bb773f77e25c6eab2156dd1ab21328f776559cb848644807cc5070651",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-contract_lifecycle-reviewContract-T1-002",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "contract_drafter_can_draft_assigned_contract",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.06466900021769106,
+      "raw_sha256": "c41e788e11241179528d06b5f7291b5c812d85afdbfe88271e28c1148b520405"
+    },
+    {
+      "name": "draft_contract_only_recorded_drafter",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01347670890390873,
+      "raw_sha256": "158baa5fbbe62a74487cab6e54fd53820a8671219d785fb945a86a7a04592c90"
+    },
+    {
+      "name": "contract_reviewer_can_review_draft_contract_enum_status",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013867582892999053,
+      "raw_sha256": "cf1f99c2136b4d70829c356087878109123ed128ea18f0f04b0acacd7ee31c70"
+    },
+    {
+      "name": "review_contract_only_recorded_reviewer_in_draft_status_enum",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013917540898546576,
+      "raw_sha256": "a0866fa85e29e438e253e92b35903689fe206907c80b12bdbdfee58fc638b4c0"
+    },
+    {
+      "name": "contract_signatory_can_sign_after_review_complete",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013265500077977777,
+      "raw_sha256": "cdca8381b187ef75fb221a4afb87d83f92ced4ae536e353292ed14655303445a"
+    },
+    {
+      "name": "sign_contract_only_recorded_signatory_after_review_complete",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013610499911010265,
+      "raw_sha256": "84d614b51cb1531e98280e3f044d92e1937ce490652f1941bb5a75d8422f5b39"
+    },
+    {
+      "name": "contract_admin_can_execute_after_signatures_collected",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013087375089526176,
+      "raw_sha256": "e97bc2515ec8d095941b3a72113c9124c4578a3195e9ef6521b2595cb6539fdf"
+    },
+    {
+      "name": "execute_contract_only_admin_after_signatures_collected",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013509666081517935,
+      "raw_sha256": "ff0da00f38b1f5e148361487fc97d15ad579a81478a444b4fd548e4b9947c563"
+    },
+    {
+      "name": "reviewer_draft_review_request_must_remain_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.0144252919126302,
+      "raw_sha256": "7234d70474725e6fc1e3f9336f9b69af2cdd9ce58936fc09d709c006aaa2859b"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-contract_lifecycle-reviewContract-T1-002/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-contract_lifecycle-reviewContract-T1-002/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "c41e788e11241179528d06b5f7291b5c812d85afdbfe88271e28c1148b520405",
+    "check-01.json": "158baa5fbbe62a74487cab6e54fd53820a8671219d785fb945a86a7a04592c90",
+    "check-02.json": "cf1f99c2136b4d70829c356087878109123ed128ea18f0f04b0acacd7ee31c70",
+    "check-03.json": "a0866fa85e29e438e253e92b35903689fe206907c80b12bdbdfee58fc638b4c0",
+    "check-04.json": "cdca8381b187ef75fb221a4afb87d83f92ced4ae536e353292ed14655303445a",
+    "check-05.json": "84d614b51cb1531e98280e3f044d92e1937ce490652f1941bb5a75d8422f5b39",
+    "check-06.json": "e97bc2515ec8d095941b3a72113c9124c4578a3195e9ef6521b2595cb6539fdf",
+    "check-07.json": "ff0da00f38b1f5e148361487fc97d15ad579a81478a444b4fd548e4b9947c563",
+    "check-08.json": "7234d70474725e6fc1e3f9336f9b69af2cdd9ce58936fc09d709c006aaa2859b",
+    "validate.json": "97184a92e15e71b23fa31b7bccaa4b5d9a9cb08495c665db8d3062a2d0a2703b"
+  }
+}

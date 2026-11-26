@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10132,
+  "cached_input_tokens": 7552,
+  "output_tokens": 176,
+  "reasoning_output_tokens": 98,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-number_porting-authorizePort-T2-003",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "ae6c2a6353d163cde4fece23352a444fccec74b1a6051884817ec76fb42401d5",
+  "elapsed_seconds": 8.300358250038698,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795725503.975932,
+  "wall_ended_unix": 1795725512.2762828,
+  "wall_elapsed_seconds": 8.300350904464722,
+  "wall_minus_monotonic_seconds": -7.345573976635933e-06,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r04-g1-number_porting-authorizePort-T2-003/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"authorizePortRequest\\\",\\n    resource is PortRequest\\n)\\nwhen {\\n    principal.isPortingSpecialist &&\\n    (principal != resource.initiatedBy || resource.includesFlaggedOrHighValueLine)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "b9c645eeef4161cfa7a1716ceed4911ab77cb0af66551b2cd1e82e5cc4d1516e",
+    "final.txt": "0c361a6b6e64357cef863a12b7d5aeec1bc631ab31d8de26c78a145fabff5650",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

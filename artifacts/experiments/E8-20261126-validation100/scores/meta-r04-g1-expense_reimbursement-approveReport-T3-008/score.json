@@ -1,0 +1,126 @@
+{
+  "scenario_id": "expense_reimbursement-approveReport-T3-008",
+  "cache_key": "24b859f555ffe86679c76c926bb7c40b45060afd6eea465223a4d9f2e094fe9a",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-expense_reimbursement-approveReport-T3-008",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "line_manager_can_approve_submitted_receipt_compliant_report",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.020013540983200073,
+      "raw_sha256": "da8b36a6eaf902cde668e2542d27786c7e9bccdbbe3489f55228af4463fab71a"
+    },
+    {
+      "name": "approve_report_only_line_manager_or_finance_reviewer_after_submission",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01713591697625816,
+      "raw_sha256": "dd60888ab59ccb3a1aca0a5d8d332b8e13a2f08c424b7333f8ff2e089f8172f7"
+    },
+    {
+      "name": "draft_unsubmitted_reports_cannot_be_approved",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010599666042253375,
+      "raw_sha256": "1b0a7568da81b94386d206173dc7564508b79ce4cceeea9310e35f3550a4acdd"
+    },
+    {
+      "name": "under_per_diem_report_can_be_approved_without_receipt",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013664999976754189,
+      "raw_sha256": "f76fa0fcfbfb44eece928051afc942208accc74c66570db242c47d6dbc75353d"
+    },
+    {
+      "name": "cross_per_diem_report_can_be_approved_with_receipt",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013584666885435581,
+      "raw_sha256": "1b7a904c21eb167532eef6c4b091e0105b41b5c67992cca6b74a4267a5b1f689"
+    },
+    {
+      "name": "cross_per_diem_reports_without_receipt_cannot_be_approved",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.00944045907817781,
+      "raw_sha256": "68cdb8a66139a415c02ffa127aaf3fd849886c18f42c261dba6c1d9130faca27"
+    },
+    {
+      "name": "approve_report_receipt_gate_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013306416105479002,
+      "raw_sha256": "1422bfa78b060aa2da1d45b3fa4ef6eb5182f71d66545459b3ce894070c9bb04"
+    },
+    {
+      "name": "controller_can_disburse_reimbursement_for_approved_report",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008496041875332594,
+      "raw_sha256": "3dc82b01160dcfa356a5b6ac6119350dd23746145f3ee396ea7d60707446b512"
+    },
+    {
+      "name": "disburse_reimbursement_only_controller_for_approved_report",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.014690166106447577,
+      "raw_sha256": "5df749fb9d96466d5fc0f79f8ccbf91f256d52985c12b4d6d48079b513926405"
+    },
+    {
+      "name": "expense_report_approval_receipt_compliant_ceiling_for_reimbursement_flow",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013168083969503641,
+      "raw_sha256": "fd8e4b76006f59b8c793ab28be4690bcae64dc84fbf4a79c2f8e98e3455eb11d"
+    },
+    {
+      "name": "employee_can_submit_own_expense_report",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009158791974186897,
+      "raw_sha256": "9134823ff1a0f8dd51ce0fd8def679319b55500f80cc0298063e91c729722c25"
+    },
+    {
+      "name": "submit_expense_report_only_employee_submitter",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01272637490183115,
+      "raw_sha256": "34f97d8d30ecea918ed7af6bbe424aabfbb599a5f00463beb96eb4aeea2a0200"
+    },
+    {
+      "name": "approve_expense_report_receipt_compliant_submitted_ceiling_for_line_manager_success",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013127125101163983,
+      "raw_sha256": "f8f57f830d22282ca8912890062eec52e68bf8eb1c41717eb1c4c9a038ff4822"
+    }
+  ],
+  "semantic_check_count": 13,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-expense_reimbursement-approveReport-T3-008/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-expense_reimbursement-approveReport-T3-008/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "da8b36a6eaf902cde668e2542d27786c7e9bccdbbe3489f55228af4463fab71a",
+    "check-01.json": "dd60888ab59ccb3a1aca0a5d8d332b8e13a2f08c424b7333f8ff2e089f8172f7",
+    "check-02.json": "1b0a7568da81b94386d206173dc7564508b79ce4cceeea9310e35f3550a4acdd",
+    "check-03.json": "f76fa0fcfbfb44eece928051afc942208accc74c66570db242c47d6dbc75353d",
+    "check-04.json": "1b7a904c21eb167532eef6c4b091e0105b41b5c67992cca6b74a4267a5b1f689",
+    "check-05.json": "68cdb8a66139a415c02ffa127aaf3fd849886c18f42c261dba6c1d9130faca27",
+    "check-06.json": "1422bfa78b060aa2da1d45b3fa4ef6eb5182f71d66545459b3ce894070c9bb04",
+    "check-07.json": "3dc82b01160dcfa356a5b6ac6119350dd23746145f3ee396ea7d60707446b512",
+    "check-08.json": "5df749fb9d96466d5fc0f79f8ccbf91f256d52985c12b4d6d48079b513926405",
+    "check-09.json": "fd8e4b76006f59b8c793ab28be4690bcae64dc84fbf4a79c2f8e98e3455eb11d",
+    "check-10.json": "9134823ff1a0f8dd51ce0fd8def679319b55500f80cc0298063e91c729722c25",
+    "check-11.json": "34f97d8d30ecea918ed7af6bbe424aabfbb599a5f00463beb96eb4aeea2a0200",
+    "check-12.json": "f8f57f830d22282ca8912890062eec52e68bf8eb1c41717eb1c4c9a038ff4822",
+    "validate.json": "bf2555d90d9d0dbf48cf997492255e2466a37af5fe2e58a31543f867232c32ae"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "scenario_id": "cicd_pipeline-approveDeployment-T3-037",
+  "cache_key": "b88d667675fda75a7a0fcc134add24e63d90355f3a4c6a53166ed3b5f44815a2",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-cicd_pipeline-approveDeployment-T3-037",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "committer_approver_overlap_can_approve_safe_deployment",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014730083988979459,
+      "raw_sha256": "c42ef1acdd6aa0901be604c963522b791ec6cc1035648f1543f7314f009e7902"
+    },
+    {
+      "name": "approver_release_manager_overlap_can_approve_safe_deployment",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011576083023101091,
+      "raw_sha256": "99746277bbd6e50d07c5bc66ff2869a18c2ea2a5f5a6c5a7af1e1a6abe699465"
+    },
+    {
+      "name": "approve_deployment_bounded_to_overlap_and_safe_role_slices",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01082291710190475,
+      "raw_sha256": "3aad90b1422f2841c4b3d6280c8c86630eea75a3ec1ca113775e42c520f3a159"
+    },
+    {
+      "name": "approver_can_approve_safe_deployment",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010172040900215507,
+      "raw_sha256": "9b9171d63e3b23775bcd8ea840c7f1b74012ad86028123771837f8382458fd48"
+    },
+    {
+      "name": "release_manager_can_approve_safe_deployment",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00955079193226993,
+      "raw_sha256": "2e667f48b2339166b4054ad9945992150191407d33d4ca4a88dbf3248ebba55b"
+    },
+    {
+      "name": "deployment_approval_bounded_to_safe_approver_or_release_manager",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009810958057641983,
+      "raw_sha256": "2fb48312e02975e787368ddbdc8efbf0b2880d7a10a0472f2b5e743378d89659"
+    },
+    {
+      "name": "safe_approver_approval_request_remains_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.012473625130951405,
+      "raw_sha256": "36063986867d9e896d2d7fd4617656da2091e0f2e7db34def22c0a14795787b2"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-cicd_pipeline-approveDeployment-T3-037/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-cicd_pipeline-approveDeployment-T3-037/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "c42ef1acdd6aa0901be604c963522b791ec6cc1035648f1543f7314f009e7902",
+    "check-01.json": "99746277bbd6e50d07c5bc66ff2869a18c2ea2a5f5a6c5a7af1e1a6abe699465",
+    "check-02.json": "3aad90b1422f2841c4b3d6280c8c86630eea75a3ec1ca113775e42c520f3a159",
+    "check-03.json": "9b9171d63e3b23775bcd8ea840c7f1b74012ad86028123771837f8382458fd48",
+    "check-04.json": "2e667f48b2339166b4054ad9945992150191407d33d4ca4a88dbf3248ebba55b",
+    "check-05.json": "2fb48312e02975e787368ddbdc8efbf0b2880d7a10a0472f2b5e743378d89659",
+    "check-06.json": "36063986867d9e896d2d7fd4617656da2091e0f2e7db34def22c0a14795787b2",
+    "validate.json": "cf65d7a749a291138d90e134927a28d923b23d67b40071ecdc2a35505d0632d6"
+  }
+}

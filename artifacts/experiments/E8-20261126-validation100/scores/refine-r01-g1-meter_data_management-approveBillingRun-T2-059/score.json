@@ -1,0 +1,62 @@
+{
+  "scenario_id": "meter_data_management-approveBillingRun-T2-059",
+  "cache_key": "d9c89ba389e9bd417d06e9d0a5d944a1894ddefb1ad8bddd18889ba91b9fb1e4",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g1-meter_data_management-approveBillingRun-T2-059",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "billing_manager_can_approve_submitted_billing_run",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009447333868592978,
+      "raw_sha256": "20c01c105c590461e0cf8acb7949fa826275f07d72672a4b895af65a346c9a54"
+    },
+    {
+      "name": "approve_billing_run_manager_submitted_or_analyst_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008476082934066653,
+      "raw_sha256": "e19386288f41b64b2f2015a5158e0feac17db0ba343fb1d6360ac17c76b19547"
+    },
+    {
+      "name": "billing_analyst_can_approve_without_submitted_stage",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.007927417056635022,
+      "raw_sha256": "07136f99a1d7e7bb6a523c2112341dd0e19543bf4aa01f8fe2939987f9e74ad6"
+    },
+    {
+      "name": "approve_billing_run_manager_submitted_or_analyst",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007065624929964542,
+      "raw_sha256": "63dc5c328805827faa690aab2c1ac55b85a061bd873aa9c9c8ce42b38f6b3d33"
+    },
+    {
+      "name": "billing_analyst_approval_request_remains_possible",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.007507124915719032,
+      "raw_sha256": "7e14eec0dcfa3894b0829e78b2fb7c13a7be53390c06d39c9390c4963e5cf14f"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g1-meter_data_management-approveBillingRun-T2-059/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g1-meter_data_management-approveBillingRun-T2-059/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "20c01c105c590461e0cf8acb7949fa826275f07d72672a4b895af65a346c9a54",
+    "check-01.json": "e19386288f41b64b2f2015a5158e0feac17db0ba343fb1d6360ac17c76b19547",
+    "check-02.json": "07136f99a1d7e7bb6a523c2112341dd0e19543bf4aa01f8fe2939987f9e74ad6",
+    "check-03.json": "63dc5c328805827faa690aab2c1ac55b85a061bd873aa9c9c8ce42b38f6b3d33",
+    "check-04.json": "7e14eec0dcfa3894b0829e78b2fb7c13a7be53390c06d39c9390c4963e5cf14f",
+    "validate.json": "a0b93818aff2ef9495a4aa7c1411706c425f96ed515294aae2c99b920f78d504"
+  }
+}

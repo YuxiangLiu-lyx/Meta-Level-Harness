@@ -1,0 +1,78 @@
+{
+  "scenario_id": "comp_authorization-chain2-T3-009",
+  "cache_key": "b204157720a20016c62beaf8c541383d3e7cc33c39e2b224818bd012e223b332",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-comp_authorization-chain2-T3-009",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_manager_role_holder_may_authorize_in_scope_requested_comp",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01624608295969665,
+      "raw_sha256": "df5c475f0af40d115b96d3074a7839e0da311ba0e60d913bc0f0f3531c1b7392"
+    },
+    {
+      "name": "authorize_comp_limited_to_manager_roles_requested_and_in_scope_repaired",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012163707986474037,
+      "raw_sha256": "a25d65b7d299f8f6fc553d58ca505fd93a477adaf15ef77c8ce0c9fc24179545"
+    },
+    {
+      "name": "dual_agent_role_holder_may_apply_own_requested_comp_voucher",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011255832854658365,
+      "raw_sha256": "fb72e053072f0b25e7449caade6319b2437bd86c8eae06387e25c8cd2f2fe2dd"
+    },
+    {
+      "name": "apply_comp_limited_to_agent_roles_and_original_requester",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010730375070124865,
+      "raw_sha256": "f56f932dee9664be45211426fb7fad3fa2b3c0aafd1935e7e3f2cea13c394640"
+    },
+    {
+      "name": "manager_may_authorize_requested_in_scope_comp",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013348208973184228,
+      "raw_sha256": "d08d386e93ef568aa7744ab03b7eed602b0da0d492c2a33258915ac25c8b0b1c"
+    },
+    {
+      "name": "agent_may_apply_own_requested_comp_voucher",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010384124936535954,
+      "raw_sha256": "9d3dd46ef035e2704f4ddd74cb9f171418ae70a05f5d35ad2875668b4c7e015a"
+    },
+    {
+      "name": "workflow_apply_comp_limited_to_requesting_agent",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01024616602808237,
+      "raw_sha256": "3111baffc613b12453da3d2ba8faa1c91bbf27bd3c8c5a63fcac495dd5ed69ec"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g1-comp_authorization-chain2-T3-009/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g1-comp_authorization-chain2-T3-009/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "df5c475f0af40d115b96d3074a7839e0da311ba0e60d913bc0f0f3531c1b7392",
+    "check-01.json": "a25d65b7d299f8f6fc553d58ca505fd93a477adaf15ef77c8ce0c9fc24179545",
+    "check-02.json": "fb72e053072f0b25e7449caade6319b2437bd86c8eae06387e25c8cd2f2fe2dd",
+    "check-03.json": "f56f932dee9664be45211426fb7fad3fa2b3c0aafd1935e7e3f2cea13c394640",
+    "check-04.json": "d08d386e93ef568aa7744ab03b7eed602b0da0d492c2a33258915ac25c8b0b1c",
+    "check-05.json": "9d3dd46ef035e2704f4ddd74cb9f171418ae70a05f5d35ad2875668b4c7e015a",
+    "check-06.json": "3111baffc613b12453da3d2ba8faa1c91bbf27bd3c8c5a63fcac495dd5ed69ec",
+    "validate.json": "4c63c8c0c7d31f5ceaab240b7521113860b7dbdd23f3931b4a3bffaa317072a2"
+  }
+}

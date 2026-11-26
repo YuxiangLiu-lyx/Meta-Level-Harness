@@ -1,0 +1,94 @@
+{
+  "scenario_id": "comp_authorization-authorizeComp-T3-067",
+  "cache_key": "1d346ac67be2b0cb72d931616210b52758f085ba5ee407826317c8d3f51352ec",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-comp_authorization-authorizeComp-T3-067",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "front_desk_or_guest_services_may_request_comp",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00947887497022748,
+      "raw_sha256": "6e55107ea34288788bd8aaeaf1e9d353290027b5fe1f8e7488755b1e99055f31"
+    },
+    {
+      "name": "request_comp_limited_to_front_desk_or_guest_services",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008697583107277751,
+      "raw_sha256": "4429c24799fcface8f90dbcafa7a5ab01866b494f56284f48a0ba7f8dd205518"
+    },
+    {
+      "name": "self_requested_unrestricted_comp_may_be_authorized_by_managers",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011227250099182129,
+      "raw_sha256": "94117d7fc855da7063c15b1d5be6239d8806d87212569c65f0cff473aa96f9a7"
+    },
+    {
+      "name": "front_office_manager_vip_self_requested_restricted_comp_may_be_authorized",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010647833114489913,
+      "raw_sha256": "b99359cca5572a467dd02ea33ba2ec81664a6f7a873f728dc2cc44f200b89419"
+    },
+    {
+      "name": "restricted_self_requested_comp_authorization_requires_vip_front_office_exception",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007993124891072512,
+      "raw_sha256": "b7cfae71e70c28c144a756287dfe9c10e038575ac0f0a91dc1240ee248956bc4"
+    },
+    {
+      "name": "authorize_comp_limited_to_approved_self_requested_manager_slices",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012691541807726026,
+      "raw_sha256": "c14363addf4e55e4a4ed3c14a4b528b0de6736368ba39fd78c89e3f150582a61"
+    },
+    {
+      "name": "auditor_may_view_comp_log",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.007691083010286093,
+      "raw_sha256": "0cb393d998d24924337721f66994bad0154871ece3e8a237e51ac173a62c2428"
+    },
+    {
+      "name": "view_comp_log_limited_to_auditors",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006700791884213686,
+      "raw_sha256": "b6fe7d0df905ebf45b997148e22fd9e6b47e468151eb85dc71e62d3ed575d794"
+    },
+    {
+      "name": "shift_manager_safe_comp_authorization_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01105083292350173,
+      "raw_sha256": "06ab21d663689a602475a4e5840273564a85c368bc5ddcd61d64bb024f9ddf98"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r01-g1-comp_authorization-authorizeComp-T3-067/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r01-g1-comp_authorization-authorizeComp-T3-067/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "6e55107ea34288788bd8aaeaf1e9d353290027b5fe1f8e7488755b1e99055f31",
+    "check-01.json": "4429c24799fcface8f90dbcafa7a5ab01866b494f56284f48a0ba7f8dd205518",
+    "check-02.json": "94117d7fc855da7063c15b1d5be6239d8806d87212569c65f0cff473aa96f9a7",
+    "check-03.json": "b99359cca5572a467dd02ea33ba2ec81664a6f7a873f728dc2cc44f200b89419",
+    "check-04.json": "b7cfae71e70c28c144a756287dfe9c10e038575ac0f0a91dc1240ee248956bc4",
+    "check-05.json": "c14363addf4e55e4a4ed3c14a4b528b0de6736368ba39fd78c89e3f150582a61",
+    "check-06.json": "0cb393d998d24924337721f66994bad0154871ece3e8a237e51ac173a62c2428",
+    "check-07.json": "b6fe7d0df905ebf45b997148e22fd9e6b47e468151eb85dc71e62d3ed575d794",
+    "check-08.json": "06ab21d663689a602475a4e5840273564a85c368bc5ddcd61d64bb024f9ddf98",
+    "validate.json": "ecad454e14360e95650520742cdbad305f3a82a70d760a54e3ea12fc96f3e940"
+  }
+}

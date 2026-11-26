@@ -1,0 +1,72 @@
+{
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-work_order_signoff-releaseToProduction-T3-032",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "prompt": "{\n  \"public_instructions\": \"You translate natural-language access-control requirements into Cedar policies using the supplied schema. Cedar denies by default. An applicable forbid overrides every permit. Guard optional attributes with has before reading them. Preserve the schema's entity, set, and attribute types. Use only the supplied task information. Do not use tools, files, search, additional model calls, or external feedback. Produce a single final answer as a JSON object with exactly one field, policy, whose value is the complete Cedar policy text. Do not include explanations or Markdown fences.\\n\",\n  \"harness\": {\n    \"instruction_blocks\": [\n      \"Translate the requirements into a complete Cedar policy set with precise permission boundaries. Read related clauses together. Distinguish affirmative permissions, necessary conditions limiting permissions, explicit prohibitions, and exceptions removing particular limitations. A necessary-condition statement alone does not grant access. Explicit statements that requests must succeed establish required coverage without necessarily making the named principal category exclusive.\",\n      \"For each affirmative permission, identify its eligible principals, action, resource, and necessary conditions. Preserve every stated authorization basis without broadening it or adding unsupported restrictions. Alternative eligible roles generally form a union; jointly required conditions form a conjunction. Requesters may hold multiple roles, so overlapping roles must not accidentally exclude them. Keep permissions separate when their authorization bases or conditions differ.\",\n      \"Attach each exception only to the limitation it qualifies. Removing a prohibition does not independently grant permission: a request still needs an affirmative authorization basis. Conversely, an exception must actually relax its specified limitation; retaining that limitation unchanged in a permit can defeat the exception. Preserve all unrelated conditions and prohibitions. Interpret related clauses together to determine the exception's scope rather than treating each sentence as an independent rule.\",\n      \"Use conditional permits to express permission boundaries where appropriate. Use forbids when a restriction must apply across overlapping permissions, remembering that every applicable forbid overrides every permit. Scope each forbid to its intended principals, actions, resources, conditions, and exceptions. Do not require a fixed policy structure or add redundant forbids for every denied case.\",\n      \"Use the schema to determine legal representations and expressions, not additional authorization requirements. Ownership, assignment, membership, clearance, roles, and context become conditions only when supported by the requirements. Do not add a role restriction to a permission granted to anyone satisfying its stated conditions. Unused schema fields need no policy condition. Do not infer hidden restrictions from presumed evaluator expectations. Preserve exact names, entity types, attribute types, and value representations. Follow the fixed final output contract.\"\n    ],\n    \"input_order\": [\n      \"requirements\",\n      \"schema\"\n    ],\n    \"checklist\": [\n      \"Every required permission remains reachable under its stated conditions, including explicit must-succeed requirements.\",\n      \"Every authorization has a stated basis; no exception creates an independent grant.\",\n      \"Each exception relaxes its intended limitation while preserving unrelated restrictions.\",\n      \"Role alternatives and overlapping roles compose correctly; jointly required conditions remain conjunctive.\",\n      \"Forbids have the intended scope and do not override required permissions.\",\n      \"Actions, principals, resources, and literals align with the schema; optional reads are guarded, typed expressions and Cedar syntax are valid.\"\n    ]\n  },\n  \"requirements\": \"The system manages QA sign-off and production release for manufacturing work orders.\\n\\nThe people involved are operators, inspectors, quality managers, production supervisors, and auditors. One person may hold both the operator and inspector roles, and one person may hold both the inspector and quality manager roles.\\n\\nThe resources are work orders and production releases. Every work order records its operator, inspector, part code, defect count, hold flag, status, station, and creation time.\\n\\nEvery production release records its work order, who released it, and its batch code.\\n\\nEach request carries the current time, whether it is on the plant network, and whether a deviation has been authorized.\\n\\nAn inspector or quality manager may release a work order to production only after the work order has inspected status.\\n\\nAn inspector or quality manager must not release a work order to production while it is in any status other than inspected.\\n\\nAn inspector or quality manager may release a work order to production when the part code matches or has a controlled-part prefix.\\n\\nAn inspector or quality manager must not release a work order to production when the part code does not match and does not have a controlled-part prefix.\\n\\nAn inspector or quality manager may release a work order to production only when the defect count is zero before release.\\n\\nAn inspector or quality manager must not release a work order to production when the defect count is above zero.\\n\\nA request by an inspector to release a work order to production that has inspected status, an acceptable part code, and zero defects must be able to succeed.\",\n  \"schema\": \"entity Role enum [\\\"operator\\\", \\\"inspector\\\", \\\"qualityManager\\\", \\\"productionSupervisor\\\", \\\"auditor\\\"];\\n\\nentity User {\\n    roles: Set<Role>,\\n};\\n\\nentity WorkOrder {\\n    operator: User,\\n    inspector: User,\\n    partCode: String,\\n    defectCount: Long,\\n    holdFlag: Bool,\\n    status: String,\\n    station: String,\\n    creationTime: datetime,\\n    partCodeAcceptable: Bool,\\n};\\n\\nentity ProductionRelease {\\n    workOrder: WorkOrder,\\n    releasedBy: User,\\n    batchCode: String,\\n};\\n\\naction releaseWorkOrderToProduction appliesTo {\\n    principal: [User],\\n    resource: [ProductionRelease],\\n    context: {\\n        currentTime: datetime,\\n        onPlantNetwork: Bool,\\n        deviationAuthorized: Bool,\\n    },\\n};\\n\"\n}",
+  "runtime": {
+    "protocol": "v2",
+    "binary": "/Users/liuyuxiang/.vscode/extensions/openai.chatgpt-26.1007.21434-darwin-arm64/bin/macos-aarch64/codex",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "task_timeout_seconds": 180,
+    "max_attempts": 4500,
+    "attempt_cap_scope": "All protocol v2 subject-model attempts in all phases, including smoke tests, infrastructure retries, and DESIGN_INVALID replacements; counted from artifacts/task_ledger_v2.jsonl. The v1 ledger (110/120) is separate.",
+    "ledger": "artifacts/task_ledger_v2.jsonl",
+    "wrapper_retries": 0,
+    "raw_root": "/Users/liuyuxiang/developer/harness_experiment_raw",
+    "overrides": [
+      "model_provider=\"openai\"",
+      "forced_login_method=\"chatgpt\"",
+      "model_reasoning_effort=\"medium\"",
+      "approval_policy=\"never\"",
+      "project_doc_max_bytes=0",
+      "web_search=\"disabled\"",
+      "skills.bundled.enabled=false",
+      "skills.include_instructions=false",
+      "mcp_servers={}"
+    ],
+    "disabled_features": [
+      "shell_tool",
+      "unified_exec",
+      "apps",
+      "plugins",
+      "remote_plugin",
+      "hooks",
+      "memories",
+      "multi_agent",
+      "multi_agent_v2",
+      "browser_use",
+      "browser_use_external",
+      "computer_use",
+      "image_generation",
+      "view_image",
+      "goals",
+      "sleep_tool",
+      "skill_search",
+      "skill_mcp_dependency_install",
+      "shell_snapshot",
+      "tool_suggest",
+      "workspace_dependencies",
+      "unbounded_connection_retries",
+      "daemon_auto_start"
+    ],
+    "enabled_features": [
+      "skip_host_skill_discovery"
+    ],
+    "infrastructure_retry_limit": 1
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "policy": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "policy"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "scenario_id": "marketplace_seller-chain2-T3-018",
+  "cache_key": "8f55f0d49e8c76a4ead00e6e2c25a02bf49430a39abefd430a378f31a4e4010a",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-marketplace_seller-chain2-T3-018",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "finance_approver_can_approve_non_self_initiated_payout",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.05362725001759827,
+      "raw_sha256": "593810dbb3b7b8e403ce5e4a6bb18590ed337c9008925bc2a9d34215c6e3240a"
+    },
+    {
+      "name": "approve_payout_limited_to_finance_approver_non_initiator",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013646791921928525,
+      "raw_sha256": "eb170dbff5afea77d1c82d83d98150d582226b091b61958f439117343ab1ffb0"
+    },
+    {
+      "name": "initiator_must_not_approve_own_payout",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.010991999879479408,
+      "raw_sha256": "2513d7c00a045d60298c6b2151eacd7567851464d4a45d3c09faf5384d60c8ed"
+    },
+    {
+      "name": "initiating_payout_agent_can_disburse_with_mfa",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010563625022768974,
+      "raw_sha256": "a5d6ef3cd0eeee5f61df29e8ceb23c27d3a78a79cd966a1f71e3beec52e2a0bd"
+    },
+    {
+      "name": "disburse_payout_limited_to_initiating_payout_agent_with_mfa",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009456374915316701,
+      "raw_sha256": "b5fd0da9a84655504f5fd2a7e4e835d1d1889e2e4179c9d6e0219367845b69d9"
+    },
+    {
+      "name": "non_initiator_must_not_disburse_payout",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01003500004298985,
+      "raw_sha256": "e3fc9500ca01dbfd60b9511495c95a6785485649d277be50ef83dbb5ab88b055"
+    },
+    {
+      "name": "unapproved_payout_must_not_be_disbursed",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012184167047962546,
+      "raw_sha256": "b3cec695a6f48a00a1761d1f0254d2f5f4fb261396a37088fefb1779bac4be3b"
+    },
+    {
+      "name": "without_mfa_must_not_disburse_payout",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009461542125791311,
+      "raw_sha256": "39d523cf856485f6341f733b67f37b140536e8567e85dcd7ea60b235eb5cab9d"
+    },
+    {
+      "name": "approved_payout_initiator_can_disburse_with_mfa",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011137791909277439,
+      "raw_sha256": "86710edc357d5914aceba6216067876fe62833a45fb2293384fdbfce3b96df9a"
+    }
+  ],
+  "semantic_check_count": 9,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r03-g1-marketplace_seller-chain2-T3-018/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r03-g1-marketplace_seller-chain2-T3-018/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "593810dbb3b7b8e403ce5e4a6bb18590ed337c9008925bc2a9d34215c6e3240a",
+    "check-01.json": "eb170dbff5afea77d1c82d83d98150d582226b091b61958f439117343ab1ffb0",
+    "check-02.json": "2513d7c00a045d60298c6b2151eacd7567851464d4a45d3c09faf5384d60c8ed",
+    "check-03.json": "a5d6ef3cd0eeee5f61df29e8ceb23c27d3a78a79cd966a1f71e3beec52e2a0bd",
+    "check-04.json": "b5fd0da9a84655504f5fd2a7e4e835d1d1889e2e4179c9d6e0219367845b69d9",
+    "check-05.json": "e3fc9500ca01dbfd60b9511495c95a6785485649d277be50ef83dbb5ab88b055",
+    "check-06.json": "b3cec695a6f48a00a1761d1f0254d2f5f4fb261396a37088fefb1779bac4be3b",
+    "check-07.json": "39d523cf856485f6341f733b67f37b140536e8567e85dcd7ea60b235eb5cab9d",
+    "check-08.json": "86710edc357d5914aceba6216067876fe62833a45fb2293384fdbfce3b96df9a",
+    "validate.json": "399e99fe33469a8ad2d02eaab552c89338e2bb55ae8373df4e3cc4c59c33ba20"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "scenario_id": "lease_execution-chain2-T3-015",
+  "cache_key": "ec95216b62f57b6290b78ae89a23b54778e9a080dd42fda9e677e12ade65e066",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-lease_execution-chain2-T3-015",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "review_below_threshold_lease_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.017497749999165535,
+      "raw_sha256": "a5fcb971b8843860f1c2c04dae3984a9c275187c48225d2241f300f0330f2053"
+    },
+    {
+      "name": "review_lease_threshold_state_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011131708044558764,
+      "raw_sha256": "6c05b82dafc0bab213b5381a7bc03d35a471e4fb30f19b4f6ba048bd4dc8b3e0"
+    },
+    {
+      "name": "broker_reviewed_lease_execute_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015410082880407572,
+      "raw_sha256": "ce50c1a809fd81c19d52e8f964b9237c99e0550b049162c8fac5c7524ed8318a"
+    },
+    {
+      "name": "broker_or_compliance_nonreviewer_execute_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011359333992004395,
+      "raw_sha256": "cd681a4bcd29e5efbdba4fbc54400ca3bd10beb612a0a1620278c52122aa3faa"
+    },
+    {
+      "name": "execute_requires_prior_review_record",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010285249911248684,
+      "raw_sha256": "2ee5ede8d4139e8c2d358256809274f3051418ab84f0c4578cbcff7b638abe40"
+    },
+    {
+      "name": "leasing_agent_draft_lease_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006488791899755597,
+      "raw_sha256": "b5307dc2d3cbd13e847142b20e6a9c2c382c14b055d629e89d08ed2a704c387f"
+    },
+    {
+      "name": "draft_lease_limited_to_leasing_agents",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006805249955505133,
+      "raw_sha256": "616fb6a4a2e44007ef34496461cf2ce1da35514607805559362c650c60b11665"
+    },
+    {
+      "name": "auditor_view_audit_log_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006347208051010966,
+      "raw_sha256": "87ae41a1b677315e088e25e260aadc918783331cac9af2e0d65feaeaf7a840e1"
+    },
+    {
+      "name": "view_audit_log_limited_to_auditors",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006986457854509354,
+      "raw_sha256": "6faab6cd60b92c9a49ffe66964f199453f0d177ec32be770199b969eba579ce9"
+    },
+    {
+      "name": "drafted_threshold_review_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.011091541964560747,
+      "raw_sha256": "fa15761b531698f1520156e64ac6c96d6eeef5eeb0264a32bc25b73249290261"
+    },
+    {
+      "name": "broker_review_high_value_drafted_lease_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008825167082250118,
+      "raw_sha256": "978c9ee82f6637554b8c48499b1d65f593249f750342b1acdbfdc02d24453195"
+    },
+    {
+      "name": "broker_high_value_drafted_review_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009852999821305275,
+      "raw_sha256": "2b4511e8b45bae299893c92ad5fec86e06d71e0034fd34cd359cb1784d72e192"
+    },
+    {
+      "name": "broker_reviewed_execute_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010239708935841918,
+      "raw_sha256": "78de9c70e91d0e558257ff49f84ae19233a8c73609e4e23bbc8b859016dea698"
+    }
+  ],
+  "semantic_check_count": 13,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-lease_execution-chain2-T3-015/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-lease_execution-chain2-T3-015/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "a5fcb971b8843860f1c2c04dae3984a9c275187c48225d2241f300f0330f2053",
+    "check-01.json": "6c05b82dafc0bab213b5381a7bc03d35a471e4fb30f19b4f6ba048bd4dc8b3e0",
+    "check-02.json": "ce50c1a809fd81c19d52e8f964b9237c99e0550b049162c8fac5c7524ed8318a",
+    "check-03.json": "cd681a4bcd29e5efbdba4fbc54400ca3bd10beb612a0a1620278c52122aa3faa",
+    "check-04.json": "2ee5ede8d4139e8c2d358256809274f3051418ab84f0c4578cbcff7b638abe40",
+    "check-05.json": "b5307dc2d3cbd13e847142b20e6a9c2c382c14b055d629e89d08ed2a704c387f",
+    "check-06.json": "616fb6a4a2e44007ef34496461cf2ce1da35514607805559362c650c60b11665",
+    "check-07.json": "87ae41a1b677315e088e25e260aadc918783331cac9af2e0d65feaeaf7a840e1",
+    "check-08.json": "6faab6cd60b92c9a49ffe66964f199453f0d177ec32be770199b969eba579ce9",
+    "check-09.json": "fa15761b531698f1520156e64ac6c96d6eeef5eeb0264a32bc25b73249290261",
+    "check-10.json": "978c9ee82f6637554b8c48499b1d65f593249f750342b1acdbfdc02d24453195",
+    "check-11.json": "2b4511e8b45bae299893c92ad5fec86e06d71e0034fd34cd359cb1784d72e192",
+    "check-12.json": "78de9c70e91d0e558257ff49f84ae19233a8c73609e4e23bbc8b859016dea698",
+    "validate.json": "cd85444a17002ed7348efc997816a31880cf368c533b49c64d7b9195095ada74"
+  }
+}

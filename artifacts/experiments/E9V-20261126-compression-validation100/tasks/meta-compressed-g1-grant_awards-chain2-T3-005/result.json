@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9772,
+  "cached_input_tokens": 7552,
+  "output_tokens": 544,
+  "reasoning_output_tokens": 299,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-grant_awards-chain2-T3-005",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "f19afebff281ba1e6f586e41cc8d4e3bd0e64aa6669406df845576b9b6125b6d",
+  "elapsed_seconds": 14.520516542019323,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730189.053432,
+  "wall_ended_unix": 1795730203.573893,
+  "wall_elapsed_seconds": 14.520461082458496,
+  "wall_minus_monotonic_seconds": -5.5459560826420784e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-grant_awards-chain2-T3-005/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action in [Action::\\\"approveAward\\\", Action::\\\"obligateFunds\\\"],\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"ProgramOfficer\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"approveAward\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"ProgramOfficer\\\") ||\\n     principal.roles.contains(Role::\\\"GrantsOfficer\\\")) &&\\n    principal.approvalAuthority < resource.application.fundingTier\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"obligateFunds\\\",\\n    resource\\n)\\nwhen {\\n    !principal.roles.contains(Role::\\\"GrantsOfficer\\\")\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"obligateFunds\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"GrantsOfficer\\\") &&\\n    resource has approvedBy &&\\n    resource.approvedBy == principal\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "4aa248dfee93899d642091dfa53c3a5b02ea79aa039ff4257582539d75e6699f",
+    "final.txt": "cb04eaa00260213aa7419d7a48f6902c638be6b95a5f5d13e30e8a119de8940e",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

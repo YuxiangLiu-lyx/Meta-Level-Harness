@@ -1,0 +1,150 @@
+{
+  "scenario_id": "contract_lifecycle-signContract-T3-056",
+  "cache_key": "7fa6f8b4c5a334f491018a1319d4604be6d3dbdec04181c4ff69a50a7e94f8db",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r01-g2-contract_lifecycle-signContract-T3-056",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "drafters_may_draft_contracts_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011264208005741239,
+      "raw_sha256": "1118d01d87497a916e7d59f2dc4ba9f0baec4f593b14eff45e4cd1fce65aaaf8"
+    },
+    {
+      "name": "draft_contracts_only_drafters_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009243750013411045,
+      "raw_sha256": "dd50463920f3a62f0e18e753b929e5ffb2b906966fb4412dc7469a5f33873f0c"
+    },
+    {
+      "name": "reviewers_may_review_contracts_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008511249907314777,
+      "raw_sha256": "de82c25d6bbd62ce8f0b59fe815a74401b93b79aa8fee7f7014f7f1ea3959ee4"
+    },
+    {
+      "name": "review_contracts_only_reviewers_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.007789541967213154,
+      "raw_sha256": "d6a7c35962487e79ac9e0e906aa894693ddee9a1db4fb8cc05c7d38cc0962ab6"
+    },
+    {
+      "name": "signatory_or_admin_may_sign_approved_contract_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011101792100816965,
+      "raw_sha256": "b621fe8fddd492892ada4f696bd7bad1cfcfe0dc0d5a07e51a9bcd844dafae45"
+    },
+    {
+      "name": "sign_contracts_only_authorized_roles_with_approval_exception_or_mfa_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009898042073473334,
+      "raw_sha256": "666473636c7c01dd3342d0b588405b6b73eb60f29012b113467fa0e3148fb268"
+    },
+    {
+      "name": "focus_roles_bound_draft_contract_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006239667069166899,
+      "raw_sha256": "f6a4705c9ed09d13d14e3162086ce3f5dc1183255c58a7f29aaba50ddf29d561"
+    },
+    {
+      "name": "focus_roles_bound_review_contract_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006476042093709111,
+      "raw_sha256": "89bf802cbaf7fbfbf92842ec4ae68e97dd672f90cf1dbe2752604a98727f0b8e"
+    },
+    {
+      "name": "focus_roles_bound_sign_contract_with_exceptions_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009477791842073202,
+      "raw_sha256": "42f0887b02a43a8855115742b5dbfcfd762768c523825f96ee5d372cde4cca0f"
+    },
+    {
+      "name": "signatory_or_admin_exception_may_sign_unapproved_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008453625021502376,
+      "raw_sha256": "a360f77147ef957244c6c9c5337c389bbc3db77487c071bd3e38a9f2203351f3"
+    },
+    {
+      "name": "signatory_or_admin_mfa_may_sign_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009341917000710964,
+      "raw_sha256": "b381215835f6f2da2777cbf3f98916bb85df38e5e935fd83f6deff763eec1af2"
+    },
+    {
+      "name": "sign_contracts_only_approved_exception_or_mfa_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008342375047504902,
+      "raw_sha256": "472da5b90adb951c131123de11bfcc76b4939832969c400b5b07044a1e92f49b"
+    },
+    {
+      "name": "unapproved_signing_without_exception_or_mfa_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009177624946460128,
+      "raw_sha256": "b5a4e8a8c8aa12df835d102f56f533dc9f8eeed35d92e5724afe105a275dc134"
+    },
+    {
+      "name": "contract_admin_may_execute_signed_contract_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006074125180020928,
+      "raw_sha256": "c76cc5d4d2d526249f7473620d5428f47fb29ab71200b0920063e32855dd73ff"
+    },
+    {
+      "name": "execute_contracts_only_admins_for_signed_contracts_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.006679249927401543,
+      "raw_sha256": "881fd24b16a25dd38de9938a7b695ce5fd20af9cc7f06edca781f648b4558b1c"
+    },
+    {
+      "name": "signatory_sign_request_must_remain_possible_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.010156292002648115,
+      "raw_sha256": "b8d4a233f1429971aa3f123bf63453ad5205be78c6b6068f335494c21eedaa77"
+    }
+  ],
+  "semantic_check_count": 16,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r01-g2-contract_lifecycle-signContract-T3-056/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r01-g2-contract_lifecycle-signContract-T3-056/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "1118d01d87497a916e7d59f2dc4ba9f0baec4f593b14eff45e4cd1fce65aaaf8",
+    "check-01.json": "dd50463920f3a62f0e18e753b929e5ffb2b906966fb4412dc7469a5f33873f0c",
+    "check-02.json": "de82c25d6bbd62ce8f0b59fe815a74401b93b79aa8fee7f7014f7f1ea3959ee4",
+    "check-03.json": "d6a7c35962487e79ac9e0e906aa894693ddee9a1db4fb8cc05c7d38cc0962ab6",
+    "check-04.json": "b621fe8fddd492892ada4f696bd7bad1cfcfe0dc0d5a07e51a9bcd844dafae45",
+    "check-05.json": "666473636c7c01dd3342d0b588405b6b73eb60f29012b113467fa0e3148fb268",
+    "check-06.json": "f6a4705c9ed09d13d14e3162086ce3f5dc1183255c58a7f29aaba50ddf29d561",
+    "check-07.json": "89bf802cbaf7fbfbf92842ec4ae68e97dd672f90cf1dbe2752604a98727f0b8e",
+    "check-08.json": "42f0887b02a43a8855115742b5dbfcfd762768c523825f96ee5d372cde4cca0f",
+    "check-09.json": "a360f77147ef957244c6c9c5337c389bbc3db77487c071bd3e38a9f2203351f3",
+    "check-10.json": "b381215835f6f2da2777cbf3f98916bb85df38e5e935fd83f6deff763eec1af2",
+    "check-11.json": "472da5b90adb951c131123de11bfcc76b4939832969c400b5b07044a1e92f49b",
+    "check-12.json": "b5a4e8a8c8aa12df835d102f56f533dc9f8eeed35d92e5724afe105a275dc134",
+    "check-13.json": "c76cc5d4d2d526249f7473620d5428f47fb29ab71200b0920063e32855dd73ff",
+    "check-14.json": "881fd24b16a25dd38de9938a7b695ce5fd20af9cc7f06edca781f648b4558b1c",
+    "check-15.json": "b8d4a233f1429971aa3f123bf63453ad5205be78c6b6068f335494c21eedaa77",
+    "validate.json": "2a84f76651fec757c1f8c833b0cc5ffeb1a7440f6edf8638349291f5474dad6f"
+  }
+}

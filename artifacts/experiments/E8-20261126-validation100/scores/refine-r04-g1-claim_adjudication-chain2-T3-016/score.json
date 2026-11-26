@@ -1,0 +1,62 @@
+{
+  "scenario_id": "claim_adjudication-chain2-T3-016",
+  "cache_key": "016af6741e7a8d3445a6fab8f2ac0c5eb6c4830658fc06c8fae92f43c122243f",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-claim_adjudication-chain2-T3-016",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "issue_payout_bounded_to_role_and_net_payable_independence_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016368959099054337,
+      "raw_sha256": "0eba4cda18ee30558392d2e69489b98dcf84f0f716c49e3965c19907764a4683"
+    },
+    {
+      "name": "issue_payout_role_and_net_payable_independence_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010873541934415698,
+      "raw_sha256": "3d11000c598c8b2722c839bc66a1632ded37cdc9c0538eccf4dc82cdc497dd74"
+    },
+    {
+      "name": "issue_payout_role_overlap_independence_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015341749880462885,
+      "raw_sha256": "bf8342e9ec2c656d9d61b688da4c0ab629f8d14682f72f7a1d71281a82b73bac"
+    },
+    {
+      "name": "approve_claim_reviewer_or_manager_independence_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.006807291181758046,
+      "raw_sha256": "4c947ca3ff07c0a39b5a2a7a60e1397d02548a1aa0f24db416db6366546ef84c"
+    },
+    {
+      "name": "approve_claim_bounded_to_reviewer_or_manager_non_adjuster_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0067700829822570086,
+      "raw_sha256": "f52e9f07447ad1102e9bff5a111a38c0cfbae78a9c305f7fe65dceaeff5fff4c"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-claim_adjudication-chain2-T3-016/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-claim_adjudication-chain2-T3-016/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "0eba4cda18ee30558392d2e69489b98dcf84f0f716c49e3965c19907764a4683",
+    "check-01.json": "3d11000c598c8b2722c839bc66a1632ded37cdc9c0538eccf4dc82cdc497dd74",
+    "check-02.json": "bf8342e9ec2c656d9d61b688da4c0ab629f8d14682f72f7a1d71281a82b73bac",
+    "check-03.json": "4c947ca3ff07c0a39b5a2a7a60e1397d02548a1aa0f24db416db6366546ef84c",
+    "check-04.json": "f52e9f07447ad1102e9bff5a111a38c0cfbae78a9c305f7fe65dceaeff5fff4c",
+    "validate.json": "ab54535401db2170b55bc270b26c48af3637fb92c3644e9344b7c811cf47fff1"
+  }
+}

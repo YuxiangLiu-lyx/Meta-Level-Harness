@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9908,
+  "cached_input_tokens": 7552,
+  "output_tokens": 141,
+  "reasoning_output_tokens": 49,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-matter_files-purgeDocument-T3-009",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "89401a7c35ae65913ead280072c34d6d2858ca58d1c2abd018f18fcf7bbd9a8d",
+  "elapsed_seconds": 7.532857500016689,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795719499.044022,
+  "wall_ended_unix": 1795719506.57691,
+  "wall_elapsed_seconds": 7.532887935638428,
+  "wall_minus_monotonic_seconds": 3.0435621738433838e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r04-g1-matter_files-purgeDocument-T3-009/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"purgeDocument\\\",\\n    resource is Document\\n)\\nwhen {\\n    principal.isRecordsManager &&\\n    (\\n        !resource.matter.legalHold ||\\n        resource.matter.status == \\\"archived\\\" ||\\n        resource.author == principal\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "965473a10128226a0e3a68f6868831a10ece8ee055a26d9a3c4f2de2f82474ba",
+    "final.txt": "7e62a9c943a94a23ba5459d7fece5925aa3e22f0e4eb8b1f15adf6ad2c410c62",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

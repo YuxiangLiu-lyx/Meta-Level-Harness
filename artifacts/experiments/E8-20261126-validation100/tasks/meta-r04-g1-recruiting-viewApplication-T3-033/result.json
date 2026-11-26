@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9967,
+  "cached_input_tokens": 7552,
+  "output_tokens": 389,
+  "reasoning_output_tokens": 237,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-recruiting-viewApplication-T3-033",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "2cab96470db207622fdbb66b6ac55d45d3555309820c53b0f6e68325aa4922e6",
+  "elapsed_seconds": 11.132268707966432,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795726476.6768918,
+  "wall_ended_unix": 1795726487.809202,
+  "wall_elapsed_seconds": 11.132310152053833,
+  "wall_minus_monotonic_seconds": 4.144408740103245e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r04-g1-recruiting-viewApplication-T3-033/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"viewApplication\\\",\\n    resource is Application\\n)\\nwhen {\\n    principal.roles.containsAny([\\n        Role::\\\"recruiter\\\",\\n        Role::\\\"hiringManager\\\",\\n        Role::\\\"interviewer\\\",\\n        Role::\\\"coordinator\\\"\\n    ]) &&\\n    (\\n        resource.hiringTeam.contains(principal) ||\\n        context.onCorporateNetwork ||\\n        (\\n            principal.roles.contains(Role::\\\"recruiter\\\") &&\\n            principal.piiClearance >= resource.piiSensitivity\\n        )\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "5b5129762cc6cc6def63b7ff0c34f475c37729b3a52d9ea1f9b2593d0de03601",
+    "final.txt": "818ee98e978efa329a28a89be5f094734d3f104879c29d846929823c40ecbf83",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

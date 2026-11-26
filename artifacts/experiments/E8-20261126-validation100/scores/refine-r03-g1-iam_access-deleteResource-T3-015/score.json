@@ -1,0 +1,70 @@
+{
+  "scenario_id": "iam_access-deleteResource-T3-015",
+  "cache_key": "c39e4aeb7652eaef67c3a89078d67b3024c038577f0156336b9e7f1dcead512e",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-iam_access-deleteResource-T3-015",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "owner_delete_cloud_resource_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015689124818891287,
+      "raw_sha256": "4c262b0e361324731b005dfa7648dcf4c1aef3f2e1b07036e8c1e154d3c4e869"
+    },
+    {
+      "name": "org_admin_delete_cloud_resource_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.012678749859333038,
+      "raw_sha256": "3df225b44a28da7ec8b62de05642848554ab25e25a37fc0bf19fc763eafe574f"
+    },
+    {
+      "name": "delete_cloud_resource_bounded_to_owner_or_org_admin",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013729125028476119,
+      "raw_sha256": "c3fbecfb88726f55d713bee4c919fdcf393db28e741d6ec46d863f9c0bc698bd"
+    },
+    {
+      "name": "no_non_owner_org_admin_production_delete",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011090707965195179,
+      "raw_sha256": "63259a7d3b02964d2519d767d8b2acdf3ce0096f682048d1cce6b83a566b20c1"
+    },
+    {
+      "name": "no_delete_cloud_resource_outside_allowed_network",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010408999864012003,
+      "raw_sha256": "efb3e8cb3567791a8106ee2408bcc3bc90803bc8cb857732e8671a434a51997e"
+    },
+    {
+      "name": "owner_nonproduction_allowed_network_delete_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.011733500054106116,
+      "raw_sha256": "6769f02e064b909f7eee2cfec41bfe4217c1f430244a7e2da34d798879eaec21"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r03-g1-iam_access-deleteResource-T3-015/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r03-g1-iam_access-deleteResource-T3-015/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "4c262b0e361324731b005dfa7648dcf4c1aef3f2e1b07036e8c1e154d3c4e869",
+    "check-01.json": "3df225b44a28da7ec8b62de05642848554ab25e25a37fc0bf19fc763eafe574f",
+    "check-02.json": "c3fbecfb88726f55d713bee4c919fdcf393db28e741d6ec46d863f9c0bc698bd",
+    "check-03.json": "63259a7d3b02964d2519d767d8b2acdf3ce0096f682048d1cce6b83a566b20c1",
+    "check-04.json": "efb3e8cb3567791a8106ee2408bcc3bc90803bc8cb857732e8671a434a51997e",
+    "check-05.json": "6769f02e064b909f7eee2cfec41bfe4217c1f430244a7e2da34d798879eaec21",
+    "validate.json": "c54deda49c93572c67112b256a75b91584446ae34f6a7b92db80c48847cb8a04"
+  }
+}

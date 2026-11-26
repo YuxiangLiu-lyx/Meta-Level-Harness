@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10090,
+  "cached_input_tokens": 7552,
+  "output_tokens": 354,
+  "reasoning_output_tokens": 170,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-folio_adjustment-postAdjustment-T3-027",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "46d8aee1346b549ad424ef1a950e9eb8f91f72be995e89c59298bd3edc4ce3a3",
+  "elapsed_seconds": 10.049455458065495,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795723164.228748,
+  "wall_ended_unix": 1795723174.2781088,
+  "wall_elapsed_seconds": 10.049360752105713,
+  "wall_minus_monotonic_seconds": -9.470595978200436e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/refine-r03-g1-folio_adjustment-postAdjustment-T3-027/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"postAdjustment\\\",\\n    resource is Folio\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"FrontDeskAgent\\\") &&\\n    context.disputeVerified &&\\n    (context.crossesRequiredThreshold || resource.status == FolioStatus::\\\"Open\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"postAdjustment\\\",\\n    resource is Folio\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"FrontDeskAgent\\\") ||\\n     principal.roles.contains(Role::\\\"NightAuditor\\\")) &&\\n    (!context.disputeVerified ||\\n     (!context.crossesRequiredThreshold && resource.status != FolioStatus::\\\"Open\\\"))\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "a1265e1ae9a75efa12fe4e21a45bce117f29401f2f904ad536aeac22ee9fc49a",
+    "final.txt": "a8478aa08571bc44fad5449e21b7cc5e02118eea49a92aa0f6181a658381f99a",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "scenario_id": "kubernetes_rbac-readSecret-T3-033",
+  "cache_key": "c80aab347f51112984cb0476e1592e5221cf7af9bc709b5e62d48e496a48c5bc",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "direct-r03-g1-kubernetes_rbac-readSecret-T3-033",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "owned_secret_clearance_read_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.013746832963079214,
+      "raw_sha256": "171b262b0be38bb837bbe9cd7fe8ddb652ee857904d263e8abcbe2563cb66da1"
+    },
+    {
+      "name": "read_secret_requires_sufficient_clearance",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012374917045235634,
+      "raw_sha256": "63ef23fbc36fb9cd97c7705b511e2b9d4730cbee80db86281f2b151a3a03da54"
+    },
+    {
+      "name": "read_secret_excludes_non_owners",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013033958850428462,
+      "raw_sha256": "6b56148a88c28fc4dc38863f3ea92e715fe64c94b9f17a9e469b298c52c63133"
+    },
+    {
+      "name": "read_secret_excludes_expired_token",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01184312510304153,
+      "raw_sha256": "1bb5036c0657bdb14691e9300f82c3d3b1ad9e5a081f893beb5b10aa16baa561"
+    },
+    {
+      "name": "owned_secret_unexpired_token_read_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01298737502656877,
+      "raw_sha256": "62523258672dbba75e8a8c03cc156dd3c1c96ad5dd7bf1ec975b2ff2031beca8"
+    },
+    {
+      "name": "service_account_read_secret_excludes_expired_token",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011813709046691656,
+      "raw_sha256": "22d5f4ef1736955795ffd017c93c0aee2a2d710fb78334f26813238f0fa06512"
+    },
+    {
+      "name": "deployer_read_namespace_secret_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.015853957971557975,
+      "raw_sha256": "b6681f21c46b71621290ad533c0a7f199b36454852405199fefb8b4823da12e4"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/direct-r03-g1-kubernetes_rbac-readSecret-T3-033/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/direct-r03-g1-kubernetes_rbac-readSecret-T3-033/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "171b262b0be38bb837bbe9cd7fe8ddb652ee857904d263e8abcbe2563cb66da1",
+    "check-01.json": "63ef23fbc36fb9cd97c7705b511e2b9d4730cbee80db86281f2b151a3a03da54",
+    "check-02.json": "6b56148a88c28fc4dc38863f3ea92e715fe64c94b9f17a9e469b298c52c63133",
+    "check-03.json": "1bb5036c0657bdb14691e9300f82c3d3b1ad9e5a081f893beb5b10aa16baa561",
+    "check-04.json": "62523258672dbba75e8a8c03cc156dd3c1c96ad5dd7bf1ec975b2ff2031beca8",
+    "check-05.json": "22d5f4ef1736955795ffd017c93c0aee2a2d710fb78334f26813238f0fa06512",
+    "check-06.json": "b6681f21c46b71621290ad533c0a7f199b36454852405199fefb8b4823da12e4",
+    "validate.json": "5982b107120c8b89e02d18fed9175075161dc4e7c34567f1eede4df48875753f"
+  }
+}

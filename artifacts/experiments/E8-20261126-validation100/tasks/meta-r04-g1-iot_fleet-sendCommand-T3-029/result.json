@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9977,
+  "cached_input_tokens": 7552,
+  "output_tokens": 333,
+  "reasoning_output_tokens": 184,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-iot_fleet-sendCommand-T3-029",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "3e46285ab138b3b183e189c49eb731610d14bc3e8d4fc2dc7a3f70331d02e730",
+  "elapsed_seconds": 10.138722083065659,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795721932.5464609,
+  "wall_ended_unix": 1795721942.68524,
+  "wall_elapsed_seconds": 10.138779163360596,
+  "wall_minus_monotonic_seconds": 5.708029493689537e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r04-g1-iot_fleet-sendCommand-T3-029/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"sendCommand\\\",\\n    resource is Command\\n)\\nwhen {\\n    principal.roles.containsAny([\\n        Role::\\\"operator\\\",\\n        Role::\\\"technician\\\",\\n        Role::\\\"fleetAdmin\\\"\\n    ]) &&\\n    context.maintenanceWindow.permitted &&\\n    context.currentTime >= context.maintenanceWindow.startTime &&\\n    context.currentTime <= context.maintenanceWindow.endTime &&\\n    (\\n        resource.targetDevice.status == DeviceStatus::\\\"active\\\" ||\\n        resource.targetDevice.owner == principal\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "fbd8fc5859f07a3a728510bb6a4a264c69bae0f40d8b6a1fce96a83584e22312",
+    "final.txt": "25bf304ee3a3667d0d732ba54f85f7c38dd9232aed349cc22b62c997fb7fa8d3",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "scenario_id": "ad_campaigns-launchCampaign-T2-019",
+  "cache_key": "a895c94fe2cd6232cb8b3ee51467981fcd9522ca4bce60b0efee5b2a8a7ebd6e",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-ad_campaigns-launchCampaign-T2-019",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "launch_campaign_untrusted_budget_approved_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.019077375065535307,
+      "raw_sha256": "529988fa177eeeaf93cb24d40fb39cfeeba8b82f3b2d84a0b245eb78194e8574"
+    },
+    {
+      "name": "launch_campaign_trusted_device_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015264332992956042,
+      "raw_sha256": "bec8eecbc7141ea06eb3aa6bd7b0737aca55904e87b12964a526d3c82fb64eca"
+    },
+    {
+      "name": "launch_campaign_role_and_budget_device_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010472625028342009,
+      "raw_sha256": "9c6c96d78a4a1014cb0c8fb6eae763e90b3ee82825266c88f0424e64365ba3f6"
+    },
+    {
+      "name": "launch_campaign_account_manager_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013342417078092694,
+      "raw_sha256": "b15f76d0bf6c8a7e9b64454939c9260f2726922e087951e12071ab64ed1ae148"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r03-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r03-g1-ad_campaigns-launchCampaign-T2-019/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "529988fa177eeeaf93cb24d40fb39cfeeba8b82f3b2d84a0b245eb78194e8574",
+    "check-01.json": "bec8eecbc7141ea06eb3aa6bd7b0737aca55904e87b12964a526d3c82fb64eca",
+    "check-02.json": "9c6c96d78a4a1014cb0c8fb6eae763e90b3ee82825266c88f0424e64365ba3f6",
+    "check-03.json": "b15f76d0bf6c8a7e9b64454939c9260f2726922e087951e12071ab64ed1ae148",
+    "validate.json": "90350c2f6a70499232df4d438d1674b88b9fb681922719e472c8658f7775febf"
+  }
+}

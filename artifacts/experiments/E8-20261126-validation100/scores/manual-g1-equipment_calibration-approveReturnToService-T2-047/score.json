@@ -1,0 +1,54 @@
+{
+  "scenario_id": "equipment_calibration-approveReturnToService-T2-047",
+  "cache_key": "0bc40bf1e9792ca337b5f825fed18c0b9e99c406e85c6989989ee226a30e62cb",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-equipment_calibration-approveReturnToService-T2-047",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "qualified_inspector_or_manager_approve_safe_return_to_service_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015202458016574383,
+      "raw_sha256": "f63248e211f668050ad56e2031bbe5e9aad666775c19761da6612453377f766d"
+    },
+    {
+      "name": "approve_return_to_service_role_and_record_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0156251669395715,
+      "raw_sha256": "20134c3491072dd317f7d4e76d09197248ba325b1a67519b9ca25bc2c34813f3"
+    },
+    {
+      "name": "hazardous_material_self_approval_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010805291822180152,
+      "raw_sha256": "623e85b0de1297ba67c78935deb6abe2ed50a412db291eca42bfcd68a941390d"
+    },
+    {
+      "name": "quality_inspector_safe_return_to_service_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013380124932155013,
+      "raw_sha256": "c37ca0f9258c7afdedb408a93a3652ebce605e05d9620265355c91eb51ed656a"
+    }
+  ],
+  "semantic_check_count": 4,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/manual-g1-equipment_calibration-approveReturnToService-T2-047/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/manual-g1-equipment_calibration-approveReturnToService-T2-047/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "f63248e211f668050ad56e2031bbe5e9aad666775c19761da6612453377f766d",
+    "check-01.json": "20134c3491072dd317f7d4e76d09197248ba325b1a67519b9ca25bc2c34813f3",
+    "check-02.json": "623e85b0de1297ba67c78935deb6abe2ed50a412db291eca42bfcd68a941390d",
+    "check-03.json": "c37ca0f9258c7afdedb408a93a3652ebce605e05d9620265355c91eb51ed656a",
+    "validate.json": "3ad0d60b18da27c1b4316ac1860c986c10321684b193614a9e4723b91408519e"
+  }
+}

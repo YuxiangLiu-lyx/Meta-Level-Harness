@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9882,
+  "cached_input_tokens": 7552,
+  "output_tokens": 432,
+  "reasoning_output_tokens": 223,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-matter_files-viewDocument-T3-055",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "7d3a462ebe4ae63ba1af80308061a3dd69221863773c996a4ca1b6042bb16485",
+  "elapsed_seconds": 12.149680209113285,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795717540.806041,
+  "wall_ended_unix": 1795717552.9556181,
+  "wall_elapsed_seconds": 12.149577140808105,
+  "wall_minus_monotonic_seconds": -0.00010306830517947674,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-matter_files-viewDocument-T3-055/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"viewDocument\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"attorney\\\")\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"viewDocument\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"recordsManager\\\") &&\\n    resource.isPrivileged &&\\n    resource.status == DocumentStatus::\\\"sealed\\\" &&\\n    !resource.isFiled\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"viewDocument\\\",\\n    resource\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"attorney\\\") ||\\n     principal.roles.contains(Role::\\\"paralegal\\\")) &&\\n    resource.isPrivileged &&\\n    resource.status == DocumentStatus::\\\"sealed\\\" &&\\n    !resource.isFiled\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "1854607a54c9db416fc102c3880f8f4ebd2421ae2cf94bbb1af5610ee1dad225",
+    "final.txt": "044544e212b8896e9daff15483be67c4ac10140e8ab67cd22f8084ab1f69145a",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

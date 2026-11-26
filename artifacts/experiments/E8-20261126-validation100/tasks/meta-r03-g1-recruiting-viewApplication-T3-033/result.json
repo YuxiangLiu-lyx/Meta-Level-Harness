@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9935,
+  "cached_input_tokens": 7552,
+  "output_tokens": 258,
+  "reasoning_output_tokens": 95,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-recruiting-viewApplication-T3-033",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "9bebf8285429b81c91e1594ead1df00878861c675bfe9aa9e39859531a2842ee",
+  "elapsed_seconds": 8.674381624907255,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795726455.154495,
+  "wall_ended_unix": 1795726463.82891,
+  "wall_elapsed_seconds": 8.674415111541748,
+  "wall_minus_monotonic_seconds": 3.3486634492874146e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-recruiting-viewApplication-T3-033/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"viewApplication\\\",\\n    resource\\n)\\nwhen {\\n    (\\n        principal.roles.contains(Role::\\\"recruiter\\\") ||\\n        principal.roles.contains(Role::\\\"hiringManager\\\") ||\\n        principal.roles.contains(Role::\\\"interviewer\\\") ||\\n        principal.roles.contains(Role::\\\"coordinator\\\")\\n    ) &&\\n    (\\n        resource.hiringTeam.contains(principal) ||\\n        context.onCorporateNetwork ||\\n        (\\n            principal.roles.contains(Role::\\\"recruiter\\\") &&\\n            principal.piiClearance >= resource.piiSensitivity\\n        )\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "46b7c008a059804cb3e09f83df199a856550660b1189ffa93cd785c5b3ad1bb8",
+    "final.txt": "a97a30d8e8db4d5db19bf2fa1ae14445f4f5e54d3b0a0fdec9eeba704184cd87",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

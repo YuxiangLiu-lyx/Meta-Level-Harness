@@ -1,0 +1,46 @@
+{
+  "scenario_id": "smart_building-adjustSetpoint-T3-054",
+  "cache_key": "cd177a0727d0011af694f108d6d48ca68a39c73a5ecf2e5bf30a42be6f375104",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-smart_building-adjustSetpoint-T3-054",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "adjust_setpoint_allowed_for_tagged_online_nonmember_actuator_enum_status",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011417291825637221,
+      "raw_sha256": "4882eb4a239a3b644bbae9d05e60e10471631e314138b7bff457cd63ef5dea4d"
+    },
+    {
+      "name": "adjust_setpoint_limited_to_tagged_online_nonmember_actuator_enum_status",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013612667098641396,
+      "raw_sha256": "451f262a4eb3d131bdd302ab8287539176c9acd5b91fe73439d640f8df19616e"
+    },
+    {
+      "name": "adjust_setpoint_liveness_for_zone_controller_safe_request",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.013388457940891385,
+      "raw_sha256": "94440f2746c6833a0bf3ed289c2e5154b27262eab6cd5cf48488301948b0698a"
+    }
+  ],
+  "semantic_check_count": 3,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-smart_building-adjustSetpoint-T3-054/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-smart_building-adjustSetpoint-T3-054/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "4882eb4a239a3b644bbae9d05e60e10471631e314138b7bff457cd63ef5dea4d",
+    "check-01.json": "451f262a4eb3d131bdd302ab8287539176c9acd5b91fe73439d640f8df19616e",
+    "check-02.json": "94440f2746c6833a0bf3ed289c2e5154b27262eab6cd5cf48488301948b0698a",
+    "validate.json": "37a20ef5bfa3485be7cb7f0ac162b2d314c0307e25a3b6af3e8f0cde6cdd51b9"
+  }
+}

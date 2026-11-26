@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10099,
+  "cached_input_tokens": 7552,
+  "output_tokens": 427,
+  "reasoning_output_tokens": 268,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-marketplace_seller-approvePayout-T3-028",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "8088ff554ef96183b6f95077eb33979ae734f23e76c5eb00e972d7bfa0dd76da",
+  "elapsed_seconds": 11.627840749919415,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795719736.041159,
+  "wall_ended_unix": 1795719747.669045,
+  "wall_elapsed_seconds": 11.627886056900024,
+  "wall_minus_monotonic_seconds": 4.53069806098938e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-marketplace_seller-approvePayout-T3-028/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is FinanceApprover,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    context.mfaUsed\\n};\\n\\nforbid (\\n    principal is FinanceApprover,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    !context.mfaUsed\\n};\\n\\nforbid (\\n    principal is FinanceApprover,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.user == resource.initiatedBy &&\\n    !context.payoutEmergencyDeclared\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "56e7c99c0a62499c7ae39158de00cf4e9b3b8cb76aa3d6ae9b046790823b25b7",
+    "final.txt": "226fb70979751f0944eb5906700a1b1c5f6275277df303f30802357c880d2a44",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

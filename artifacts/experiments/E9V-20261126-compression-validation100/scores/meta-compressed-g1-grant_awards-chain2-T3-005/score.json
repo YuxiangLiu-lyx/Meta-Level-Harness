@@ -1,0 +1,62 @@
+{
+  "scenario_id": "grant_awards-chain2-T3-005",
+  "cache_key": "e9afbc3ab665d4b93119aa10a09319cc19cc0bb599d7af8941b57eff925f58db",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-grant_awards-chain2-T3-005",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "approve_award_authorized_role_and_tier_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.019982708850875497,
+      "raw_sha256": "aef1be3c229b632a5071cfa982da5d87103d9ab71bc420950cd690dfa9ef8cc9"
+    },
+    {
+      "name": "approve_award_only_authorized_role_and_tier_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012285541044548154,
+      "raw_sha256": "7d917152ce053dec4c77cccfb99a42674c14cc27b562f673a5f0bd99c6656c9f"
+    },
+    {
+      "name": "obligate_funds_grants_officer_different_from_approver_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01417808304540813,
+      "raw_sha256": "5092d8c64c366132d314417d9b8d626577c31d73ea64957386937c46c03548e0"
+    },
+    {
+      "name": "obligate_funds_only_grants_officer_after_approval_and_not_approver_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012805625097826123,
+      "raw_sha256": "5d340fb176322cf98968a8918e0b951a50bd283bac92e4a742638d87d6c91937"
+    },
+    {
+      "name": "obligate_funds_disjoint_from_same_approver",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010635334067046642,
+      "raw_sha256": "dcffda2dc83e8ecf632718ff0a62b735dd409bd3266cccc2ea1877f14984041a"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-grant_awards-chain2-T3-005/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-grant_awards-chain2-T3-005/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "aef1be3c229b632a5071cfa982da5d87103d9ab71bc420950cd690dfa9ef8cc9",
+    "check-01.json": "7d917152ce053dec4c77cccfb99a42674c14cc27b562f673a5f0bd99c6656c9f",
+    "check-02.json": "5092d8c64c366132d314417d9b8d626577c31d73ea64957386937c46c03548e0",
+    "check-03.json": "5d340fb176322cf98968a8918e0b951a50bd283bac92e4a742638d87d6c91937",
+    "check-04.json": "dcffda2dc83e8ecf632718ff0a62b735dd409bd3266cccc2ea1877f14984041a",
+    "validate.json": "96d6b019188bcf95b85c8e75eafb14690df2536f064012512a05a92d46a83d3c"
+  }
+}

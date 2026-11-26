@@ -1,0 +1,70 @@
+{
+  "scenario_id": "order_refunds-issueRefund-T3-072",
+  "cache_key": "96161a3b8e4a7d41a58a5d7b9c8abe95f2b1c103c5fe96936ca32991931dd53e",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-order_refunds-issueRefund-T3-072",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_rep_manager_unshipped_over_threshold_cents_no_mfa_excluded",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.02260200004093349,
+      "raw_sha256": "13bf33a07ecafc36a345f48d306c131640b274e995b5f44c8c17c12c3fa198d8"
+    },
+    {
+      "name": "rep_manager_over_threshold_shipped_no_mfa_refund_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01689650001935661,
+      "raw_sha256": "ce3f9f41726cde71b8248e322b07750b79613f5a05730afb148dc11374b22738"
+    },
+    {
+      "name": "rep_manager_refund_threshold_mfa_shipped_boundary_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016982417088001966,
+      "raw_sha256": "36fabfb4b5a6b3fcc908a081167b2c49bb0c4f691ebefe90616033166b6b0356"
+    },
+    {
+      "name": "rep_manager_at_or_below_threshold_refund_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01640041614882648,
+      "raw_sha256": "fec2d56ec573357d0fe69818c82112ae84556e532ab4b80ad3cdbbd999996291"
+    },
+    {
+      "name": "rep_manager_mfa_refund_shipped_requirement_not_binding_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013378000119701028,
+      "raw_sha256": "e64e46f5fd2912d23aa3057d84badc65043225cfbdf715f545d4ba24f6c9caed"
+    },
+    {
+      "name": "service_rep_refund_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.01576083293184638,
+      "raw_sha256": "f4bc42ca8af7487f1c7cd3c7e62ddaf2b613647dc36a5b5ffa4f5690b6d0357a"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-order_refunds-issueRefund-T3-072/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-order_refunds-issueRefund-T3-072/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "13bf33a07ecafc36a345f48d306c131640b274e995b5f44c8c17c12c3fa198d8",
+    "check-01.json": "ce3f9f41726cde71b8248e322b07750b79613f5a05730afb148dc11374b22738",
+    "check-02.json": "36fabfb4b5a6b3fcc908a081167b2c49bb0c4f691ebefe90616033166b6b0356",
+    "check-03.json": "fec2d56ec573357d0fe69818c82112ae84556e532ab4b80ad3cdbbd999996291",
+    "check-04.json": "e64e46f5fd2912d23aa3057d84badc65043225cfbdf715f545d4ba24f6c9caed",
+    "check-05.json": "f4bc42ca8af7487f1c7cd3c7e62ddaf2b613647dc36a5b5ffa4f5690b6d0357a",
+    "validate.json": "cd15923e1cc77f48433d02e3fde3692b61be0189c36b734352d1b225a8c30f5f"
+  }
+}

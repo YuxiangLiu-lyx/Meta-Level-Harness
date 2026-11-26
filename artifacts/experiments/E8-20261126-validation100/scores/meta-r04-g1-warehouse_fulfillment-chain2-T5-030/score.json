@@ -1,0 +1,150 @@
+{
+  "scenario_id": "warehouse_fulfillment-chain2-T5-030",
+  "cache_key": "ac3a8a34e10816276ba8826f5bab98e0fce5e22aef9000fc03e2dd96a2d1ca5a",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-warehouse_fulfillment-chain2-T5-030",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "clearance_sufficient_zone_access_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01084037497639656,
+      "raw_sha256": "1a7f26a6919de13a95b88588d629716ff9b4ab1bcda20f808f920550d20c242a"
+    },
+    {
+      "name": "restricted_aisle_supervisor_exception_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010834209155291319,
+      "raw_sha256": "e1bf3c3c800e3b8344bc975d41ca548d3cd4704515d392b38a56ccf49130b107"
+    },
+    {
+      "name": "zone_access_clearance_and_supervisor_exception_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012553707929328084,
+      "raw_sha256": "51fe80e8012e0161b7f2c936d8c2d6bff8de7a751f6ec25e62dbe32f89dfe8f0"
+    },
+    {
+      "name": "insufficient_clearance_without_exception_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.011973249958828092,
+      "raw_sha256": "5042558a2410973d98ce469d0ff325a2aebcac69e6a55fe1b5830946824f8b6e"
+    },
+    {
+      "name": "released_order_pick_palletized_role_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.013820125022903085,
+      "raw_sha256": "e3f472798ed85ddb18f5c6ad15937d0c341e59fae2ebec45797bff4dc71a5257"
+    },
+    {
+      "name": "controlled_or_hazardous_unreleased_pick_palletized_role_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012398958904668689,
+      "raw_sha256": "7c1d028989a970501d255b043b937467233260af35c1eba9bf15047fd904cebf"
+    },
+    {
+      "name": "pick_order_role_and_release_exception_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010642416076734662,
+      "raw_sha256": "f38d4386d21b246d1ecf2235929eb393f26cc3b3bea8ecb547dca1bb28f65a1a"
+    },
+    {
+      "name": "unreleased_non_exception_order_pick_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011775207938626409,
+      "raw_sha256": "77f70ae4520ba97794941a38f73e4872179a9c4b56e26e7fe868455aefe588cf"
+    },
+    {
+      "name": "picked_order_destination_zone_access_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010860499925911427,
+      "raw_sha256": "b4a977a843b94191c451fcbafea568e546e6a3518f9e9ea1ae0b8eb240cba9d3"
+    },
+    {
+      "name": "workflow_zone_access_union_ceiling",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016099374974146485,
+      "raw_sha256": "ab62114a78a6936c6b9c8839f9a812efa4f549331a4e1232198f13d464425c53"
+    },
+    {
+      "name": "palletized_pick_picker_forklift_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014717041980475187,
+      "raw_sha256": "1876f7b27535e84f20ad715ac71d33c50cce0c5d8a73bdb7f1d67ec199c874b2"
+    },
+    {
+      "name": "palletized_pick_requires_picker_and_forklift_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010930666932836175,
+      "raw_sha256": "0d8f83d04c6c88c36f0837b164a758cabde3e346cccc0457daefd6c3f574d3b1"
+    },
+    {
+      "name": "pick_order_palletized_role_boundary_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011240707943215966,
+      "raw_sha256": "33cf903df5028d0cf1bee05e53407717eca11882593cf38a6264ba58783043d9"
+    },
+    {
+      "name": "pick_order_floor_bundle_union_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011335000162944198,
+      "raw_sha256": "2f03fc75ed1afa6e9a917dc864667d7a609e4e5ed65fa8af2c44194f86395e7c"
+    },
+    {
+      "name": "local_pick_order_floor_union_safety_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011266708141192794,
+      "raw_sha256": "a4c62cc5e8fd7f50849486913ab1e89a03275fb7c33a6a34c41f5dff415ca86a"
+    },
+    {
+      "name": "p0013_pick_order_floor_union_safety_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012105665868148208,
+      "raw_sha256": "03c31eef7835bb3d2018261133c4e041578ca6663df9f3b90c30a8e7991a2d78"
+    }
+  ],
+  "semantic_check_count": 16,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-warehouse_fulfillment-chain2-T5-030/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-warehouse_fulfillment-chain2-T5-030/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "1a7f26a6919de13a95b88588d629716ff9b4ab1bcda20f808f920550d20c242a",
+    "check-01.json": "e1bf3c3c800e3b8344bc975d41ca548d3cd4704515d392b38a56ccf49130b107",
+    "check-02.json": "51fe80e8012e0161b7f2c936d8c2d6bff8de7a751f6ec25e62dbe32f89dfe8f0",
+    "check-03.json": "5042558a2410973d98ce469d0ff325a2aebcac69e6a55fe1b5830946824f8b6e",
+    "check-04.json": "e3f472798ed85ddb18f5c6ad15937d0c341e59fae2ebec45797bff4dc71a5257",
+    "check-05.json": "7c1d028989a970501d255b043b937467233260af35c1eba9bf15047fd904cebf",
+    "check-06.json": "f38d4386d21b246d1ecf2235929eb393f26cc3b3bea8ecb547dca1bb28f65a1a",
+    "check-07.json": "77f70ae4520ba97794941a38f73e4872179a9c4b56e26e7fe868455aefe588cf",
+    "check-08.json": "b4a977a843b94191c451fcbafea568e546e6a3518f9e9ea1ae0b8eb240cba9d3",
+    "check-09.json": "ab62114a78a6936c6b9c8839f9a812efa4f549331a4e1232198f13d464425c53",
+    "check-10.json": "1876f7b27535e84f20ad715ac71d33c50cce0c5d8a73bdb7f1d67ec199c874b2",
+    "check-11.json": "0d8f83d04c6c88c36f0837b164a758cabde3e346cccc0457daefd6c3f574d3b1",
+    "check-12.json": "33cf903df5028d0cf1bee05e53407717eca11882593cf38a6264ba58783043d9",
+    "check-13.json": "2f03fc75ed1afa6e9a917dc864667d7a609e4e5ed65fa8af2c44194f86395e7c",
+    "check-14.json": "a4c62cc5e8fd7f50849486913ab1e89a03275fb7c33a6a34c41f5dff415ca86a",
+    "check-15.json": "03c31eef7835bb3d2018261133c4e041578ca6663df9f3b90c30a8e7991a2d78",
+    "validate.json": "406f77f33b24162e5c84a0d8063ed0d94d6a7ddc5900da8f6e131246d72b1fa0"
+  }
+}

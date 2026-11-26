@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10047,
+  "cached_input_tokens": 7552,
+  "output_tokens": 530,
+  "reasoning_output_tokens": 191,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g2-code_repository-cloneRepository-T3-001",
+  "repeat_id": "g2",
+  "attempt_id": "a1",
+  "cache_key": "8d7ee1759aa64c4889a689ca5a179063ff0e7d63b59606a47e2d48025a49fa86",
+  "elapsed_seconds": 13.915551375132054,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795722209.7702389,
+  "wall_ended_unix": 1795722223.6858702,
+  "wall_elapsed_seconds": 13.915631294250488,
+  "wall_minus_monotonic_seconds": 7.991911843419075e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g2-code_repository-cloneRepository-T3-001/g2/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"cloneRepository\\\",\\n    resource is Repository\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"developer\\\") &&\\n    principal.clearanceLevel == ClearanceLevel::\\\"confidential\\\" &&\\n    resource.sensitivityClassification == ClearanceLevel::\\\"confidential\\\" &&\\n    resource.topicTags.contains(\\\"regulated-data\\\") &&\\n    resource.lifecycleStatus == RepositoryLifecycleStatus::\\\"active\\\"\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"cloneRepository\\\",\\n    resource is Repository\\n)\\nwhen {\\n    !resource.topicTags.contains(\\\"regulated-data\\\") ||\\n    resource.lifecycleStatus != RepositoryLifecycleStatus::\\\"active\\\"\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"cloneRepository\\\",\\n    resource is Repository\\n)\\nwhen {\\n    resource.topicTags.contains(\\\"regulated-data\\\") &&\\n    (\\n        (principal.clearanceLevel == ClearanceLevel::\\\"public\\\" &&\\n         resource.sensitivityClassification != ClearanceLevel::\\\"public\\\") ||\\n        (principal.clearanceLevel == ClearanceLevel::\\\"internal\\\" &&\\n         (resource.sensitivityClassification == ClearanceLevel::\\\"confidential\\\" ||\\n          resource.sensitivityClassification == ClearanceLevel::\\\"restricted\\\")) ||\\n        (principal.clearanceLevel == ClearanceLevel::\\\"confidential\\\" &&\\n         resource.sensitivityClassification == ClearanceLevel::\\\"restricted\\\")\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "052fc58b4f2e4269dc1d8b6c4383b57957af24c635acfbff34bf1177d47d1f78",
+    "final.txt": "e37765c27884411dc7a83596c7f547e806a774d9a6d61ccab4f5323fd23c7273",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9789,
+  "cached_input_tokens": 7552,
+  "output_tokens": 676,
+  "reasoning_output_tokens": 505,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-kubernetes_rbac-readSecret-T3-033",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "d4471d02cf7a0a46d67a77469b605087311ef8621726a09433c0e1c86a48c4ee",
+  "elapsed_seconds": 16.983072082977742,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795730791.494275,
+  "wall_ended_unix": 1795730808.477168,
+  "wall_elapsed_seconds": 16.982892990112305,
+  "wall_minus_monotonic_seconds": -0.0001790928654372692,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-kubernetes_rbac-readSecret-T3-033/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"readNamespaceSecret\\\",\\n    resource is NamespaceSecret\\n)\\nwhen {\\n    (resource has ownerUser && resource.ownerUser == principal) ||\\n    (resource has ownerServiceAccount && resource.ownerServiceAccount == principal)\\n};\\n\\nforbid (\\n    principal,\\n    action == Action::\\\"readNamespaceSecret\\\",\\n    resource is NamespaceSecret\\n)\\nwhen {\\n    principal.clearance < resource.sensitivity ||\\n    !((resource has ownerUser && resource.ownerUser == principal) ||\\n      (resource has ownerServiceAccount && resource.ownerServiceAccount == principal)) ||\\n    context.currentTime >= context.serviceAccountToken.expiresAt\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "298f3b5e30b21ec8423dec6d3cc8e8e4509b2e8b2213eb6cc1a325ce597502a0",
+    "final.txt": "24ef36f7d81aa855dd8a38c6662d0756b0079ccb5fa8fdfadf1924ca496cb7ed",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

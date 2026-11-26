@@ -1,0 +1,70 @@
+{
+  "scenario_id": "claim_adjudication-issuePayout-T2-007",
+  "cache_key": "87fdc51a2e96467f32e8e3f9be4c00d00dff4c78d848dd0b6d0a7be4f6660d31",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-claim_adjudication-issuePayout-T2-007",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "issue_payout_role_approved_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01871070801280439,
+      "raw_sha256": "ea4976411fcb1af0252f9fdc14dd1fd29bfc60044012f4dff72ee8e4cd7f59d2"
+    },
+    {
+      "name": "issue_payout_only_role_approved_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013123833108693361,
+      "raw_sha256": "157e3694ec5f0b6963c4670e953140c7af9675f09dfdc61abcc052c7cf184674"
+    },
+    {
+      "name": "issue_payout_unapproved_claim_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013306957902386785,
+      "raw_sha256": "1aa8fcb3d90559ee300db506e55d19b1e9f297bfb1a9c4cf92fe3a1badced010"
+    },
+    {
+      "name": "issue_payout_net_payable_safe_amount_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.020718917017802596,
+      "raw_sha256": "7158a520e8c6876cbf8561ec88b7a8eee364ece52d0e88fe7c85578574fbad9f"
+    },
+    {
+      "name": "issue_payout_officer_approved_net_payable_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.016059790970757604,
+      "raw_sha256": "9c95de427d7f0eb2347f183ac7865e352856e39753aeb887391a1fbeff2e1fc0"
+    },
+    {
+      "name": "issue_payout_officer_approved_net_payable_disjointness",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.021884625079110265,
+      "raw_sha256": "f209e2fb6aa9cd61730e3833ada7354ba9fd5e86db184b26385596041d555fc8"
+    }
+  ],
+  "semantic_check_count": 6,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r03-g1-claim_adjudication-issuePayout-T2-007/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r03-g1-claim_adjudication-issuePayout-T2-007/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "ea4976411fcb1af0252f9fdc14dd1fd29bfc60044012f4dff72ee8e4cd7f59d2",
+    "check-01.json": "157e3694ec5f0b6963c4670e953140c7af9675f09dfdc61abcc052c7cf184674",
+    "check-02.json": "1aa8fcb3d90559ee300db506e55d19b1e9f297bfb1a9c4cf92fe3a1badced010",
+    "check-03.json": "7158a520e8c6876cbf8561ec88b7a8eee364ece52d0e88fe7c85578574fbad9f",
+    "check-04.json": "9c95de427d7f0eb2347f183ac7865e352856e39753aeb887391a1fbeff2e1fc0",
+    "check-05.json": "f209e2fb6aa9cd61730e3833ada7354ba9fd5e86db184b26385596041d555fc8",
+    "validate.json": "9262a83c57ce30f028c6a8f2b343a8ad9a39b361c8a915ed018f42fd90464953"
+  }
+}

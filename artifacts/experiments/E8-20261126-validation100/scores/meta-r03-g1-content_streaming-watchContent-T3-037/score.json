@@ -1,0 +1,62 @@
+{
+  "scenario_id": "content_streaming-watchContent-T3-037",
+  "cache_key": "7c745eb66f44602c04b846a882be3edd661152b675c3439ff47c01d30a37fb74",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-content_streaming-watchContent-T3-037",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "subscriber_watch_after_embargo_tier_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.02213199995458126,
+      "raw_sha256": "b8dc0276b9cb36a77e4ea147d426930bebf83b6e35a7b31900e1cf9cc81b1d8f"
+    },
+    {
+      "name": "subscriber_watch_tier_and_embargo_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013623833190649748,
+      "raw_sha256": "221b748c5d9a965918616b7bf4799ddd6d0d944ad758359006ea211d4329f97b"
+    },
+    {
+      "name": "pre_embargo_without_exception_disjoint",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012629040982574224,
+      "raw_sha256": "11a553293d60c5271ba666c8f8771c15e00a43c690adfec7b016af4ceb3f1666"
+    },
+    {
+      "name": "subscriber_watch_pre_embargo_exception_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01062433305196464,
+      "raw_sha256": "b0095189d80d9b4556b01304daf54595ae362878a08653d566af4ddf20e0b720"
+    },
+    {
+      "name": "subscriber_watch_non_prohibited_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012354166945442557,
+      "raw_sha256": "70fb05d9421f3de4c1859bef9e5c32f5b441645f146c235b157f32e284ddfdc5"
+    }
+  ],
+  "semantic_check_count": 5,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r03-g1-content_streaming-watchContent-T3-037/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r03-g1-content_streaming-watchContent-T3-037/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "b8dc0276b9cb36a77e4ea147d426930bebf83b6e35a7b31900e1cf9cc81b1d8f",
+    "check-01.json": "221b748c5d9a965918616b7bf4799ddd6d0d944ad758359006ea211d4329f97b",
+    "check-02.json": "11a553293d60c5271ba666c8f8771c15e00a43c690adfec7b016af4ceb3f1666",
+    "check-03.json": "b0095189d80d9b4556b01304daf54595ae362878a08653d566af4ddf20e0b720",
+    "check-04.json": "70fb05d9421f3de4c1859bef9e5c32f5b441645f146c235b157f32e284ddfdc5",
+    "validate.json": "7cfed0626282a591eba36d839399722aece46c8b0d6ebb1f021fbe96f58c4a3b"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10039,
+  "cached_input_tokens": 7552,
+  "output_tokens": 327,
+  "reasoning_output_tokens": 194,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "direct-r03-g1-immigration_casework-clearSecurityCheck-T3-024",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "fcb2e7fbc5f1b71440e66d1d395b938347a4822bbce2d61a833e81dc2a4dc3dc",
+  "elapsed_seconds": 9.745538500137627,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795723495.775968,
+  "wall_ended_unix": 1795723505.521415,
+  "wall_elapsed_seconds": 9.745446920394897,
+  "wall_minus_monotonic_seconds": -9.157974272966385e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/direct-r03-g1-immigration_casework-clearSecurityCheck-T3-024/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is Person,\\n    action == Action::\\\"clearSecurityCheck\\\",\\n    resource is SecurityCheck\\n)\\nwhen {\\n    (\\n        principal.roles.contains(Role::\\\"SupervisoryOfficer\\\") ||\\n        (\\n            principal.roles.contains(Role::\\\"BackgroundInvestigator\\\") &&\\n            resource.status == \\\"pending\\\"\\n        )\\n    ) &&\\n    context.currentTime.greaterThanOrEqual(resource.permittedWindowStart) &&\\n    context.currentTime.lessThanOrEqual(resource.permittedWindowEnd)\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "ca428ab66f6bc4f2a374c902f4c80fc9e55a383795f12c20b5910d66219a2ca2",
+    "final.txt": "8bb2f7963fd7d8cb02a416da970f4d00c832c5c7359da92c11eb493506a090a5",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

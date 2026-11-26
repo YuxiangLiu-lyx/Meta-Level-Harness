@@ -1,0 +1,86 @@
+{
+  "scenario_id": "pharmacy_dispensing-authorizeRefill-T4-004",
+  "cache_key": "a82632474203ee6f1c61a5c7697e3d222973ecd1ea168ee27f4ccb79c2869af3",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-pharmacy_dispensing-authorizeRefill-T4-004",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_pharmacist_in_charge_authorize_refill_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01184208388440311,
+      "raw_sha256": "7798c698352d6c691ea44df29c38168d113eccc6afc2f7ab745d3c044cc6159f"
+    },
+    {
+      "name": "pic_authorize_refill_positive_or_hospital_dea_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01217000000178814,
+      "raw_sha256": "360092922fc32c55659cde06b54c3ebd83633ee121f9675333ee95a8dbc1927b"
+    },
+    {
+      "name": "hospital_dea_zero_refills_authorize_refill_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.011555042117834091,
+      "raw_sha256": "8c593dfeff24cc6e87b2af83ebefd65677c37ec5ea6d39dc2af2543f27dea683"
+    },
+    {
+      "name": "pharmacist_in_charge_verified_dispensed_refills_floor",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010974291013553739,
+      "raw_sha256": "54809c6126c75f23c40e7bc4f3ebe067c8b9baf89f538b48507385762fe81afe"
+    },
+    {
+      "name": "pharmacist_in_charge_authorize_refill_union_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012748915934935212,
+      "raw_sha256": "67c728f24217ef22c4365e6f0933dde4294e7b72f285a0c9010fb0634bec1bd2"
+    },
+    {
+      "name": "authorize_refill_requires_dispensed_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012247291160747409,
+      "raw_sha256": "3dd27515651a09dae30abd8067b5db84105bca863cb5f4ef879e968dbba1eb30"
+    },
+    {
+      "name": "authorize_refill_requires_positive_refills_or_hospital_dea_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012636124854907393,
+      "raw_sha256": "b41d5982f714558146580a6b4b3cc8191b4a2ac065a4e655cc8cc0f04c3bc67f"
+    },
+    {
+      "name": "authorize_refill_requires_original_verifier_disjointness",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011325999861583114,
+      "raw_sha256": "1e0926c516a3ab768b8c4472556be8f5f52b99bf1d6169d6d07b1babb28ba105"
+    }
+  ],
+  "semantic_check_count": 8,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r03-g1-pharmacy_dispensing-authorizeRefill-T4-004/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r03-g1-pharmacy_dispensing-authorizeRefill-T4-004/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "7798c698352d6c691ea44df29c38168d113eccc6afc2f7ab745d3c044cc6159f",
+    "check-01.json": "360092922fc32c55659cde06b54c3ebd83633ee121f9675333ee95a8dbc1927b",
+    "check-02.json": "8c593dfeff24cc6e87b2af83ebefd65677c37ec5ea6d39dc2af2543f27dea683",
+    "check-03.json": "54809c6126c75f23c40e7bc4f3ebe067c8b9baf89f538b48507385762fe81afe",
+    "check-04.json": "67c728f24217ef22c4365e6f0933dde4294e7b72f285a0c9010fb0634bec1bd2",
+    "check-05.json": "3dd27515651a09dae30abd8067b5db84105bca863cb5f4ef879e968dbba1eb30",
+    "check-06.json": "b41d5982f714558146580a6b4b3cc8191b4a2ac065a4e655cc8cc0f04c3bc67f",
+    "check-07.json": "1e0926c516a3ab768b8c4472556be8f5f52b99bf1d6169d6d07b1babb28ba105",
+    "validate.json": "1b47f4c045e70ccb22bce4f45b51e255af5abcfde8841168a9b677af6cfaded2"
+  }
+}

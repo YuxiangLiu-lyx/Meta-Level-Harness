@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9941,
+  "cached_input_tokens": 7552,
+  "output_tokens": 387,
+  "reasoning_output_tokens": 247,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-payroll-approvePayroll-T3-034",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "c3ca95f6c561aa328d500a558374de329d6a4735aead9baec8a4ea513460bea1",
+  "elapsed_seconds": 11.060484833084047,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795727862.190084,
+  "wall_ended_unix": 1795727873.250646,
+  "wall_elapsed_seconds": 11.060562133789062,
+  "wall_minus_monotonic_seconds": 7.730070501565933e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-payroll-approvePayroll-T3-034/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approvePayrollRun\\\",\\n    resource is PayrollRun\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"manager\\\") ||\\n    principal.roles.contains(Role::\\\"payrollAdmin\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approvePayrollRun\\\",\\n    resource is PayrollRun\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"manager\\\") &&\\n    resource.amount > resource.organization.moneyThreshold &&\\n    resource.status != \\\"submitted\\\"\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "b6a80cd4e2e7c1668252d48d9db9100511f4ee8c2215260b5451c3fe86fc2f14",
+    "final.txt": "1dfd2ba2533e49b8f7cde144ca08807cb71a1e5ed13bffbedf3e7f6262b50125",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

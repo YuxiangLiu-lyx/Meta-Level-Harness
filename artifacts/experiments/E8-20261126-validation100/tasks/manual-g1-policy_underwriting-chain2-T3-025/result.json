@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9867,
+  "cached_input_tokens": 7552,
+  "output_tokens": 1069,
+  "reasoning_output_tokens": 781,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "manual-g1-policy_underwriting-chain2-T3-025",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "3b5471dc088bd1a91522904e72445f49b6e95e7d62a43f4f3f7c28b87afb17b3",
+  "elapsed_seconds": 25.642934541916475,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795718166.1340952,
+  "wall_ended_unix": 1795718191.776809,
+  "wall_elapsed_seconds": 25.64271378517151,
+  "wall_minus_monotonic_seconds": -0.0002207567449659109,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/manual-g1-policy_underwriting-chain2-T3-025/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    (principal in Underwriter::\\\"underwriter\\\" ||\\n     principal in SeniorUnderwriter::\\\"seniorUnderwriter\\\" ||\\n     principal in UnderwritingManager::\\\"underwritingManager\\\") &&\\n    principal.authorityLevel >= resource.application.riskTier\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"bindPolicy\\\",\\n    resource is Policy\\n)\\nwhen {\\n    resource.application.riskTier > principal.authorityLevel\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"approveAuthorityException\\\",\\n    resource is Application\\n)\\nwhen {\\n    principal == resource.assignedUnderwriter ||\\n    (context.staffingEmergencyDeclared &&\\n     principal in UnderwritingManager::\\\"underwritingManager\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approveAuthorityException\\\",\\n    resource is Application\\n)\\nwhen {\\n    principal != resource.assignedUnderwriter &&\\n    !(context.staffingEmergencyDeclared &&\\n      principal in UnderwritingManager::\\\"underwritingManager\\\")\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "e9594b65d5edc0238792a37159e3634f9199d541ded39e9cebb40367c9d72763",
+    "final.txt": "c2e0a946b04d2a9f6ea140665fd1c2f10ca929a27255fa5848d7dcd87c8d9188",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

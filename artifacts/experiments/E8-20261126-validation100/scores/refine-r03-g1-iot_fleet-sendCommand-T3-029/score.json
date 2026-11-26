@@ -1,0 +1,86 @@
+{
+  "scenario_id": "iot_fleet-sendCommand-T3-029",
+  "cache_key": "5b6515e7f20e27bc7bf2c519dcbf5215d74026b2874e4e15dd68a5697cf71024",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r03-g1-iot_fleet-sendCommand-T3-029",
+  "attempt_id": "a1",
+  "status": "PASS",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_operator_technician_can_send_command_in_window_to_active_device",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.015100333839654922,
+      "raw_sha256": "deda9e5551e9e8cee1b39fe5456b5c06fe02ced18545da3e00abad1425ebbb99"
+    },
+    {
+      "name": "send_command_roles_window_active_or_owned_in_window_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.013787582982331514,
+      "raw_sha256": "90edf409943b28807c3021a14e783b129ec26bd3feceb1a2062fec19aebfe181"
+    },
+    {
+      "name": "device_owner_roles_can_send_command_in_window_to_non_active_device",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010893250117078424,
+      "raw_sha256": "6b4e9fbc0a37f8c02ba6cff8768ee8d93c9c67606e92cb1d0e00f95245accd52"
+    },
+    {
+      "name": "send_command_status_owner_window_union_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012548290891572833,
+      "raw_sha256": "58e1b7ac6c320b7dd638401968b13a713b6499a36c576fdf770f4f2ddcadc8c2"
+    },
+    {
+      "name": "roles_can_send_command_in_window_to_active_device",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010605124989524484,
+      "raw_sha256": "eb90d2e6e8ac70cde8613e8dda745029340a0ce7c6aeb17e3b904a21dd0867a1"
+    },
+    {
+      "name": "p0009_send_command_active_device_union_ceiling",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0122273750603199,
+      "raw_sha256": "78a034c278345fcf9caf5fc1b2b476dbca888f478fdd252ef470dbe2e94e990c"
+    },
+    {
+      "name": "non_owner_roles_cannot_send_to_provisioned_or_decommissioned_device",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010499750031158328,
+      "raw_sha256": "5e089fdcbbde48263803f8b722f4210773db46ff73db0e397a4ea57752200863"
+    },
+    {
+      "name": "operator_send_command_non_prohibited_request_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.014869916951283813,
+      "raw_sha256": "8ded5ad2236ff1433f7ddee0730a2472eb26e9fd4fc7b5919b18a2e412eeb97a"
+    }
+  ],
+  "semantic_check_count": 8,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r03-g1-iot_fleet-sendCommand-T3-029/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r03-g1-iot_fleet-sendCommand-T3-029/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": false,
+  "raw_sha256": {
+    "check-00.json": "deda9e5551e9e8cee1b39fe5456b5c06fe02ced18545da3e00abad1425ebbb99",
+    "check-01.json": "90edf409943b28807c3021a14e783b129ec26bd3feceb1a2062fec19aebfe181",
+    "check-02.json": "6b4e9fbc0a37f8c02ba6cff8768ee8d93c9c67606e92cb1d0e00f95245accd52",
+    "check-03.json": "58e1b7ac6c320b7dd638401968b13a713b6499a36c576fdf770f4f2ddcadc8c2",
+    "check-04.json": "eb90d2e6e8ac70cde8613e8dda745029340a0ce7c6aeb17e3b904a21dd0867a1",
+    "check-05.json": "78a034c278345fcf9caf5fc1b2b476dbca888f478fdd252ef470dbe2e94e990c",
+    "check-06.json": "5e089fdcbbde48263803f8b722f4210773db46ff73db0e397a4ea57752200863",
+    "check-07.json": "8ded5ad2236ff1433f7ddee0730a2472eb26e9fd4fc7b5919b18a2e412eeb97a",
+    "validate.json": "6c51ff071733acfd23f6f032b3b26a1f7bb64f8007eeadfa5690565e620c393e"
+  }
+}

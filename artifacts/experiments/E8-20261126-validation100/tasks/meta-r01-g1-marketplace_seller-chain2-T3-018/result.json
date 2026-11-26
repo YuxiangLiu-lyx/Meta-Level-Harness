@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10230,
+  "cached_input_tokens": 7552,
+  "output_tokens": 634,
+  "reasoning_output_tokens": 282,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r01-g1-marketplace_seller-chain2-T3-018",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "b88583f89fdeb5a4633653a528ca511d26724dfa7c6cd8d7272cd104c3e6ae2f",
+  "elapsed_seconds": 15.614599250024185,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795718967.193124,
+  "wall_ended_unix": 1795718982.807783,
+  "wall_elapsed_seconds": 15.614658832550049,
+  "wall_minus_monotonic_seconds": 5.958252586424351e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r01-g1-marketplace_seller-chain2-T3-018/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"financeApprover\\\") &&\\n    principal != resource.initiatedBy\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"approvePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"payoutAgent\\\") ||\\n     principal.roles.contains(Role::\\\"financeApprover\\\")) &&\\n    principal == resource.initiatedBy\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"disbursePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"payoutAgent\\\") &&\\n    principal == resource.initiatedBy &&\\n    context.mfaUsed &&\\n    resource.status == \\\"approved\\\" &&\\n    resource has approvedBy &&\\n    resource.approvedBy != resource.initiatedBy\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"disbursePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"payoutAgent\\\") &&\\n    principal != resource.initiatedBy\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"disbursePayout\\\",\\n    resource is Payout\\n)\\nwhen {\\n    !context.mfaUsed\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "ff17ae3564e379fc3893e0660a78687b30c673b8d458a6c8b719c70aa669c0eb",
+    "final.txt": "aa4a181b2b1adf2246bf0b0524bb4108b90bfd156acadc65f58cce8df05ea96f",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

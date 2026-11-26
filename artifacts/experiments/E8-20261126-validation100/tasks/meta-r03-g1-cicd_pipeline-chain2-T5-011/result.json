@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 10095,
+  "cached_input_tokens": 7552,
+  "output_tokens": 501,
+  "reasoning_output_tokens": 307,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r03-g1-cicd_pipeline-chain2-T5-011",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "0980f53157992b691f7775603418419504cfcf2be8cd2a144a2c9aa82f0589d5",
+  "elapsed_seconds": 13.90695649990812,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795717339.306659,
+  "wall_ended_unix": 1795717353.213496,
+  "wall_elapsed_seconds": 13.906836986541748,
+  "wall_minus_monotonic_seconds": -0.0001195133663713932,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E8-20261126-validation100/meta-r03-g1-cicd_pipeline-chain2-T5-011/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal,\\n    action == Action::\\\"approveDeployment\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"approver\\\") &&\\n    (\\n        resource.status == \\\"submitted\\\" ||\\n        resource.artifact.hasValidSignature ||\\n        context.isFromAllowedNetworkRange\\n    )\\n};\\n\\npermit (\\n    principal,\\n    action == Action::\\\"promoteDeployment\\\",\\n    resource\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"approver\\\") &&\\n    (\\n        !principal.roles.contains(Role::\\\"releaseManager\\\") ||\\n        (resource has approver && resource.approver == principal) ||\\n        (principal has authorizedDeployTier &&\\n         principal.authorizedDeployTier >= resource.targetEnvironment.level)\\n    )\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "29d814e5e9c6f7e4a124748d7b5c90d52142dbe6f9d0e6ba786e818b9d97a422",
+    "final.txt": "b14f838c77bf9941ee3b807735dcbe70ed8b02fec5e94960c71889fddb8e0cff",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

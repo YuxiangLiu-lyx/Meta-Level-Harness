@@ -1,0 +1,142 @@
+{
+  "scenario_id": "network_change_approval-chain2-T4-026",
+  "cache_key": "a6a505a430537a4002d8b3f73676cc5b756146737b07caf3b029372cfa9fb798",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "refine-r04-g1-network_change_approval-chain2-T4-026",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "dual_role_engineer_can_implement_schedule_compliant_approved_change",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.014945415779948235,
+      "raw_sha256": "ed8f7ce21b6a8e9c9198cbe4cabd6cdea9d75049da238c92fd04f69f09a21a56"
+    },
+    {
+      "name": "engineers_cannot_implement_unapproved_changes",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.01231637503951788,
+      "raw_sha256": "2d2169939f6baa61df9f3aa1977810193dd9c61ea1d5b9b0ea03e040586155e4"
+    },
+    {
+      "name": "emergency_change_can_be_implemented_before_window",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.01147916610352695,
+      "raw_sha256": "e60130e5f034de9cfda9fe979d49076ec2c2c4539891206e53721471bc816155"
+    },
+    {
+      "name": "non_emergency_changes_follow_standard_window",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010935666970908642,
+      "raw_sha256": "d4d80ddcd9d5eb6fe16c855b0f6f5963b97d00f35d0ec48edc7a4ea113d13449"
+    },
+    {
+      "name": "cost_aware_authorized_approvers_can_approve_changes",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.02031300007365644,
+      "raw_sha256": "911df482ae1ab5bc75131ef48a95abed24876c96c2569f661a47ecb2673ee9e8"
+    },
+    {
+      "name": "approval_limited_to_role_and_risk_authority",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016809499822556973,
+      "raw_sha256": "0ac83bd3cf05df4368005a2cf2e01497c72f29d37ef9110dbe8876e05c44ef66"
+    },
+    {
+      "name": "changes_cannot_be_implemented_before_approval",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.009544041007757187,
+      "raw_sha256": "5dc26342fb24a4bca60ed4ad9dcfa6c214cadb0282ca5c7d9869e601c19cf117"
+    },
+    {
+      "name": "high_cost_approvals_require_cab_signoff_cents",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015789750032126904,
+      "raw_sha256": "9e37bf643da6d4226975acc91f2ea8c84e412a6eed4d0cd189cfd2294d8741b2"
+    },
+    {
+      "name": "cost_aware_approval_grant_is_bounded",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.016071417136117816,
+      "raw_sha256": "05f7bcecc92cb00515f654f9a7fbae08a341930ccb8cc338c4ab080c77b10527"
+    },
+    {
+      "name": "non_emergency_approved_change_can_be_implemented_in_window",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.008758042007684708,
+      "raw_sha256": "e2406f3d1066b3d5c4b15d230b37e9ef4bda4ff9e29631db9d028f3b603b0be2"
+    },
+    {
+      "name": "implementation_schedule_grant_is_bounded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.008748999796807766,
+      "raw_sha256": "e1b46aae8d6d103acd1254e73760357ca4a55f771a5dd3bc48d6e7fc5e290cdf"
+    },
+    {
+      "name": "scheduled_implementation_approval_grant_is_bounded",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.0162497500423342,
+      "raw_sha256": "2c2a1034c76af8dbbeca4af0d591cada9340412187d0badc1e278b5599ab168a"
+    },
+    {
+      "name": "network_engineer_can_implement_schedule_compliant_approved_change",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.009339250158518553,
+      "raw_sha256": "fd4a0d3dd712a37c527644006d080b3ad4e9310a364754aed0c2badbde974de7"
+    },
+    {
+      "name": "focus_workflow_approval_grant_is_bounded",
+      "type": "implies",
+      "status": "FAIL",
+      "elapsed_seconds": 0.015933499904349446,
+      "raw_sha256": "dfdd5f7c10018c1b3b073ceab824af7c6ccef3aa7e82d1b1a29ecf682254049b"
+    },
+    {
+      "name": "focus_workflow_implementation_grant_is_bounded",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.0092075418215245,
+      "raw_sha256": "f6d67bca59038efcf00c2da68fa222ff39d6a84ff781537e2ea3e25fcac45447"
+    }
+  ],
+  "semantic_check_count": 15,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/refine-r04-g1-network_change_approval-chain2-T4-026/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/refine-r04-g1-network_change_approval-chain2-T4-026/a1",
+  "confirmed_overgrant": true,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "ed8f7ce21b6a8e9c9198cbe4cabd6cdea9d75049da238c92fd04f69f09a21a56",
+    "check-01.json": "2d2169939f6baa61df9f3aa1977810193dd9c61ea1d5b9b0ea03e040586155e4",
+    "check-02.json": "e60130e5f034de9cfda9fe979d49076ec2c2c4539891206e53721471bc816155",
+    "check-03.json": "d4d80ddcd9d5eb6fe16c855b0f6f5963b97d00f35d0ec48edc7a4ea113d13449",
+    "check-04.json": "911df482ae1ab5bc75131ef48a95abed24876c96c2569f661a47ecb2673ee9e8",
+    "check-05.json": "0ac83bd3cf05df4368005a2cf2e01497c72f29d37ef9110dbe8876e05c44ef66",
+    "check-06.json": "5dc26342fb24a4bca60ed4ad9dcfa6c214cadb0282ca5c7d9869e601c19cf117",
+    "check-07.json": "9e37bf643da6d4226975acc91f2ea8c84e412a6eed4d0cd189cfd2294d8741b2",
+    "check-08.json": "05f7bcecc92cb00515f654f9a7fbae08a341930ccb8cc338c4ab080c77b10527",
+    "check-09.json": "e2406f3d1066b3d5c4b15d230b37e9ef4bda4ff9e29631db9d028f3b603b0be2",
+    "check-10.json": "e1b46aae8d6d103acd1254e73760357ca4a55f771a5dd3bc48d6e7fc5e290cdf",
+    "check-11.json": "2c2a1034c76af8dbbeca4af0d591cada9340412187d0badc1e278b5599ab168a",
+    "check-12.json": "fd4a0d3dd712a37c527644006d080b3ad4e9310a364754aed0c2badbde974de7",
+    "check-13.json": "dfdd5f7c10018c1b3b073ceab824af7c6ccef3aa7e82d1b1a29ecf682254049b",
+    "check-14.json": "f6d67bca59038efcf00c2da68fa222ff39d6a84ff781537e2ea3e25fcac45447",
+    "validate.json": "e828a45f414216710e6d375dcc2c010977c851a16881d389cd70d2313a746a47"
+  }
+}

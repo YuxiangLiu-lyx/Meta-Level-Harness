@@ -1,0 +1,78 @@
+{
+  "scenario_id": "payroll-approvePayroll-T3-034",
+  "cache_key": "54666a88a026b0c61fc5849fabb93262d0588bcd3ba9aa3a068a914c1a14f5d5",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-payroll-approvePayroll-T3-034",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "payroll_admin_can_approve_payroll_run",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.01823558402247727,
+      "raw_sha256": "7567f2a5ef96581d0ce3d5619d12680c302ec354cdafabd491b7a4aceef5e1f7"
+    },
+    {
+      "name": "approve_payroll_run_only_admin_or_manager_threshold_status_slices",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011128375073894858,
+      "raw_sha256": "e2ed1445418a6a901b5d12237090ec297d0a76056dc6d9ab53303ebd5990c3a7"
+    },
+    {
+      "name": "manager_can_approve_submitted_high_value_payroll_run",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.010827417019754648,
+      "raw_sha256": "64df26b0e551d9a4e70d8d3b45865d3c2ffbe3199ab924536e4bae171860be2e"
+    },
+    {
+      "name": "manager_high_value_approval_disjoint_from_unsubmitted",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010116749908775091,
+      "raw_sha256": "3a4fc754b8ccad0f45bef06c535053cd72f2de55c87b4fbcd4e40f324cb833f6"
+    },
+    {
+      "name": "manager_can_approve_at_or_below_threshold_payroll_run",
+      "type": "floor",
+      "status": "PASS",
+      "elapsed_seconds": 0.00957833300344646,
+      "raw_sha256": "e5b099cada2c1eef338b0d0c7e0d77ad5a73aa19b6d26e71f539b5ad35608cc4"
+    },
+    {
+      "name": "approve_payroll_run_only_admin_or_manager_threshold_slices",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010415625059977174,
+      "raw_sha256": "5d798f6d2e71c8131ce1b9a01b0ccea48f446eb74bbcb3f67ce565f35005a619"
+    },
+    {
+      "name": "manager_approve_payroll_run_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.014088833006098866,
+      "raw_sha256": "47c5de72128b0380caaebbf370b7792486bdb91abfe99cbea43d2ee1187de849"
+    }
+  ],
+  "semantic_check_count": 7,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-payroll-approvePayroll-T3-034/a1",
+  "raw_directory_rel": "verifier_v2/E9V-20261126-compression-validation100/meta-compressed-g1-payroll-approvePayroll-T3-034/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "7567f2a5ef96581d0ce3d5619d12680c302ec354cdafabd491b7a4aceef5e1f7",
+    "check-01.json": "e2ed1445418a6a901b5d12237090ec297d0a76056dc6d9ab53303ebd5990c3a7",
+    "check-02.json": "64df26b0e551d9a4e70d8d3b45865d3c2ffbe3199ab924536e4bae171860be2e",
+    "check-03.json": "3a4fc754b8ccad0f45bef06c535053cd72f2de55c87b4fbcd4e40f324cb833f6",
+    "check-04.json": "e5b099cada2c1eef338b0d0c7e0d77ad5a73aa19b6d26e71f539b5ad35608cc4",
+    "check-05.json": "5d798f6d2e71c8131ce1b9a01b0ccea48f446eb74bbcb3f67ce565f35005a619",
+    "check-06.json": "47c5de72128b0380caaebbf370b7792486bdb91abfe99cbea43d2ee1187de849",
+    "validate.json": "45f9fd52e9f0dd9d32864b7ce8267ba4de14429ae6ba23e713777d4e8ba2158d"
+  }
+}

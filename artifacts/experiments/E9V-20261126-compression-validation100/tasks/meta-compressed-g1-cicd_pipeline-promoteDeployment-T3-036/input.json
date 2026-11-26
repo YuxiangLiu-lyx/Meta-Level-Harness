@@ -1,0 +1,72 @@
+{
+  "protocol": "v2",
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-cicd_pipeline-promoteDeployment-T3-036",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "prompt": "{\n  \"public_instructions\": \"You translate natural-language access-control requirements into Cedar policies using the supplied schema. Cedar denies by default. An applicable forbid overrides every permit. Guard optional attributes with has before reading them. Preserve the schema's entity, set, and attribute types. Use only the supplied task information. Do not use tools, files, search, additional model calls, or external feedback. Produce a single final answer as a JSON object with exactly one field, policy, whose value is the complete Cedar policy text. Do not include explanations or Markdown fences.\\n\",\n  \"harness\": {\n    \"instruction_blocks\": [\n      \"Preserve authorization meaning: distinguish grants, eligible populations, necessary conditions, prohibitions, exceptions, and required-success statements. 'Only when' establishes a necessary condition, not an independent grant. Required-success statements establish permissions. Do not add unstated role or relationship restrictions.\",\n      \"Combine independent necessary conditions conjunctively and alternative qualifying paths disjunctively. Exceptions remove only their qualifying restrictions; they neither grant permission independently nor remove unrelated restrictions. Explicit exceptions may qualify earlier general conditions. Repeated statements do not create additional permission paths.\",\n      \"Account for overlapping roles. Scope prohibitions to their stated actions, resources, populations, and triggers; another role's permit cannot bypass an applicable prohibition. Keep actions separate when conditions differ. Treat the schema as vocabulary and types, not additional authorization requirements. Preserve entity equality, hierarchy membership, set membership, string, and enum distinctions.\"\n    ],\n    \"input_order\": [\n      \"requirements\",\n      \"schema\"\n    ],\n    \"checklist\": [\n      \"Mentally check required permissions, necessary conditions, local exceptions, and overlapping roles for overgrant and overdeny.\",\n      \"Confirm prohibition scope, absence of invented restrictions, guarded optional reads, and schema-compatible Cedar syntax.\"\n    ]\n  },\n  \"requirements\": \"The system manages deployments through a CI/CD release pipeline.\\n\\nThe people involved are committers, approvers, release managers, and SREs. One person may hold both the committer and approver roles, or both the approver and release manager roles, at the same time.\\n\\nThe resources are deployments and artifacts. Every deployment records its committer, approver, target environment, change risk, artifact, and status.\\n\\nEach requester carries an authorized deploy tier, and each request carries the current time, source IP, and whether it is an emergency change.\\n\\nA release manager may promote a deployment only when their authorized deploy tier is high enough for the deployment's target environment.\\n\\nA release manager whose authorized deploy tier is below the target environment level must not promote that deployment.\\n\\nA deployment may be promoted only after it has been approved when the request does not come from an allowed network range.\\n\\nWhen the request comes from an allowed network range, the deployment may be promoted even before it has been approved.\\n\\nA request by a release manager to promote a deployment that does not trip any prohibition above must be able to succeed.\",\n  \"schema\": \"entity Role enum [\\\"Committer\\\", \\\"Approver\\\", \\\"ReleaseManager\\\", \\\"SRE\\\"];\\n\\nentity User {\\n    roles: Set<Role>,\\n    authorizedDeployTier: Long,\\n};\\n\\nentity Artifact;\\n\\nentity Environment {\\n    deployTierLevel: Long,\\n};\\n\\nentity DeploymentStatus enum [\\\"PendingApproval\\\", \\\"Approved\\\", \\\"Promoted\\\"];\\n\\nentity Deployment {\\n    committer: User,\\n    approver: User,\\n    targetEnvironment: Environment,\\n    changeRisk: String,\\n    artifact: Artifact,\\n    status: DeploymentStatus,\\n};\\n\\naction promoteDeployment appliesTo {\\n    principal: [User],\\n    resource: [Deployment],\\n    context: {\\n        currentTime: datetime,\\n        sourceIp: ipaddr,\\n        isEmergencyChange: Bool,\\n        fromAllowedNetworkRange: Bool,\\n    },\\n};\\n\"\n}",
+  "runtime": {
+    "protocol": "v2",
+    "binary": "/Users/liuyuxiang/.vscode/extensions/openai.chatgpt-26.1007.21434-darwin-arm64/bin/macos-aarch64/codex",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "task_timeout_seconds": 180,
+    "max_attempts": 4500,
+    "attempt_cap_scope": "All protocol v2 subject-model attempts in all phases, including smoke tests, infrastructure retries, and DESIGN_INVALID replacements; counted from artifacts/task_ledger_v2.jsonl. The v1 ledger (110/120) is separate.",
+    "ledger": "artifacts/task_ledger_v2.jsonl",
+    "wrapper_retries": 0,
+    "raw_root": "/Users/liuyuxiang/developer/harness_experiment_raw",
+    "overrides": [
+      "model_provider=\"openai\"",
+      "forced_login_method=\"chatgpt\"",
+      "model_reasoning_effort=\"medium\"",
+      "approval_policy=\"never\"",
+      "project_doc_max_bytes=0",
+      "web_search=\"disabled\"",
+      "skills.bundled.enabled=false",
+      "skills.include_instructions=false",
+      "mcp_servers={}"
+    ],
+    "disabled_features": [
+      "shell_tool",
+      "unified_exec",
+      "apps",
+      "plugins",
+      "remote_plugin",
+      "hooks",
+      "memories",
+      "multi_agent",
+      "multi_agent_v2",
+      "browser_use",
+      "browser_use_external",
+      "computer_use",
+      "image_generation",
+      "view_image",
+      "goals",
+      "sleep_tool",
+      "skill_search",
+      "skill_mcp_dependency_install",
+      "shell_snapshot",
+      "tool_suggest",
+      "workspace_dependencies",
+      "unbounded_connection_retries",
+      "daemon_auto_start"
+    ],
+    "enabled_features": [
+      "skip_host_skill_discovery"
+    ],
+    "infrastructure_retry_limit": 1
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "policy": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "policy"
+    ],
+    "additionalProperties": false
+  }
+}

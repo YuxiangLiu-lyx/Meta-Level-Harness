@@ -1,0 +1,86 @@
+{
+  "scenario_id": "kubernetes_rbac-applyManifest-T5-004",
+  "cache_key": "e3daef00a05ec759085e1da03f30d48711d1250b4d473158402234a8b085426a",
+  "verifier_version": "20dd4039bd46f725df4cac6537c1e25300c3d6e587769f1336adb36b805ff88f",
+  "protocol": "v2",
+  "experiment_id": "E8-20261126-validation100",
+  "task_id": "meta-r04-g1-kubernetes_rbac-applyManifest-T5-004",
+  "attempt_id": "a1",
+  "status": "SEMANTIC_FAIL",
+  "syntax_valid": true,
+  "schema_valid": true,
+  "checks": [
+    {
+      "name": "apply_manifest_member_with_required_verb_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.017039542086422443,
+      "raw_sha256": "18679d8dfec1f526fe2bb7c04f4d97c47eaf6d8dce88c4d80669c3b3dd5e704a"
+    },
+    {
+      "name": "apply_manifest_reject_non_namespace_member",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012694290839135647,
+      "raw_sha256": "15e4ee10b71ffe6b2ff2fc1b7dfe0e60d9f45255989b5558bdf7f57e7340a9de"
+    },
+    {
+      "name": "apply_manifest_reject_missing_required_verb",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.012037667213007808,
+      "raw_sha256": "a497b2de4be38dc15502d34592dde9de0c959bd54803aa30b8724fbcb495641f"
+    },
+    {
+      "name": "apply_manifest_reject_self_authored_manifest",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.011145834112539887,
+      "raw_sha256": "78c56ff20a9952501ed2df1ded1181e7125e6eff2b948e8a6964b9aa520d34f7"
+    },
+    {
+      "name": "apply_manifest_reject_non_team_group_member",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010416375007480383,
+      "raw_sha256": "0ab87850c50568764ac289b12e1343bc603f6f62322ebe201adbe41fc22a379d"
+    },
+    {
+      "name": "apply_manifest_release_ready_label_floor",
+      "type": "floor",
+      "status": "FAIL",
+      "elapsed_seconds": 0.012321999995037913,
+      "raw_sha256": "8b9238b0cfade6256667c1a69bf20fc79cc9dac78ddadaa18f6fb74d9da4bb58"
+    },
+    {
+      "name": "apply_manifest_reject_missing_release_ready_label",
+      "type": "implies",
+      "status": "PASS",
+      "elapsed_seconds": 0.010420457925647497,
+      "raw_sha256": "97a2f58775582990141ac3b9707197826158106d89c7a5628509eaae48b39988"
+    },
+    {
+      "name": "apply_manifest_deployer_success_liveness",
+      "type": "liveness-overlap",
+      "status": "PASS",
+      "elapsed_seconds": 0.011746208183467388,
+      "raw_sha256": "d232d0fc1998ee6ca52fa92257fccb6d7149bd97046a1045c7c60c67d19850c2"
+    }
+  ],
+  "semantic_check_count": 8,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/verifier_v2/E8-20261126-validation100/meta-r04-g1-kubernetes_rbac-applyManifest-T5-004/a1",
+  "raw_directory_rel": "verifier_v2/E8-20261126-validation100/meta-r04-g1-kubernetes_rbac-applyManifest-T5-004/a1",
+  "confirmed_overgrant": false,
+  "confirmed_overdeny": true,
+  "raw_sha256": {
+    "check-00.json": "18679d8dfec1f526fe2bb7c04f4d97c47eaf6d8dce88c4d80669c3b3dd5e704a",
+    "check-01.json": "15e4ee10b71ffe6b2ff2fc1b7dfe0e60d9f45255989b5558bdf7f57e7340a9de",
+    "check-02.json": "a497b2de4be38dc15502d34592dde9de0c959bd54803aa30b8724fbcb495641f",
+    "check-03.json": "78c56ff20a9952501ed2df1ded1181e7125e6eff2b948e8a6964b9aa520d34f7",
+    "check-04.json": "0ab87850c50568764ac289b12e1343bc603f6f62322ebe201adbe41fc22a379d",
+    "check-05.json": "8b9238b0cfade6256667c1a69bf20fc79cc9dac78ddadaa18f6fb74d9da4bb58",
+    "check-06.json": "97a2f58775582990141ac3b9707197826158106d89c7a5628509eaae48b39988",
+    "check-07.json": "d232d0fc1998ee6ca52fa92257fccb6d7149bd97046a1045c7c60c67d19850c2",
+    "validate.json": "3084f19f2c223e568e511166881ea1d5a616670b6cbd439f27e79d72ffb7786f"
+  }
+}

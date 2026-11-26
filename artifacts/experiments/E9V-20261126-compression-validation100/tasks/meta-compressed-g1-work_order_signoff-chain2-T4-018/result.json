@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED",
+  "returncode": 0,
+  "turns_started": 1,
+  "turns_completed": 1,
+  "tool_events": 0,
+  "errors": [],
+  "input_tokens": 9882,
+  "cached_input_tokens": 7552,
+  "output_tokens": 373,
+  "reasoning_output_tokens": 121,
+  "runtime_warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/liuyuxiang/.codex/config.toml."
+      }
+    }
+  ],
+  "effective_model": null,
+  "underlying_requests": null,
+  "truncated": null,
+  "experiment_id": "E9V-20261126-compression-validation100",
+  "task_id": "meta-compressed-g1-work_order_signoff-chain2-T4-018",
+  "repeat_id": "g1",
+  "attempt_id": "a1",
+  "cache_key": "084a4d55ea097ef4c904d7054f0aac9b0c3efd16c4e11261864a6775bbc62b31",
+  "elapsed_seconds": 10.875286832917482,
+  "elapsed_clock": "time.monotonic",
+  "wall_started_unix": 1795729874.1827881,
+  "wall_ended_unix": 1795729885.058032,
+  "wall_elapsed_seconds": 10.875243902206421,
+  "wall_minus_monotonic_seconds": -4.2930711060762405e-05,
+  "timeout_limit_seconds": 180,
+  "process_group_stragglers_killed": false,
+  "raw_directory": "/Users/liuyuxiang/developer/harness_experiment_raw/codex_v2/E9V-20261126-compression-validation100/meta-compressed-g1-work_order_signoff-chain2-T4-018/g1/a1",
+  "malformed_event_lines": 0,
+  "final_response": "{\"policy\":\"permit (\\n    principal is User,\\n    action == Action::\\\"signOffWorkOrder\\\",\\n    resource is WorkOrder\\n)\\nwhen {\\n    principal.roles.contains(Role::\\\"inspector\\\") ||\\n    principal.roles.contains(Role::\\\"qualityManager\\\")\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"signOffWorkOrder\\\",\\n    resource is WorkOrder\\n)\\nwhen {\\n    !context.fromPlantNetwork\\n};\\n\\nforbid (\\n    principal is User,\\n    action == Action::\\\"signOffWorkOrder\\\",\\n    resource is WorkOrder\\n)\\nwhen {\\n    principal == resource.operator && !context.deviationAuthorized\\n};\\n\\npermit (\\n    principal is User,\\n    action == Action::\\\"releaseToProduction\\\",\\n    resource is ProductionRelease\\n)\\nwhen {\\n    (principal.roles.contains(Role::\\\"inspector\\\") ||\\n     principal.roles.contains(Role::\\\"qualityManager\\\")) &&\\n    resource.workOrder has signedOffBy &&\\n    principal == resource.workOrder.signedOffBy\\n};\"}",
+  "raw_sha256": {
+    "events.jsonl": "70f28d0b0c0593e2028aa6dd9698529161feb056bd8828eaaed20c12fdb01541",
+    "final.txt": "5df1ab342be523efc92713cfedaeef25b6bbff3a1cb971e2f614227cc770de7e",
+    "schema.json": "789054a4b0cda04d99b22fd17820b0656a4adf0e70cf17c14b8d37f59560b43a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
