@@ -1,0 +1,64 @@
+{
+  "analysis": "post-hoc approximate design precision (not preregistered; not used by any decision)",
+  "experiment": "E8-20261126-validation100",
+  "validation100_scenarios": 100,
+  "designs": {
+    "option_A": {
+      "harnesses_per_method": 8,
+      "scenarios": 150
+    },
+    "option_B": {
+      "harnesses_per_method": 3,
+      "scenarios": 375
+    }
+  },
+  "formula": "Var(D) ~= 2 sigma_h^2 / H + (tau^2 + 2 omega^2 / H) / S",
+  "omega2": 0.06291666666666666,
+  "tau2_raw": -0.01472222222222222,
+  "tau2_used": 0.0,
+  "tau2_truncated_at_zero": true,
+  "tau2_at_which_B_equals_A_when_sigma_h_is_zero": 0.001747685185185186,
+  "rows": [
+    {
+      "sigma_h": "zero",
+      "sigma_h_pp": 0.0,
+      "se_pp": {
+        "option_A": 1.024017143953709,
+        "option_B": 1.057600358603626
+      },
+      "se_ratio_A_over_B": 0.9682458365518543
+    },
+    {
+      "sigma_h": "interval_low",
+      "sigma_h_pp": 1.947220240924653,
+      "se_pp": {
+        "option_A": 1.4129854131510973,
+        "option_B": 1.9095277678777796
+      },
+      "se_ratio_A_over_B": 0.7399658894311173
+    },
+    {
+      "sigma_h": "point",
+      "sigma_h_pp": 4.411160089288681,
+      "se_pp": {
+        "option_A": 2.4317060769024788,
+        "option_B": 3.7537635435307775
+      },
+      "se_ratio_A_over_B": 0.6478048094140805
+    },
+    {
+      "sigma_h": "interval_high",
+      "sigma_h_pp": 7.419147473379337,
+      "se_pp": {
+        "option_A": 3.84831760891027,
+        "option_B": 6.149337471605039
+      },
+      "se_ratio_A_over_B": 0.6258101180298079
+    }
+  ],
+  "caveats": [
+    "plug-in approximation from four harnesses per method on validation100",
+    "tau^2 estimate is imprecise; a positive tau^2 favours Option B when sigma_h is near zero",
+    "Bernoulli and harness-by-scenario noise are pooled in omega^2"
+  ]
+}

@@ -4,13 +4,19 @@ This repository implements a small exploratory comparison of editable static tas
 
 ## Current status
 
-**Protocol v2 (in progress, 2026-11-26).** Phase 0 infrastructure and preregistration ([E6](artifacts/experiments/E6-20261126-v2-infra/report.md)) are complete with zero model calls. They were approved at gate G0 on 2026-11-26. Phase 1 is complete (1,274 v2 attempts). It covers:
+**Protocol v2 (test complete, 2026-11-27; stopped at gate G3).** Phase 0 infrastructure and preregistration ([E6](artifacts/experiments/E6-20261126-v2-infra/report.md)) are complete with zero model calls. They were approved at gate G0 on 2026-11-26. Phase 1 is complete (1,274 v2 attempts). It covers:
 
 - construction repeats, in [E7](artifacts/experiments/E7-20261126-construction/report.md);
 - validation100, in [E8](artifacts/experiments/E8-20261126-validation100/report.md);
 - compression, in [E9](artifacts/experiments/E9-20261126-compression/report.md).
 
-The preregistered rule chose Option A (sigma_h 4.41 pp). The work is stopped at gate G2; the test configuration is proposed but not frozen, and held-out content remains closed. This includes the v2 runtime/verifier configs, per-attempt immutable evidence, validation100, and preregistered held-out test-ID samples (IDs only). The protocol is in the v2 section of [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md). v2 runs use `/opt/homebrew/bin/python3.13 -B` with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src` (`scripts/launch_v2.sh` for detached batches; `scripts/status.py` for monitoring). The development agent changed from Codex to Claude Code on 2026-11-26; the experimental runtime is unchanged. v1/v1.1 results below are unchanged and are not pooled with v2.
+The preregistered rule chose Option A (sigma_h 4.41 pp), which the user approved at G2. Phase 2, the held-out test [E10](artifacts/experiments/E10-20261126-test/report.md), is complete: 18 units on 150 held-out scenarios, with 2,700 generations and 2,706 attempts.
+
+- **Primary result.** Meta minus Refine mean per-harness success is **+2.33 pp**, with a preregistered 95% two-level bootstrap interval of **[−1.00, +6.00] pp**. Meta averaged 29.5% and Refine 27.2%, with 8 harnesses each.
+- **Interpretation.** The interval contains zero. So the directional hypothesis Meta > Refine is not supported, and the result is not evidence of equivalence.
+- **Manual baseline.** Manual reached 36.7%, above every automatic harness.
+
+The analysis is in [E10A](artifacts/experiments/E10A-20261127-test-analysis/report.md); post-hoc analyses requested at G3 are in [E10P](artifacts/experiments/E10P-20261127-test-posthoc/report.md). Held-out test inputs, E10 task records, and the E10 run-freeze snapshot are kept out of git, with verified external copies; see the [E10 report](artifacts/experiments/E10-20261126-test/report.md). The work is stopped at gate G3. Phase 1 infrastructure includes the v2 runtime/verifier configs, per-attempt immutable evidence, validation100, and preregistered held-out test-ID samples (IDs only). The protocol is in the v2 section of [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md). v2 runs use `/opt/homebrew/bin/python3.13 -B` with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src` (`scripts/launch_v2.sh` for detached batches; `scripts/status.py` for monitoring). The development agent changed from Codex to Claude Code on 2026-11-26; the experimental runtime is unchanged. v1/v1.1 results below are unchanged and are not pooled with v2.
 
 The [midterm progress report](reports/midterm/README.md) was revised on 2026-11-12 in response to peer feedback. The [anonymous ACL PDF](reports/midterm/main.pdf) contains 4 body pages, 1 reference page, and a 104-word abstract. It adds a concrete task example, a mechanism hypothesis, actual saved instruction excerpts, pinned CedarForge data provenance, and a staged experiment plan with budgets. Compilation, rendering, anonymity checks, and fresh saved-result recomputation pass; [verification](reports/midterm/verification.json) and the internal evidence map record their scope. AI-assisted drafting follows the student's confirmation of updated course rules. Final author review and manual OpenReview submission remain. The prior report is published at commit d71f606; this R2 revision is local and has not been committed or pushed.
 

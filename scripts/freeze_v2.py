@@ -6,11 +6,19 @@
 
 Every freeze covers all v2 code, scripts, tests, configs, data, harnesses (v1 and v2),
 the protocol, agent rules, and E6 preregistration records, plus the experiment's own
-plan/spec files. Phase 1 scripts check `<experiment>/freeze.json` before every call.
+plan/spec/decision/data-preparation files. Phase 1 scripts check `<experiment>/freeze.json`
+before every call.
+
+Before writing anything, the full test suite runs with the pinned interpreter (protocol v2
+process rule, adopted at G2). Any failure or error refuses the freeze. The test output is
+kept next to the freeze as `<name>-tests.log` and summarized in the freeze metadata.
 """
 import argparse
+import datetime
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import zipfile
@@ -30,10 +38,26 @@ def common_files():
              *Path('artifacts/harnesses').glob('*.json'), *Path('artifacts/harnesses_v2').glob('*.json'),
              Path('docs/RESEARCH_PROTOCOL.md'), Path('AGENTS.md'), E6 / 'environment.json', E6 / 'data_preparation.json',
              *(E6 / 'preregistered_specs').glob('*.json')]
-    for optional in [Path('CLAUDE.md'), Path('docs/agent_tasks/PROMPT_v2_experiments.md'), E6 / 'g0_decisions.json']:
+    for optional in [Path('CLAUDE.md'), Path('docs/agent_tasks/PROMPT_v2_experiments.md'), E6 / 'g0_decisions.json',
+                     Path('artifacts/experiments/E8A-20261126-validation-analysis/test_configuration_proposed.json')]:
         if optional.exists():
             names.append(optional)
     return names
+
+
+def run_full_test_suite():
+    """Run every test with the pinned interpreter; return (summary, output). The caller refuses on failure."""
+    env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONPATH': 'src'}
+    command = [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests']
+    proc = subprocess.run(command, capture_output=True, text=True, cwd=REPO, env=env)
+    output = proc.stdout + proc.stderr
+    ran = re.findall(r'^Ran (\d+) tests? in ', output, re.M)
+    passed = proc.returncode == 0 and bool(re.search(r'^OK\b', output, re.M))
+    summary = {'command': 'PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ' + ' '.join(command[1:]),
+               'interpreter': sys.executable, 'returncode': proc.returncode, 'tests_ran': int(ran[-1]) if ran else None,
+               'result': 'OK' if passed else 'FAILED', 'skipped': sum(int(n) for n in re.findall(r'skipped=(\d+)', output)),
+               'output_sha256': digest(output.encode()), 'utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    return summary, output
 
 
 def main():
@@ -46,9 +70,18 @@ def main():
     base = Path('artifacts/experiments') / args.experiment
     freeze = REPO / base / f'{args.name}.json'
     snapshot = REPO / base / ('snapshot.zip' if args.name == 'freeze' else f'snapshot-{args.name.removeprefix("freeze-")}.zip')
-    if freeze.exists() or snapshot.exists():
-        raise SystemExit('Freeze or snapshot exists; never overwrite')
-    own = [p for p in [base / 'plan.json', base / 'spec.json'] if (REPO / p).exists()]
+    tests_log = REPO / base / f'{args.name}-tests.log'
+    if freeze.exists() or snapshot.exists() or tests_log.exists():
+        raise SystemExit('Freeze, snapshot, or test log exists; never overwrite')
+    tests, output = run_full_test_suite()
+    if tests['result'] != 'OK':
+        sys.stderr.write(output[-4000:])
+        raise SystemExit('Full test suite did not pass; refusing to freeze')
+    tests_log.parent.mkdir(parents=True, exist_ok=True)
+    tests_log.write_text(output)
+    own = [p for p in [base / 'plan.json', base / 'spec.json', base / 'g2_decision.json', base / 'data_preparation.json',
+                       base / 'pre_existing_upstream_bytecode.json', base / 'freeze-config.json']
+           if (REPO / p).exists()]
     files = sorted(set(common_files() + own))
     head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, cwd=REPO).stdout.strip()
     dirty = bool(subprocess.run(['git', 'status', '--porcelain'], capture_output=True, text=True, cwd=REPO).stdout.strip())
@@ -66,6 +99,7 @@ def main():
         'compression_instruction_sha256': COMPRESSION_INSTRUCTION_SHA256 if (REPO / E6 / 'g0_decisions.json').exists() else None,
         'g0_approved': (REPO / E6 / 'g0_decisions.json').exists(),
         'own_files': [str(p) for p in own],
+        'full_test_suite': tests, 'full_test_suite_log': str(tests_log.relative_to(REPO)),
         'v1_modules_unchanged': {p: digest((REPO / p).read_bytes()) for p in
                                  ['src/harness_lab/backend.py', 'src/harness_lab/protocol.py', 'src/harness_lab/verifier.py']},
     }

@@ -7,6 +7,9 @@
   analyze_v2.py test --e10 E10-ID --e9 E9-ID --output NEW_DIR
       Primary Meta - Refine two-level bootstrap; secondary tables including family exposure
       (design20 / validation100 / unseen family) and compression retention on the test set.
+  analyze_v2.py interim --e10 E10-ID --e9 E9-ID --output NEW_DIR
+      PRELIMINARY export while E10 runs (read-only; never stops the run): the same test
+      analysis restricted to scenarios where every planned unit already has a resolved score.
 
 Outputs go to a new directory; existing paths are rejected. Missing or unresolved
 outcomes raise IncompleteData instead of being dropped.
@@ -18,7 +21,7 @@ import json
 from pathlib import Path
 import sys
 
-from harness_lab.analysis_v2 import (IncompleteData, decide, family_exposure, family_of, outcome_matrix, rate,
+from harness_lab.analysis_v2 import (RESOLVED, IncompleteData, decide, family_exposure, family_of, outcome_matrix, rate,
                                      select_compression_source, sigma_h, sigma_h_bootstrap, tier_of, two_level_bootstrap)
 from harness_lab.backend import write_json
 from harness_lab.env_v2 import REPO, require_v2_environment
@@ -30,25 +33,56 @@ META_PAIR = [('meta-r01', 'g1'), ('meta-r01', 'g2')]
 REFINE_PAIR = [('refine-r01', 'g1'), ('refine-r01', 'g2')]
 
 
+def record_for(base, entry):
+    score_path = base / 'scores' / entry['task_id'] / 'score.json'
+    if not score_path.exists():
+        return None
+    score = json.loads(score_path.read_text())
+    attempts = []
+    for name in [entry['task_id'], entry['task_id'] + '-retry-1']:
+        path = base / 'tasks' / name / 'result.json'
+        if path.exists():
+            attempts.append(json.loads(path.read_text()))
+    return {**entry, 'score_status': score['status'], 'syntax_valid': score['syntax_valid'],
+            'schema_valid': score['schema_valid'], 'confirmed_overgrant': score.get('confirmed_overgrant', False),
+            'confirmed_overdeny': score.get('confirmed_overdeny', False), 'attempts': len(attempts),
+            **{k: (None if any(a.get(k) is None for a in attempts) else sum(a[k] for a in attempts)) for k in TOKENS}}
+
+
 def load_records(experiment):
     base = REPO / 'artifacts/experiments' / experiment
     plan = json.loads((base / 'plan.json').read_text())
     records = []
     for entry in plan['entries']:
-        score_path = base / 'scores' / entry['task_id'] / 'score.json'
-        if not score_path.exists():
+        record = record_for(base, entry)
+        if record is None:
             raise IncompleteData('No score for ' + entry['task_id'])
-        score = json.loads(score_path.read_text())
-        attempts = []
-        for name in [entry['task_id'], entry['task_id'] + '-retry-1']:
-            path = base / 'tasks' / name / 'result.json'
-            if path.exists():
-                attempts.append(json.loads(path.read_text()))
-        records.append({**entry, 'score_status': score['status'], 'syntax_valid': score['syntax_valid'],
-                        'schema_valid': score['schema_valid'], 'confirmed_overgrant': score.get('confirmed_overgrant', False),
-                        'confirmed_overdeny': score.get('confirmed_overdeny', False), 'attempts': len(attempts),
-                        **{k: (None if any(a.get(k) is None for a in attempts) else sum(a[k] for a in attempts)) for k in TOKENS}})
+        records.append(record)
     return plan, records
+
+
+def load_complete_scenarios(experiment):
+    """Interim: records of scenarios where every planned unit has a resolved score.
+    A score file that cannot be parsed yet (being written) counts as not complete."""
+    base = REPO / 'artifacts/experiments' / experiment
+    plan = json.loads((base / 'plan.json').read_text())
+    units = {(e['harness'], e['generation_run']) for e in plan['entries']}
+    by_scenario = defaultdict(list)
+    for entry in plan['entries']:
+        try:
+            record = record_for(base, entry)
+        except ValueError:
+            record = None
+        if record is not None:
+            by_scenario[entry['scenario_id']].append(record)
+    planned = sorted({e['scenario_id'] for e in plan['entries']})
+    complete = [s for s in planned if {(r['harness'], r['generation_run']) for r in by_scenario[s]} == units
+                and all(r['score_status'] in RESOLVED for r in by_scenario[s])]
+    scored = sum(len(v) for v in by_scenario.values())
+    return plan, [r for s in complete for r in by_scenario[s]], {
+        'planned_scenarios': len(planned), 'complete_scenarios': len(complete), 'planned_evaluations': len(plan['entries']),
+        'scored_evaluations': scored, 'scenarios_with_unresolved_scores': sum(
+            any(r['score_status'] not in RESOLVED for r in by_scenario[s]) for s in planned)}
 
 
 def table(records):
@@ -142,16 +176,15 @@ def validation(args):
     print(json.dumps({k: results[k] for k in ['variance_components', 'decision', 'compression_source']}, indent=2))
 
 
-def test(args):
-    plan, records = load_records(args.e10)
+def test_results(experiment, records, e9):
     scenarios = sorted({r['scenario_id'] for r in records})
     units = sorted({(r['harness'], r['generation_run']) for r in records})
     matrix = outcome_matrix(records, units, scenarios)
     meta = [matrix[u] for u in units if u[0].startswith('meta-r')]
     refine = [matrix[u] for u in units if u[0].startswith('refine-r')]
-    record = compression_record(args.e9)
+    record = compression_record(e9)
     source, compressed = (record['source_harness'], 'g1'), ('meta-compressed', 'g1')
-    results = {'analysis': 'protocol v2 test', 'experiment': args.e10, 'scenarios': len(scenarios),
+    results = {'analysis': 'protocol v2 test', 'experiment': experiment, 'scenarios': len(scenarios),
                'primary': two_level_bootstrap(meta, refine), 'per_harness': table(records), 'by_tier': by_tier(records),
                'by_family_exposure': by_family_exposure(matrix, units, scenarios),
                'compression': {'record': record, 'source_success_rate': rate(matrix[source]) if source in matrix else None,
@@ -159,8 +192,26 @@ def test(args):
     c = results['compression']
     c['retention_difference_pp'] = (100 * (c['compressed_success_rate'] - c['source_success_rate'])
                                     if None not in (c['compressed_success_rate'], c['source_success_rate']) else None)
+    return results
+
+
+def test(args):
+    _, records = load_records(args.e10)
+    results = test_results(args.e10, records, args.e9)
     save(Path(args.output), results, results['per_harness'])
     print(json.dumps(results['primary'], indent=2))
+
+
+def interim(args):
+    _, records, coverage = load_complete_scenarios(args.e10)
+    if not records:
+        raise IncompleteData('No scenario has every planned unit complete yet')
+    results = test_results(args.e10, records, args.e9)
+    results.update(analysis='protocol v2 test - PRELIMINARY interim export', coverage=coverage,
+                   label=f"PRELIMINARY: {coverage['complete_scenarios']} of {coverage['planned_scenarios']} test scenarios with "
+                         'every harness complete; exported while the run was in progress; superseded by the final analysis')
+    save(Path(args.output), results, results['per_harness'])
+    print(json.dumps({'label': results['label'], 'primary': results['primary']}, indent=2))
 
 
 def main():
@@ -175,11 +226,15 @@ def main():
     t.add_argument('--e10', required=True)
     t.add_argument('--e9', required=True)
     t.add_argument('--output', required=True)
+    i = sub.add_parser('interim')
+    i.add_argument('--e10', required=True)
+    i.add_argument('--e9', required=True)
+    i.add_argument('--output', required=True)
     args = parser.parse_args()
     require_v2_environment()
     if Path(args.output).exists():
         parser.error('Output exists; choose a new analysis directory')
-    validation(args) if args.mode == 'validation' else test(args)
+    {'validation': validation, 'test': test, 'interim': interim}[args.mode](args)
     return 0
 
 

@@ -77,13 +77,17 @@ def export(repo, out, raw_root=None):
         source(rel)
     attempts = []
     results = {}
+    ledger = [json.loads(line) for line in (repo / 'artifacts/task_ledger.jsonl').read_text().splitlines()]
+    # Index only the v1 attempts recorded in the P1 ledger (task ID plus cache key). Later
+    # protocol-v2 experiments may reuse a v1 task ID (E7S repeats the E0 smoke prompts), but
+    # their cache keys include the v2 identity, so they are never confused with P1 evidence.
+    p1_attempts = {(task['task_id'], task['cache_key']) for task in ledger}
     for path in sorted((repo / 'artifacts/experiments').rglob('result.json')):
         result = json.loads(path.read_text())
-        if 'task_id' in result and 'raw_sha256' in result:
+        if 'task_id' in result and 'raw_sha256' in result and (result['task_id'], result.get('cache_key')) in p1_attempts:
             if result['task_id'] in results:
                 raise ValueError('Duplicate result identity')
             results[result['task_id']] = (path, result)
-    ledger = [json.loads(line) for line in (repo / 'artifacts/task_ledger.jsonl').read_text().splitlines()]
     for task in ledger:
         tid = task['task_id']
         path, result = results[tid]

@@ -1,5 +1,63 @@
 # State
 
+## Protocol v2 G3 decisions carried out (2026-11-27)
+
+- **G3 decision** (user, 2026-11-27; `E10/g3_decision.json`). Commit everything except the held-out test content, with no push. Add post-hoc zero-call analyses, add unit tests, report, and do not start the paper.
+- **Kept out of git** (`.gitignore`). The files remain in place for the runner, integrity check, and analysis. Each was copied byte for byte, not moved, to `/Users/liuyuxiang/developer/harness_experiment_raw/repo_excluded_v2/<same path>`, and every file was re-hash verified:
+  - `data/test_option_A.jsonl`: sha256 `443e916c10277b6f4912954714e5b1fff2a7e9333000f594f8728599be940608`, 390,123 bytes.
+  - `artifacts/experiments/E10-20261126-test/tasks/`: 8,118 files, 35,540,666 bytes, tree sha256 `98c27373055c0db8f669778206ea585646e11b1784e80e43334e529335fedead`.
+  - `artifacts/experiments/E10-20261126-test/snapshot.zip`: sha256 `cf541eb1c97a235c25cdb489837f956dcb60050ff788f4e9132f68a3605b55e4`. Added because the run-freeze snapshot contains `data/test_option_A.jsonl` byte for byte.
+  - Test ID list: ids_sha256 `7546291504af21af9a1360413dc2078c4410875a1a8f1d98d8761f223e43dcfe`, the same as the preregistered `option_A` sample.
+  - Records with every file hash: `E10/excluded_from_git.json` and `E10/excluded_from_git-snapshot.json`. Check them with `scripts/archive_excluded_v2.py verify --record <record>`; both passed.
+  - A scan of all committed files found no complete held-out requirement sentence. `scores/` (check names only) and `snapshot-config.zip` are committed.
+- **E10P-20261127-test-posthoc** (ANALYZED, 0 calls; **post hoc**; preregistered results unchanged).
+  - **(a) Manual versus automatic.** Same bootstrap settings, and the Meta − Refine interval reproduces exactly:
+    - Manual − mean of 16 automatic: +8.33 pp [+2.54, +14.29];
+    - Manual − Meta mean: +7.17 pp [+1.08, +13.50];
+    - Manual − Refine mean: +9.50 pp [+3.58, +15.67].
+  - **(b) 64 single-harness pairs.** Differences range from −4.67 to +8.00 pp (median +2.33). 17/64 (26.6%) are opposite in sign to the overall estimate, and 4 are zero. The r01-r01 pair is −1.33 pp, paired interval [−6.67, +4.00]; the midterm validation20 pair was −10 pp.
+  - **(c) Validation100 versus test.** Spearman +0.80 (n = 10) and +0.74 over the 8 automatic r01-r04 harnesses. Ranks largely carried over, but levels fell and the Refine spread narrowed. This corrects an earlier E10 report sentence.
+  - **(d) Approximate test sigma_h** (V_gen_val × 100/150 subtracted): Meta 3.13, Refine 1.08, combined 2.34 pp. It is sensitive to V_gen: 0 to 2.58 combined across the V_gen interval.
+  - **(e) Tiers and error direction.** By tier, from T1 to T4: Manual 40.0 / 59.4 / 38.2 / 21.7%, Meta mean 40.0 / 50.8 / 28.8 / 13.6%, Refine mean 40.0 / 46.1 / 27.3 / 12.5%. Manual leans to overgrant (41 overgrant-only vs 11 overdeny-only), while the automatic harnesses are balanced or lean to overdeny.
+  - **(f) Qualitative cases.** Selected by a fixed rule (4 of 18 candidates; ranks 5-6 also read). All are **over-restriction**: in 17/17 automatic policies the permit names only the role in the "must be able to succeed" sentence, and drops the other roles listed in the "X or Y may … only when" clauses; every ceiling check passes. The harness texts contain matching rules, for example Meta r02: "do not extend it to other roles mentioned nearby". This is a mechanism hypothesis and was not tested.
+- **Tests.** `tests/test_v2_posthoc_tools.py` adds 18 tests covering `archive_excluded_v2`, `test_supplement_v2`, `posthoc_test_v2`, `drift_check_v2`, `design_precision_v2`, and `harness_content_v2`. The full suite passes.
+- **Gate.** G3 decisions are done and committed locally with no push. No model calls; the paper is not started.
+
+## Protocol v2 Phase 2 progress (2026-11-26/27)
+
+- **G2 decision** (user, 2026-11-26; `E10/g2_decision.json`). Option A was approved and E10 is frozen per `E8A/test_configuration_proposed.json`.
+  - **Interval note.** The user asked for a note that the sigma_h interval spans the threshold but the decision is robust. The user attributed this to the preregistered analysis, but no preregistered precision analysis exists.
+  - The note is therefore supported post hoc by `E8A/supplementary_design_precision/` (`scripts/design_precision_v2.py`) and labelled post hoc. Approximate SEs for Meta − Refine (A vs. B): 1.02 vs. 1.06 pp at sigma_h = 0; 1.41 vs. 1.91 pp at 1.95; 2.43 vs. 3.75 pp at 4.41.
+  - B would beat A at sigma_h = 0 only if the scenario × method interaction variance exceeded about 17.5 pp². Its estimate is negative, truncated at 0.
+- **M1-20261126-exporter-scope** (ANALYZED, 0 calls).
+  - The P1 exporter now indexes only P1-ledger attempts (task ID plus cache key). 87/87 tests pass, and the P1 package still reproduces byte for byte.
+  - The earlier v2 freezes (E6 `freeze-g0`, E7S, E7, E8, E9, E9V) now match their snapshots only: `scripts/check_freeze_snapshot.py --all-v2`. The E10 configuration freeze is in the same position, since `freeze_v2.py` and `check_batch_integrity_v2.py` were edited after it, before the run freeze.
+- **Freeze process rule (protocol).** `freeze_v2.py` runs the full test suite before every freeze and refuses on failure. Both E10 freezes ran 87/87 OK.
+- **E10-20261126-test** (EXECUTED, ANALYZED; 2026-11-27 04:21:54-13:47:34 UTC, one segment).
+  1. Configuration freeze `freeze-config.json`: 110 files, `7ae3598b…`.
+  2. Extraction (`scripts/prepare_test_v2.py`): exactly the 150 option_A held-out scenarios, into `selected_scenarios_test_v2/`. 0 other held-out IDs were extracted or opened. Public inputs went to `data/test_option_A.jsonl`, with the separate manifest `data/manifest_test_v2.json`. Automated checks found no reference or plan text in the public inputs.
+  3. Upstream bytecode: the archive ships 375 `.pyc` files for held-out scenarios. The 150 extracted ones were recorded before any evaluation as byte-identical to the archive (`E10/pre_existing_upstream_bytecode.json`). The integrity baseline now includes them.
+  4. Plan: 2,700 entries (`6271a8ca…`); run freeze `freeze.json`: 117 files, `e6ae94ae…`, valid at completion and matching its snapshot.
+  5. Same verifier version as E8 (`20dd4039…`).
+  - **Execution.** 2,700/2,700 COMPLETED and evaluated with 2,706 attempts. 6 timeouts (0.22%) were each recovered by the single retry. 0 tool events, 0 unresolved evaluations, 0 stragglers. `integrity.json` passed.
+  - **Scores.** PASS 775, SEMANTIC_FAIL 1,714, SCHEMA_FAIL 205, SYNTAX_FAIL 6.
+  - **Tokens.** Known for 2,700 of 2,706 attempts; the 6 timeouts are unknown, not zero. Input 27,116,754 (cached 19,756,032), output 1,018,189, reasoning 506,751.
+- **E10A-20261127-test-analysis** (ANALYZED, 0 calls; reported in `E10/report.md`).
+  - **Primary (preregistered).** Meta − Refine = **+2.33 pp**, 95% two-level bootstrap interval **[−1.00, +6.00] pp**. Meta 29.50%, Refine 27.17% (means of 8 harnesses each). The interval contains zero: the directional hypothesis is not supported, and this is not evidence of equivalence.
+  - **Per-harness rates.** Meta 24.7-33.3%; Refine 25.3-29.3%; Manual 36.7%, above every automatic harness; meta-compressed 26.7%.
+  - **Compression retention on test.** −6.67 pp against the source Meta r03 (50 → 40 of 150); on validation100 it was −5 pp.
+  - **Family exposure** (descriptive). Meta − Refine is +6.25 pp on design20 families (n = 24), +1.74 pp on validation100 families (n = 108), and +0.69 pp on unseen families (n = 18).
+  - **Post-hoc test-set spread** (descriptive, not preregistered). S2_Meta 11.1 pp², S2_Refine 2.5 pp², sqrt(mean) 2.6 pp. Generation noise is not separable on the test.
+  - **Exploratory harness content** (n = 16). Weak associations. The validation length–overgrant association (+0.72) did not recur (+0.08).
+- **Interim export.** Not run. E10 completed on 2026-11-27, before the 2026-12-03 date, so the final analysis supersedes it, as specified at G2.
+- **E8 supplementary** (zero calls, `E8/supplementary/`; not preregistered).
+  - S1 drift: E4 → E8 g1 on validation20 with identical model inputs (20/20) is Manual 12 → 11, Meta r01 9 → 10, Refine r01 11 → 11. Statuses are identical in 17-19/20, comparable to same-time regeneration noise. Mean input tokens rose by about 4 per call.
+  - S1 subsets: validation20 is markedly easier than validation80 for every unit (+12.5 to +35 pp).
+  - S2 (exploratory): none of the 16 automatic harnesses mentions datetime, decimal, duration, or IP. With n = 8, the content–error correlations are weak or confounded by method.
+- **Ledger.** The v2 ledger is 3,980/4,500 (1,274 before E10, plus 2,706 E10 attempts).
+- **Commit.** At G3 the user decided to commit everything except the held-out test content; see the G3 section above.
+- **Gate.** Stopped at **G3** and reported.
+
 ## Protocol v2 Phase 1 progress (2026-11-26)
 
 - **E7S-20261126-v2-smoke** (EXECUTED, ANALYZED). 3/3 completed with the expected answers and 0 tool events. The precheck found the binary, version, and login unchanged. The freeze equals `E6/freeze-g0.json`.

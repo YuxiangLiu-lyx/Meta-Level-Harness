@@ -1,0 +1,426 @@
+{
+  "analysis": "supplementary S1: drift check and subset rates",
+  "status": "requested at G2; not preregistered; descriptive",
+  "e8": "E8-20261126-validation100",
+  "e4": "E4-20261110-validation",
+  "protocols": {
+    "e4": "v1.1 (v1 verifier)",
+    "e8": "v2 (v2 verifier 20dd4039)"
+  },
+  "verifier_caveat": "E4 used the v1 verifier and E8 the v2 verifier; E6S reproduced all 18 E1 control outcomes under v2, but E4 policies were not re-scored, so verifier and model drift are not separated.",
+  "drift": [
+    {
+      "harness": "manual",
+      "e4_method": "Manual",
+      "validation20_scenarios": 20,
+      "identical_model_input_e4_e8": 20,
+      "e4_vs_e8_g1": {
+        "both_pass": 11,
+        "first_only": 1,
+        "second_only": 0,
+        "both_fail": 8,
+        "n": 20,
+        "first_pass": 12,
+        "second_pass": 11,
+        "difference_pp_second_minus_first": -5.0,
+        "mcnemar_exact_p_two_sided": 1.0,
+        "identical_status": 19
+      },
+      "confirmed_overgrant": {
+        "e4": 8,
+        "e8_g1": 8
+      },
+      "confirmed_overdeny": {
+        "e4": 4,
+        "e8_g1": 5
+      },
+      "tokens_per_final_attempt": {
+        "e4_input": {
+          "mean": 9706.0,
+          "known": 20,
+          "missing": 0
+        },
+        "e8_input": {
+          "mean": 9710.4,
+          "known": 20,
+          "missing": 0
+        },
+        "e4_output": {
+          "mean": 402.45,
+          "known": 20,
+          "missing": 0
+        },
+        "e8_output": {
+          "mean": 397.35,
+          "known": 20,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "harness": "meta-r01",
+      "e4_method": "Meta",
+      "validation20_scenarios": 20,
+      "identical_model_input_e4_e8": 20,
+      "e4_vs_e8_g1": {
+        "both_pass": 8,
+        "first_only": 1,
+        "second_only": 2,
+        "both_fail": 9,
+        "n": 20,
+        "first_pass": 9,
+        "second_pass": 10,
+        "difference_pp_second_minus_first": 5.0,
+        "mcnemar_exact_p_two_sided": 1.0,
+        "identical_status": 17
+      },
+      "confirmed_overgrant": {
+        "e4": 6,
+        "e8_g1": 7
+      },
+      "confirmed_overdeny": {
+        "e4": 6,
+        "e8_g1": 7
+      },
+      "tokens_per_final_attempt": {
+        "e4_input": {
+          "mean": 10034.8,
+          "known": 20,
+          "missing": 0
+        },
+        "e8_input": {
+          "mean": 10038.4,
+          "known": 20,
+          "missing": 0
+        },
+        "e4_output": {
+          "mean": 513.65,
+          "known": 20,
+          "missing": 0
+        },
+        "e8_output": {
+          "mean": 501.8,
+          "known": 20,
+          "missing": 0
+        }
+      },
+      "e4_vs_e8_g2": {
+        "both_pass": 8,
+        "first_only": 1,
+        "second_only": 2,
+        "both_fail": 9,
+        "n": 20,
+        "first_pass": 9,
+        "second_pass": 10,
+        "difference_pp_second_minus_first": 5.0,
+        "mcnemar_exact_p_two_sided": 1.0,
+        "identical_status": 16
+      },
+      "e8_g1_vs_e8_g2_validation20": {
+        "both_pass": 10,
+        "first_only": 0,
+        "second_only": 0,
+        "both_fail": 10,
+        "n": 20,
+        "first_pass": 10,
+        "second_pass": 10,
+        "difference_pp_second_minus_first": 0.0,
+        "mcnemar_exact_p_two_sided": 1.0,
+        "identical_status": 19
+      },
+      "e8_g1_vs_e8_g2_validation100": {
+        "both_pass": 27,
+        "first_only": 1,
+        "second_only": 3,
+        "both_fail": 69,
+        "n": 100,
+        "first_pass": 28,
+        "second_pass": 30,
+        "difference_pp_second_minus_first": 2.0,
+        "mcnemar_exact_p_two_sided": 0.625,
+        "identical_status": 93
+      }
+    },
+    {
+      "harness": "refine-r01",
+      "e4_method": "Refine",
+      "validation20_scenarios": 20,
+      "identical_model_input_e4_e8": 20,
+      "e4_vs_e8_g1": {
+        "both_pass": 11,
+        "first_only": 0,
+        "second_only": 0,
+        "both_fail": 9,
+        "n": 20,
+        "first_pass": 11,
+        "second_pass": 11,
+        "difference_pp_second_minus_first": 0.0,
+        "mcnemar_exact_p_two_sided": 1.0,
+        "identical_status": 19
+      },
+      "confirmed_overgrant": {
+        "e4": 7,
+        "e8_g1": 8
+      },
+      "confirmed_overdeny": {
+        "e4": 7,
+        "e8_g1": 8
+      },
+      "tokens_per_final_attempt": {
+        "e4_input": {
+          "mean": 10115.7,
+          "known": 20,
+          "missing": 0
+        },
+        "e8_input": {
+          "mean": 10119.9,
+          "known": 20,
+          "missing": 0
+        },
+        "e4_output": {
+          "mean": 485.05,
+          "known": 20,
+          "missing": 0
+        },
+        "e8_output": {
+          "mean": 502.6,
+          "known": 20,
+          "missing": 0
+        }
+      },
+      "e4_vs_e8_g2": {
+        "both_pass": 10,
+        "first_only": 1,
+        "second_only": 0,
+        "both_fail": 9,
+        "n": 20,
+        "first_pass": 11,
+        "second_pass": 10,
+        "difference_pp_second_minus_first": -5.0,
+        "mcnemar_exact_p_two_sided": 1.0,
+        "identical_status": 18
+      },
+      "e8_g1_vs_e8_g2_validation20": {
+        "both_pass": 10,
+        "first_only": 1,
+        "second_only": 0,
+        "both_fail": 9,
+        "n": 20,
+        "first_pass": 11,
+        "second_pass": 10,
+        "difference_pp_second_minus_first": -5.0,
+        "mcnemar_exact_p_two_sided": 1.0,
+        "identical_status": 19
+      },
+      "e8_g1_vs_e8_g2_validation100": {
+        "both_pass": 33,
+        "first_only": 4,
+        "second_only": 2,
+        "both_fail": 61,
+        "n": 100,
+        "first_pass": 37,
+        "second_pass": 35,
+        "difference_pp_second_minus_first": -2.0,
+        "mcnemar_exact_p_two_sided": 0.6875,
+        "identical_status": 92
+      }
+    }
+  ],
+  "subsets": [
+    {
+      "harness": "direct-r02",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 10,
+        "success_rate": 0.5
+      },
+      "validation80": {
+        "n": 0,
+        "pass": 0,
+        "success_rate": null
+      },
+      "difference_pp_v20_minus_v80": null
+    },
+    {
+      "harness": "direct-r03",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 10,
+        "success_rate": 0.5
+      },
+      "validation80": {
+        "n": 0,
+        "pass": 0,
+        "success_rate": null
+      },
+      "difference_pp_v20_minus_v80": null
+    },
+    {
+      "harness": "manual",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 11,
+        "success_rate": 0.55
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 34,
+        "success_rate": 0.425
+      },
+      "difference_pp_v20_minus_v80": 12.500000000000005
+    },
+    {
+      "harness": "meta-r01",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 10,
+        "success_rate": 0.5
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 18,
+        "success_rate": 0.225
+      },
+      "difference_pp_v20_minus_v80": 27.500000000000004
+    },
+    {
+      "harness": "meta-r01",
+      "generation_run": "g2",
+      "validation20": {
+        "n": 20,
+        "pass": 10,
+        "success_rate": 0.5
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 20,
+        "success_rate": 0.25
+      },
+      "difference_pp_v20_minus_v80": 25.0
+    },
+    {
+      "harness": "meta-r02",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 11,
+        "success_rate": 0.55
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 21,
+        "success_rate": 0.2625
+      },
+      "difference_pp_v20_minus_v80": 28.750000000000004
+    },
+    {
+      "harness": "meta-r03",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 9,
+        "success_rate": 0.45
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 25,
+        "success_rate": 0.3125
+      },
+      "difference_pp_v20_minus_v80": 13.750000000000002
+    },
+    {
+      "harness": "meta-r04",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 10,
+        "success_rate": 0.5
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 27,
+        "success_rate": 0.3375
+      },
+      "difference_pp_v20_minus_v80": 16.249999999999996
+    },
+    {
+      "harness": "refine-r01",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 11,
+        "success_rate": 0.55
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 26,
+        "success_rate": 0.325
+      },
+      "difference_pp_v20_minus_v80": 22.500000000000004
+    },
+    {
+      "harness": "refine-r01",
+      "generation_run": "g2",
+      "validation20": {
+        "n": 20,
+        "pass": 10,
+        "success_rate": 0.5
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 25,
+        "success_rate": 0.3125
+      },
+      "difference_pp_v20_minus_v80": 18.75
+    },
+    {
+      "harness": "refine-r02",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 12,
+        "success_rate": 0.6
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 22,
+        "success_rate": 0.275
+      },
+      "difference_pp_v20_minus_v80": 32.49999999999999
+    },
+    {
+      "harness": "refine-r03",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 8,
+        "success_rate": 0.4
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 18,
+        "success_rate": 0.225
+      },
+      "difference_pp_v20_minus_v80": 17.5
+    },
+    {
+      "harness": "refine-r04",
+      "generation_run": "g1",
+      "validation20": {
+        "n": 20,
+        "pass": 11,
+        "success_rate": 0.55
+      },
+      "validation80": {
+        "n": 80,
+        "pass": 16,
+        "success_rate": 0.2
+      },
+      "difference_pp_v20_minus_v80": 35.0
+    }
+  ]
+}

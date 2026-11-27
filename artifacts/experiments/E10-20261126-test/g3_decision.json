@@ -1,0 +1,16 @@
+{
+  "gate": "G3",
+  "decision_date": "2026-11-27",
+  "statement": "The user acknowledged the G3 report and gave the decisions below. No further model calls were requested; paper writing waits for separate instructions.",
+  "decisions": [
+    "Commit everything except data/test_option_A.jsonl and artifacts/experiments/E10-20261126-test/tasks/; do not push. Add both to .gitignore; record their file hashes, the ID-list hash, and the external location in the E10 report and STATE; copy (or move) tasks/ unchanged to the external raw directory and verify by hash.",
+    "Add zero-call analyses, all labelled post hoc, without changing any preregistered result: (a) Manual minus the mean of the 16 automatic harnesses with the same two-level bootstrap settings, plus Manual minus the Meta mean and minus the Refine mean; (b) the distribution of the 64 single-harness (Meta r_i, Refine r_j) differences, with min/max, the share opposite in sign to the overall estimate, and the r01-r01 pair (midterm) separately; (c) Spearman correlation and scatter data of validation100 versus test success for harnesses with both; (d) an approximate test-set sigma_h with the validation V_gen rescaled by scenario count, for Meta, Refine, and combined, with the approximation stated; (e) test success by tier and per-harness overgrant/overdeny; (f) a qualitative error analysis of 3-4 test scenarios where Manual passes and most automatic harnesses fail (mainly overdeny), from raw policies and counterexamples, classified as exception scope / missing condition / rule interaction / over-restriction.",
+    "Add unit tests for scripts/test_supplement_v2.py and the new analysis scripts; commit only after the full test suite passes.",
+    "Report when done; do not start writing the paper."
+  ],
+  "implementation_notes": [
+    "tasks/ and data/test_option_A.jsonl were copied (not moved): the runner, the integrity check, and the analysis read them in place, and evidence is never deleted. Verified external copies: artifacts/experiments/E10-20261126-test/excluded_from_git.json.",
+    "The E10 run-freeze snapshot.zip contains data/test_option_A.jsonl byte for byte, so committing it would commit the excluded file. It was therefore also kept out of git, with a verified external copy recorded in artifacts/experiments/E10-20261126-test/excluded_from_git-snapshot.json. snapshot-config.zip does not contain held-out inputs and is committed.",
+    "The post-hoc analyses are in artifacts/experiments/E10P-20261127-test-posthoc/."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "gate": "G2",
+  "decision_date": "2026-11-26",
+  "approved": true,
+  "option": "option_A",
+  "statement": "The user approved Option A and asked to freeze E10 according to E8A/test_configuration_proposed.json.",
+  "configuration": {
+    "units": 18,
+    "ids": 150,
+    "ids_sha256": "7546291504af21af9a1360413dc2078c4410875a1a8f1d98d8761f223e43dcfe",
+    "planned_generations": 2700,
+    "order_seed": 2026112610
+  },
+  "interval_note": {
+    "requested": "Note in the report that the sigma_h interval spans the threshold, but Option A has about the same precision as Option B when sigma_h is near 0 and better precision when sigma_h > 0, so the decision is robust to the interval.",
+    "user_attribution": "The user attributed this to the preregistered analysis.",
+    "research_engineer_finding": "No preregistered precision analysis of Option A versus Option B exists in the protocol, the E6 report, the task prompt, or the G0 decisions. The note is therefore supported by a post-hoc approximation (E8A/supplementary_design_precision/design_precision.json) and is labelled post hoc in all reports."
+  },
+  "other_decisions": [
+    "Before freezing E10, fix scripts/export_review_bundle.py to index only P1-ledger v1 attempts; record maintenance M1; earlier v2 freezes are verified against their own snapshots from now on.",
+    "Run the full test suite before every freeze; written into the v2 protocol and enforced by scripts/freeze_v2.py.",
+    "After the configuration freeze, extract only the 150 chosen held-out scenarios and start E10 (2,700) in the background in scenario-major order. On 2026-12-03 export an interim analysis of scenarios where every harness is complete, labelled preliminary.",
+    "During E10, two zero-call supplementary analyses written to E8 supplementary materials without changing existing results: (a) drift check of Manual, Meta r01, Refine r01 on validation20 against E4, plus validation20 and validation80 subset rates; (b) exploratory, non-preregistered description of harness content versus error types for the 16 automatic harnesses.",
+    "After E10, run the full analysis and stop at G3. Stop conditions are unchanged."
+  ]
+}

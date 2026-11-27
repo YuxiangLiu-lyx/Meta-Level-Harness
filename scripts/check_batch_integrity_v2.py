@@ -13,9 +13,12 @@ For a completed scripts/run_policies_v2.py batch, checks that:
 - the v2 ledger rows for the experiment match the recorded attempts one to one
   (task, repeat, attempt, cache key), with no duplicates;
 - there are no tool events and no incomplete attempt directories;
-- evaluation materials of every scenario used still match data/manifest_v2.json;
-- the pre-existing bytecode files in the raw scenario directories are exactly the 40
-  listed in M0 (nothing new was written);
+- evaluation materials of every scenario used still match the data manifest named by the
+  plan's spec (default data/manifest_v2.json);
+- the bytecode files in the raw scenario directories are exactly the 40 listed in M0 plus
+  the upstream-archive bytecode recorded before evaluation in any
+  `<experiment>/pre_existing_upstream_bytecode.json`, with unchanged hashes for the latter
+  (nothing new was written);
 - the experiment freeze still checks.
 
 Writes a JSON report to a new file (default <experiment>/integrity.json); never overwrites.
@@ -53,7 +56,7 @@ def check(experiment):
     base = REPO / 'artifacts/experiments' / experiment
     plan = json.loads((base / 'plan.json').read_text())
     store = from_configs(REPO)
-    verifier = VerifierV2(load(VERIFIER), load(DATA_MANIFEST), store.current_root)
+    verifier = VerifierV2(load(VERIFIER), load(plan.get('spec', {}).get('data_manifest', DATA_MANIFEST)), store.current_root)
     problems = []
     attempts, scores = [], []
     for entry in plan['entries']:
@@ -116,10 +119,17 @@ def check(experiment):
                          if rehash(verifier.folder(sid), verifier.records[sid]['files'])]
     problems += [f'evaluation materials changed: {sid}' for sid in materials_changed]
     listed = {f['path'] for f in json.loads((REPO / M0_BYTECODE).read_text())['files']}
+    upstream = {}
+    for record_path in sorted((REPO / 'artifacts/experiments').glob('*/pre_existing_upstream_bytecode.json')):
+        upstream.update({f['path']: f['sha256'] for f in json.loads(record_path.read_text())['files']})
     found = {p.relative_to(store.current_root).as_posix()
              for top in sorted(store.current_root.glob('selected_scenarios*')) for p in top.rglob('*.pyc')}
-    if found != listed:
-        problems.append(f'bytecode in raw scenario directories differs from M0 list: +{len(found - listed)} -{len(listed - found)}')
+    expected = listed | set(upstream)
+    if found != expected:
+        problems.append(f'bytecode in raw scenario directories differs from the recorded baseline: '
+                        f'+{len(found - expected)} -{len(expected - found)}')
+    changed_upstream = [p for p, h in upstream.items() if p in found and digest((store.current_root / p).read_bytes()) != h]
+    problems += [f'upstream bytecode changed: {p}' for p in changed_upstream]
     try:
         frozen = check_freeze(base / 'freeze.json')
         freeze = {'valid': True, 'freeze_sha256': frozen['freeze_sha256'], 'files': len(frozen['files'])}
@@ -144,6 +154,7 @@ def check(experiment):
         'distinct_verifier_directories': len(set(verifier_dirs)),
         'ledger_rows_for_experiment': len(rows), 'ledger_rows_total': len(ledger),
         'materials_changed': materials_changed, 'bytecode_files_found': len(found), 'bytecode_files_listed_in_m0': len(listed),
+        'bytecode_files_recorded_from_upstream_archive': len(upstream),
         'incomplete_attempt_directories': incomplete, 'freeze': freeze, 'runner_state': state.get('state'),
         'elapsed_seconds_monotonic': {'total': sum(elapsed), 'max': max(elapsed) if elapsed else None},
         'max_abs_wall_minus_monotonic_seconds': max(drift) if drift else None,

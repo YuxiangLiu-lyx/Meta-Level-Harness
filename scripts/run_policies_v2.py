@@ -4,6 +4,9 @@
   run_policies_v2.py --experiment ID [--max-new-attempts N]         # execute (requires freeze.json)
 
 Launch long batches detached (see scripts/launch_v2.sh) and monitor with scripts/status.py.
+A spec may name its own data manifest (`data_manifest`, default data/manifest_v2.json) and
+extra public-input files (`public_inputs`); the E10 test split uses this. Both are frozen
+with the experiment and the manifest hash is recorded in the plan.
 Stops (and records why) on: authentication failure, usage/quota limit, any tool event,
 an infrastructure failure that survives its single v1.1 retry, an incomplete earlier
 attempt, a verifier exception, unresolved evaluations above 2% of the planned batch,
@@ -36,9 +39,14 @@ def load_json(repo, rel):
     return json.loads((Path(repo) / rel).read_text())
 
 
-def load_scenarios(repo):
+def data_sources(spec):
+    """(manifest path, public-input files) for a spec; defaults reproduce E8/E9V exactly."""
+    return spec.get('data_manifest', DATA_MANIFEST), list(SPLIT_FILES.values()) + list(spec.get('public_inputs', []))
+
+
+def load_scenarios(repo, files=tuple(SPLIT_FILES.values())):
     scenarios = {}
-    for rel in SPLIT_FILES.values():
+    for rel in files:
         if not (Path(repo) / rel).exists():
             continue
         for text in (Path(repo) / rel).read_text().splitlines():
@@ -56,9 +64,12 @@ def make_plan(experiment, spec_path, repo=REPO):
     spec = json.loads(Path(spec_path).read_text())
     if spec['experiment_id'] != experiment:
         raise SystemExit('Spec experiment ID mismatch')
-    manifest = load_json(repo, DATA_MANIFEST)
+    manifest_rel, public_files = data_sources(spec)
+    manifest = load_json(repo, manifest_rel)
     split_ids = {name: manifest['splits'][name] for name in manifest['splits']}
     plan = build_plan(experiment, spec['unit_sets'], split_ids, spec['order_seed'])
+    if 'data_manifest' in spec or 'public_inputs' in spec:
+        plan['data_files'] = {rel: digest((repo / rel).read_bytes()) for rel in [manifest_rel, *spec.get('public_inputs', [])]}
     harnesses = sorted({e['harness'] for e in plan['entries']})
     plan['harness_files'] = {h: {'path': harness_path(h).as_posix(), 'sha256': digest((repo / harness_path(h)).read_bytes())}
                              for h in harnesses}
@@ -77,8 +88,11 @@ def run(experiment, max_new_attempts, repo=REPO):
     plan = json.loads((base / 'plan.json').read_text())
     runtime = load_json(repo, RUNTIME)
     backend = CodexBackendV2(runtime, repo / LEDGER)
-    verifier = VerifierV2(load_json(repo, VERIFIER), load_json(repo, DATA_MANIFEST), runtime['raw_root'])
-    scenarios = load_scenarios(repo)
+    manifest_rel, public_files = data_sources(plan.get('spec', {}))
+    for rel, sha in plan.get('data_files', {}).items():
+        assert digest((repo / rel).read_bytes()) == sha, 'data file changed after planning: ' + rel
+    verifier = VerifierV2(load_json(repo, VERIFIER), load_json(repo, manifest_rel), runtime['raw_root'])
+    scenarios = load_scenarios(repo, public_files)
     public = (repo / 'configs/public_instructions.txt').read_text()
     assert digest(public.encode()) == plan['public_instructions_sha256']
     harnesses = {}

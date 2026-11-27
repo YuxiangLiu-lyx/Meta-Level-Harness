@@ -116,6 +116,39 @@ class RunnerEndToEnd(unittest.TestCase):
         self.assertEqual(json.loads((base / 'run_state.json').read_text())['reason'], 'INCOMPLETE_ATTEMPT')
         self.assertEqual(self.ledger(repo), 0)
 
+    def test_spec_named_test_manifest_inputs_and_interim_coverage(self):
+        """E10 path: a spec names its own data manifest and public inputs; the default
+        validation files are absent. The interim loader counts only complete scenarios."""
+        import analyze_v2
+        from unittest import mock
+        repo, raw, binary, record = build_repo(self.tmp / 'EX-T', 'policy')
+        data = repo / 'data'
+        manifest = json.loads((data / 'manifest_v2.json').read_text())
+        (data / 'manifest_test_v2.json').write_text(json.dumps({'splits': {'option_A': manifest['splits']['validation100']},
+                                                                'records': manifest['records']}))
+        (data / 'validation100.jsonl').rename(data / 'test_option_A.jsonl')
+        (data / 'manifest_v2.json').unlink()
+        spec = self.tmp / 'EX-T-spec.json'
+        spec.write_text(json.dumps({'experiment_id': 'EX-T', 'order_seed': 1, 'unit_sets': [{'split': 'option_A', 'units': UNITS}],
+                                    'data_manifest': 'data/manifest_test_v2.json', 'public_inputs': ['data/test_option_A.jsonl']}))
+        run_policies_v2.make_plan('EX-T', spec, repo)
+        base = repo / 'artifacts/experiments/EX-T'
+        plan = json.loads((base / 'plan.json').read_text())
+        self.assertEqual(set(plan['data_files']), {'data/manifest_test_v2.json', 'data/test_option_A.jsonl'})
+        create_freeze(base / 'freeze.json', [base / 'plan.json', *(repo / 'configs').glob('*'), repo / 'artifacts/harnesses/meta.json'], {})
+        with mock.patch.object(analyze_v2, 'REPO', repo):
+            self.assertEqual(run_policies_v2.run('EX-T', 1, repo), 0)
+            _, records, coverage = analyze_v2.load_complete_scenarios('EX-T')
+            self.assertEqual((coverage['scored_evaluations'], coverage['complete_scenarios'], records), (1, 0, []))
+            self.assertEqual(run_policies_v2.run('EX-T', None, repo), 0)
+            _, records, coverage = analyze_v2.load_complete_scenarios('EX-T')
+            self.assertEqual((coverage['complete_scenarios'], len(records)), (1, 2))
+        self.assertEqual(self.ledger(repo), 2)
+        (data / 'test_option_A.jsonl').write_text((data / 'test_option_A.jsonl').read_text() + '\n')
+        with self.assertRaises(AssertionError):
+            run_policies_v2.run('EX-T', None, repo)
+        self.assertEqual(self.ledger(repo), 2, 'a data file changed after planning is refused before any call')
+
 
 if __name__ == '__main__':
     unittest.main()

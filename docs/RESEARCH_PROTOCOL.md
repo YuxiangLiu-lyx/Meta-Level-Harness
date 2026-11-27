@@ -210,3 +210,41 @@ The user approved Phase 0 at gate G0. The decisions are recorded in `E6/g0_decis
    - batches stop when unresolved evaluations exceed 2% of planned, and immediately on a verifier exception.
 
 The E9/E10 specs are superseded by `E9-g0.json` and `E10-g0.json`. Evaluation of the compressed harness is the separate experiment E9V (order seed 2026112609). The pre-G0 freeze (`E6/freeze.json`) is retained unchanged. The amended state is frozen as `E6/freeze-g0.json`, and Phase 1 experiments have their own freezes.
+
+### G1 decision (2026-11-26)
+
+The user chose not to calibrate against the usage meter and to continue as planned (`E8/g1_decision.json`). No fallback was applied.
+
+### Freeze process rule (adopted at G2, 2026-11-26)
+
+Before every freeze, the full test suite runs with the pinned interpreter. `scripts/freeze_v2.py` enforces this: it runs `python -m unittest discover -s tests` and refuses to freeze on any failure or error. The output is saved as `<freeze name>-tests.log` next to the freeze, and the freeze metadata records the result, the test count, and the output hash.
+
+The rule was adopted after E7S. E7S reused the E0 smoke task IDs, which broke the v1 P1 exporter's task-ID-only index, and no full test run before the E8 or E9 freezes caught it. The exporter now indexes only the attempts recorded in the P1 ledger (task ID plus cache key). See maintenance record M1.
+
+Because that fix and the Phase 2 additions changed frozen files, the earlier v2 freezes (E6 `freeze-g0`, E7S, E7, E8, E9, E9V) no longer check against the working tree. They are verified against their own snapshot zips with `scripts/check_freeze_snapshot.py`.
+
+### G2 decision and Phase 2 procedure (2026-11-26)
+
+- **Approval.** The user approved Option A at G2 (`E10/g2_decision.json`): 18 units (Manual, Meta r01-r08, Refine r01-r08, meta-compressed; generation run g1) on the 150 `option_A` IDs (ids_sha256 `7546291504af…`), 2,700 generations, order seed 2026112610. These equal `E8A/test_configuration_proposed.json`.
+- **Two freezes.** The approved configuration is frozen first, as `E10/freeze-config.json`. Only then does `scripts/prepare_test_v2.py` extract the 150 chosen held-out scenario directories, into the new raw-store directory `selected_scenarios_test_v2/`.
+  - The script checks the configuration freeze, the G2 approval, the ID hash, the units, the harness hashes, and the upstream archive and split hashes.
+  - It refuses to select any other held-out scenario.
+  - It writes the answer-free public inputs to `data/test_option_A.jsonl` and the material hashes to a separate manifest, `data/manifest_test_v2.json`.
+
+  The run freeze, `E10/freeze.json`, follows the plan.
+- **Runner data sources.** The E10 spec names its data manifest and public-input file. `run_policies_v2.py` records their hashes in the plan and refuses to run if they changed. E8/E9V behaviour is unchanged.
+- **Interim export.** A preliminary export is due on 2026-12-03 if E10 is still running. It uses `analyze_v2.py interim`: read-only, it never stops the run. It includes only scenarios where every planned unit has a resolved score, and it is labelled PRELIMINARY. If E10 has completed, the final analysis supersedes it.
+- **Decision robustness note (post hoc; not part of the preregistered analysis).** The preregistered descriptive sigma_h interval [1.95, 7.42] pp spans the 4 pp threshold, and the rule uses the point estimate. A post-hoc approximate variance comparison of the two designs uses validation100 components; see `E8A/supplementary_design_precision/`. It indicates that Option A has about the same precision as Option B when sigma_h ≈ 0 and better precision for sigma_h > 0. So, under that approximation, the A/B choice is not sensitive to where sigma_h lies within its interval.
+- **Supplementary zero-call analyses during E10** (written to `E8/supplementary/`; existing results unchanged):
+  - (a) a drift check of Manual, Meta r01, and Refine r01 on validation20 against E4, plus validation20 and validation80 subset rates;
+  - (b) an exploratory, non-preregistered description of harness content versus error types for the 16 automatic harnesses.
+
+### G3 decision (2026-11-27)
+
+The user's decisions are recorded in `E10/g3_decision.json`.
+
+- **Held-out content stays out of git.**
+  - The paths: the held-out test inputs (`data/test_option_A.jsonl`), the E10 task records (`E10/tasks/`), and the E10 run-freeze snapshot, which contains the inputs.
+  - They stay in the working tree for the runner, integrity check, and analysis, and are listed in `.gitignore`.
+  - Byte-identical external copies are kept under `<raw_root>/repo_excluded_v2/`, with per-file hashes in `E10/excluded_from_git*.json` (`scripts/archive_excluded_v2.py`).
+- **Post-hoc analyses (E10P).** The zero-call analyses added at G3 are post hoc. They do not change any preregistered result.

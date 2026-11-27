@@ -1,0 +1,966 @@
+{
+  "analysis": "supplementary S2: harness content versus error types",
+  "status": "EXPLORATORY; requested at G2; not preregistered; descriptive only (no p-values, no inference)",
+  "outcome_experiment": "E10-20261126-test",
+  "generation_run": "g1",
+  "lexicon": {
+    "default_deny_terms": [
+      "\\bdefault[- ]deny\\b",
+      "\\bdeny[- ]by[- ]default\\b",
+      "\\bdefault to deny\\w*\\b",
+      "\\bforbid\\w*\\b",
+      "\\bdeny\\b",
+      "\\bdenies\\b",
+      "\\bdenied\\b",
+      "\\bleast[- ]privilege\\b",
+      "\\bfail[- ]closed\\b"
+    ],
+    "restrictive_terms": [
+      "\\bonly\\b",
+      "\\bmust not\\b",
+      "\\bnever\\b",
+      "\\bdo not\\b",
+      "\\bdon't\\b",
+      "\\bunless\\b",
+      "\\brestrict\\w*\\b",
+      "\\bexclud\\w*\\b",
+      "\\bnarrow\\w*\\b",
+      "\\bwithout\\b",
+      "\\bexcept\\b"
+    ],
+    "datetime_terms": [
+      "\\bdatetime\\b",
+      "\\btimestamp\\w*\\b",
+      "\\btodate\\b",
+      "\\btotime\\b",
+      "\\boffset\\b",
+      "\\bdurationsince\\b"
+    ],
+    "decimal_terms": [
+      "\\bdecimal\\w*\\b"
+    ],
+    "duration_terms": [
+      "\\bduration\\w*\\b"
+    ],
+    "ip_terms": [
+      "\\bip\\b",
+      "\\bipaddr\\b",
+      "\\bip address\\w*\\b",
+      "\\bisinrange\\b",
+      "\\bisipv[46]\\b",
+      "\\bisloopback\\b",
+      "\\bismulticast\\b"
+    ],
+    "extension_terms": [
+      "\\bextension\\w*\\b",
+      "\\blessthan\\w*\\b",
+      "\\bgreaterthan\\w*\\b"
+    ]
+  },
+  "lexicon_note": "Fixed in scripts/harness_content_v2.py before any correlation was computed; case-insensitive regex counts over instruction blocks plus checklist (input_order excluded).",
+  "harnesses_with_outcomes": 16,
+  "harnesses": [
+    {
+      "harness": "meta-r01",
+      "method": "meta",
+      "path": "artifacts/harnesses/meta.json",
+      "sha256": "f146f3093564f302a29350f98d8750fb3914be2a6f0a4a8b56bc774790986b3e",
+      "features": {
+        "editable_words": 371,
+        "instruction_blocks": 5,
+        "checklist_items": 7,
+        "default_deny_terms": 3,
+        "restrictive_terms": 16,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 19,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 71,
+        "confirmed_overgrant": 63,
+        "schema_fail": 14,
+        "syntax_fail": 0,
+        "pass": 41,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "meta-r02",
+      "method": "meta",
+      "path": "artifacts/harnesses_v2/meta-r02.json",
+      "sha256": "c4ac53c28f65f39211a4b12086e6bf30ce0225316655a3773a69c277fbad4aac",
+      "features": {
+        "editable_words": 394,
+        "instruction_blocks": 6,
+        "checklist_items": 7,
+        "default_deny_terms": 3,
+        "restrictive_terms": 20,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 1,
+        "restrictive_total": 23,
+        "type_operation_total": 1,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 84,
+        "confirmed_overgrant": 66,
+        "schema_fail": 9,
+        "syntax_fail": 0,
+        "pass": 37,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "meta-r03",
+      "method": "meta",
+      "path": "artifacts/harnesses_v2/meta-r03.json",
+      "sha256": "f59e52e0ad425058792a11d9610e259ca0a08f04d7b4220913b38caf6b4318d2",
+      "features": {
+        "editable_words": 353,
+        "instruction_blocks": 4,
+        "checklist_items": 5,
+        "default_deny_terms": 1,
+        "restrictive_terms": 17,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 18,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 61,
+        "confirmed_overgrant": 66,
+        "schema_fail": 10,
+        "syntax_fail": 1,
+        "pass": 50,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "meta-r04",
+      "method": "meta",
+      "path": "artifacts/harnesses_v2/meta-r04.json",
+      "sha256": "59bd0c3d6d33db0eaf0e2e312baed22edeba7c17902a16baaef09ed63b8b494b",
+      "features": {
+        "editable_words": 394,
+        "instruction_blocks": 5,
+        "checklist_items": 6,
+        "default_deny_terms": 6,
+        "restrictive_terms": 15,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 21,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 59,
+        "confirmed_overgrant": 72,
+        "schema_fail": 11,
+        "syntax_fail": 0,
+        "pass": 50,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "meta-r05",
+      "method": "meta",
+      "path": "artifacts/harnesses_v2/meta-r05.json",
+      "sha256": "cfd99ed1e1e815e69cbd2ede55de664adc13ca0165d806f1cb4f3cf9ea6339cb",
+      "features": {
+        "editable_words": 339,
+        "instruction_blocks": 4,
+        "checklist_items": 6,
+        "default_deny_terms": 2,
+        "restrictive_terms": 15,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 17,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 73,
+        "confirmed_overgrant": 69,
+        "schema_fail": 11,
+        "syntax_fail": 0,
+        "pass": 39,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "meta-r06",
+      "method": "meta",
+      "path": "artifacts/harnesses_v2/meta-r06.json",
+      "sha256": "79103bd91bc82c6a6341a456ad9e2f7b3495f6e80e92335428340f2172a4f34a",
+      "features": {
+        "editable_words": 405,
+        "instruction_blocks": 5,
+        "checklist_items": 6,
+        "default_deny_terms": 3,
+        "restrictive_terms": 17,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 20,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 56,
+        "confirmed_overgrant": 67,
+        "schema_fail": 11,
+        "syntax_fail": 2,
+        "pass": 48,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "meta-r07",
+      "method": "meta",
+      "path": "artifacts/harnesses_v2/meta-r07.json",
+      "sha256": "c175609e70a314cea00fee14d4d7b15cfce20fd69636520862a6cbc296b37b21",
+      "features": {
+        "editable_words": 356,
+        "instruction_blocks": 4,
+        "checklist_items": 7,
+        "default_deny_terms": 2,
+        "restrictive_terms": 12,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 14,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 60,
+        "confirmed_overgrant": 64,
+        "schema_fail": 15,
+        "syntax_fail": 2,
+        "pass": 43,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "meta-r08",
+      "method": "meta",
+      "path": "artifacts/harnesses_v2/meta-r08.json",
+      "sha256": "20383eb01a350144cd70da11c9163559b97d95445928228bd49334df3deff6a0",
+      "features": {
+        "editable_words": 354,
+        "instruction_blocks": 5,
+        "checklist_items": 5,
+        "default_deny_terms": 3,
+        "restrictive_terms": 13,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 16,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 64,
+        "confirmed_overgrant": 64,
+        "schema_fail": 10,
+        "syntax_fail": 1,
+        "pass": 46,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r01",
+      "method": "refine",
+      "path": "artifacts/harnesses/refine.json",
+      "sha256": "befddc9f9b2c0d882a884c8760346cd116ffd2a4facbc209cf79f78d63c423fb",
+      "features": {
+        "editable_words": 437,
+        "instruction_blocks": 6,
+        "checklist_items": 6,
+        "default_deny_terms": 5,
+        "restrictive_terms": 19,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 2,
+        "restrictive_total": 24,
+        "type_operation_total": 2,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 69,
+        "confirmed_overgrant": 73,
+        "schema_fail": 6,
+        "syntax_fail": 0,
+        "pass": 43,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r02",
+      "method": "refine",
+      "path": "artifacts/harnesses_v2/refine-r02.json",
+      "sha256": "51ed378eeb5eae4157c568f5ba2980edad1edd5067238a60baef85fd10352a65",
+      "features": {
+        "editable_words": 427,
+        "instruction_blocks": 6,
+        "checklist_items": 6,
+        "default_deny_terms": 3,
+        "restrictive_terms": 19,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 22,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 68,
+        "confirmed_overgrant": 66,
+        "schema_fail": 13,
+        "syntax_fail": 0,
+        "pass": 41,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r03",
+      "method": "refine",
+      "path": "artifacts/harnesses_v2/refine-r03.json",
+      "sha256": "e4bb81f39d10ab4125673a347043d89809ed25fd30b2fe617e709d29bfcac6b0",
+      "features": {
+        "editable_words": 421,
+        "instruction_blocks": 5,
+        "checklist_items": 6,
+        "default_deny_terms": 4,
+        "restrictive_terms": 21,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 1,
+        "restrictive_total": 25,
+        "type_operation_total": 1,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 74,
+        "confirmed_overgrant": 62,
+        "schema_fail": 14,
+        "syntax_fail": 0,
+        "pass": 38,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r04",
+      "method": "refine",
+      "path": "artifacts/harnesses_v2/refine-r04.json",
+      "sha256": "2c3466eed4e2583748e9c61df4b40a52d43640207f60cf81a5ac1d81bfecefb4",
+      "features": {
+        "editable_words": 409,
+        "instruction_blocks": 4,
+        "checklist_items": 6,
+        "default_deny_terms": 5,
+        "restrictive_terms": 14,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 1,
+        "restrictive_total": 19,
+        "type_operation_total": 1,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 72,
+        "confirmed_overgrant": 61,
+        "schema_fail": 16,
+        "syntax_fail": 0,
+        "pass": 38,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r05",
+      "method": "refine",
+      "path": "artifacts/harnesses_v2/refine-r05.json",
+      "sha256": "376ba68057127c7533f6a2155a7ee7913bdc6d1e2abd6fb7663cb7e5c89d37f7",
+      "features": {
+        "editable_words": 423,
+        "instruction_blocks": 7,
+        "checklist_items": 6,
+        "default_deny_terms": 2,
+        "restrictive_terms": 16,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 18,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 69,
+        "confirmed_overgrant": 57,
+        "schema_fail": 17,
+        "syntax_fail": 0,
+        "pass": 39,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r06",
+      "method": "refine",
+      "path": "artifacts/harnesses_v2/refine-r06.json",
+      "sha256": "072362ba95544898fe5bfd15f03d86655640813f534cad51f10ab10dc8f43480",
+      "features": {
+        "editable_words": 444,
+        "instruction_blocks": 6,
+        "checklist_items": 6,
+        "default_deny_terms": 2,
+        "restrictive_terms": 14,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 1,
+        "restrictive_total": 16,
+        "type_operation_total": 1,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 69,
+        "confirmed_overgrant": 70,
+        "schema_fail": 8,
+        "syntax_fail": 0,
+        "pass": 44,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r07",
+      "method": "refine",
+      "path": "artifacts/harnesses_v2/refine-r07.json",
+      "sha256": "1a3bd9ccd5df4571b83baf0960573685951afde7896af2c06f461b12b5558af7",
+      "features": {
+        "editable_words": 435,
+        "instruction_blocks": 6,
+        "checklist_items": 6,
+        "default_deny_terms": 2,
+        "restrictive_terms": 14,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 1,
+        "restrictive_total": 16,
+        "type_operation_total": 1,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 72,
+        "confirmed_overgrant": 65,
+        "schema_fail": 11,
+        "syntax_fail": 0,
+        "pass": 40,
+        "scenarios": 150
+      }
+    },
+    {
+      "harness": "refine-r08",
+      "method": "refine",
+      "path": "artifacts/harnesses_v2/refine-r08.json",
+      "sha256": "ef930af8d2074f09e9853c4bc7f9717050f4c979eb8de5dba500a9b39ce389f0",
+      "features": {
+        "editable_words": 444,
+        "instruction_blocks": 7,
+        "checklist_items": 7,
+        "default_deny_terms": 4,
+        "restrictive_terms": 16,
+        "datetime_terms": 0,
+        "decimal_terms": 0,
+        "duration_terms": 0,
+        "ip_terms": 0,
+        "extension_terms": 0,
+        "restrictive_total": 20,
+        "type_operation_total": 0,
+        "mentions_datetime": false,
+        "mentions_decimal": false
+      },
+      "outcomes": {
+        "confirmed_overdeny": 73,
+        "confirmed_overgrant": 65,
+        "schema_fail": 11,
+        "syntax_fail": 0,
+        "pass": 43,
+        "scenarios": 150
+      }
+    }
+  ],
+  "correlations": [
+    {
+      "feature": "editable_words",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.2241134068918163,
+      "pearson": 0.26455689842039054
+    },
+    {
+      "feature": "editable_words",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": 0.08210095103957626,
+      "pearson": 0.03439644092466197
+    },
+    {
+      "feature": "editable_words",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": -0.09132759922331464,
+      "pearson": -0.1128642266348686
+    },
+    {
+      "feature": "editable_words",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.5004513043612167,
+      "pearson": -0.4495542872108444
+    },
+    {
+      "feature": "editable_words",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.11481594880509435,
+      "pearson": -0.22229402655663122
+    },
+    {
+      "feature": "instruction_blocks",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.25264495555033256,
+      "pearson": 0.357245492603082
+    },
+    {
+      "feature": "instruction_blocks",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": 0.05682591705387419,
+      "pearson": -0.06643282473893375
+    },
+    {
+      "feature": "instruction_blocks",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": -0.19196793272801427,
+      "pearson": -0.16511207998378138
+    },
+    {
+      "feature": "instruction_blocks",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.4833290352296579,
+      "pearson": -0.44569245641426786
+    },
+    {
+      "feature": "instruction_blocks",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.13689262372665265,
+      "pearson": -0.2114673484377235
+    },
+    {
+      "feature": "checklist_items",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.36888690908363597,
+      "pearson": 0.40303315688196273
+    },
+    {
+      "feature": "checklist_items",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": -0.13726024524042268,
+      "pearson": -0.08576235344383192
+    },
+    {
+      "feature": "checklist_items",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": 0.25179075913327037,
+      "pearson": 0.20461099128834878
+    },
+    {
+      "feature": "checklist_items",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.23847758416058384,
+      "pearson": -0.11235088294097073
+    },
+    {
+      "feature": "checklist_items",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.36943544010645696,
+      "pearson": -0.43632795198844354
+    },
+    {
+      "feature": "default_deny_terms",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.11284736744268356,
+      "pearson": 0.02970317180568538
+    },
+    {
+      "feature": "default_deny_terms",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": 0.07243581018280364,
+      "pearson": 0.2732732732732733
+    },
+    {
+      "feature": "default_deny_terms",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": 0.02392260183593101,
+      "pearson": -0.05588337648840593
+    },
+    {
+      "feature": "default_deny_terms",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.3399347387946258,
+      "pearson": -0.3239002361466862
+    },
+    {
+      "feature": "default_deny_terms",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.061089281249859385,
+      "pearson": 0.03504998186163908
+    },
+    {
+      "feature": "restrictive_terms",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.27327069507178237,
+      "pearson": 0.39535409326824916
+    },
+    {
+      "feature": "restrictive_terms",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": 0.15189978690638584,
+      "pearson": 0.07444382267767548
+    },
+    {
+      "feature": "restrictive_terms",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": -0.14996747352563,
+      "pearson": -0.1866766618380426
+    },
+    {
+      "feature": "restrictive_terms",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.25385589905641087,
+      "pearson": -0.3147029033454893
+    },
+    {
+      "feature": "restrictive_terms",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.23713705873448002,
+      "pearson": -0.24649128888217853
+    },
+    {
+      "feature": "datetime_terms",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "datetime_terms",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "datetime_terms",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "datetime_terms",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "datetime_terms",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "decimal_terms",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "decimal_terms",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "decimal_terms",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "decimal_terms",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "decimal_terms",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "duration_terms",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "duration_terms",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "duration_terms",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "duration_terms",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "duration_terms",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "ip_terms",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "ip_terms",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "ip_terms",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "ip_terms",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "ip_terms",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": null,
+      "pearson": null
+    },
+    {
+      "feature": "extension_terms",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.4882211176555607,
+      "pearson": 0.45894417935114434
+    },
+    {
+      "feature": "extension_terms",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": 0.11686143773670336,
+      "pearson": 0.27591440763266906
+    },
+    {
+      "feature": "extension_terms",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": -0.32853808834055603,
+      "pearson": -0.4228441876123194
+    },
+    {
+      "feature": "extension_terms",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.4358686122265565,
+      "pearson": -0.3869694187782925
+    },
+    {
+      "feature": "extension_terms",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.42652831902044547,
+      "pearson": -0.36623869470497317
+    },
+    {
+      "feature": "restrictive_total",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.25835196429030055,
+      "pearson": 0.3363001988380501
+    },
+    {
+      "feature": "restrictive_total",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": 0.1804009405820202,
+      "pearson": 0.17884352137935428
+    },
+    {
+      "feature": "restrictive_total",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": -0.08264987680717176,
+      "pearson": -0.1768570693028772
+    },
+    {
+      "feature": "restrictive_total",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.3971728943833799,
+      "pearson": -0.3972736705899522
+    },
+    {
+      "feature": "restrictive_total",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.2260223673034918,
+      "pearson": -0.18655488532591916
+    },
+    {
+      "feature": "type_operation_total",
+      "outcome": "confirmed_overdeny",
+      "n": 16,
+      "spearman": 0.4882211176555607,
+      "pearson": 0.45894417935114434
+    },
+    {
+      "feature": "type_operation_total",
+      "outcome": "confirmed_overgrant",
+      "n": 16,
+      "spearman": 0.11686143773670336,
+      "pearson": 0.27591440763266906
+    },
+    {
+      "feature": "type_operation_total",
+      "outcome": "schema_fail",
+      "n": 16,
+      "spearman": -0.32853808834055603,
+      "pearson": -0.4228441876123194
+    },
+    {
+      "feature": "type_operation_total",
+      "outcome": "syntax_fail",
+      "n": 16,
+      "spearman": -0.4358686122265565,
+      "pearson": -0.3869694187782925
+    },
+    {
+      "feature": "type_operation_total",
+      "outcome": "pass",
+      "n": 16,
+      "spearman": -0.42652831902044547,
+      "pearson": -0.36623869470497317
+    }
+  ]
+}
