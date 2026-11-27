@@ -2,11 +2,21 @@
 import json
 from pathlib import Path
 import random
+import re
 
 from .backend import digest
 
 # A batch stops when unresolved evaluations exceed this share of its planned evaluations.
 VERIFIER_UNRESOLVED_STOP_SHARE = 0.02
+# Freeze names inside an experiment directory: `freeze` (freeze.json) or `freeze-<suffix>`.
+FREEZE_NAME = re.compile(r'freeze(-[a-z0-9][a-z0-9-]*)?')
+
+
+def freeze_file(base, name='freeze'):
+    """Path of the named freeze in an experiment directory; rejects any other name."""
+    if not FREEZE_NAME.fullmatch(name):
+        raise ValueError('Invalid freeze name: ' + repr(name))
+    return Path(base) / f'{name}.json'
 
 
 def build_plan(experiment_id, unit_sets, split_ids, order_seed):

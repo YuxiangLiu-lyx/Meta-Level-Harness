@@ -1,0 +1,19 @@
+{
+  "gate": "G4",
+  "decision_date": "2026-11-27",
+  "statement": "The user chose option A (run the frozen conservative-sentence rule as frozen; the classifier audit is reported as a limitation) and required one G4 amendment that does not depend on any result, followed by a new freeze, before any E11 model call.",
+  "decisions": [
+    "Option A: run as frozen. The classifier audit in g4_report.md section 7 goes into the limitations of the report.",
+    "Add a preregistered subset analysis. Write a deterministic text rule that reads only the test150 requirement text (no model output, no evaluation result). It flags the scenarios in which one sentence lists several roles or principals joined by 'or', contains 'only when' or 'only if', and at least one listed role does not appear in any 'must succeed' or 'must be able to' sentence. Freeze the rule, then list the flagged scenario IDs and their number. For every E11 condition, the 16 E10 automatic harnesses, and Manual, report success and overdeny on the subset and on the other scenarios separately.",
+    "Mechanism predictions, frozen with the rule: the NH, RM, and TP effects are concentrated mainly in the subset; the TP transplant block (all 'only when is not a grant' sentences) markedly increases Manual's overdeny on the subset and changes it little on the other scenarios.",
+    "Correct g4_report.md and the final report: Meta r04 is not a counterexample. It contains the rule-missed sentence 'A necessary-condition statement alone does not grant access', which states the same principle. Record 'the only-when-is-not-a-grant principle comes from over-generalizing design-packet note 1' as a mechanism hypothesis still to be tested, labelled post hoc.",
+    "After the full test suite passes, freeze again and commit all current changes (excluding held-out content) as a checkpoint. Do not push.",
+    "Then start the E11 run (detached, scenario-major order). After it completes, analyze and stop at G5. Report every prediction as supported, not supported, or inconclusive with its interval, and report the subset analysis separately."
+  ],
+  "implementation_notes": [
+    "The subset rule is scripts/e11_subset_rule_v2.py. Its definition, the mechanism predictions, and their operationalization are in preregistration_g4_amendment.md and preregistration_g4_amendment.json. They were frozen in freeze-subset-rule.json before the rule was run on any test scenario. The subset analysis code (scripts/analyze_e11_subset_v2.py) was frozen at the same time.",
+    "The first run freeze (freeze.json, 8ddfeb00...) and snapshot.zip are kept unchanged. They are superseded by freeze-g4a.json and snapshot-g4a.zip, which cover the amendment. No E11 model call was made under freeze.json.",
+    "Because freeze.json is never overwritten, the runner and the integrity check gained a --freeze NAME option (default 'freeze'). E11 runs and is checked with --freeze freeze-g4a. The runner records the freeze name and sha256 in run_state.json.",
+    "The subset evidence file (subset/subset_evidence_heldout.json) contains held-out requirement text. Like data/test_option_A.jsonl, the E11 snapshots, and E11 tasks/, it is kept out of git."
+  ]
+}

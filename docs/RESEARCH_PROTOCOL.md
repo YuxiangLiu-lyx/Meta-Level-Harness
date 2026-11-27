@@ -83,7 +83,7 @@ Protocol v2 is a new, separately versioned protocol for the final report. v1/v1.
 
 ### Budget
 
-The protocol v2 cap is **4,500 actual subject-model attempts in total**. It covers all phases, smoke tests, infrastructure retries, and DESIGN_INVALID replacements. Attempts are counted from `artifacts/task_ledger_v2.jsonl` (`max_attempts` in `configs/runtime_v2.json`); the v1 ledger (110/120) is separate.
+The protocol v2 cap is **4,500 actual subject-model attempts in total** (amended to **6,500** for E11 on 2026-11-27; see "E11 exploratory mechanism experiment" below). It covers all phases, smoke tests, infrastructure retries, and DESIGN_INVALID replacements. Attempts are counted from `artifacts/task_ledger_v2.jsonl` (`max_attempts` in `configs/runtime_v2.json`); the v1 ledger (110/120) is separate.
 
 Planned attempts:
 
@@ -248,3 +248,72 @@ The user's decisions are recorded in `E10/g3_decision.json`.
   - They stay in the working tree for the runner, integrity check, and analysis, and are listed in `.gitignore`.
   - Byte-identical external copies are kept under `<raw_root>/repo_excluded_v2/`, with per-file hashes in `E10/excluded_from_git*.json` (`scripts/archive_excluded_v2.py`).
 - **Post-hoc analyses (E10P).** The zero-call analyses added at G3 are post hoc. They do not change any preregistered result.
+
+### E11 exploratory mechanism experiment (requested 2026-11-27; post hoc hypotheses, preregistered before any call)
+
+**Status: EXPLORATORY.** The hypothesis was formed after seeing E10, so it is post hoc; every E11 report must say so. All rules, predictions, and analyses are frozen before the first E11 model call. Preregistered E10 results are not changed.
+
+**Hypothesis.** A strong model writing instructions for itself adds constraints, not knowledge. In this access-control task, those self-added constraints skew toward restriction and cause overdeny.
+
+**User authorization for harness interventions (E11 only).** The user authorized *deterministic, script-applied* interventions on existing frozen harnesses, under a rule frozen before any E11 output is seen. This is an explicit, limited exception to the rule against editing harnesses. The research engineer must still not hand-edit, paraphrase, or choose sentences by judgment after the freeze.
+
+- **Where the rules live.** All interventions are produced by `scripts/e11_rules_v2.py`. Its rules are frozen in `E11/freeze-rule.json` before the script is run on any harness text.
+- **Disclosed limitation.** The research engineer had already read some harness sentences during E10P (the success-guarantee scope sentences quoted in the E10P report). The rule writer is therefore not blind to harness content.
+
+**Cap amendment (disclosed).** The v2 cap rises from 4,500 to 6,500 attempts (`configs/runtime_v2.json`). E11 plans about 1,800 generations, and the ledger stood at 3,980 before E11.
+
+- **Effect on caching.** The cache identity includes the whole runtime config. A cache re-run of an earlier v2 experiment under the amended config therefore no longer matches its identity, and it stops at the freeze or cache check before any call.
+- **Earlier results.** Saved results, scores, analyses, and integrity checks are unaffected. Earlier freezes are verified against their snapshots.
+
+**Protocol v2.1 null harness.** `harness_lab/harness_v21.py` adds one case: the exact harness `{"instruction_blocks": [], "input_order": ["requirements", "schema"], "checklist": []}` (ID `e11-null`) is accepted with 0 words.
+
+- **Model input.** It is built with the same JSON construction as `protocol.generation_input`.
+- **Every other harness** goes through the unchanged v1 functions. `protocol.py` is not modified.
+- **Runner.** `run_policies_v2.py` uses `generation_input_v21`. A test reproduces saved E8 prompts byte for byte.
+
+**Fixed setup.**
+
+- **Runtime and inputs.** The runtime, verifier v2, and public instructions are the same as in E10.
+- **Scenarios.** The same 150 `option_A` test IDs (ids_sha256 `7546291504af…`). The other 225 held-out scenarios stay closed.
+- **Run.** One run with all conditions interleaved, scenario-major, with order seed 2026112611.
+- **Rules.** The retry, timeout, and stop rules are the same as in E10.
+- **Freeze.** There is a new freeze and snapshot, and the full test suite runs before every freeze.
+
+**Conditions.** About 1,800 generations, all with generation run g1 inside E11:
+
+- **E11-NH.** `e11-null`, 150 generations.
+- **E11-RM.** Four selected automatic harnesses are run with their conservative sentences removed (`e11-<harness>-rm`), and also unmodified as same-run controls; 600 + 600 generations.
+- **E11-TP.** Manual plus a conservative block (`e11-manual-tp-conservative`), Manual plus a length-matched neutral block (`e11-manual-tp-neutral`), and an unmodified Manual re-run; 150 + 150 + 150 generations.
+
+The classification, selection, ablation, transplant, and neutral-control rules are stated in the docstring of `scripts/e11_rules_v2.py`. Predictions P1-P3, decision rules, and the analysis plan are in `E11/preregistration.md` and `E11/preregistration.json`, which are frozen with the run.
+
+**Gates.**
+
+- **G4.** After the rules, selection, derived harnesses, predictions, analysis plan, cap amendment, and pre-G4 zero-call analyses: freeze, stop, and report. No model call before approval.
+- **G5.** After the run and analysis: report and stop.
+
+#### E11 G4 decision and amendment (2026-11-27; before any E11 call)
+
+The full record is in `E11/g4_decision.json` and `E11/preregistration_g4_amendment.md`.
+
+**Decision: option A.** The conservative-sentence rule runs as frozen. Its audit is reported as a limitation.
+
+**Amendment (does not depend on any result).**
+
+- **Subset rule.** `scripts/e11_subset_rule_v2.py` is a deterministic requirement-text rule that reads only the `id` and `requirements` fields of the 150 test scenarios.
+  - It flags the scenarios in which one sentence contains "only when" or "only if" and an "or"-list of roles from the scenario's own "people involved" sentence, and at least one listed role is mentioned in no "must … succeed" or "must … be able to" sentence.
+  - The flagged-sentence evidence contains held-out text and is not committed.
+- **Subset analysis.** `scripts/analyze_e11_subset_v2.py` reports success and overdeny on the subset and on the other scenarios for every E11 unit, E10 Manual, and the 16 E10 automatic harnesses. It uses a stratified paired bootstrap: 100,000 replicates, seed 2026112713.
+- **Mechanism predictions M1-M4.** The NH, RM, and TP effects are larger in the subset than in the rest. The TP conservative block raises Manual's overdeny within the subset, and by more than in the rest.
+- **Freeze order.** The rule, the analysis code, and the predictions were frozen in `E11/freeze-subset-rule.json` before the rule was run on any test scenario.
+
+**Correction and hypothesis.**
+
+- **Meta r04 is not a counterexample** (correcting `g4_report.md` section 6(b)). Meta r04 and Meta r06 state the "necessary condition is not a grant" principle in wording the frozen rule misses.
+- **H-note1, recorded and not tested by E11.** The principle may come from over-generalizing design-packet note 1.
+
+**Run freeze.**
+
+- `E11/freeze-g4a.json` (with `snapshot-g4a.zip`) supersedes `E11/freeze.json`. The old freeze is kept unchanged, and no call was made under it.
+- `run_policies_v2.py` and `check_batch_integrity_v2.py` take `--freeze NAME` (default `freeze`). E11 uses `--freeze freeze-g4a`, and the runner records the freeze name and hash in `run_state.json`.
+- After the full test suite passes and the run freeze is made, the working tree is committed as a checkpoint (no push), and then the run starts.

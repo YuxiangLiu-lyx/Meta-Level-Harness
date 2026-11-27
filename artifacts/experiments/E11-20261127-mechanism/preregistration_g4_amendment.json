@@ -1,0 +1,142 @@
+{
+  "analysis": {
+    "effects": [
+      "manual_rerun_minus_auto_mean",
+      "nh_minus_auto_mean",
+      "nh_minus_manual_rerun",
+      "noise_manual_e11_minus_e10",
+      "noise_meta-r05_e11_minus_e10",
+      "noise_meta-r07_e11_minus_e10",
+      "noise_refine-r04_e11_minus_e10",
+      "noise_refine-r08_e11_minus_e10",
+      "rm_meta-r05",
+      "rm_meta-r07",
+      "rm_pooled",
+      "rm_refine-r04",
+      "rm_refine-r08",
+      "tp_conservative_minus_manual_rerun",
+      "tp_conservative_minus_neutral",
+      "tp_neutral_minus_manual_rerun"
+    ],
+    "quantiles": "type 7, 95% percentile",
+    "replicates": 100000,
+    "resampling": "stratified paired scenario bootstrap; subset and rest resampled separately at their own sizes; one common draw per replicate for every unit of E10 and E11; harnesses fixed",
+    "scopes": [
+      "subset",
+      "rest",
+      "difference (subset - rest)"
+    ],
+    "script": "scripts/analyze_e11_subset_v2.py",
+    "seed": 2026112713,
+    "verdict_rules": {
+      "inconclusive": "otherwise",
+      "not estimable": "subset or rest empty",
+      "not supported": "any component interval entirely on the opposite side",
+      "supported": "every component interval on the predicted side of 0"
+    }
+  },
+  "correction": "Meta r04 is not a counterexample: it contains the rule-missed sentence \"A necessary-condition statement alone does not grant access\" (same principle). Meta r06 also states it in rule-missed wording: \"A necessary condition limits permission; it does not independently create permission.\" All 16 automatic harnesses therefore state the principle.",
+  "document": "G4 amendment to the preregistration",
+  "experiment_id": "E11-20261127-mechanism",
+  "mechanism_predictions": {
+    "M1_NH_effect_concentrated_in_subset": [
+      {
+        "effect": "nh_minus_auto_mean",
+        "outcome": "overdeny",
+        "predicted_sign": "-",
+        "scope": "difference"
+      },
+      {
+        "effect": "nh_minus_auto_mean",
+        "outcome": "success",
+        "predicted_sign": "+",
+        "scope": "difference"
+      }
+    ],
+    "M2_RM_pooled_effect_concentrated_in_subset": [
+      {
+        "effect": "rm_pooled",
+        "outcome": "overdeny",
+        "predicted_sign": "-",
+        "scope": "difference"
+      },
+      {
+        "effect": "rm_pooled",
+        "outcome": "success",
+        "predicted_sign": "+",
+        "scope": "difference"
+      }
+    ],
+    "M3_TP_effect_concentrated_in_subset": [
+      {
+        "effect": "tp_conservative_minus_manual_rerun",
+        "outcome": "overdeny",
+        "predicted_sign": "+",
+        "scope": "difference"
+      },
+      {
+        "effect": "tp_conservative_minus_manual_rerun",
+        "outcome": "success",
+        "predicted_sign": "-",
+        "scope": "difference"
+      }
+    ],
+    "M4_TP_overdeny_rises_in_subset_more_than_in_rest": [
+      {
+        "effect": "tp_conservative_minus_manual_rerun",
+        "outcome": "overdeny",
+        "predicted_sign": "+",
+        "scope": "subset"
+      },
+      {
+        "effect": "tp_conservative_minus_manual_rerun",
+        "outcome": "overdeny",
+        "predicted_sign": "+",
+        "scope": "difference"
+      }
+    ]
+  },
+  "post_hoc_hypothesis_untested": "H-note1: the only-when-is-not-a-grant principle in the automatic harnesses comes from over-generalizing design-packet note 1 (artifacts/design_packet.json sanitized_error_notes[0]). Not tested by E11.",
+  "reported_without_verdict": [
+    "TP overdeny change within rest, next to the generation-noise reference",
+    "per-harness RM effects",
+    "all other effects in all scopes",
+    "descriptive tables for E11 units, E10 Manual, the 16 E10 automatic harnesses, and the E10 automatic mean"
+  ],
+  "status": "EXPLORATORY; post hoc hypotheses; written after the G4 decision, before the subset rule ran on any test scenario and before any E11 call",
+  "subset_rule": {
+    "development_check": {
+      "extended_only_variant_flagged": 54,
+      "extended_variant_extra_flagging_sentences": {
+        "only after": 18,
+        "only once": 1,
+        "only while": 9
+      },
+      "main_rule_flagged": 27,
+      "scenarios": 120
+    },
+    "development_data": [
+      "data/design20.jsonl",
+      "data/validation100.jsonl"
+    ],
+    "fields_read": [
+      "id",
+      "requirements"
+    ],
+    "input": "data/test_option_A.jsonl",
+    "rule": {
+      "article": "^(?:the|an?|both|either)\\s+",
+      "only": "\\bonly\\s+(?:when|if)\\b",
+      "or_list_minimum_distinct_roles": 2,
+      "sentence_break": "(?<=[.!?])\\s+(?=[A-Z\"\\'(])",
+      "separator": "\\s*(?:,|,?\\s+or)\\s+(?:(?:an?|the)\\s+)?",
+      "singular": "ies->y; sses/shes/ches/xes/zes->drop es; final s dropped unless after s/u/i; words <= 3 letters unchanged",
+      "success": "\\bmust\\s+(?:(?!(?:not|never)\\b)[\\w-]+\\s+){0,2}?(?:succeed\\w*|be\\s+able\\s+to)\\b",
+      "vocabulary": "\\bpeople involved (?:are|include)\\s+(.*)$",
+      "vocabulary_end": ",?\\s+(?:and\\s+)?(?:one|a single|any|the same)\\s+person\\b|;",
+      "vocabulary_split": "\\s*,\\s*(?:(?:and|or)\\s+)?|\\s+(?:and|or)\\s+"
+    },
+    "rule_sha256": "5efbf7f23b960880ebdc272e205b856174c6ad9278670bc36738ab55a2a4c67d",
+    "script": "scripts/e11_subset_rule_v2.py"
+  }
+}

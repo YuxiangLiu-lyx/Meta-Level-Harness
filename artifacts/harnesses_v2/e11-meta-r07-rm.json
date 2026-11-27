@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements with semantic fidelity. Distinguish affirmative grants, necessary conditions, prohibitions, exceptions, and explicit requirements that access must succeed. Preserve each permission's stated subjects, actions, resources, and conditions.",
+    "Separate eligibility from restrictions. An exception removes only the particular restriction it qualifies; it neither grants eligibility nor bypasses unrelated conditions. Express conditional prerequisites locally, preserving alternatives and conjunctions. Interpret related statements together, including explicit exceptions and success requirements, rather than translating each sentence into an independent policy.",
+    "Allow overlapping roles. Scope each prohibition to its stated subjects, actions, resources, and circumstances, accounting for its effect on people who also hold other roles. Preserve independent permissions where the requirements allow them, while respecting every applicable prohibition. Use explicit forbids when overriding behavior is required; avoid redundant forbids that accidentally block required access. Keep action rules separate when eligibility or conditions differ, and combine only genuinely equivalent rules.",
+    "Let requirements determine authorization meaning and the schema determine representation. Preserve exact identifiers, capitalization, entity references, set element types, and context types. Distinguish entity equality, collection membership, and entity hierarchy membership. Use the schema's representation for each stated relationship. Domain descriptions and available attributes do not independently impose ownership, assignment, department matching, role gates, or other restrictions. Do not invent permissions or requirements to resolve underspecification."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Mentally account for every affirmative permission and explicit success requirement: each has a permit path with the stated eligibility.",
+    "All applicable prerequisites combine correctly; no necessary condition or exception has become an independent grant.",
+    "Each exception affects only its qualified restriction, leaving eligibility and unrelated conditions intact.",
+    "Prohibitions have the intended scope and override behavior, including when roles overlap.",
+    "Both unauthorized access and unintended denial of expressly required access are excluded by the stated rules.",
+    "No authorization condition comes solely from an unused schema attribute or background domain description.",
+    "Cedar syntax, action scopes, identifiers, types, membership operations, and guards for optional attribute reads are correct."
+  ]
+}

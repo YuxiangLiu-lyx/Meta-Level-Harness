@@ -1,5 +1,34 @@
 # State
 
+## E11-20261127-mechanism (EXPLORATORY; post hoc hypotheses): G4 approved, amended, re-frozen; run launched after the checkpoint commit
+
+- **Task.** The user's E11 task (2026-11-27) tests whether self-added harness constraints cause overdeny. It has three conditions: no harness (NH), removal of conservative sentences (RM), and transplant into Manual (TP), for 1,800 generations on the same 150 test IDs. The protocol section "E11 exploratory mechanism experiment" records:
+  - the user's authorization of deterministic, script-applied harness interventions;
+  - the cap amendment from 4,500 to 6,500;
+  - the protocol v2.1 null-harness case.
+- **Rules.** `scripts/e11_rules_v2.py` was frozen in `E11/freeze-rule.json` (`ceb30531…`; 121/121 tests) before it was run on any harness. Its outputs are in `E11/rules/rule_outputs.json`.
+  - Selected for removal: meta-r05, meta-r07, refine-r04, refine-r08.
+  - Transplant block: 80 words, five "only when is not a grant" sentences.
+  - Neutral block: 74 words.
+- **Pre-G4 zero-call analyses** (`E11/zero_call/`).
+  - Conservative count versus E10 overdeny: Spearman +0.56 (n = 17) and +0.47 (16 automatic).
+  - The four E10P cases: all 17 automatic policies deny the same request, a principal holding a role from the "X or Y may … only when" clause but not the guaranteed role.
+- **G4 decision** (user, 2026-11-27; `E11/g4_decision.json`).
+  - Option A: the rule runs as frozen, and the classifier audit is reported as a limitation.
+  - One amendment that does not depend on any result: a requirement-text subset, a subset analysis, and mechanism predictions M1-M4 (`E11/preregistration_g4_amendment.md`).
+  - Correction: **Meta r04 is not a counterexample.** It states the "necessary condition is not a grant" principle in wording the rule misses. Meta r06 does too, so all 16 automatic harnesses state it.
+  - H-note1, the hypothesis that the principle comes from over-generalizing design-packet note 1, is recorded as post hoc and is not tested by E11.
+- **Subset rule.** `scripts/e11_subset_rule_v2.py` was frozen in `E11/freeze-subset-rule.json` (`9ae449da…`, 142/142 tests), together with `scripts/analyze_e11_subset_v2.py` (seed 2026112713) and the predictions, and only then run on the test requirement text.
+  - Result: **subset S = 37 of 150, rest = 113.** The IDs are in `E11/subset/subset_rule_outputs.json`.
+  - Three of the 4 E10P cases are in S; datacenter T2-064 has no "only when/if" sentence.
+  - The evidence file quotes held-out text, so it is kept out of git.
+- **Controls.** The five control prompts are byte-identical to E10 on all 150 scenarios.
+- **Plan and freezes.** The plan has 1,800 entries, `70e9f727…`, order seed 2026112611.
+  - Run freeze: **`E11/freeze-g4a.json`**. It supersedes `E11/freeze.json`, which is kept unchanged and had no call made under it.
+  - The runner and the integrity check take `--freeze freeze-g4a`.
+  - Analyses: `scripts/analyze_e11_v2.py` (seed 20261127) and `scripts/analyze_e11_subset_v2.py` (seed 2026112713).
+- **Gate.** After the checkpoint commit (no push), the run is launched detached. The next stop is **G5**, after the run and the analysis. E11 snapshots, `tasks/`, and the subset evidence are listed in `.gitignore`.
+
 ## Protocol v2 G3 decisions carried out (2026-11-27)
 
 - **G3 decision** (user, 2026-11-27; `E10/g3_decision.json`). Commit everything except the held-out test content, with no push. Add post-hoc zero-call analyses, add unit tests, report, and do not start the paper.

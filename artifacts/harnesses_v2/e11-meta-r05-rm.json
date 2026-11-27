@@ -1,0 +1,19 @@
+{
+  "instruction_blocks": [
+    "Read the requirements as a complete authorization specification. Distinguish permission sources, necessary conditions, prohibitions, exceptions, and explicit success guarantees. Identify each rule's action, principal scope, resource scope, and conditions. Repeated positive and negative formulations may express one boundary rather than independent grants. Use the full requirements to resolve ambiguous wording without inventing facts.",
+    "An exception removes only the restriction it qualifies; it is not an independent permission. Preserve all other applicable conditions and prohibitions. Do not invent role, ownership, assignment, membership, or relationship requirements. Schema attributes supply representations, not authorization obligations.",
+    "Preserve conjunctions, alternatives, negation, and the scope of each exception. Combine a permission's applicable necessary conditions without turning separate alternatives into cumulative requirements. Distinguish satisfying a restriction from having authorization. Include every independently stated permission for every action.",
+    "Account for requesters holding multiple roles. Scope restrictions to the principals, actions, and resources described; an applicable forbid defeats every permit, including permits arising from another role. Choose permit conditions and forbids to express the stated authorization boundaries without unintended interactions. Represent the resulting rules using exact schema identifiers and enum values. Distinguish string roles from entity roles, set membership from entity hierarchy, and equality from hierarchy membership. Use compatible comparisons and guard optional reads."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every necessary condition and prohibition applies to its intended cases, including principals with overlapping roles.",
+    "Each exception removes only its qualified restriction and leaves other requirements intact.",
+    "No permission has spread to nearby roles, actions, or resources, and no unstated relationship or role requirement narrows a grant.",
+    "Conjunctions, alternatives, negation, and repeated boundary statements retain their intended meaning.",
+    "Cedar syntax, action scopes, schema types, membership operations, identifiers, and optional attribute guards are consistent."
+  ]
+}

@@ -108,6 +108,29 @@ class RunnerEndToEnd(unittest.TestCase):
             run_policies_v2.run('EX-1', None, repo)
         self.assertEqual(self.ledger(repo), 0)
 
+    def test_named_freeze(self):
+        """E11 path: a superseded freeze stays in place; the runner checks the freeze named by --freeze."""
+        repo, base, _ = self.prepare('policy')
+        files = [Path(f) for f in json.loads((base / 'freeze.json').read_text())['files']]
+        notes = repo / 'notes.txt'
+        notes.write_text('first')
+        create_freeze(base / 'freeze-old.json', [*files, notes], {'test': True})
+        notes.write_text('amended')
+        create_freeze(base / 'freeze-g4a.json', [*files, notes], {'test': True})
+        with self.assertRaises(RuntimeError):
+            run_policies_v2.run('EX-1', None, repo, freeze_name='freeze-old')
+        with self.assertRaises(FileNotFoundError):
+            run_policies_v2.run('EX-1', None, repo, freeze_name='freeze-missing')
+        for bad in ['../freeze', 'freeze.json', 'other', 'freeze-']:
+            with self.assertRaises(ValueError):
+                run_policies_v2.run('EX-1', None, repo, freeze_name=bad)
+        self.assertEqual(self.ledger(repo), 0)
+        self.assertEqual(run_policies_v2.run('EX-1', None, repo, freeze_name='freeze-g4a'), 0)
+        state = json.loads((base / 'run_state.json').read_text())
+        self.assertEqual((state['state'], state['freeze']), ('completed', 'freeze-g4a.json'))
+        self.assertEqual(state['freeze_sha256'], json.loads((base / 'freeze-g4a.json').read_text())['freeze_sha256'])
+        self.assertEqual(self.ledger(repo), 2)
+
     def test_incomplete_attempt_stops_batch(self):
         repo, base, _ = self.prepare('policy')
         plan = json.loads((base / 'plan.json').read_text())

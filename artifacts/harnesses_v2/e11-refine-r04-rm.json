@@ -1,0 +1,19 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema's exact identifiers and types. The schema supplies vocabulary and types, not additional authorization requirements. Background descriptions and available relationships do not independently establish grants or restrictions. Do not infer ownership, assignment, membership, role, or context requirements merely because corresponding attributes exist.",
+    "Distinguish affirmative grants, necessary conditions, prohibitions, exceptions, and explicit success obligations. Identify the authorized principal population for each grant. Preserve permissions for any qualifying requester without adding role restrictions. Treat explicit must-succeed statements as affirmative authorization obligations for their stated population and circumstances, subject to applicable prohibitions.",
+    "Resolve each exception within the restriction it qualifies before expressing the authorization conditions. An exception neither supplies an independent grant nor expands the grant's principal population or waives unrelated restrictions. Combine cumulative prerequisites with conjunction and alternative qualifying paths with disjunction. Preserve implication direction, negation, comparison boundaries, and hierarchy direction. Keep restrictions attached to their stated actions, resources, and principal populations. Multiple roles can coexist; do not make roles exclusive or let an overlapping role bypass an applicable prohibition.",
+    "Express these boundaries directly in Cedar. Separate action rules when their conditions differ. Use forbids with precisely scoped conditions where needed to preserve stated prohibitions across applicable permits. Match enum entities, strings, entity references, sets, numbers, extension values, and hierarchy membership to the schema; distinguish equality, set containment, and entity ancestry. Guard optional attribute reads with has, including in negative conditions, while preserving whether absence should allow or block access. Mentally check that explicit success cases satisfy a permit without matching a forbid, and that every stated restriction remains effective across overlapping grants. Follow the fixed final policy-output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every affirmative grant, required action, and explicit success obligation is represented.",
+    "Waived prerequisites are waived consistently in permits and forbids.",
+    "No unsupported eligibility condition or broader principal population was introduced.",
+    "Cumulative restrictions, alternatives, overlapping roles, and forbid precedence compose correctly.",
+    "Schema identifiers, types, optional guards, comparison direction, hierarchy direction, and Cedar syntax are correct."
+  ]
+}

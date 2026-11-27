@@ -1,6 +1,6 @@
 """Protocol v2 batch integrity check (read-only; zero model calls, zero solver runs).
 
-  check_batch_integrity_v2.py --experiment ID [--output FILE]
+  check_batch_integrity_v2.py --experiment ID [--output FILE] [--freeze NAME]
 
 For a completed scripts/run_policies_v2.py batch, checks that:
 
@@ -19,7 +19,8 @@ For a completed scripts/run_policies_v2.py batch, checks that:
   the upstream-archive bytecode recorded before evaluation in any
   `<experiment>/pre_existing_upstream_bytecode.json`, with unchanged hashes for the latter
   (nothing new was written);
-- the experiment freeze still checks.
+- the experiment freeze still checks (`--freeze NAME`, default `freeze`, i.e. `<experiment>/freeze.json`;
+  E11 uses `freeze-g4a`), and the runner state names the same freeze when it records one.
 
 Writes a JSON report to a new file (default <experiment>/integrity.json); never overwrites.
 Exit status 0 only when every check passes.
@@ -35,7 +36,7 @@ from harness_lab.backend import digest, write_json
 from harness_lab.env_v2 import DATA_MANIFEST, LEDGER, REPO, VERIFIER, load, require_v2_environment
 from harness_lab.protocol import check_freeze
 from harness_lab.raw_store import from_configs
-from harness_lab.runner_v2 import entry_paths
+from harness_lab.runner_v2 import entry_paths, freeze_file
 from harness_lab.verifier_v2 import VerifierV2
 
 TOKENS = ('input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens')
@@ -52,7 +53,7 @@ def rehash(folder, recorded):
     return bad
 
 
-def check(experiment):
+def check(experiment, freeze_name='freeze'):
     base = REPO / 'artifacts/experiments' / experiment
     plan = json.loads((base / 'plan.json').read_text())
     store = from_configs(REPO)
@@ -131,14 +132,16 @@ def check(experiment):
     changed_upstream = [p for p, h in upstream.items() if p in found and digest((store.current_root / p).read_bytes()) != h]
     problems += [f'upstream bytecode changed: {p}' for p in changed_upstream]
     try:
-        frozen = check_freeze(base / 'freeze.json')
-        freeze = {'valid': True, 'freeze_sha256': frozen['freeze_sha256'], 'files': len(frozen['files'])}
+        frozen = check_freeze(freeze_file(base, freeze_name))
+        freeze = {'name': freeze_name, 'valid': True, 'freeze_sha256': frozen['freeze_sha256'], 'files': len(frozen['files'])}
     except RuntimeError as exc:
         freeze = {'valid': False, 'error': str(exc)}
         problems.append('freeze check failed: ' + str(exc))
     state = json.loads((base / 'run_state.json').read_text())
     if state.get('state') != 'completed':
         problems.append(f"runner state {state.get('state')}")
+    if 'freeze' in state and state['freeze'] != f'{freeze_name}.json':
+        problems.append(f"runner used {state['freeze']}, not {freeze_name}.json")
     status = Counter(a['status'] for a in attempts)
     elapsed = [a['elapsed_seconds'] for a in attempts if a.get('elapsed_seconds') is not None]
     drift = [abs(a['wall_minus_monotonic_seconds']) for a in attempts if a.get('wall_minus_monotonic_seconds') is not None]
@@ -170,12 +173,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--experiment', required=True)
     parser.add_argument('--output')
+    parser.add_argument('--freeze', default='freeze', help='freeze name in the experiment directory (default: freeze)')
     args = parser.parse_args()
     require_v2_environment()
     out = Path(args.output) if args.output else REPO / 'artifacts/experiments' / args.experiment / 'integrity.json'
     if out.exists():
         parser.error('Output exists; never overwrite')
-    report = check(args.experiment)
+    report = check(args.experiment, args.freeze)
     write_json(out, report)
     print(json.dumps({k: v for k, v in report.items() if k != 'problems'} | {'problems': report['problems'][:20]}, indent=2))
     return 0 if report['passed'] else 1

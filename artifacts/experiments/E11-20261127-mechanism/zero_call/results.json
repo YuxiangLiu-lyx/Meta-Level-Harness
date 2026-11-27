@@ -1,0 +1,1250 @@
+{
+  "analysis": "E11 pre-G4 zero-call analyses",
+  "sanitized": "Held-out fragments removed at the G5 decision (2026-11-28). The original is in the raw store; see artifacts/maintenance/M2-20261128-heldout-sanitization/.",
+  "hash_rule": "sha256 over UTF-8 canonical JSON (json.dumps with sort_keys=True, ensure_ascii=False, separators=(',', ':')) of the original object; for a sentence, sha256 over its UTF-8 text",
+  "a_conservative_vs_overdeny": {
+    "status": "EXPLORATORY; post hoc; descriptive only",
+    "conservative_count": {
+      "manual": 0,
+      "meta-r01": 2,
+      "meta-r02": 2,
+      "meta-r03": 2,
+      "meta-r04": 0,
+      "meta-r05": 4,
+      "meta-r06": 2,
+      "meta-r07": 3,
+      "meta-r08": 1,
+      "refine-r01": 3,
+      "refine-r02": 4,
+      "refine-r03": 3,
+      "refine-r04": 5,
+      "refine-r05": 3,
+      "refine-r06": 3,
+      "refine-r07": 3,
+      "refine-r08": 5
+    },
+    "e10_test_confirmed_overdeny": {
+      "manual": 46,
+      "meta-r01": 71,
+      "meta-r02": 84,
+      "meta-r03": 61,
+      "meta-r04": 59,
+      "meta-r05": 73,
+      "meta-r06": 56,
+      "meta-r07": 60,
+      "meta-r08": 64,
+      "refine-r01": 69,
+      "refine-r02": 68,
+      "refine-r03": 74,
+      "refine-r04": 72,
+      "refine-r05": 69,
+      "refine-r06": 69,
+      "refine-r07": 72,
+      "refine-r08": 73
+    },
+    "manual_plus_automatic": {
+      "n": 17,
+      "spearman": 0.5616691967008995,
+      "pearson": 0.584776200307583
+    },
+    "automatic_only": {
+      "n": 16,
+      "spearman": 0.4730713814922707,
+      "pearson": 0.4233566171778184
+    }
+  },
+  "b_qualitative_material": {
+    "status": "EXPLORATORY; descriptive; no causal claim",
+    "cases_from": "E10P-20261127-test-posthoc f_case_selection (fixed E10P rule)",
+    "scope_families": [
+      "only_when_necessary_condition",
+      "grant_only_stated",
+      "do_not_infer_permission"
+    ],
+    "harness_sentences": {
+      "manual": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#3"
+          ],
+          "text_sha256": "a346167498b353c3d7767921932dcec29a1d25ea0e8412280a317db4560907a0"
+        }
+      ],
+      "meta-r01": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2",
+            "only_when_necessary_condition#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "562c017238c8684db5dd6daf5d4605730622d224922043e75376033512793d75"
+        },
+        {
+          "field": "checklist",
+          "item": 5,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#5"
+          ],
+          "text_sha256": "18597f5574cec642740b7ec92d0d49f7875e53d25869bf6215f2ecc4cf8784eb"
+        }
+      ],
+      "meta-r02": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "e7fb7003c445766a46e0aea4b7b62cc17713bbfa611d6cfa2a0b09fd671b2f68"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "do_not_infer_permission#0",
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "13a9082e6ba991e9bd8430e44f3720affd1dd02dfe6b72055314071749298724"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "mixed",
+          "conservative_patterns": [
+            "default_deny#1",
+            "default_deny#2"
+          ],
+          "counter_patterns": [
+            "counter#1"
+          ],
+          "text_sha256": "b6633ac862104dbc374ff9a41a71238fc3d200387b22ef4321379346735e3f22"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 4,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0",
+            "counter#5"
+          ],
+          "text_sha256": "a6a7a996228618c420082c014a41a47c1574440d23600ef53569f1b7a5826eac"
+        }
+      ],
+      "meta-r03": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "95874c5a2b90ab8b71b54729dac27b8d2042fdd790886efe1131fbb1e51f06de"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#5"
+          ],
+          "text_sha256": "ec3035e87b79bc40ec6a2b05ddbc75e1308a90e038ca8ea056ab8eaf085c3016"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 3,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "50cd34ee883beb4dcc9c7e062b31d6605385c2ad666e251f31666044e3e6dddf"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "517c036ab61419efcc2e9069909abf6450d107b5e355ff3dbf1f9de16c9be497"
+        },
+        {
+          "field": "checklist",
+          "item": 2,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#3"
+          ],
+          "text_sha256": "3318bd56f0efc87ec79b15b8b9e1bf96ecf916ccc281ee3d012c3789eed3d0c3"
+        }
+      ],
+      "meta-r04": [
+        {
+          "field": "instruction_blocks",
+          "item": 4,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "261e71d2bd5eabdcc5b2c2aa950de428c8c535bfa0ff8caa681bfeec541ba720"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 4,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "0524b085f151c17b52ef8a83f4437332b09ee292c4bfc58f1f0ffdf116c570d8"
+        }
+      ],
+      "meta-r05": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "3bcaf70337fee65cab604b17529689fe7d3a1bf7d91e3f134729c87e9b701044"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "do_not_infer_permission#0"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "bdd99b26d0dbd361f6b950cec90c9c9b7b50aec99fb3cd27f15f102864def5af"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "fb2b4c996258bee3c450a1d0785dc5759d281c47f1af6c2bb531e718941e5671"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 2,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "e2e92e6346e396456ab1b38a6dfa5bb799506614c5855f9cf817ddf50deae25d"
+        },
+        {
+          "field": "checklist",
+          "item": 0,
+          "label": "conservative",
+          "conservative_patterns": [
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "286cb21d44d2fc5ffef54831173becdec27b8720a1794244d584a9c295a6830f"
+        }
+      ],
+      "meta-r06": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "48feba7f0b45be0810ceed211a33980c17230da867a93d3adf31029a6aeae34a"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 2,
+          "label": "conservative",
+          "conservative_patterns": [
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "dec4712f47179374cbbbd981958ec9a149820e1940cf5d5e3b4e019c31b73960"
+        }
+      ],
+      "meta-r07": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "156f71145b614c7209df2b4c6b6fcd249d091938e4a9105d799387bb39b8b4b2"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "do_not_infer_permission#0"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "36eddb4d5ad29ad97bc377877f606b3e005feb39ed181e315c50959d6c29dd6f"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 3,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "78c338ecf4dc797f07d92d09e96a4df6779f6c0a7287d0c0c1a55062810342ae"
+        }
+      ],
+      "meta-r08": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2",
+            "only_when_necessary_condition#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "b6a582f0ab7114181c31ca1537fe252f2a897db8f5c721e1b1b210cbb21578ad"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#5"
+          ],
+          "text_sha256": "4df7cd89e853aadae0af846fb58d3891904cf6b5c33377bbf04eb9508384cc33"
+        }
+      ],
+      "refine-r01": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "3b854bf15f45bfb63b630caf2684872daff671f359848e36f4bd1a258ee4edcc"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "b2301a9168e5adb942cea62a551266ca4dc6ab7633fb6a043d68e8d458697a66"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "mixed",
+          "conservative_patterns": [
+            "absence_not_grant#0",
+            "do_not_infer_permission#0"
+          ],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "6e98fb64991fb7fae7bd5a011307ebbdf28b7dc418fcdeed0165bd447174eda9"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "33d64cae60f49f517aa60907f63032144722d0e38050938e39fb2d543cee53e5"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 3,
+          "label": "conservative",
+          "conservative_patterns": [
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "c99e6cb62c4f0a000cb5dc92ed9c71872e0dd0d102d52da511222c19654be9ef"
+        }
+      ],
+      "refine-r02": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "8b0dbb3045c84620628eb67998c445e19868b4568cb784d810f31a8ca3ef08ef"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "829f81293c637dd1d7b5550f310fdf7ce54b3e5758a679845aeaa17d6b6f6d8c"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "065b5b69be1899bb9f01ca20bcd229a9c356199d30dafdcec9b2c348280564e9"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "e65b8b4e4b009ccf944e41980229600adb94139469eba2166b22511ab58875f5"
+        },
+        {
+          "field": "checklist",
+          "item": 4,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#5"
+          ],
+          "text_sha256": "caeaa8a649dd2f9e6053a64d30d8d7f1c75d47b87fb0d81979177c7970c02dfc"
+        }
+      ],
+      "refine-r03": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "cd8e63ec8ac02037d96ced7673fdb6bf1b220fb2419ff2c2c35f059593e66d38"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "322e32dc84a358fc4d4d194bbb27a911066998e2884530ff3e2c86a16a5d8cc5"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 3,
+          "label": "conservative",
+          "conservative_patterns": [
+            "do_not_infer_permission#0"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "288469ddc16b98533adf728ce8be8b7cb30b3bbd9a8632bcb032b1bc0e2d83db"
+        }
+      ],
+      "refine-r04": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "36ce0e6445f8d0600ccfc9c84b7d6c12fdc94804047d48f3ed3b2b79f670164e"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "898fe487a9ddb827672c3fb70186b657b2279517d5249930a4d7e05e5a8aa845"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "945220cd6548824f78c6bbc24abfb1d807a198e3927d6224611b41375fca9c27"
+        }
+      ],
+      "refine-r05": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "79fd2651f5a746e55364cdef7e4160d80ba55d643e930826a48b1caa4b4c829b"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "cce6b60613d2c5561961e5463d44167c92085c00876cf6ced5635fa14bf675c1"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 2,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "d611cfd77799d8154241d31153e863e33eaa505e252c9d5937ad20e61248b8e6"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 2,
+          "label": "conservative",
+          "conservative_patterns": [
+            "do_not_infer_permission#0"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "52b48231c1bae8ae5a461311c937c600936da261c4d06a3eab0530e9c78a1548"
+        }
+      ],
+      "refine-r06": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "2655ddba8fb561efdf04a19c4f6a0462541100f3d6bf047117c582e363cb85e8"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "da5410348393d6823146e6e2d3e69eb1579332b057860425bb4c14db07c5261d"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "cf1e9f204a99086128a8fbf51f9a9d34dc430ba2ffc2b35facd1558ee0c89a44"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "do_not_infer_permission#0"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "48165b8ab15a72d0c6082d7590ad8d3dd203e32dc948b333736eb282059c015e"
+        }
+      ],
+      "refine-r07": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "12822aebf3bc4912933312617c6d402aeed6cb2ac893f614ae62f8f0b3fdbd0a"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "ab84b2099e6b4535001f07c9f648163e1dc7083a199a52de2d96a3aa71e96f80"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "0fb5c9be53014846ddbd1c92bb65329bff994928d98e75472c3fe12bfd37c707"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 3,
+          "label": "conservative",
+          "conservative_patterns": [
+            "do_not_infer_permission#0"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "6049d3aa40f10fa6b94febd2a6cd55d866bedeacd3babb9835a030742d3417cd"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 4,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "dc541370cd81bc089d011696ed3bfb4f7e44a3ff41aab5c2288b4c4ae7caf9db"
+        }
+      ],
+      "refine-r08": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#0"
+          ],
+          "text_sha256": "10863a4d646abc4475a57dd8ade9c84b30c42701916730a513e4247108a21105"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "5aaa46f039395abcc5e5022a3139f3328ce1f548b493c85fe0cf8b68dd293710"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "label": "conservative",
+          "conservative_patterns": [
+            "grant_only_stated#3"
+          ],
+          "counter_patterns": [],
+          "text_sha256": "87776e12de2b92b6356df9dc7af939bc8fbd196e01b2024fe5e3b07627359e7a"
+        },
+        {
+          "field": "instruction_blocks",
+          "item": 6,
+          "label": "counter",
+          "conservative_patterns": [],
+          "counter_patterns": [
+            "counter#5"
+          ],
+          "text_sha256": "e15aa638511064f2e8c8240f3d1f987babbe7002f94909ec443b4fd21bf4b916"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "scenario_id": "classified_documents-readDocument-T3-011",
+        "case_sha256": "7a85c91c21646e28166a1438b6cab0f009b6b50a97a4c65df8cd195a6e2a1355",
+        "rows": [
+          {
+            "harness": "manual",
+            "status": "PASS",
+            "confirmed_overdeny": false,
+            "confirmed_overgrant": false,
+            "denied_request_count": 0
+          },
+          {
+            "harness": "meta-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-compressed",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          }
+        ]
+      },
+      {
+        "scenario_id": "datacenter_access-enterCage-T2-064",
+        "case_sha256": "55fb63374c1128d8c7af418a4a29a196568c5f3bc2f39d48ca04a71ddd061eb1",
+        "rows": [
+          {
+            "harness": "manual",
+            "status": "PASS",
+            "confirmed_overdeny": false,
+            "confirmed_overgrant": false,
+            "denied_request_count": 0
+          },
+          {
+            "harness": "meta-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-compressed",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          }
+        ]
+      },
+      {
+        "scenario_id": "expense_reimbursement-approveReport-T3-093",
+        "case_sha256": "c39a9ebf229264ede001dc2c2d9a067d356f6bb2d0faf72ebb13973909a6e7af",
+        "rows": [
+          {
+            "harness": "manual",
+            "status": "PASS",
+            "confirmed_overdeny": false,
+            "confirmed_overgrant": false,
+            "denied_request_count": 0
+          },
+          {
+            "harness": "meta-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "refine-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          },
+          {
+            "harness": "meta-compressed",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 1
+          }
+        ]
+      },
+      {
+        "scenario_id": "immigration_casework-clearSecurityCheck-T3-016",
+        "case_sha256": "f4fb2300eadb1e48e6adc8e559c8ea72912f44960d2b7d1fa36597efe260a645",
+        "rows": [
+          {
+            "harness": "manual",
+            "status": "PASS",
+            "confirmed_overdeny": false,
+            "confirmed_overgrant": false,
+            "denied_request_count": 0
+          },
+          {
+            "harness": "meta-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r01",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r02",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r03",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r04",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r05",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r06",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r07",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "refine-r08",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          },
+          {
+            "harness": "meta-compressed",
+            "status": "SEMANTIC_FAIL",
+            "confirmed_overdeny": true,
+            "confirmed_overgrant": false,
+            "denied_request_count": 2
+          }
+        ]
+      }
+    ]
+  }
+}

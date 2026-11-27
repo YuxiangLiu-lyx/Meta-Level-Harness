@@ -1,12 +1,17 @@
 """Protocol v2 serial policy-generation batch: preregistered order, resumable, stop rules.
 
   run_policies_v2.py --experiment ID --make-plan --spec spec.json   # write plan.json (no calls)
-  run_policies_v2.py --experiment ID [--max-new-attempts N]         # execute (requires freeze.json)
+  run_policies_v2.py --experiment ID [--max-new-attempts N] [--freeze NAME]   # execute (requires <NAME>.json)
 
 Launch long batches detached (see scripts/launch_v2.sh) and monitor with scripts/status.py.
 A spec may name its own data manifest (`data_manifest`, default data/manifest_v2.json) and
 extra public-input files (`public_inputs`); the E10 test split uses this. Both are frozen
 with the experiment and the manifest hash is recorded in the plan.
+`--freeze` names the experiment freeze checked before the batch and before every entry (default
+`freeze`, i.e. `<experiment>/freeze.json`). E11 uses `freeze-g4a`, because its first run freeze
+(`freeze.json`) was superseded at G4 before any call and is never overwritten.
+Model input is built by `harness_v21.generation_input_v21`: identical to the v1 `generation_input`
+for every harness except the exact E11 null harness (protocol v2.1, E11 only).
 Stops (and records why) on: authentication failure, usage/quota limit, any tool event,
 an infrastructure failure that survives its single v1.1 retry, an incomplete earlier
 attempt, a verifier exception, unresolved evaluations above 2% of the planned batch,
@@ -23,8 +28,9 @@ from harness_lab.backend import digest, write_json
 from harness_lab.backend_v2 import STOP_STATUSES, BudgetExhausted, CodexBackendV2, IncompleteAttempt
 from harness_lab.construction_v2 import harness_path
 from harness_lab.env_v2 import DATA_MANIFEST, LEDGER, REPO, RUNTIME, VERIFIER, require_v2_environment
-from harness_lab.protocol import POLICY_SCHEMA, check_freeze, generation_input, parse_json
-from harness_lab.runner_v2 import build_plan, entry_paths, parse_policy, stop_for_unresolved
+from harness_lab.harness_v21 import generation_input_v21
+from harness_lab.protocol import POLICY_SCHEMA, check_freeze, parse_json
+from harness_lab.runner_v2 import build_plan, entry_paths, freeze_file, parse_policy, stop_for_unresolved
 from harness_lab.verifier_v2 import VerifierV2
 
 SPLIT_FILES = {'design20': 'data/design20.jsonl', 'validation20': 'data/validation20.jsonl',
@@ -81,10 +87,11 @@ def make_plan(experiment, spec_path, repo=REPO):
                       'plan_sha256': plan['plan_sha256']}))
 
 
-def run(experiment, max_new_attempts, repo=REPO):
+def run(experiment, max_new_attempts, repo=REPO, freeze_name='freeze'):
     repo = Path(repo)
     base = repo / 'artifacts/experiments' / experiment
-    check_freeze(base / 'freeze.json')
+    freeze = freeze_file(base, freeze_name)
+    frozen = check_freeze(freeze)
     plan = json.loads((base / 'plan.json').read_text())
     runtime = load_json(repo, RUNTIME)
     backend = CodexBackendV2(runtime, repo / LEDGER)
@@ -103,7 +110,8 @@ def run(experiment, max_new_attempts, repo=REPO):
     ledger_start = backend.attempts_used()
     state = {'experiment_id': experiment, 'pid': os.getpid(), 'started_utc': now(), 'state': 'running',
              'planned_generations': plan['planned_generations'], 'max_new_attempts': max_new_attempts,
-             'ledger_at_start': ledger_start, 'verifier_version': verifier.version}
+             'ledger_at_start': ledger_start, 'verifier_version': verifier.version,
+             'freeze': freeze.name, 'freeze_sha256': frozen['freeze_sha256']}
     write_json(base / 'run_state.json', state)
     records, unresolved = [], 0
 
@@ -125,8 +133,8 @@ def run(experiment, max_new_attempts, repo=REPO):
             return 0
         task_dir, score_dir = entry_paths(base, entry)
         try:
-            check_freeze(base / 'freeze.json')
-            prompt = generation_input(scenarios[entry['scenario_id']], harnesses[entry['harness']], public)
+            check_freeze(freeze)
+            prompt = generation_input_v21(scenarios[entry['scenario_id']], harnesses[entry['harness']], public)
             before = backend.attempts_used()
             result = backend.run_with_infra_retry(experiment, entry['task_id'], entry['generation_run'], 'a1', prompt,
                                                   task_dir, POLICY_SCHEMA)
@@ -173,11 +181,12 @@ def main():
     parser.add_argument('--make-plan', action='store_true')
     parser.add_argument('--spec')
     parser.add_argument('--max-new-attempts', type=int)
+    parser.add_argument('--freeze', default='freeze', help='freeze name in the experiment directory (default: freeze)')
     args = parser.parse_args()
     require_v2_environment()
     if args.make_plan:
         return make_plan(args.experiment, args.spec)
-    return run(args.experiment, args.max_new_attempts)
+    return run(args.experiment, args.max_new_attempts, freeze_name=args.freeze)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,95 @@
+{
+  "experiment_id": "E11-20261127-mechanism",
+  "status": "EXPLORATORY; post hoc hypotheses; preregistered before any E11 model call",
+  "order_seed": 2026112611,
+  "test_option": "option_A",
+  "unit_sets": [
+    {
+      "split": "option_A",
+      "units": [
+        {
+          "harness": "e11-null",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "manual",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "e11-manual-tp-conservative",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "e11-manual-tp-neutral",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "meta-r05",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "e11-meta-r05-rm",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "meta-r07",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "e11-meta-r07-rm",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "refine-r04",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "e11-refine-r04-rm",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "refine-r08",
+          "generation_run": "g1"
+        },
+        {
+          "harness": "e11-refine-r08-rm",
+          "generation_run": "g1"
+        }
+      ]
+    }
+  ],
+  "data_manifest": "data/manifest_test_v2.json",
+  "public_inputs": [
+    "data/test_option_A.jsonl"
+  ],
+  "ids_sha256": "7546291504af21af9a1360413dc2078c4410875a1a8f1d98d8761f223e43dcfe",
+  "planned_generations": 1800,
+  "conditions": {
+    "E11-NH": [
+      "e11-null"
+    ],
+    "E11-RM_ablated": [
+      "e11-meta-r05-rm",
+      "e11-meta-r07-rm",
+      "e11-refine-r04-rm",
+      "e11-refine-r08-rm"
+    ],
+    "E11-RM_control": [
+      "meta-r05",
+      "meta-r07",
+      "refine-r04",
+      "refine-r08"
+    ],
+    "E11-TP": [
+      "e11-manual-tp-conservative",
+      "e11-manual-tp-neutral"
+    ],
+    "E11-TP_control": [
+      "manual"
+    ]
+  },
+  "rules": "artifacts/experiments/E11-20261127-mechanism/rules/rule_outputs.json",
+  "rule_freeze": "artifacts/experiments/E11-20261127-mechanism/freeze-rule.json",
+  "preregistration": "artifacts/experiments/E11-20261127-mechanism/preregistration.md",
+  "analysis": "scripts/analyze_e11_v2.py --e11 E11-20261127-mechanism --e10 E10-20261126-test --output <new dir>"
+}

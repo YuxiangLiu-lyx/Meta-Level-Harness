@@ -1,0 +1,17 @@
+{
+  "instruction_blocks": [
+    "Translate the access-control requirements into a complete Cedar policy set. Identify each action, eligible principal, resource type, required condition, prohibition, and exception. Use only entity types, attributes, actions, and representations supported by the schema. Implement the stated permissions and restrictions together.",
+    "Before answering, check the policy mentally for both unauthorized permissions and missing required permissions. Keep distinct action rules separate when their conditions differ. Apply exceptions only to the restriction they qualify. Return one final policy set.",
+    "Follow the fixed final policy-output format. Use entity equality, hierarchy membership, set membership, and scalar comparisons according to their distinct meanings and schema types. Cedar names, syntax, types, membership operations, and optional attribute guards match the schema. Use exact schema identifiers and capitalization. Use schema-supported Cedar syntax, operators, entity literals, and extension methods. Use the schema as a vocabulary and type contract. Use exact schema identifiers and compatible entity, attribute, set, and context types."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every required action is covered.",
+    "Role, ownership, membership, and context conditions follow the requirements.",
+    "Prohibitions and exceptions compose correctly.",
+    "Optional attribute reads are guarded and Cedar syntax is valid."
+  ]
+}

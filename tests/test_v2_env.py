@@ -25,7 +25,8 @@ class Environment(unittest.TestCase):
         v2 = json.loads((ROOT / 'configs/runtime_v2.json').read_text())
         for key in EXPERIMENTAL:
             self.assertEqual(v1[key], v2[key], key)
-        self.assertEqual((v2['protocol'], v2['max_attempts'], v2['ledger']), ('v2', 4500, 'artifacts/task_ledger_v2.jsonl'))
+        # Cap amended from 4,500 to 6,500 for E11 (disclosed amendment, docs/RESEARCH_PROTOCOL.md).
+        self.assertEqual((v2['protocol'], v2['max_attempts'], v2['ledger']), ('v2', 6500, 'artifacts/task_ledger_v2.jsonl'))
         e0 = json.loads((ROOT / 'artifacts/experiments/E0-20261110-preflight/environment.json').read_text())
         self.assertEqual(hashlib.sha256(Path(v2['binary']).read_bytes()).hexdigest(), e0['cli_sha256'])
 
