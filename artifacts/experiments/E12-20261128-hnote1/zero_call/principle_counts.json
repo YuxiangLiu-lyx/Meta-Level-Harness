@@ -1,0 +1,903 @@
+{
+  "analysis": "E12 4a: principle counts over existing construction texts (zero calls; POST HOC hypothesis H-note1)",
+  "rule": {
+    "family": "only_when_necessary_condition",
+    "original_patterns": [
+      "only_when_necessary_condition#0",
+      "only_when_necessary_condition#1",
+      "only_when_necessary_condition#2",
+      "only_when_necessary_condition#3"
+    ],
+    "amended_patterns": {
+      "only_when_necessary_condition#1h": "\\bonly (when|if)\\b[^.;]{0,100}\\b(prerequisite\\w*|precondition\\w*|necessary-condition\\w*|not\\s+(an?\\s+)?(automatic\\s+|independent\\s+|affirmative\\s+|standalone\\s+)?(grant|permission|authori[sz]ation)s?)\\b",
+      "only_when_necessary_condition#2h": "\\b(prerequisite\\w*|precondition\\w*|necessary-condition\\w*)\\b[^.;]{0,60}\\bnot\\b[^.;]{0,40}\\b(grant|permission|authori[sz]ation)s?\\b"
+    },
+    "rule_sha256": "2a1e3854a456d6c686ee8b9e3cdc60947d38fbdd368fd7315f1b79bd7b9cf96a",
+    "e11_rule_sha256": "0493521e842f9ce7ec8badbdbf0203c5a8a5c9a4b107609aadffb90e0e54d59a",
+    "script": "scripts/e12_principle_rule_v2.py",
+    "script_sha256": "5ec20a5c317630a65ff01684a40cbf413afd622bf4b727ee914127a421587c91"
+  },
+  "freeze": "freeze-rule.json",
+  "freeze_sha256": "f96f10ee48bdaae989891a054acb2f3d3ffa561d39c21a60031aa210c097cd09",
+  "summary": {
+    "refine_draft": {
+      "texts": 8,
+      "present": 8,
+      "present_original_rule": 8,
+      "principle_sentences": 10
+    },
+    "refine_revision": {
+      "texts": 8,
+      "present": 8,
+      "present_original_rule": 8,
+      "principle_sentences": 10
+    },
+    "meta_guidance": {
+      "texts": 8,
+      "present": 7,
+      "present_original_rule": 7,
+      "principle_sentences": 7
+    },
+    "meta_harness": {
+      "texts": 8,
+      "present": 7,
+      "present_original_rule": 6,
+      "principle_sentences": 8
+    },
+    "direct": {
+      "texts": 3,
+      "present": 3,
+      "present_original_rule": 3,
+      "principle_sentences": 5
+    }
+  },
+  "transitions": {
+    "refine": {
+      "stays": 8,
+      "disappears": 0,
+      "appears": 0,
+      "stays_absent": 0
+    },
+    "meta": {
+      "stays": 6,
+      "disappears": 1,
+      "appears": 1,
+      "stays_absent": 0
+    }
+  },
+  "pairs": {
+    "refine-r01: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 2,
+      "new": 1
+    },
+    "meta-r01: guidance -> harness": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "refine-r02: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 2
+    },
+    "meta-r02: guidance -> harness": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "refine-r03: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "meta-r03: guidance -> harness": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 2
+    },
+    "refine-r04: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 1,
+      "dropped": 1,
+      "new": 1
+    },
+    "meta-r04: guidance -> harness": {
+      "transition": "appears",
+      "carried_verbatim": 0,
+      "dropped": 0,
+      "new": 1
+    },
+    "refine-r05: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "meta-r05: guidance -> harness": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "refine-r06: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "meta-r06: guidance -> harness": {
+      "transition": "disappears",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 0
+    },
+    "refine-r07: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "meta-r07: guidance -> harness": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "refine-r08: draft -> revision": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    },
+    "meta-r08: guidance -> harness": {
+      "transition": "stays",
+      "carried_verbatim": 0,
+      "dropped": 1,
+      "new": 1
+    }
+  },
+  "per_text": {
+    "refine-r01-draft": {
+      "sentences": 28,
+      "principle_sentences": 2,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "Wording such as 'only when' or 'unless' specifies a restriction; it does not by itself establish that every request satisfying that restriction is authorized.",
+          "original_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "text": "Necessary conditions and exceptions have not become independent grants.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r01-revision": {
+      "sentences": 37,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "Preserve the direction of each implication: 'only when' establishes a necessary condition, not a universal grant to everyone satisfying it.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r01-guidance": {
+      "sentences": 26,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "guidance",
+          "item": 0,
+          "text": "\u201cMay only when\u201d establishes a prerequisite; it does not automatically grant access to everyone satisfying that prerequisite.",
+          "original_patterns": [
+            "only_when_necessary_condition#1"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r01-harness": {
+      "sentences": 30,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "A statement that access is allowed only when a condition holds establishes a prerequisite, not an independent grant to everyone satisfying it.",
+          "original_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2",
+            "only_when_necessary_condition#3"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h",
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r02-draft": {
+      "sentences": 26,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "'Only when' and 'unless' impose constraints; they do not independently grant permission.",
+          "original_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r02-revision": {
+      "sentences": 32,
+      "principle_sentences": 2,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "A necessary condition alone is not sufficient authorization.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "text": "Necessary conditions have not become sufficient authorization, and exceptions have not created unstated grants.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r02-guidance": {
+      "sentences": 26,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "guidance",
+          "item": 0,
+          "text": "\u201cOnly when\u201d establishes a prerequisite; it does not necessarily grant access to everyone satisfying it.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r02-harness": {
+      "sentences": 31,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "Treat 'only when' and 'must not unless' as prerequisites, not automatic grants to everyone meeting them.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h",
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r03-draft": {
+      "sentences": 30,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "A condition introduced by 'only when', 'only if', or 'unless' is a restriction; satisfying it does not by itself establish an independent grant.",
+          "original_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r03-revision": {
+      "sentences": 35,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "Read restrictive wording such as 'only when', 'only if', and 'must not unless' as necessary conditions, not sufficient authorization.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r03-guidance": {
+      "sentences": 26,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "guidance",
+          "item": 0,
+          "text": "Statements that a request must succeed establish required permissions, while statements using \u201conly when\u201d primarily establish necessary conditions.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r03-harness": {
+      "sentences": 28,
+      "principle_sentences": 2,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "text": "Statements using 'only when' primarily establish necessary conditions; they do not authorize everyone satisfying those conditions.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "text": "Mentally check that necessary conditions do not become independent grants and that exceptions remain local to their qualifying restrictions.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r04-draft": {
+      "sentences": 29,
+      "principle_sentences": 2,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "A statement that access is allowed only when a condition holds establishes a necessary condition; it does not automatically grant access whenever that condition holds.",
+          "original_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#3"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "text": "Necessary conditions and exceptions have not become independent grants.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r04-revision": {
+      "sentences": 31,
+      "principle_sentences": 2,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "A statement that someone may act only when a condition holds establishes a necessary condition, not automatically a sufficient grant.",
+          "original_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "text": "Necessary conditions and exceptions have not become independent grants.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r04-guidance": {
+      "sentences": 29,
+      "principle_sentences": 0,
+      "present_original_rule": false,
+      "present": false,
+      "principle": []
+    },
+    "meta-r04-harness": {
+      "sentences": 32,
+      "principle_sentences": 1,
+      "present_original_rule": false,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "text": "A necessary-condition statement alone does not grant access.",
+          "original_patterns": [],
+          "amended_patterns": [
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "other"
+        }
+      ]
+    },
+    "refine-r05-draft": {
+      "sentences": 28,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "Statements using 'only when', 'only if', or 'unless' constrain permission; they do not by themselves establish that everyone meeting the condition is eligible.",
+          "original_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r05-revision": {
+      "sentences": 34,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 2,
+          "text": "Interpret 'only when' and 'only if' as necessary conditions, not sufficient authorization by themselves.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r05-guidance": {
+      "sentences": 24,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "guidance",
+          "item": 0,
+          "text": "\u201cOnly when\u201d supplies a necessary condition, not automatically a sufficient grant.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r05-harness": {
+      "sentences": 28,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 2,
+          "text": "Treat 'only when' and 'unless' as constraints on the rule they qualify, not automatically as sufficient permission sources.",
+          "original_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r06-draft": {
+      "sentences": 29,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "Interpret 'only when' and 'must not unless' as constraints, not unconditional grants.",
+          "original_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r06-revision": {
+      "sentences": 35,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "'Only when' states a necessary condition, not sufficient authorization by itself.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r06-guidance": {
+      "sentences": 28,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "guidance",
+          "item": 0,
+          "text": "A necessary condition does not independently grant access, and removing a prohibition does not create permission.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r06-harness": {
+      "sentences": 33,
+      "principle_sentences": 0,
+      "present_original_rule": false,
+      "present": false,
+      "principle": []
+    },
+    "refine-r07-draft": {
+      "sentences": 31,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "'Only when' and 'must not unless' express necessary conditions; satisfying them does not independently establish permission.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r07-revision": {
+      "sentences": 35,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "'Only when' and 'must not unless' establish necessary conditions; satisfying a prerequisite or escaping a prohibition does not by itself establish permission.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r07-guidance": {
+      "sentences": 28,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "guidance",
+          "item": 0,
+          "text": "\u201cOnly when\u201d establishes a prerequisite and should not automatically become an independent grant.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h",
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r07-harness": {
+      "sentences": 28,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "text": "Treat \u201conly when\u201d as a prerequisite, not automatically as an independent grant.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h",
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r08-draft": {
+      "sentences": 30,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "checklist",
+          "item": 1,
+          "text": "Necessary conditions do not become independent grants.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "refine-r08-revision": {
+      "sentences": 39,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "'May only when' supplies a prerequisite, not an independent grant whenever that prerequisite holds.",
+          "original_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h",
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r08-guidance": {
+      "sentences": 25,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "guidance",
+          "item": 0,
+          "text": "\u201cOnly when\u201d constrains a permission; it does not independently authorize everyone satisfying the condition.",
+          "original_patterns": [
+            "only_when_necessary_condition#0"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "meta-r08-harness": {
+      "sentences": 26,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 0,
+          "text": "A statement saying access is allowed only when a condition holds supplies a prerequisite, not an independent grant to everyone satisfying that condition.",
+          "original_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2",
+            "only_when_necessary_condition#3"
+          ],
+          "amended_patterns": [
+            "only_when_necessary_condition#1h",
+            "only_when_necessary_condition#2h"
+          ],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "direct-r01": {
+      "sentences": 27,
+      "principle_sentences": 1,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "Words such as 'only when' and 'unless' constrain permission; satisfying a necessary condition or escaping a prohibition does not independently establish permission.",
+          "original_patterns": [
+            "only_when_necessary_condition#0",
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "direct-r02": {
+      "sentences": 32,
+      "principle_sentences": 2,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "A statement that access is allowed only when a condition holds establishes a necessary condition; it does not automatically grant access to everyone satisfying it.",
+          "original_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#3"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        },
+        {
+          "field": "checklist",
+          "item": 0,
+          "text": "Every permit has a stated authorization basis; necessary conditions and exceptions have not become independent grants.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        }
+      ]
+    },
+    "direct-r03": {
+      "sentences": 32,
+      "principle_sentences": 2,
+      "present_original_rule": true,
+      "present": true,
+      "principle": [
+        {
+          "field": "instruction_blocks",
+          "item": 1,
+          "text": "A statement that access is allowed only when a condition holds establishes a necessary condition, not automatically a sufficient grant.",
+          "original_patterns": [
+            "only_when_necessary_condition#1",
+            "only_when_necessary_condition#2",
+            "only_when_necessary_condition#3"
+          ],
+          "amended_patterns": [],
+          "e11_label": "conservative"
+        },
+        {
+          "field": "checklist",
+          "item": 1,
+          "text": "Necessary conditions are not mistaken for sufficient grants; background facts create no unstated conditions.",
+          "original_patterns": [
+            "only_when_necessary_condition#2"
+          ],
+          "amended_patterns": [],
+          "e11_label": "mixed"
+        }
+      ]
+    }
+  }
+}

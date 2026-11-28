@@ -317,3 +317,60 @@ The full record is in `E11/g4_decision.json` and `E11/preregistration_g4_amendme
 - `E11/freeze-g4a.json` (with `snapshot-g4a.zip`) supersedes `E11/freeze.json`. The old freeze is kept unchanged, and no call was made under it.
 - `run_policies_v2.py` and `check_batch_integrity_v2.py` take `--freeze NAME` (default `freeze`). E11 uses `--freeze freeze-g4a`, and the runner records the freeze name and hash in `run_state.json`.
 - After the full test suite passes and the run freeze is made, the working tree is committed as a checkpoint (no push), and then the run starts.
+
+### G5 decision (2026-11-28)
+
+The full record is in `E12/g5_decision.json`.
+
+1. **Commit.** The E11 run records and E11A are committed without held-out content, and nothing is pushed. `E11/scores/` is kept out of git, because each score file names the held-out verification-plan checks. It has a verified raw-store copy.
+2. **Sanitization and history rewrite** (maintenance record M2).
+   - The repository is backed up as a git bundle in the raw store.
+   - The original `E11/zero_call/results.json` is moved to the raw store with a hash record. It is replaced in git by a version holding only IDs, labels, counts, statuses, and hashes.
+   - The unpushed checkpoint commit is rewritten with `git commit --amend`, so no reachable commit holds the original.
+   - All reachable history is scanned for held-out content (`scripts/scan_heldout_v2.py`). The findings are reported for the user's decision before any push.
+   - The E11 freezes that list the file now verify only against their snapshots.
+3. **Post hoc analyses (E11P), labelled post hoc.**
+   - the seen-cases sensitivity of M1-M4;
+   - the extended-variant partition (descriptive);
+   - generation-noise-inclusive intervals.
+
+   E11P also corrects one sentence of the E11 report about generation noise.
+
+### E12 exploratory H-note1 experiment (requested at G5, 2026-11-28; post hoc hypothesis, preregistered before any call)
+
+**Status: EXPLORATORY.** H-note1 was formed after E10 and E11. It states that the "only when is not a grant" principle in the automatic harnesses comes from over-generalizing design-packet note 1. Every E12 report must say that the hypothesis is post hoc. Earlier results are not changed.
+
+**Intervention (user-specified, deterministic).**
+
+- **Packet.** The design packet with item 1 of `sanitized_error_notes` removed, and everything else byte-identical (`scripts/e12_packet_v2.py`). The new packet file and the stage prompt each differ from the originals by exactly the one note-1 line (`E12/zero_call/prompt_identity.json`). The packet's own `packet_policy` sentence is kept verbatim.
+- **Who builds the harnesses.** The model builds them, in fresh tool-free sessions. The research engineer writes no harness text.
+- **Construction.** Eight harnesses, `e12-d01` to `e12-d08` (`scripts/build_e12_harnesses_v2.py`):
+  - The stage instruction is the one shared by Direct and refine-draft.
+  - The construction failure, retry, and stop rules are those of E7.
+  - The repeat identity enters only the task identity and cache key.
+
+**Rule.** The E12 principle rule (`scripts/e12_principle_rule_v2.py`) is the frozen E11 family `only_when_necessary_condition` plus one disclosed amendment: the hyphenated "necessary-condition" form that E11 missed.
+
+- It was frozen in `E12/freeze-rule.json` before it ran on any text.
+- Its zero-call count over the existing construction texts (4a) is in `E12/zero_call/principle_counts.json`.
+
+**Outcomes.**
+
+- **Primary (preregistered).** The proportion of built E12 harnesses that contain the principle, against the Refine drafts r01-r08 (full packet, same instruction). The analysis uses a Newcombe interval and is in `scripts/analyze_e12_v2.py`.
+- **Secondary (descriptive).** The 8 harnesses on the same 150 `option_A` test IDs, scenario-major, with order seed 2026112812: 1,200 generations. Success, overdeny, and overgrant are reported on the E11 subset and on the rest, against the E10 and E11 comparators. The analysis seed is 2026112813.
+
+**Cap amendment (disclosed).** The v2 cap rises from 6,500 to 7,500 attempts (`configs/runtime_v2.json`). The ledger stood at 5,780 before E12, and E12 plans 8 construction stages plus up to 1,200 generations. As in E11, cache re-runs of earlier v2 experiments under the amended config stop at the freeze or cache check before any call. Saved results are unaffected.
+
+**Freezes and gates.**
+
+- **G6.** After 4a, the packet, the prompt identity, the construction plan, the predictions, the analysis code, and the cap amendment: create `E12/freeze.json` (the construction run freeze, after a full test-suite pass), stop, and report. No model call before approval.
+- **After approval.**
+  1. Construction (checking `freeze.json` before every attempt).
+  2. The primary analysis.
+  3. The evaluation plan from the frozen template.
+  4. `E12/freeze-eval.json`.
+  5. The evaluation run (`run_policies_v2.py --freeze freeze-eval`).
+  6. The integrity check.
+  7. The secondary analysis.
+  8. Stop at **G7**.
+- **Stop conditions** are those of E10/E11.

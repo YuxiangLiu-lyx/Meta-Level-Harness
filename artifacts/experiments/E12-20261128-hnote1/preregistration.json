@@ -1,0 +1,51 @@
+{
+  "experiment_id": "E12-20261128-hnote1",
+  "status": "EXPLORATORY; post hoc hypothesis H-note1; preregistered at G6 before any E12 model call",
+  "hypothesis": "The 'only when is not a grant' principle in the automatic harnesses comes from over-generalizing design-packet note 1 (sanitized_error_notes item 1).",
+  "intervention": {
+    "packet": "artifacts/experiments/E12-20261128-hnote1/packet/design_packet_no_note1.json",
+    "packet_sha256": "d8c0430223662040834b8cec3f5c39ddec81aec774693c54ea16ce1c0a463b40",
+    "original_packet_sha256": "f4dc079b1cfff5462d01dd8b8520ebdea85ac410d7a1474b38eed71f99d9813b",
+    "removed": "sanitized_error_notes[0] only; every other byte identical (one line)",
+    "stage_instruction_sha256": "f3abb419a071d15f20ad5022e89220b872f8386ff3205c2b243191ad52160a26",
+    "prompt_sha256": "c213afbe752dc4a17eeff810e0a7aa97833ffa1c3cbfe98b10b36c6a1b23be84",
+    "harnesses": ["e12-d01", "e12-d02", "e12-d03", "e12-d04", "e12-d05", "e12-d06", "e12-d07", "e12-d08"],
+    "construction_failure_rule": "E7: DESIGN_INVALID kept and replaced once (a2); v1.1 single infrastructure retry; a stage failing twice yields no harness; no substitute"
+  },
+  "rule": {
+    "script": "scripts/e12_principle_rule_v2.py",
+    "freeze": "freeze-rule.json",
+    "family": "only_when_necessary_condition (frozen E11) plus hyphen twins #1h, #2h (disclosed amendment)",
+    "present": "at least one instruction-block or checklist sentence matches a family pattern"
+  },
+  "primary": {
+    "measure": "proportion of built E12 harnesses with the principle present",
+    "comparator": {"group": "Refine drafts r01-r08 (full packet, same stage instruction)", "present": 8, "n": 8,
+                   "source": "zero_call/principle_counts.json"},
+    "prediction": "E12 proportion - Refine-draft proportion < 0",
+    "interval": "95% Newcombe hybrid-score (method 10), z = 1.959964",
+    "verdict": {"supported": "upper limit < 0", "not_supported": "lower limit > 0", "inconclusive": "otherwise",
+                "not_estimable": "no E12 harness built"},
+    "supported_if_present_at_most": {"n8": 4, "n7": 4, "n6": 3},
+    "descriptive": ["comparison with all 11 full-packet first-stage outputs (11/11 present)", "one-sided Fisher exact p",
+                    "per-harness principle sentences"],
+    "code": "scripts/analyze_e12_v2.py primary"
+  },
+  "secondary": {
+    "status": "descriptive; no verdicts",
+    "evaluation": {"split": "option_A", "ids_sha256": "7546291504af21af9a1360413dc2078c4410875a1a8f1d98d8761f223e43dcfe",
+                   "units": "every built E12 harness, generation run g1", "order_seed": 2026112812, "planned_generations_max": 1200,
+                   "run_freeze": "freeze-eval.json"},
+    "outcomes": ["success", "confirmed overdeny", "confirmed overgrant"],
+    "partitions": {"subset": "E11 subset S (37; E11/subset/subset_rule_outputs.json)", "rest": 113, "all": 150},
+    "contrasts": ["E12 mean - E10 automatic mean", "E12 mean - E10 Refine mean", "E12 mean - E10 Manual",
+                  "E12 mean - E11 e11-null", "E12 mean - E11 Manual re-run",
+                  "E12 with principle - E12 without principle (if both non-empty)"],
+    "bootstrap": {"replicates": 100000, "seed": 2026112813, "partitions": "stratified paired (analyze_e11_subset_v2)",
+                  "all_150": "paired (analyze_e11_v2)", "quantiles": "type 7"},
+    "code": "scripts/analyze_e12_v2.py secondary"
+  },
+  "cap": {"from": 6500, "to": 7500, "ledger_before_e12": 5780},
+  "gates": {"G6": "after 4a, packet, prompt identity, plans, predictions, analysis code, and cap amendment; no call before approval",
+            "G7": "after construction, primary analysis, evaluation, integrity check, and secondary analysis"}
+}

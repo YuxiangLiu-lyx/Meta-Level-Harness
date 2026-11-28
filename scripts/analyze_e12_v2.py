@@ -1,0 +1,198 @@
+"""E12 (H-note1) preregistered analysis (EXPLORATORY; post hoc hypothesis). No model call, no solver run.
+
+  analyze_e12_v2.py primary   --experiment E12-<date>-hnote1 --output NEW_DIR                 # after construction
+  analyze_e12_v2.py secondary --experiment E12-<date>-hnote1 --e10 E10-20261126-test \\
+                              --e11 E11-20261127-mechanism --primary-results <primary results.json> \\
+                              --output NEW_DIR                                                # after evaluation
+
+**Primary outcome (preregistered).**
+
+- **Measure.** The proportion of E12 harnesses that state the "only when is not a grant" principle, under the
+  frozen E12 rule (`scripts/e12_principle_rule_v2.py`).
+- **Comparator.** The proportion among the Refine drafts r01-r08 (full packet, same stage instruction), from the
+  frozen 4a count (`<experiment>/zero_call/principle_counts.json`).
+- **Denominators.** The built E12 harnesses (construction failures are reported, never replaced) and the 8 drafts.
+- **Prediction (H-note1).** E12 proportion − draft proportion < 0.
+- **Interval.** A 95% Newcombe hybrid-score interval (method 10, Wilson limits, z = 1.959964).
+- **Verdict.**
+  - Supported: the upper limit is < 0.
+  - Not supported: the lower limit is > 0.
+  - Inconclusive: otherwise.
+  - Not estimable: no harness was built.
+- **Also reported (descriptive).**
+  - the same comparison against all 11 full-packet first-stage outputs (Refine drafts and Direct r01-r03);
+  - a one-sided Fisher exact p-value;
+  - the principle sentences of each harness.
+
+**Secondary outcome (descriptive; no verdicts).** Test150 success, confirmed overdeny, and confirmed overgrant
+of the E12 harnesses, on the E11 subset S (37), the rest R (113), and all 150.
+
+- **Units.** Per-unit rates for the E12 harnesses and for the comparators: E10 Manual, the 16 E10 automatic
+  harnesses, E10 Refine r01-r08, E11 `e11-null`, and the E11 Manual re-run.
+- **Contrasts.** The E12 mean minus each of:
+  - the E10 automatic mean;
+  - the E10 Refine mean;
+  - E10 Manual;
+  - E11 `e11-null`;
+  - the E11 Manual re-run.
+
+  When both groups are non-empty, also the E12 harnesses with the principle minus those without.
+- **Bootstrap.** For S, R, and S − R, the stratified paired bootstrap of `analyze_e11_subset_v2` with seed
+  2026112813. For all 150, the paired bootstrap of `analyze_e11_v2` with the same seed. 100,000 replicates; type-7
+  95% intervals.
+- **Caveat.** All of these contrasts cross runs (E12 versus E10 or E11), so a run-level shift is not covered. The
+  E11 estimate of that shift is +2.00 [−0.40, +4.40] pp for overdeny.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+import statistics
+import sys
+
+import analyze_e11_subset_v2 as sub
+import analyze_e11_v2 as ana
+import analyze_v2
+import e12_principle_rule_v2 as rule
+from harness_lab.backend import digest, write_json
+from harness_lab.construction_v2 import harness_path
+from harness_lab.env_v2 import REPO, require_v2_environment
+
+SEED = 2026112813
+Z = 1.959964
+REFINE = [f'refine-r{i:02}' for i in range(1, 9)]
+
+
+def wilson(k, n, z=Z):
+    if n == 0:
+        return None
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def newcombe(k1, n1, k2, n2, z=Z):
+    """95% hybrid-score interval for p1 - p2 (Newcombe 1998, method 10)."""
+    p1, p2 = k1 / n1, k2 / n2
+    (l1, u1), (l2, u2) = wilson(k1, n1, z), wilson(k2, n2, z)
+    d = p1 - p2
+    return d, (d - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), d + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2))
+
+
+def fisher_one_sided_less(k1, n1, k2, n2):
+    """P(X <= k1) for X ~ Hypergeometric(total successes k1 + k2, draws n1, population n1 + n2)."""
+    total, successes = n1 + n2, k1 + k2
+    denom = math.comb(total, n1)
+    return sum(math.comb(successes, x) * math.comb(total - successes, n1 - x)
+               for x in range(max(0, n1 - (total - successes)), k1 + 1)) / denom
+
+
+def verdict(interval):
+    lo, hi = interval
+    return 'supported' if hi < 0 else 'not supported' if lo > 0 else 'inconclusive'
+
+
+def primary(base):
+    metrics = json.loads((base / 'construction_metrics.json').read_text())
+    counts = json.loads((base / 'zero_call/principle_counts.json').read_text())
+    built = metrics['built']
+    harnesses = {}
+    for h in built:
+        data = json.loads((REPO / harness_path(h)).read_text())
+        if digest((REPO / harness_path(h)).read_bytes()) != metrics['harness_sha256'][h]:
+            raise ValueError(f'{h} changed after construction')
+        harnesses[h] = rule.assess(data)
+    drafts = [counts['per_text'][f'{r}-draft'] for r in REFINE]
+    directs = [counts['per_text'][f'direct-r{i:02}'] for i in (1, 2, 3)]
+    k_e12, n_e12 = sum(a['present'] for a in harnesses.values()), len(harnesses)
+    k_d, n_d = sum(a['present'] for a in drafts), len(drafts)
+    k_f, n_f = k_d + sum(a['present'] for a in directs), n_d + len(directs)
+    out = {'built': built, 'not_built': metrics['not_built'],
+           'rule': {'script': 'scripts/e12_principle_rule_v2.py', 'rule_sha256': rule.RULE_SHA256},
+           'e12': {'present': k_e12, 'n': n_e12, 'per_harness': harnesses},
+           'refine_drafts': {'present': k_d, 'n': n_d}, 'full_packet_first_stage': {'present': k_f, 'n': n_f}}
+    if n_e12 == 0:
+        out['prediction'] = {'verdict': 'not estimable'}
+        return out
+    d, ci = newcombe(k_e12, n_e12, k_d, n_d)
+    df, cif = newcombe(k_e12, n_e12, k_f, n_f)
+    out['prediction'] = {'claim': 'E12 proportion - Refine-draft proportion < 0', 'difference': d, 'interval_95': list(ci),
+                         'verdict': verdict(ci), 'fisher_one_sided_p_descriptive': fisher_one_sided_less(k_e12, n_e12, k_d, n_d)}
+    out['descriptive_vs_full_packet_first_stage'] = {'difference': df, 'interval_95': list(cif),
+                                                     'fisher_one_sided_p': fisher_one_sided_less(k_e12, n_e12, k_f, n_f)}
+    return out
+
+
+def secondary(experiment, e10_id, e11_id, primary_results):
+    subset = json.loads((REPO / 'artifacts/experiments' / e11_id / 'subset/subset_rule_outputs.json').read_text())
+    _, e12 = analyze_v2.load_records(experiment)
+    _, e10 = analyze_v2.load_records(e10_id)
+    _, e11 = analyze_v2.load_records(e11_id)
+    scenarios = sorted({r['scenario_id'] for r in e12})
+    if not (scenarios == sorted({r['scenario_id'] for r in e10}) == sorted({r['scenario_id'] for r in e11})):
+        raise ValueError('Scenario sets differ')
+    rows = {**ana.indicator_rows(e10, scenarios, 'E10'), **ana.indicator_rows(e11, scenarios, 'E11'),
+            **ana.indicator_rows(e12, scenarios, 'E12')}
+    units = sorted(h for e, h in rows if e == 'E12')
+    per = json.loads(Path(primary_results).read_text())['e12']['per_harness']
+    if sorted(per) != units:
+        raise ValueError('The primary results do not cover exactly the evaluated E12 harnesses')
+    present = {h: per[h]['present'] for h in units}
+    mean = {('E12', h): 1 / len(units) for h in units}
+    neg = lambda ws: {u: -w for u, w in ws.items()}
+    effects = {
+        'e12_mean_minus_e10_auto_mean': {**mean, **{('E10', h): -1 / len(ana.AUTOMATIC) for h in ana.AUTOMATIC}},
+        'e12_mean_minus_e10_refine_mean': {**mean, **{('E10', h): -1 / len(REFINE) for h in REFINE}},
+        'e12_mean_minus_e10_manual': {**mean, ('E10', 'manual'): -1},
+        'e12_mean_minus_e11_nh': {**mean, ('E11', 'e11-null'): -1},
+        'e12_mean_minus_e11_manual_rerun': {**mean, ('E11', 'manual'): -1},
+    }
+    with_p = [h for h in units if present.get(h) is True]
+    without_p = [h for h in units if present.get(h) is False]
+    if with_p and without_p:
+        effects['e12_with_principle_minus_without'] = {**{('E12', h): 1 / len(with_p) for h in with_p},
+                                                       **neg({('E12', h): 1 / len(without_p) for h in without_p})}
+    parts = sub.partition(scenarios, subset['subset_ids'])
+    by_part = sub.bootstrap(rows, parts, effects, seed=SEED)
+    contrasts = {f'{e}_{o}': (o, w) for e, w in effects.items() for o in ana.OUTCOMES}
+    overall = ana.bootstrap(rows, contrasts, seed=SEED)
+    table_units = [('E12', h) for h in units] + [('E10', 'manual')] + [('E10', h) for h in ana.AUTOMATIC] + \
+                  [('E11', 'e11-null'), ('E11', 'manual')]
+    return {'units': units, 'principle_present': present, 'subset_size': len(parts['subset']), 'rest_size': len(parts['rest']),
+            'effects_by_partition': by_part, 'effects_all_150': overall,
+            'unit_rates': sub.unit_rates(rows, table_units, parts),
+            'e12_mean_rates': {scope: {o: statistics.fmean(sub.rate(rows[('E12', h)][o], idx) for h in units) for o in ana.OUTCOMES}
+                               for scope, idx in {**parts, 'all': list(range(len(scenarios)))}.items()}}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('mode', choices=['primary', 'secondary'])
+    parser.add_argument('--experiment', required=True)
+    parser.add_argument('--e10')
+    parser.add_argument('--e11')
+    parser.add_argument('--primary-results', help='secondary: the results.json of the primary analysis')
+    parser.add_argument('--output', required=True)
+    args = parser.parse_args()
+    require_v2_environment()
+    out = Path(args.output)
+    if out.exists():
+        parser.error('Output exists; choose a new directory')
+    base = REPO / 'artifacts/experiments' / args.experiment
+    if args.mode == 'primary':
+        result = primary(base)
+    else:
+        if not (args.e10 and args.e11 and args.primary_results):
+            parser.error('secondary needs --e10, --e11, and --primary-results')
+        result = secondary(args.experiment, args.e10, args.e11, args.primary_results)
+    out.mkdir(parents=True)
+    write_json(out / 'results.json', {'analysis': f'E12 {args.mode} analysis',
+                                      'status': 'EXPLORATORY; post hoc hypothesis H-note1; preregistered at G6 before any E12 call',
+                                      'experiment': args.experiment, **result})
+    print(json.dumps(result.get('prediction', {'units': result.get('units')}), indent=1))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

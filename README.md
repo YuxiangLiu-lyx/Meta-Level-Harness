@@ -4,7 +4,7 @@ This repository implements a small exploratory comparison of editable static tas
 
 ## Current status
 
-**Protocol v2 (test complete, 2026-11-27; the exploratory E11 follow-up is complete and stopped at gate G5).** Phase 0 infrastructure and preregistration ([E6](artifacts/experiments/E6-20261126-v2-infra/report.md)) are complete with zero model calls. They were approved at gate G0 on 2026-11-26. Phase 1 is complete (1,274 v2 attempts). It covers:
+**Protocol v2 (test complete, 2026-11-27; the exploratory E11 follow-up is complete; E12 is frozen and stopped at gate G6).** Phase 0 infrastructure and preregistration ([E6](artifacts/experiments/E6-20261126-v2-infra/report.md)) are complete with zero model calls. They were approved at gate G0 on 2026-11-26. Phase 1 is complete (1,274 v2 attempts). It covers:
 
 - construction repeats, in [E7](artifacts/experiments/E7-20261126-construction/report.md);
 - validation100, in [E8](artifacts/experiments/E8-20261126-validation100/report.md);
@@ -25,7 +25,16 @@ The analysis is in [E10A](artifacts/experiments/E10A-20261127-test-analysis/repo
 - **NH.** It matched Manual. Against the automatic mean, its success gain was inconclusive (+3.7 pp [−3.0, +10.4]).
 - **Subset.** All four mechanism predictions (M1-M4) were supported: the effects concentrate in 37 scenarios selected by a requirement-text rule frozen before the run. On the other 113 scenarios, the automatic harnesses and Manual are close.
 
-The analysis is in [E11A](artifacts/experiments/E11A-20261127-mechanism-analysis/report.md). Phase 1 infrastructure includes the v2 runtime/verifier configs, per-attempt immutable evidence, validation100, and preregistered held-out test-ID samples (IDs only). The protocol is in the v2 section of [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md). v2 runs use `/opt/homebrew/bin/python3.13 -B` with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src` (`scripts/launch_v2.sh` for detached batches; `scripts/status.py` for monitoring). The development agent changed from Codex to Claude Code on 2026-11-26; the experimental runtime is unchanged. v1/v1.1 results below are unchanged and are not pooled with v2.
+The analysis is in [E11A](artifacts/experiments/E11A-20261127-mechanism-analysis/report.md).
+
+**After G5 (2026-11-28; stopped at gate G6).**
+
+- **[M2](artifacts/maintenance/M2-20261128-heldout-sanitization/report.md).** Held-out fragments were removed from the E11 zero-call results, and the unpushed history was rewritten. All history was then scanned for held-out content; the findings await the user's decision before any push.
+- **[E11P](artifacts/experiments/E11P-20261128-mechanism-posthoc/report.md)** holds three post hoc checks:
+  - M1-M4 stay supported without the seen cases;
+  - an extended subset shows the same concentration;
+  - conservative noise-inclusive intervals change only P3a, to inconclusive.
+- **[E12](artifacts/experiments/E12-20261128-hnote1/g6_report.md)** tests the post hoc hypothesis that the "only when is not a grant" principle comes from design-packet note 1. It builds 8 harnesses from the packet without that note. Its zero-call count found the principle in all 8 Refine drafts and all 3 Direct harnesses built from the full packet. E12 is frozen, and no E12 call has been made. Phase 1 infrastructure includes the v2 runtime/verifier configs, per-attempt immutable evidence, validation100, and preregistered held-out test-ID samples (IDs only). The protocol is in the v2 section of [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md). v2 runs use `/opt/homebrew/bin/python3.13 -B` with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src` (`scripts/launch_v2.sh` for detached batches; `scripts/status.py` for monitoring). The development agent changed from Codex to Claude Code on 2026-11-26; the experimental runtime is unchanged. v1/v1.1 results below are unchanged and are not pooled with v2.
 
 The [midterm progress report](reports/midterm/README.md) was revised on 2026-11-12 in response to peer feedback. The [anonymous ACL PDF](reports/midterm/main.pdf) contains 4 body pages, 1 reference page, and a 104-word abstract. It adds a concrete task example, a mechanism hypothesis, actual saved instruction excerpts, pinned CedarForge data provenance, and a staged experiment plan with budgets. Compilation, rendering, anonymity checks, and fresh saved-result recomputation pass; [verification](reports/midterm/verification.json) and the internal evidence map record their scope. AI-assisted drafting follows the student's confirmation of updated course rules. Final author review and manual OpenReview submission remain. The prior report is published at commit d71f606; this R2 revision is local and has not been committed or pushed.
 

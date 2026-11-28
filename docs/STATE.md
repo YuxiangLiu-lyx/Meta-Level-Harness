@@ -1,6 +1,38 @@
 # State
 
-## E11-20261127-mechanism (EXPLORATORY; post hoc hypotheses): EXECUTED and ANALYZED; stopped at G5
+## Current gate: G6 (E12 prepared and frozen; no E12 model call made)
+
+**G5 decision** (user, 2026-11-28; `E12/g5_decision.json`). Items 1-4a are done, and 4b is prepared up to G6.
+
+- **1. Commit (done).** Commit `288d4b0` holds the E11 run records and E11A, with no push. `E11/scores/` is kept out of git, because the score files name held-out checks; its record is `E11/excluded_from_git-scores.json`.
+- **2. Sanitization and scan (done; M2,** `artifacts/maintenance/M2-20261128-heldout-sanitization/`).
+  - **Backup.** A git bundle in the raw store (`e64da304…`).
+  - **Sanitization.** The original `E11/zero_call/results.json` (`94e6b5f0…`) was moved to the raw store, and the sanitized version is in git.
+  - **History.** The checkpoint `65ed51b` was rewritten to `229264f`. No reachable commit holds the original blob. The old commit object is only in the local reflog.
+  - **Freezes.** The E11 freezes verify against their snapshots.
+  - **History scan (r3).** The findings after the test extraction are all in unpushed commits and await the user's decision:
+    - the E10 score files and `data/manifest_test_v2.json` (check names);
+    - the E10P report (requirement clauses);
+    - `g4_report.md` (paraphrase wording);
+    - one template-overlap test fixture.
+  - **Commit.** `c6e72a5`, amended once to remove a quote that the confirmation scan flagged.
+- **3. Post hoc analyses (done; E11P,** `artifacts/experiments/E11P-20261128-mechanism-posthoc/`; not committed).
+  - **(a)** M1-M4 stay supported without the 3 seen cases.
+  - **(b)** The extended partition (55 / 95) shows the same concentration. On R_ext, the automatic harnesses are not worse than Manual.
+  - **(c)** With the conservative noise-inclusive intervals, only P3a changes, to inconclusive (success [−14.12, +0.58]).
+  - **Correction.** The bootstrap already includes per-cell generation noise; what it leaves out is a run-level shift (overdeny +2.00 [−0.40, +4.40] pp). The E11 report has a correction note.
+- **4a. Principle count (done;** `E12/zero_call/principle_counts.json`). The rule was frozen in `E12/freeze-rule.json` (`f96f10ee…`) before it ran.
+  - **Presence.** Refine drafts 8/8, revisions 8/8, Meta guidance 7/8, Meta harnesses 7/8, Direct 3/3.
+  - **Refine draft → revision.** Always stays.
+  - **Meta.** It disappears once (r06, a known rule miss) and appears once (r04, the hyphen form).
+- **4b. E12 (prepared; frozen in `E12/freeze.json`,** `506def31…`, 153 files, 170/170 tests).
+  - **Packet.** `E12/packet/design_packet_no_note1.json` is the full packet minus the note-1 line. The prompt equals the 9 recorded E7 refine-draft/direct prompts minus that one line.
+  - **Plan.** 8 construction stages (`e12-d01` to `e12-d08`), the primary outcome against the Refine drafts' 8/8, and then 1,200 test150 generations (descriptive).
+  - **Cap.** 6,500 → 7,500, disclosed.
+  - **Report.** `E12/g6_report.md` lists the decisions, including the ceiling, the rule recall, the optional same-run controls, the M2 findings, and the commit.
+- **Gate G6.** No E12 call is made before the user's approval.
+
+## E11-20261127-mechanism (EXPLORATORY; post hoc hypotheses): EXECUTED and ANALYZED; G5 decided
 
 - **Report.** `artifacts/experiments/E11-20261127-mechanism/report.md`. Analysis outputs are in `artifacts/experiments/E11A-20261127-mechanism-analysis/` (`main/`, `subset/`).
 - **Run.**

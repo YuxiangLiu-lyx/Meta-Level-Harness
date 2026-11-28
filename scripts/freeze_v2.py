@@ -83,9 +83,11 @@ def main():
                        base / 'pre_existing_upstream_bytecode.json', base / 'freeze-config.json',
                        base / 'preregistration.json', base / 'preregistration.md', base / 'freeze-rule.json', base / 'g4_report.md',
                        base / 'g4_decision.json', base / 'preregistration_g4_amendment.md', base / 'preregistration_g4_amendment.json',
-                       base / 'freeze-subset-rule.json', base / 'freeze.json']
+                       base / 'freeze-subset-rule.json', base / 'freeze.json',
+                       base / 'g5_decision.json', base / 'construction_plan.json', base / 'g6_report.md']  # E12 (G5 decision)
            if (REPO / p).exists() and p != base / f'{args.name}.json']
-    for sub in ('rules', 'zero_call', 'subset'):  # E11 rule outputs, pre-G4 zero-call analyses, G4-amendment subset
+    # E11 rule outputs, pre-G4 zero-call analyses, G4-amendment subset; E12 zero-call outputs and modified packet.
+    for sub in ('rules', 'zero_call', 'subset', 'packet'):
         own += sorted(p.relative_to(REPO) for p in (REPO / base / sub).rglob('*') if p.is_file())
     files = sorted(set(common_files() + own))
     head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, cwd=REPO).stdout.strip()
@@ -101,8 +103,9 @@ def main():
         'test_sample_ids_sha256': {k: samples[k]['ids_sha256'] for k in ['option_A', 'option_A_fallback_120', 'option_B']},
         'decision_rule': 'sigma_h point estimate >= 4 pp -> Option A, else Option B',
         'seeds': {'grouping': 20261110, 'test_sample': 20261126, 'analysis': 20261126,
-                  'order': {'E8': 2026112608, 'E9V': 2026112609, 'E10': 2026112610, 'E11': 2026112611},
-                  'E11_analysis': 20261127, 'E11_subset_analysis': 2026112713},
+                  'order': {'E8': 2026112608, 'E9V': 2026112609, 'E10': 2026112610, 'E11': 2026112611, 'E12': 2026112812},
+                  'E11_analysis': 20261127, 'E11_subset_analysis': 2026112713, 'E11P_noise': 2026112801,
+                  'E12_analysis': 2026112813},
         'compression_instruction_sha256': COMPRESSION_INSTRUCTION_SHA256 if (REPO / E6 / 'g0_decisions.json').exists() else None,
         'g0_approved': (REPO / E6 / 'g0_decisions.json').exists(),
         'own_files': [str(p) for p in own],

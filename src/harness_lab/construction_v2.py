@@ -95,14 +95,16 @@ def compression_prompt(packet, harness, template):
 
 
 E11_HARNESS_ID = re.compile(r'e11-(null|(meta|refine)-r0[1-8]-rm|manual-tp-(conservative|neutral))')
+E12_HARNESS_ID = re.compile(r'e12-d0[1-8]')
 
 
 def harness_path(harness_id):
     """Registry: r01 harnesses are the existing E3/E3R files; later repeats live in harnesses_v2.
 
     E11 (exploratory, protocol v2.1) adds script-derived harnesses, all in harnesses_v2 under an
-    explicit allowlist of IDs; every earlier ID maps exactly as before."""
-    if E11_HARNESS_ID.fullmatch(harness_id):
+    explicit allowlist of IDs. E12 (H-note1) adds the model-built e12-d01..e12-d08 the same way.
+    Every earlier ID maps exactly as before."""
+    if E11_HARNESS_ID.fullmatch(harness_id) or E12_HARNESS_ID.fullmatch(harness_id):
         return Path('artifacts/harnesses_v2') / f'{harness_id}.json'
     if harness_id == 'manual':
         return Path('configs/manual.json')

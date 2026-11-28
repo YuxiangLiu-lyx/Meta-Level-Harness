@@ -1,0 +1,16 @@
+{
+  "gate": "G5",
+  "decision_date": "2026-11-28",
+  "statement": "The user's G5 decision after the E11 run and analysis.",
+  "decisions": [
+    "1. Commit the E11 run records and the E11A analysis (without held-out content); do not push.",
+    "2. Remove the held-out entity fragments from E11 zero_call/results.json: first back up the whole repository with git bundle; move the original file to the raw store with a hash record; replace it in the repository by a sanitized version holding only scenario IDs, counts, and hashes; rewrite the unpushed local history non-interactively so that no commit contains the original fragments. Then scan all tracked files (all history) for held-out requirement text, schema, policies, or counterexample fragments, and report. The user confirms again before any push.",
+    "3. Run three zero-call post hoc analyses, labelled post hoc: (a) remove the 3 seen cases and re-run the subset analysis (M1-M4); (b) a descriptive partition by the extended variant (55 scenarios); (c) estimate the generation variance from the 5 re-run pairs (E11 minus E10), add it to the intervals of the main contrasts, and report noise-inclusive intervals as a robustness check.",
+    "4a. Zero-call: with the frozen 'only when is not a grant' principle rule (the same rule as E11, plus the known missed hyphenated wording as a disclosed amendment), count its occurrences in the Refine r01-r08 drafts and revisions, the Meta r01-r08 guidance and final harnesses, and Direct r01-r03. Report mainly whether it appears or disappears between draft and revision, and between guidance and harness.",
+    "4b. New experiment E12: the design packet without item 1 of sanitized_error_notes (everything else byte-identical); 8 harnesses (d01-d08) built with the stage instruction shared by Direct and refine-draft. Primary outcome (preregistered): the proportion of harnesses that contain the principle, compared with the Refine drafts (full packet, same instruction). Secondary outcome: evaluate the 8 harnesses on test150 and report success and overdeny on the subset and on the rest. Raise the cap to 7,500 and disclose it in the protocol. Finish 4a first, freeze the E12 predictions and rule, and stop at G6 for the user's review; call only after approval."
+  ],
+  "implementation_notes": [
+    "Items 1-3 are recorded in artifacts/maintenance/M2-20261128-heldout-sanitization/ and artifacts/experiments/E11P-20261128-mechanism-posthoc/.",
+    "The E12 principle rule (scripts/e12_principle_rule_v2.py) is frozen in freeze-rule.json before it is run on any construction text."
+  ]
+}

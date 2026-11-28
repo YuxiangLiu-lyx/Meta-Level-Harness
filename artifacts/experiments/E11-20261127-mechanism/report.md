@@ -156,7 +156,14 @@ Seed 20261127; 100,000 paired scenario-bootstrap replicates; values in percentag
 | `refine-r08` | −4.00 [−8.00, +0.00] | +2.00 [−3.33, +7.33] | +0.00 [−4.67, +4.67] | 35 / 8 / 2 / 105 |
 | mean absolute | 1.87 | 2.27 | 2.13 | |
 
-Two of the 15 noise intervals exclude 0: meta-r05 success and meta-r07 overdeny. The scenario bootstrap holds the realized generations fixed, so its intervals do not include generation randomness. Effects of a few pp should be read against this table. The headline effects are larger than any noise value:
+Two of the 15 noise intervals exclude 0: meta-r05 success and meta-r07 overdeny. The scenario bootstrap holds the realized generations fixed, so its intervals do not include generation randomness.
+
+> **[Corrected at the G5 decision, E11P section (c).]** The previous sentence is not accurate.
+>
+> - **What the intervals already include.** With one generation per cell, per-cell generation noise is part of the scenario-to-scenario variation that the bootstrap resamples. So the intervals already include it, for inference over scenarios.
+> - **What they leave out.** A run-level shift between E10 and E11, which affects only the cross-run contrasts P1 and M1. The estimated overdeny shift is +2.00 [−0.40, +4.40] pp.
+> - **Two of 15 intervals excluding 0** has probability about 0.17 under the null.
+> - **Robustness check.** The user requested conservative noise-inclusive intervals, which count per-cell noise twice. They change only P3a, to inconclusive: its success component becomes [−14.12, +0.58]. Effects of a few pp should be read against this table. The headline effects are larger than any noise value:
 
 - the RM pooled overdeny effect, −10.0 pp;
 - the TP overdeny effects, +13.3 pp each.
@@ -326,7 +333,7 @@ What the tables show (descriptive):
 - **Exploratory, post hoc hypotheses, many contrasts.**
   - There is no multiplicity adjustment.
   - There is one generation per unit and scenario.
-  - The intervals reflect scenario sampling with the generations held fixed.
+  - The intervals reflect scenario sampling with the generations held fixed. **[See the correction in the noise section: per-cell noise is included; a run-level shift is not.]**
   - Two of the 15 E11 − E10 noise intervals exclude 0. In the subset scopes, noise alone gives an S − R of −13.37 [−23.20, −5.31] for meta-r07 overdeny.
   - Effects of the size of M1 and M3 (about ±30 pp) are well above this. Per-harness RM S − R differences in the 5-20 pp range are not.
 - **The subset rule was motivated by E10 outcomes.** It reads only requirement text and was frozen before any E11 output. But the user defined it after seeing the E10P cases, and 3 of the 37 S scenarios are E10P cases that the research engineer and the user had seen.
