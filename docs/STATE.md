@@ -1,6 +1,45 @@
 # State
 
-## E11-20261127-mechanism (EXPLORATORY; post hoc hypotheses): G4 approved, amended, re-frozen; run launched after the checkpoint commit
+## E11-20261127-mechanism (EXPLORATORY; post hoc hypotheses): EXECUTED and ANALYZED; stopped at G5
+
+- **Report.** `artifacts/experiments/E11-20261127-mechanism/report.md`. Analysis outputs are in `artifacts/experiments/E11A-20261127-mechanism-analysis/` (`main/`, `subset/`).
+- **Run.**
+  - 1,800 of 1,800 entries, all COMPLETED on a1. 0 retries, 0 timeouts, 0 tool events, 0 unresolved.
+  - From 2026-11-27T18:11:56Z to 23:59:18Z, under `freeze-g4a`. The v2 ledger went from 3,980 to 5,780 rows.
+  - `E11/integrity.json` passed.
+  - The excluded files (4 snapshots, `tasks/` with 5,400 files, and the subset evidence) were copied and verified; the record is `E11/excluded_from_git.json`.
+- **Preregistered predictions.** 95% paired bootstrap, seed 20261127; values in pp.
+  - **P1 (NH): inconclusive.**
+    - Success vs the E10 automatic mean: +3.67 [−2.96, +10.38], inconclusive.
+    - Overdeny: −9.58 [−16.46, −2.75], supported.
+  - **P2 pooled (RM): supported.** Overdeny −10.00 [−14.83, −5.33]; success +6.00 [+2.33, +10.00].
+    - Supported for meta-r07 and refine-r08.
+    - Inconclusive for meta-r05 and refine-r04, on the success component. The refine-r04 success interval has a lower bound of exactly 0.
+  - **P3a (TP vs the Manual re-run): supported.** Overdeny +13.33 [+6.67, +20.67]; success −6.67 [−13.33, −0.67].
+  - **P3b (TP conservative vs neutral): supported.** Overdeny +13.33 [+5.33, +21.33]; success −8.67 [−15.33, −2.67].
+  - **TP neutral − Manual:** success +2.00, overdeny +0.00 (both intervals include 0).
+  - **Success ordering:** Manual re-run 35.3% > NH 32.0% > E10 automatic mean 28.3%.
+  - **Generation-noise reference:** mean absolute 1.87 (success), 2.27 (overdeny), and 2.13 (overgrant) pp. Two of the 15 noise intervals exclude 0.
+- **Subset analysis** (G4 amendment; stratified bootstrap, seed 2026112713; S = 37, R = 113). **M1-M4 are all supported.**
+  - M1, NH − automatic, S − R: overdeny −30.55 [−48.23, −12.54]; success +29.22 [+12.67, +46.08].
+  - M2, RM pooled, S − R: overdeny −17.22 [−30.72, −3.55]; success +16.25 [+6.61, +26.63].
+  - M3, TP, S − R: overdeny +28.94 [+9.14, +48.70]; success −30.61 [−46.83, −15.28].
+  - M4, TP overdeny: within S +35.14 [+16.22, +54.05]; S − R +28.94. Within R it is +6.19 [+0.00, +13.27], reported without a verdict.
+  - **On S:** Manual, NH, and TP-neutral reach 17-19 of 37; the 16 automatic harnesses 5-10; TP-conservative 6.
+  - **On R:** the automatic mean is 31.0%, against Manual 31.9-33.6% and NH 27.4%.
+- **Main caveats.** All listed in the report:
+  - The subset rule was motivated by the E10P cases, and 3 of the 37 S scenarios are E10P cases.
+  - The classifier audit (option A).
+  - The Meta r04/r06 correction.
+  - H-note1 is untested.
+  - One generation per cell.
+- **Gate G5: decided (user, 2026-11-28).**
+  - The E11 run records and E11A are committed with no push. `scores/` is kept out of git because it names held-out checks.
+  - `E11/zero_call/results.json` is sanitized, and the unpushed history is rewritten (`65ed51b` became `229264f`). See M2.
+  - Post hoc analyses: E11P.
+  - The H-note1 count is done, and E12 is prepared to gate G6. See the sections above when they are added.
+
+### E11 history before the run
 
 - **Task.** The user's E11 task (2026-11-27) tests whether self-added harness constraints cause overdeny. It has three conditions: no harness (NH), removal of conservative sentences (RM), and transplant into Manual (TP), for 1,800 generations on the same 150 test IDs. The protocol section "E11 exploratory mechanism experiment" records:
   - the user's authorization of deterministic, script-applied harness interventions;
@@ -27,7 +66,7 @@
   - Run freeze: **`E11/freeze-g4a.json`**. It supersedes `E11/freeze.json`, which is kept unchanged and had no call made under it.
   - The runner and the integrity check take `--freeze freeze-g4a`.
   - Analyses: `scripts/analyze_e11_v2.py` (seed 20261127) and `scripts/analyze_e11_subset_v2.py` (seed 2026112713).
-- **Gate.** After the checkpoint commit (no push), the run is launched detached. The next stop is **G5**, after the run and the analysis. E11 snapshots, `tasks/`, and the subset evidence are listed in `.gitignore`.
+- **Checkpoint and launch.** Checkpoint commit `65ed51b` (no push), then the detached run. E11 snapshots, `tasks/`, and the subset evidence are listed in `.gitignore`.
 
 ## Protocol v2 G3 decisions carried out (2026-11-27)
 
