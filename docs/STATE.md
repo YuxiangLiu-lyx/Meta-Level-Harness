@@ -1,22 +1,46 @@
 # State
 
-## Current gate: G6 (E12 prepared and frozen; no E12 model call made)
+## Current gate: G6 decided (2026-11-28); M3 cleanup done; E12 amendment next
 
-**G5 decision** (user, 2026-11-28; `E12/g5_decision.json`). Items 1-4a are done, and 4b is prepared up to G6.
+**G6 decision** (user, 2026-11-28; recorded in `E12/g6_decision.json`). The order is item 6, then item 5, then the E12 amendment (items 1-3), freeze, and run (item 4).
 
-- **1. Commit (done).** Commit `288d4b0` holds the E11 run records and E11A, with no push. `E11/scores/` is kept out of git, because the score files name held-out checks; its record is `E11/excluded_from_git-scores.json`.
+- **6. Commit first (done).** E11P, the E11 report correction, the E12 preparation, and the doc updates were committed as `6ed13f1` (now `75274ef` after M3), with no push.
+- **5. Pre-push cleanup (done; M3,** `artifacts/maintenance/M3-20261128-prepush-sanitization/`).
+  - **Backup.** A new git bundle in the raw store (`448e9d0f…`, refs main `6ed13f1`, origin/main `d71f606`).
+  - **Kept out of git.** `E10/scores/` (2,700 files) and `data/manifest_test_v2.json` were copied to the raw store and verified, and are listed in `.gitignore`. The repository copies stay in place, byte-identical, because the runner and analyses read them. The record (`M3/excluded_from_git.json`) holds hashes and counts only.
+  - **Sanitized.** The E10P report (section (f)), `E11/g4_report.md` (section 6(b) table), and `tests/test_v2_e11_subset.py` (now a fictional fixture). The originals are in the raw store (`M3/text_replacements.json`).
+  - **History.** The unpushed commits were rewritten non-interactively (`scripts/prepush_cleanup_v2.py`): `79a50d3`→`9620e35`, `229264f`→`120362d`, `288d4b0`→`dab42a9`, `c6e72a5`→`55a5ae9`, `6ed13f1`→`75274ef`. The five earlier unpushed commits keep their IDs. None of the 2,704 removed blobs is reachable from any ref. The reflog is not pruned.
+  - **History scan after the rewrite.** 4 paths, down from 2,497: only the known P1 review-bundle overlap in pushed, pre-extraction history. No finding after the test extraction.
+  - **Freezes that M3 makes unverifiable against the working tree.** All 15 v2 freezes still match their own snapshots, so each remains verifiable with `scripts/check_freeze_snapshot.py`.
+
+    | Freeze | Differs because of M3 | Already differed before M3 |
+    | --- | --- | ---: |
+    | `E11/freeze-g4a.json` (E11 run freeze) | `E11/g4_report.md`, `tests/test_v2_e11_subset.py` | 6 files |
+    | `E11/freeze-subset-rule.json` | `tests/test_v2_e11_subset.py` | 7 files |
+    | `E12/freeze-rule.json` | `tests/test_v2_e11_subset.py` | 5 files |
+    | `E12/freeze.json` (G6 run freeze; never used for a call) | `tests/test_v2_e11_subset.py` | 0 files |
+
+    The other 11 v2 freezes already differed from the working tree through earlier disclosed changes; M3 adds nothing to them. The kept-out manifest is byte-identical on disk, so no freeze changes on this machine; in a fresh clone the seven freezes that list it would verify only against their snapshots.
+- **1-4. E12 amendment.** Not yet done: the three-level decision table, the broader descriptive principle variant, the same-batch Direct r01-r03 and Manual controls (600 extra generations), the cap 7,500 → 8,000, and no gate between construction and evaluation. A new freeze comes before any E12 call.
+
+## G5 decision carried out (2026-11-28)
+
+**G5 decision** (user, 2026-11-28; `E12/g5_decision.json`). Items 1-4a are done, and 4b was prepared up to G6. Commit IDs below are the post-M3 IDs.
+
+- **1. Commit (done).** Commit `dab42a9` (was `288d4b0` before M3) holds the E11 run records and E11A, with no push. `E11/scores/` is kept out of git, because the score files name held-out checks; its record is `E11/excluded_from_git-scores.json`.
 - **2. Sanitization and scan (done; M2,** `artifacts/maintenance/M2-20261128-heldout-sanitization/`).
   - **Backup.** A git bundle in the raw store (`e64da304…`).
   - **Sanitization.** The original `E11/zero_call/results.json` (`94e6b5f0…`) was moved to the raw store, and the sanitized version is in git.
-  - **History.** The checkpoint `65ed51b` was rewritten to `229264f`. No reachable commit holds the original blob. The old commit object is only in the local reflog.
+  - **History.** The checkpoint `65ed51b` was rewritten to `229264f` (now `120362d` after M3). No reachable commit holds the original blob. The old commit object is only in the local reflog.
   - **Freezes.** The E11 freezes verify against their snapshots.
   - **History scan (r3).** The findings after the test extraction are all in unpushed commits and await the user's decision:
     - the E10 score files and `data/manifest_test_v2.json` (check names);
     - the E10P report (requirement clauses);
     - `g4_report.md` (paraphrase wording);
     - one template-overlap test fixture.
-  - **Commit.** `c6e72a5`, amended once to remove a quote that the confirmation scan flagged.
-- **3. Post hoc analyses (done; E11P,** `artifacts/experiments/E11P-20261128-mechanism-posthoc/`; not committed).
+    - All four were handled by M3 at the G6 decision.
+  - **Commit.** `c6e72a5` (now `55a5ae9`), amended once to remove a quote that the confirmation scan flagged.
+- **3. Post hoc analyses (done; E11P,** `artifacts/experiments/E11P-20261128-mechanism-posthoc/`).
   - **(a)** M1-M4 stay supported without the 3 seen cases.
   - **(b)** The extended partition (55 / 95) shows the same concentration. On R_ext, the automatic harnesses are not worse than Manual.
   - **(c)** With the conservative noise-inclusive intervals, only P3a changes, to inconclusive (success [−14.12, +0.58]).
@@ -30,7 +54,7 @@
   - **Plan.** 8 construction stages (`e12-d01` to `e12-d08`), the primary outcome against the Refine drafts' 8/8, and then 1,200 test150 generations (descriptive).
   - **Cap.** 6,500 → 7,500, disclosed.
   - **Report.** `E12/g6_report.md` lists the decisions, including the ceiling, the rule recall, the optional same-run controls, the M2 findings, and the commit.
-- **Gate G6.** No E12 call is made before the user's approval.
+- **Gate G6.** Decided by the user on 2026-11-28 (above).
 
 ## E11-20261127-mechanism (EXPLORATORY; post hoc hypotheses): EXECUTED and ANALYZED; G5 decided
 
@@ -67,7 +91,7 @@
   - One generation per cell.
 - **Gate G5: decided (user, 2026-11-28).**
   - The E11 run records and E11A are committed with no push. `scores/` is kept out of git because it names held-out checks.
-  - `E11/zero_call/results.json` is sanitized, and the unpushed history is rewritten (`65ed51b` became `229264f`). See M2.
+  - `E11/zero_call/results.json` is sanitized, and the unpushed history is rewritten (`65ed51b` became `229264f`, now `120362d`). See M2 and M3.
   - Post hoc analyses: E11P.
   - The H-note1 count is done, and E12 is prepared to gate G6. See the sections above when they are added.
 
