@@ -1,0 +1,18 @@
+{
+  "record": "tracked file replaced by a sanitized version; original moved to the raw store",
+  "decision": "G5 decision (user, 2026-11-28), item 2",
+  "path": "artifacts/experiments/E11-20261127-mechanism/zero_call/results.json",
+  "kind": "e11_zero_call",
+  "raw_root_from": "configs/runtime_v2.json",
+  "raw_root": "/Users/liuyuxiang/developer/harness_experiment_raw",
+  "external_path_rel": "repo_excluded_v2/artifacts/experiments/E11-20261127-mechanism/zero_call/results.json",
+  "original_sha256": "94e6b5f0fdeb2b026b7349ddbcf4db2443d6a1fcd7564460056c4151a41e22a1",
+  "original_bytes": 80303,
+  "sanitized_sha256": "23e370a0138992bf438c6f069758ac58a9924bc34abf6f9d3b7d93493cb54a9b",
+  "sanitized_bytes": 39378,
+  "removed": [
+    "part b harness sentence texts (replaced by text_sha256; the texts are harness text, not held-out content)",
+    "part b denied requests: check name, principal, principal entity, context (replaced by a per-row count and a per-case case_sha256)"
+  ],
+  "hash_rule": "sha256 over UTF-8 canonical JSON (json.dumps with sort_keys=True, ensure_ascii=False, separators=(',', ':')) of the original object; for a sentence, sha256 over its UTF-8 text"
+}
