@@ -1,0 +1,137 @@
+{
+  "experiment_id": "E13-20261128-confirm",
+  "status": "CONFIRMATORY; preregistered and frozen before any E13 model call and before the 225 scenarios are opened",
+  "decision": "artifacts/experiments/E12-20261128-hnote1/g7_decision.json (item 4)",
+  "data": {
+    "record": "data/unused225_ids_v2.json",
+    "record_sha256": "796ccfa8a43fcc01061be1bcbb1a43d646a95074e4352a91465245a4445e00ef",
+    "rule": "data/manifest.json heldout_ids minus data/test_samples_v2.json option_A (test150)",
+    "count": 225,
+    "ids_sha256": "d68604bdd11bc3a3caefda479f156220217c366063a9fda76b700b6f927351b4",
+    "ids_text_sha256": "c32078a003c19d40fe7c388b6f94e944566745a2f9cc6256c39c178dd840a9d4",
+    "extraction": "scripts/prepare_e13_v2.py, only after freeze.json and the G8 approval; split unused225",
+    "public_inputs": "data/e13_unused225.jsonl",
+    "data_manifest": "data/manifest_e13_v2.json",
+    "ids_location": "data/unused225_ids_v2.json, kept out of git (G8 decision: the committed files hold ID hashes only); it is reproduced from committed files by scripts/e13_ids_v2.py and checked against ids_sha256"
+  },
+  "construction": {
+    "script": "scripts/build_e13_harnesses_v2.py",
+    "plan": "artifacts/experiments/E13-20261128-confirm/construction_plan.json",
+    "plan_sha256": "b5c7eab8a51e776a8ebea1a5f92807b93dcc3a27432c92a685f49f65898e13a4",
+    "order": [
+      "f01",
+      "n01",
+      "n02",
+      "f02",
+      "f03",
+      "n03",
+      "n04",
+      "f04",
+      "f05",
+      "n05",
+      "n06",
+      "f06"
+    ],
+    "packets": {
+      "f": {
+        "path": "artifacts/design_packet.json",
+        "sha256": "f4dc079b1cfff5462d01dd8b8520ebdea85ac410d7a1474b38eed71f99d9813b",
+        "prompt_sha256": "125171830baf3ba9f17efb86e9f948b49b459fd49ad6f51f7853be72a78c035e"
+      },
+      "n": {
+        "path": "artifacts/experiments/E13-20261128-confirm/packet/design_packet_no_note1.json",
+        "sha256": "d8c0430223662040834b8cec3f5c39ddec81aec774693c54ea16ce1c0a463b40",
+        "prompt_sha256": "c213afbe752dc4a17eeff810e0a7aa97833ffa1c3cbfe98b10b36c6a1b23be84"
+      }
+    },
+    "stage_instruction_sha256": "f3abb419a071d15f20ad5022e89220b872f8386ff3205c2b243191ad52160a26",
+    "failure_rule": "E7: DESIGN_INVALID kept and replaced once (a2); v1.1 single infrastructure retry; no substitute"
+  },
+  "evaluation": {
+    "units_if_all_built": [
+      "e13-f01",
+      "e13-f02",
+      "e13-f03",
+      "e13-f04",
+      "e13-f05",
+      "e13-f06",
+      "e13-n01",
+      "e13-n02",
+      "e13-n03",
+      "e13-n04",
+      "e13-n05",
+      "e13-n06",
+      "manual",
+      "e11-manual-tp-conservative"
+    ],
+    "controls": {
+      "manual": "5c5f32c9fad523a5563f5d69f0da1d150ec814713f6456d5736a47999bb8a92f",
+      "e11-manual-tp-conservative": "cc9bcd1a09012e3004e598609fd7720129ff6857e96177613e467faf05b0d567"
+    },
+    "generation_run": "g1",
+    "split": "unused225",
+    "order_seed": 2026112820,
+    "order": "runner scenario-major order with per-scenario rotation (runner_v2.build_plan)",
+    "planned_generations_if_all_built": 3150,
+    "plan_sha256_if_all_built": "73ef66004041c0b79191a592a8b3449ef4287fae891ad7033f46128f58f546ba"
+  },
+  "subset": {
+    "script": "scripts/e13_subset_v2.py",
+    "rule_script": "scripts/e11_subset_rule_v2.py",
+    "rule_script_sha256": "d836476e388550e7efa540a40c9266d6aac12bf7a7daceeaa4d690085a3a57b8",
+    "rule_sha256": "5efbf7f23b960880ebdc272e205b856174c6ad9278670bc36738ab55a2a4c67d",
+    "modification": "none"
+  },
+  "predictions": {
+    "C1": {
+      "outcome": "success",
+      "claim": "mean(n) - mean(f) > 0",
+      "bootstrap": "two-level (analysis_v2.two_level_bootstrap): n harnesses, f harnesses, one common scenario resample"
+    },
+    "C2": {
+      "outcome": "confirmed overdeny",
+      "claim": "mean(n) - mean(f) < 0",
+      "bootstrap": "as C1"
+    },
+    "C3": {
+      "outcome": "success",
+      "claim": "(mean(n) - mean(f))_S - (mean(n) - mean(f))_R > 0",
+      "bootstrap": "two-level, stratified (analyze_e13_v2.two_level_stratified): n harnesses, f harnesses, S within S, R within R"
+    },
+    "C4": {
+      "claim": "e11-manual-tp-conservative - manual: overdeny > 0 and success < 0",
+      "bootstrap": "paired scenario bootstrap (analyze_e11_v2.bootstrap), harnesses fixed",
+      "combination": "analyze_e11_v2.combine"
+    },
+    "C5": {
+      "claim": "proportion n - proportion f < 0 (frozen E12 principle rule)",
+      "interval": "Newcombe method 10, descriptive only",
+      "decision_rule": "not estimable if a group is empty; inconclusive if p_f <= 2/6 (G8); otherwise supported if p_n <= p_f/2, not supported if p_n >= 7/8 p_f, inconclusive otherwise"
+    }
+  },
+  "verdict_rule_c1_c4": "analyze_e11_v2.verdict: supported if the 95% interval lies entirely on the predicted side of 0; not supported if entirely on the other side; inconclusive otherwise",
+  "bootstrap": {
+    "replicates": 100000,
+    "seed": 2026112821,
+    "quantiles": "type 7",
+    "rng": "Python random.Random (MT19937); each call starts its own generator"
+  },
+  "cap": {
+    "previous": 8000,
+    "new": 11000,
+    "ledger_before_e13": 7588,
+    "planned_attempts": 3162
+  },
+  "gates": {
+    "G8": "stop after the freeze; the user approves before any call or extraction",
+    "G9": "report after the pipeline completes"
+  },
+  "pipeline": "scripts/run_e13_v2.py (construction, C5, extraction, bytecode, subset, plan, freeze-eval, evaluation, integrity, reconciliation, C1-C4)",
+  "analysis_outputs": {
+    "principle": "artifacts/experiments/E13A-20261128-confirm-analysis/principle/results.json",
+    "confirm": "artifacts/experiments/E13A-20261128-confirm-analysis/confirm/results.json"
+  },
+  "c5_g8_addition": "if p_f <= 2/6, C5 is inconclusive (no room for a drop); applied before the thresholds, covering k_f = 0; not estimable only if a group is empty",
+  "run_freeze": "freeze-g8.json (supersedes freeze.json; no call under freeze.json)",
+  "amendment": "preregistration_g8_amendment.md; g8_decision.json"
+}

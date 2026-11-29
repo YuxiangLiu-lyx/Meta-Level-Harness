@@ -4,7 +4,7 @@ This repository implements a small exploratory comparison of editable static tas
 
 ## Current status
 
-**Protocol v2 (test complete, 2026-11-27; the exploratory E11 and E12 follow-ups are complete; stopped at gate G7, 2026-11-28).** Phase 0 infrastructure and preregistration ([E6](artifacts/experiments/E6-20261126-v2-infra/report.md)) are complete with zero model calls. They were approved at gate G0 on 2026-11-26. Phase 1 is complete (1,274 v2 attempts). It covers:
+**Protocol v2 (test complete, 2026-11-27; the exploratory E11 and E12 follow-ups are complete; the confirmatory E13 is preregistered, frozen, and approved at G8; running, 2026-11-28).** Phase 0 infrastructure and preregistration ([E6](artifacts/experiments/E6-20261126-v2-infra/report.md)) are complete with zero model calls. They were approved at gate G0 on 2026-11-26. Phase 1 is complete (1,274 v2 attempts). It covers:
 
 - construction repeats, in [E7](artifacts/experiments/E7-20261126-construction/report.md);
 - validation100, in [E8](artifacts/experiments/E8-20261126-validation100/report.md);
@@ -27,7 +27,7 @@ The analysis is in [E10A](artifacts/experiments/E10A-20261127-test-analysis/repo
 
 The analysis is in [E11A](artifacts/experiments/E11A-20261127-mechanism-analysis/report.md).
 
-**After G5 and G6 (2026-11-28; stopped at gate G7).**
+**After G5-G8 (2026-11-28; E13 running).**
 
 - **[M2](artifacts/maintenance/M2-20261128-heldout-sanitization/report.md).** Held-out fragments were removed from the E11 zero-call results, and the unpushed history was rewritten. All history was then scanned for held-out content.
 - **[M3](artifacts/maintenance/M3-20261128-prepush-sanitization/report.md)** handled the remaining M2 findings at G6. E10 score files and the test manifest are kept out of git with verified raw copies; three texts were sanitized; the unpushed history was rewritten again. The history scan now finds only the known overlap in pushed, pre-extraction history. Nothing has been pushed.
@@ -38,6 +38,7 @@ The analysis is in [E11A](artifacts/experiments/E11A-20261127-mechanism-analysis
 - **[E12](artifacts/experiments/E12-20261128-hnote1/report.md)** (EXPLORATORY; post hoc hypothesis) tests whether the "only when is not a grant" principle comes from design-packet note 1. Eight harnesses were built from the packet without that note and evaluated with Direct r01-r03 and Manual in one interleaved batch (1,808 attempts).
   - **Primary (preregistered, G6 decision table): supported.** 3 of 8 harnesses state the principle, against 8 of 8 Refine drafts built from the full packet with the same stage instruction.
   - **Secondary (descriptive).** Against the same-batch Direct harnesses, success is +10.0 pp [+6.3, +13.9] and overdeny −14.7 pp [−19.4, −10.2], mostly on the E11 subset. Against the same-batch Manual, success is +3.3 pp [−1.8, +8.6]. The analysis is in [E12A](artifacts/experiments/E12A-20261128-hnote1-analysis/report.md).
+- **[E13](artifacts/experiments/E13-20261128-confirm/preregistration.md)** (CONFIRMATORY) tests the E12 and E11 findings on the 225 held-out scenarios that have never been opened: 6 full-packet against 6 no-note-1 harnesses built in one batch, plus Manual with and without the E11 conservative block, in one interleaved batch of 3,150 generations. Everything was preregistered and frozen, and committed and pushed as a public timestamp, before any E13 call and before the scenarios were opened (G8).
 
 Phase 1 infrastructure includes the v2 runtime/verifier configs, per-attempt immutable evidence, validation100, and preregistered held-out test-ID samples (IDs only). The protocol is in the v2 section of [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md). v2 runs use `/opt/homebrew/bin/python3.13 -B` with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src` (`scripts/launch_v2.sh` for detached batches; `scripts/status.py` for monitoring). The development agent changed from Codex to Claude Code on 2026-11-26; the experimental runtime is unchanged. v1/v1.1 results below are unchanged and are not pooled with v2.
 

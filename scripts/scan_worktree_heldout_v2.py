@@ -2,6 +2,7 @@
 
   scan_worktree_heldout_v2.py --output <repo-relative JSON> --evidence <absolute JSON path in the raw store>
                               [--extra-heldout-experiment ID ...] [--extra-excluded-construction ID ...]
+                              [--extra-heldout-manifest MANIFEST --extra-heldout-inputs INPUTS]
 
 `scan_heldout_v2.py` scans blobs reachable in git history. Files that are not committed yet are not in that history,
 so this script applies the same fingerprints and the same matching (`load_fingerprints`, `Fingerprints.final`,
@@ -16,6 +17,11 @@ untracked files that git does not ignore. Ignored files are not scanned; they ne
 - `--extra-excluded-construction ID`: that experiment's construction outputs (tasks whose name matches no test
   scenario, e.g. `e12-d01-draft`) become non-held-out sources, so harness texts built from the design packet are not
   reported as held-out.
+- `--extra-heldout-manifest M --extra-heldout-inputs I` (E13): the scenarios of another extracted held-out manifest
+  (for E13, `data/manifest_e13_v2.json` and `data/e13_unused225.jsonl`) become held-out sources with the same kinds as
+  the test scenarios: requirements and schema from the public inputs; intent, schema, reference policies (and their
+  file names as check names), and verification plans from the raw scenario directories. Their IDs also count as
+  scenario IDs for `--extra-heldout-experiment`.
 
 **Outputs.** The repository report holds paths, kinds, and counts only, never matched text. The evidence file, in
 the raw store, holds the matched features. Neither file may already exist.
@@ -35,6 +41,42 @@ def candidate_paths(repo):
     out = subprocess.run(['git', '-C', str(repo), 'ls-files', '-z', '--modified', '--others', '--exclude-standard'],
                          capture_output=True, check=True).stdout.decode()
     return sorted({p for p in out.split('\0') if p and (repo / p).is_file()})
+
+
+def add_manifest(prints, raw_root, repo, manifest_rel, inputs_rel):
+    """Held-out sources from another extracted manifest (same kinds as load_fingerprints). Returns (ids, counts)."""
+    manifest = json.loads((Path(repo) / manifest_rel).read_text())
+    records = {r['id']: r for r in manifest['records']}
+    counts = defaultdict(int)
+    for line in (Path(repo) / inputs_rel).read_text().splitlines():
+        if line.strip():
+            r = json.loads(line)
+            prints.add('heldout', 'requirements', r['requirements'], r['id'])
+            prints.add('heldout', 'schema', r['schema'], r['id'])
+            prints.add('heldout', 'identifier', r['schema'], r['id'])
+            counts['public_inputs'] += 1
+    for sid, rec in sorted(records.items()):
+        folder = Path(raw_root) / rec['scenario_directory_rel']
+        for p in sorted(folder.rglob('*')):
+            if not p.is_file() or '__pycache__' in p.parts:
+                continue
+            text = p.read_text(errors='replace')
+            rel = p.relative_to(folder).as_posix()
+            if rel == 'intent.md':
+                prints.add('heldout', 'requirements', text, sid)
+            elif rel.endswith('.cedarschema'):
+                prints.add('heldout', 'schema', text, sid)
+            elif rel.endswith('.cedar'):
+                prints.add('heldout', 'reference_policy', text, sid)
+                if rel.startswith('references/'):
+                    prints.add_features('heldout', 'check_name', {Path(rel).stem}, sid)
+            elif rel.endswith('.py'):
+                prints.add('heldout', 'verification_plan', text, sid)
+            else:
+                continue
+            prints.add('heldout', 'identifier', text, sid)
+            counts['material_files'] += 1
+    return set(records), dict(counts)
 
 
 def add_experiment(prints, raw_root, experiment, test_set, construction_only=False):
@@ -73,7 +115,11 @@ def main():
     parser.add_argument('--evidence', required=True)
     parser.add_argument('--extra-heldout-experiment', action='append', default=[])
     parser.add_argument('--extra-excluded-construction', action='append', default=[])
+    parser.add_argument('--extra-heldout-manifest')
+    parser.add_argument('--extra-heldout-inputs')
     args = parser.parse_args()
+    if bool(args.extra_heldout_manifest) != bool(args.extra_heldout_inputs):
+        parser.error('--extra-heldout-manifest and --extra-heldout-inputs go together')
     out, ev = REPO / args.output, Path(args.evidence)
     if out.exists() or ev.exists():
         parser.error('Output or evidence exists; choose new paths')
@@ -81,11 +127,15 @@ def main():
         parser.error('The evidence file must be outside the repository')
     raw_root = Path(json.loads((REPO / RUNTIME).read_text())['raw_root'])
     prints, allowed, test_ids = load_fingerprints(REPO, raw_root)
-    extra = {}
+    extra, scenario_set = {}, set(test_ids)
+    if args.extra_heldout_manifest:
+        more, extra[args.extra_heldout_manifest] = add_manifest(prints, raw_root, REPO, args.extra_heldout_manifest,
+                                                                args.extra_heldout_inputs)
+        scenario_set |= more
     for experiment in args.extra_heldout_experiment:
-        extra[experiment] = add_experiment(prints, raw_root, experiment, set(test_ids))
+        extra[experiment] = add_experiment(prints, raw_root, experiment, scenario_set)
     for experiment in args.extra_excluded_construction:
-        extra.setdefault(experiment, {}).update(add_experiment(prints, raw_root, experiment, set(test_ids), construction_only=True))
+        extra.setdefault(experiment, {}).update(add_experiment(prints, raw_root, experiment, scenario_set, construction_only=True))
     final, stats = prints.final(allowed)
     paths = candidate_paths(REPO)
     report, evidence, unscanned = {}, {}, {}

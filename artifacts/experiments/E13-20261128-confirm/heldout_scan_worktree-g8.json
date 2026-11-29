@@ -1,0 +1,93 @@
+{
+  "scan": "held-out test content in working-tree files that a commit would add or change (zero calls)",
+  "scope": {
+    "test_scenarios_fingerprinted": 150,
+    "not_fingerprinted": "the 225 unused held-out scenarios (closed; not read)"
+  },
+  "candidate_rule": "git ls-files --modified --others --exclude-standard (ignored files never enter git)",
+  "candidate_files": 30,
+  "extra_sources": {
+    "E12-20261128-hnote1": {
+      "heldout_model_outputs": 1800,
+      "heldout_verifier_outputs": 12662,
+      "excluded_model_outputs": 8
+    }
+  },
+  "fingerprints": {
+    "requirements": {
+      "heldout_features": 29738,
+      "dropped_as_non_heldout": 7050,
+      "used": 22688
+    },
+    "schema": {
+      "heldout_features": 7115,
+      "dropped_as_non_heldout": 2303,
+      "used": 4812
+    },
+    "reference_policy": {
+      "heldout_features": 9739,
+      "dropped_as_non_heldout": 1869,
+      "used": 7870
+    },
+    "verification_plan": {
+      "heldout_features": 37678,
+      "dropped_as_non_heldout": 3652,
+      "used": 34026
+    },
+    "check_name": {
+      "heldout_features": 1170,
+      "dropped_as_non_heldout": 17,
+      "used": 1153
+    },
+    "counterexample": {
+      "heldout_features": 130564,
+      "dropped_as_non_heldout": 8921,
+      "used": 121643
+    },
+    "generated_policy": {
+      "heldout_features": 30929,
+      "dropped_as_non_heldout": 5062,
+      "used": 25867
+    },
+    "identifier": {
+      "heldout_features": 2248,
+      "dropped_as_non_heldout": 741,
+      "used": 1507
+    }
+  },
+  "unscanned_or_partial": {},
+  "paths": [
+    ".gitignore",
+    "README.md",
+    "artifacts/experiments/E12-20261128-hnote1/heldout_scan_history-g7.json",
+    "artifacts/experiments/E13-20261128-confirm/construction_plan.json",
+    "artifacts/experiments/E13-20261128-confirm/freeze-g8-tests.log",
+    "artifacts/experiments/E13-20261128-confirm/freeze-g8.json",
+    "artifacts/experiments/E13-20261128-confirm/freeze-tests.log",
+    "artifacts/experiments/E13-20261128-confirm/freeze.json",
+    "artifacts/experiments/E13-20261128-confirm/g8_decision.json",
+    "artifacts/experiments/E13-20261128-confirm/packet/design_packet_no_note1.json",
+    "artifacts/experiments/E13-20261128-confirm/preregistration.json",
+    "artifacts/experiments/E13-20261128-confirm/preregistration.md",
+    "artifacts/experiments/E13-20261128-confirm/preregistration_g8_amendment.md",
+    "artifacts/experiments/E13-20261128-confirm/zero_call/prompt_identity.json",
+    "configs/runtime_v2.json",
+    "docs/EXPERIMENT_LOG.md",
+    "docs/RESEARCH_PROTOCOL.md",
+    "docs/STATE.md",
+    "scripts/analyze_e13_v2.py",
+    "scripts/build_e13_harnesses_v2.py",
+    "scripts/e13_ids_v2.py",
+    "scripts/e13_subset_v2.py",
+    "scripts/freeze_v2.py",
+    "scripts/prepare_e13_v2.py",
+    "scripts/run_e13_v2.py",
+    "scripts/scan_worktree_heldout_v2.py",
+    "src/harness_lab/construction_v2.py",
+    "tests/test_v2_e13_design.py",
+    "tests/test_v2_env.py",
+    "tests/test_v2_scan_worktree.py"
+  ],
+  "findings": {},
+  "paths_with_findings": 0
+}

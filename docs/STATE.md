@@ -1,13 +1,28 @@
 # State
 
-## Current gate: G7 decided (2026-11-28); E12 committed; E13 being prepared (next gate: G8)
+## Current gate: G8 approved (2026-11-28); E13 running (next gate: G9)
+
+**G8 decision** (user, 2026-11-28; `E13/g8_decision.json`). Approved; all six readings confirmed. One C5 addition: if p_f <= 2/6, C5 is inconclusive (no room for a drop), applied after the empty-group check and before the thresholds (`E13/preregistration_g8_amendment.md`). The run freeze is `E13/freeze-g8.json` (`0735b548…`, 176 files, 217 tests OK with 1 skip, cap 11,000), which supersedes `E13/freeze.json` (no call under it). The committed files hold ID hashes only: `data/unused225_ids_v2.json` is in `.gitignore`, and the ID list was removed from `E13/preregistration.json`. Before the run: commit and push the preregistration (public timestamp), then launch `scripts/run_e13_v2.py`.
+
+## E13 preparation (G8 report)
+
+**E13 (confirmatory; G7 decision item 4).** Preregistration `E13/preregistration.md` and `.json`; run freeze `E13/freeze.json` (`d51a6031…`, 173 files, 215/215 tests, cap 11,000, HEAD `cf42928`). No E13 call has been made, and none of the 225 scenarios has been opened.
+
+- **Data.** 225 unused held-out IDs (`data/unused225_ids_v2.json`, ids_sha256 `d68604bd…`): manifest held-out IDs minus test150. Extraction (`scripts/prepare_e13_v2.py`) requires the freeze and the G8 approval (`E13/g8_decision.json`).
+- **Construction.** 12 stages, ABBA order, `e13-f01..f06` (full packet, prompt `12517183…`) and `e13-n01..n06` (no note 1, prompt `c213afbe…`); E7 failure rule.
+- **Evaluation.** 14 units × 225 = 3,150 (order seed 2026112820; plan `73ef6600…` if all built): f, n, Manual, `e11-manual-tp-conservative`.
+- **Predictions.** C1-C4 (two-level, stratified two-level, and paired scenario bootstraps; seed 2026112821; E11 verdict rule) and C5 (principle presence; E12 table thresholds relative to f).
+- **Cap** 8,000 → 11,000 (disclosed). Ledger 7,588; E13 plans 3,162 attempts.
+- **After approval.** `scripts/launch_v2.sh E13-20261128-confirm scripts/run_e13_v2.py --experiment E13-20261128-confirm` runs everything to the analysis without a stop; then G9.
+
+## G7 decision carried out (2026-11-28)
 
 **G7 decision** (user, 2026-11-28; `E12/g7_decision.json`).
 
 - **1. Commit** all E12-related files, without the ignored held-out-derived content.
 - **2. The two-word role name** in `E11/preregistration_g4_amendment.md` stays unchanged. The M3 report records the decision: known; a generic job title; below the fingerprint threshold; assessed and kept; history not rewritten.
-- **3. Scan and push.** After the commit, scan all history again; if there is no new problem, push to origin.
-- **4. Prepare E13** (confirmatory; fully preregistered and frozen before any call and before the 225 unused held-out scenarios are opened); stop at G8.
+- **3. Scan and push (done).** Commit `cf42928` holds all E12 files. The full-history scan after it (`E12/heldout_scan_history-g7.json`) found the same 4 known paths as the M3 confirmation scan (pushed, pre-extraction P1 overlap) and no commit-message match; the only change is that the new commit also contains those already-pushed blobs. Pushed to origin: `d71f606..cf42928` (`cf429287a50357098b504266018a71433ce62adc`).
+- **4. Prepare E13 (done; see above).** Stopped at G8.
 
 ## G6 decision carried out (2026-11-28)
 

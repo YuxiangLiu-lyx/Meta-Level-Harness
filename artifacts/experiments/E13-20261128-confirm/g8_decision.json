@@ -1,0 +1,22 @@
+{
+  "gate": "G8",
+  "decision_date": "2026-11-28",
+  "approved": true,
+  "statement": "The user's G8 decision after the E13 preregistration and freeze. Translated from the user's Chinese message.",
+  "decisions": [
+    "Approved. All six readings are confirmed:",
+    "1. Extract after the approval; no separate look at the subset hit count first; run everything in one go.",
+    "2. Verdicts by interval: entirely on the predicted side of 0 is supported, entirely on the other side is not supported, otherwise inconclusive.",
+    "3. The C4 combination is agreed.",
+    "4. The relative C5 thresholds are agreed, with one addition (written into g8_decision.json and included in the freeze): if p_f <= 2/6, C5 is judged inconclusive directly (no room for a drop).",
+    "5. The C3 bootstrap is agreed.",
+    "6. The ledger-row count is handled by the E12 reconciliation procedure, agreed.",
+    "Before the run: commit and push the E13 preregistration, the freeze files, g8_decision.json, and heldout_scan_history-g7.json (confirming they contain no held-out content, only ID hashes); give that commit hash in the G9 report as the public timestamp that the preregistration predates the results. Then run run_e13_v2.py in the background and report at G9 when done."
+  ],
+  "implementation_notes": [
+    "C5 addition: analyze_e13_v2.c5_verdict returns 'not estimable' only if a group is empty; then 'inconclusive' if 3 k_f <= n_f (p_f <= 2/6, exact for any n_f); then the relative thresholds. The addition therefore also covers k_f = 0, which the G8 proposal had called not estimable.",
+    "Freeze: freeze.json (d51a6031..., made before this decision) cannot be overwritten, and no call was made under it. The run freeze is freeze-g8.json, which includes this file, the amended analysis code, and preregistration_g8_amendment.md. build_e13_harnesses_v2, prepare_e13_v2, and e13_subset_v2 check freeze-g8.json (RUN_FREEZE).",
+    "Hashes only in git: data/unused225_ids_v2.json is listed in .gitignore and the ID list was removed from preregistration.json, which keeps count, ids_sha256, ids_text_sha256, and the record's sha256. The scripts read the IDs from the local record and check them against the preregistered ids_sha256; scripts/e13_ids_v2.py reproduces the record from data/manifest.json and data/test_samples_v2.json. (All 375 held-out IDs have been in the pushed data/manifest.json since 8c3011a, and test150 in data/test_samples_v2.json since 33c7744; the 225 are derivable from them.)",
+    "Commit scope: the E13 preregistration files, the freezes and test logs, this decision, the history scan, and the E13 scripts, tests, config, and docs that the freeze lists, so that the freeze hashes can be checked against the commit."
+  ]
+}

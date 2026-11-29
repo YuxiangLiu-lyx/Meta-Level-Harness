@@ -34,3 +34,14 @@ __pycache__/
 # raw-store copies are recorded in artifacts/maintenance/M3-20261128-prepush-sanitization/excluded_from_git.json.
 /artifacts/experiments/E10-20261126-test/scores/
 /data/manifest_test_v2.json
+# E13 (G7 decision, 2026-11-28): the 225 unused held-out scenarios. The extracted public inputs and the data
+# manifest (which names verification-plan checks) are held-out content; snapshots made after extraction contain
+# them; task records contain full prompts; score files name checks; the subset evidence quotes requirement text.
+/data/manifest_e13_v2.json
+/data/e13_unused225.jsonl
+# G8 decision: the committed files hold the E13 ID hashes only; scripts/e13_ids_v2.py reproduces this record.
+/data/unused225_ids_v2.json
+/artifacts/experiments/E13-20261128-confirm/snapshot*.zip
+/artifacts/experiments/E13-20261128-confirm/tasks/
+/artifacts/experiments/E13-20261128-confirm/scores/
+/artifacts/experiments/E13-20261128-confirm/subset/subset_evidence_heldout.json

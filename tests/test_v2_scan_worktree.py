@@ -44,6 +44,29 @@ class ExtraSources(unittest.TestCase):
         self.assertEqual(final['generated_policy'], {})
 
 
+class ExtraManifest(unittest.TestCase):
+    def test_materials_become_heldout_sources(self):
+        with tempfile.TemporaryDirectory() as temp:
+            raw, repo = Path(temp) / 'raw', Path(temp) / 'repo'
+            folder = raw / 'selected_scenarios_x/scenarios' / SID
+            (folder / 'references').mkdir(parents=True)
+            (folder / '__pycache__').mkdir()
+            (folder / 'intent.md').write_text('Only the moon clerk may stamp a lunar ledger after the tide turns twice.')
+            (folder / 'references/moon_clerk_stamp_floor.cedar').write_text(POLICY)
+            (folder / 'verification_plan.py').write_text('def check_moon_clerk_stamp_floor(): return tide_turns_twice_marker')
+            (folder / '__pycache__/x.pyc').write_bytes(b'\x00\x01')
+            (repo / 'data').mkdir(parents=True)
+            (repo / 'data/m.json').write_text(json.dumps({'records': [
+                {'id': SID, 'scenario_directory_rel': f'selected_scenarios_x/scenarios/{SID}'}]}))
+            (repo / 'data/i.jsonl').write_text(json.dumps({'id': SID, 'requirements': 'Wizards cast.', 'schema': 'entity Wizard;'}) + '\n')
+            prints = hs.Fingerprints()
+            got, counts = sw.add_manifest(prints, raw, repo, 'data/m.json', 'data/i.jsonl')
+            self.assertEqual((got, counts), ({SID}, {'public_inputs': 1, 'material_files': 3}))
+            final, _ = prints.final()
+            self.assertIn('moon_clerk_stamp_floor', final['check_name'])
+            self.assertTrue(hs.match([('text', POLICY)], final).get('reference_policy'))
+
+
 class Candidates(unittest.TestCase):
     def test_modified_and_untracked_but_not_ignored(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -87,7 +87,9 @@ def main():
                        base / 'g5_decision.json', base / 'construction_plan.json', base / 'g6_report.md',  # E12 (G5 decision)
                        base / 'g6_decision.json', base / 'preregistration_g6_amendment.md',  # E12 (G6 decision)
                        base / 'preregistration_g6_amendment.json', base / 'freeze-variant-rule.json', base / 'freeze-g6.json',
-                       base / 'construction_metrics.json', base / 'construction_attempts.jsonl']
+                       base / 'construction_metrics.json', base / 'construction_attempts.jsonl',
+                       base / 'g8_decision.json', base / 'preregistration_g8_amendment.md',  # E13 (G7, G8 decisions)
+                       base / 'freeze-g8.json']
            if (REPO / p).exists() and p != base / f'{args.name}.json']
     # E11 rule outputs, pre-G4 zero-call analyses, G4-amendment subset; E12 zero-call outputs and modified packet.
     for sub in ('rules', 'zero_call', 'subset', 'packet'):
@@ -106,9 +108,10 @@ def main():
         'test_sample_ids_sha256': {k: samples[k]['ids_sha256'] for k in ['option_A', 'option_A_fallback_120', 'option_B']},
         'decision_rule': 'sigma_h point estimate >= 4 pp -> Option A, else Option B',
         'seeds': {'grouping': 20261110, 'test_sample': 20261126, 'analysis': 20261126,
-                  'order': {'E8': 2026112608, 'E9V': 2026112609, 'E10': 2026112610, 'E11': 2026112611, 'E12': 2026112812},
+                  'order': {'E8': 2026112608, 'E9V': 2026112609, 'E10': 2026112610, 'E11': 2026112611, 'E12': 2026112812,
+                            'E13': 2026112820},
                   'E11_analysis': 20261127, 'E11_subset_analysis': 2026112713, 'E11P_noise': 2026112801,
-                  'E12_analysis': 2026112813},
+                  'E12_analysis': 2026112813, 'E13_analysis': 2026112821},
         'compression_instruction_sha256': COMPRESSION_INSTRUCTION_SHA256 if (REPO / E6 / 'g0_decisions.json').exists() else None,
         'g0_approved': (REPO / E6 / 'g0_decisions.json').exists(),
         'own_files': [str(p) for p in own],
