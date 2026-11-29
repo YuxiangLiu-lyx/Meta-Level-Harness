@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema's exact names and types. Distinguish permissions, necessary conditions, prohibitions, exceptions, and explicit statements that a request must succeed. Descriptive background and unused schema fields do not independently impose access conditions. Do not invent role, ownership, assignment, membership, or contextual restrictions.",
+    "For each action and eligible principal class, determine the full authorization condition. Combine requirements that apply together with conjunction; combine alternative qualifying roles or permission paths with disjunction. A person can hold multiple roles: possessing an additional role must not accidentally defeat an otherwise valid permission. Preserve each restriction's stated scope across actions, principal classes, resources, and circumstances.",
+    "Interpret exceptions together with the restrictions they qualify. If a requirement explicitly says a prerequisite does not block access in a circumstance, express the effective condition as that circumstance OR the prerequisite, retaining other independent requirements. Apply this relaxation consistently wherever that restriction appears, including permit conditions and forbids. Repeated negative wording may restate a requirement; it does not automatically establish an independent, exceptionless prohibition. Preserve genuinely independent prohibitions.",
+    "Ensure affirmative permissions exist for the stated eligible requests, including explicit must-succeed cases; forbids alone cannot grant access. Each permit path must retain all applicable independent prerequisites. A forbid overrides every permit, so an exception cannot be implemented merely by adding a permit against an unchanged forbid. Use default denial where sufficient, and explicit forbids when a stated prohibition must override another permission path.",
+    "Use Cedar expressions appropriate to the declared types: set membership for role or share sets, entity hierarchy membership for stated ancestry relationships, equality for identity, and numeric comparisons for ordered numeric levels. Preserve enum entities versus strings and use declared extension types correctly. Guard optional reads with has and suitable short-circuit conditions. Scope policies to the intended actions and entity types. Follow the fixed final-output instructions."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated permission and must-succeed case has an applicable permit path.",
+    "Every applicable prerequisite and prohibition retains its intended scope.",
+    "Exceptions relax only their associated restrictions, consistently across permits and forbids.",
+    "Alternative roles, overlapping roles, and independent permission paths compose correctly.",
+    "No condition was invented solely from background descriptions or schema fields.",
+    "Cedar syntax, identifiers, types, hierarchy operations, and optional attribute guards match the schema."
+  ]
+}

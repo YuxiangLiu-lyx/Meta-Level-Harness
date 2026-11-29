@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the complete requirements into one Cedar policy set using the supplied schema. Identify grants, necessary conditions, prohibitions, exceptions, and explicit statements that access must succeed. Treat background descriptions and available schema fields as context, not additional access restrictions. Do not infer ownership, assignment, role, membership, or other requirements merely because corresponding attributes exist.",
+    "For each action and eligible principal group, combine all applicable requirements before expressing permission. Independent necessary conditions accumulate conjunctively; alternative authorization paths are disjunctive. A conditional permission does not override another applicable prohibition. Read repeated statements together rather than creating an independent grant from every sentence. Distinguish 'only when' as a necessary condition from an explicit sufficient authorization. Statements that requests must succeed establish required access within their stated scope.",
+    "Apply each exception to exactly the restriction it qualifies. If a condition waives a prerequisite, that prerequisite is satisfied by either the original condition or the waiver; the waiver does not remove unrelated requirements. Interpret apparent tensions using explicit exceptions and required-success statements while preserving every remaining restriction. Do not retain a literal condition that would make an explicitly waived prerequisite mandatory.",
+    "Account for principals holding multiple roles. Role membership is inclusive unless exclusivity is stated. A matching role does not erase restrictions that also apply to the requester. Scope prohibitions precisely by action, principal group, resource, and triggering condition, including their exceptions. Because forbids override permits, no required authorization path may rely on a permit defeating an applicable forbid. Default denial handles requests without a grant; absence of a grant is not automatically a global prohibition.",
+    "Preserve exact schema names, namespaces, capitalization, and types. Distinguish entity identifiers from strings, set containment from entity hierarchy membership, and numeric ordering from hierarchy relationships. Use schema-supported Cedar expressions and guard optional attribute reads with has. Scope policies to the appropriate actions and entity types. Include every required action without adding permissions for merely mentioned roles or resources. Return only the fixed policy JSON response."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required-success condition is represented without invented prerequisites.",
+    "All necessary conditions accumulate correctly, and exceptions waive only their associated restrictions.",
+    "Overlapping roles and forbid precedence preserve the intended authorization.",
+    "Action scopes, entity types, values, operators, optional reads, and Cedar syntax match the schema.",
+    "The final response contains exactly the policy field with the complete Cedar policy text."
+  ]
+}

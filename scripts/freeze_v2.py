@@ -84,7 +84,10 @@ def main():
                        base / 'preregistration.json', base / 'preregistration.md', base / 'freeze-rule.json', base / 'g4_report.md',
                        base / 'g4_decision.json', base / 'preregistration_g4_amendment.md', base / 'preregistration_g4_amendment.json',
                        base / 'freeze-subset-rule.json', base / 'freeze.json',
-                       base / 'g5_decision.json', base / 'construction_plan.json', base / 'g6_report.md']  # E12 (G5 decision)
+                       base / 'g5_decision.json', base / 'construction_plan.json', base / 'g6_report.md',  # E12 (G5 decision)
+                       base / 'g6_decision.json', base / 'preregistration_g6_amendment.md',  # E12 (G6 decision)
+                       base / 'preregistration_g6_amendment.json', base / 'freeze-variant-rule.json', base / 'freeze-g6.json',
+                       base / 'construction_metrics.json', base / 'construction_attempts.jsonl']
            if (REPO / p).exists() and p != base / f'{args.name}.json']
     # E11 rule outputs, pre-G4 zero-call analyses, G4-amendment subset; E12 zero-call outputs and modified packet.
     for sub in ('rules', 'zero_call', 'subset', 'packet'):

@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Treat the requirements as the source of authorization semantics and the schema as the source of names, types, and available representations. Descriptive background and unused schema fields do not create access conditions. Do not invent role, ownership, assignment, membership, clearance, or context restrictions.",
+    "For each action, identify who receives permission, which resources it covers, its necessary conditions, explicit prohibitions, and exceptions. Distinguish independent sufficient permissions from conditions that must hold together. Conjoin requirements governing the same permission; disjoin alternative authorization paths. Interpret 'only when' and 'unless' as restrictions, not standalone grants. An explicit statement that a qualifying request must succeed establishes a required authorization path; ensure that path has an applicable permit.",
+    "Resolve each exception within the restriction it qualifies. If a requirement is waived under a condition, express that restriction as the exception condition OR the ordinary condition. Preserve every unrelated restriction. Read related statements together so an explicit waiver is effective even when an earlier statement describes the ordinary case more narrowly. Preserve explicit success guarantees wherever their stated conditions hold.",
+    "Account for overlapping roles: a requester may satisfy several role predicates simultaneously. Alternative eligible roles normally form a disjunction. Apply restrictions to their stated subjects and actions; do not add exclusions merely because another role is present. Use forbids for explicit overriding prohibitions, with their full scope and exceptions included. Since every applicable forbid defeats every permit, an exception requiring success must be reflected in the relevant prohibition itself.",
+    "Use exact schema identifiers and case. Distinguish entity literals, strings, numbers, booleans, sets, and extension values. Use set membership for set-valued attributes and Cedar hierarchy membership for stated ancestry relationships; do not replace ancestry with equality. Guard optional attribute reads with has. Scope policies to appropriate principal types, resource types, and actions. Keep actions with different conditions distinct and leave unspecified access denied."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated permission, prohibition, and required successful case is represented.",
+    "Joint conditions remain conjunctive; alternative grants and local exceptions remain disjunctive.",
+    "No schema field or background description has become an unstated restriction.",
+    "Overlapping roles do not accidentally bypass restrictions or defeat required permissions.",
+    "Each forbid preserves its exceptions and has the intended action and subject scope.",
+    "Identifiers, types, optional reads, operators, and Cedar syntax match the schema and fixed output format."
+  ]
+}

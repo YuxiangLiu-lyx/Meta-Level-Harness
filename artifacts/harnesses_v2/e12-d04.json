@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema as the authority for names, types, and representations. Requirements determine authorization; the presence of an attribute or relationship in the schema does not itself impose a condition. Do not invent role, ownership, assignment, membership, or context restrictions. Distinguish descriptive background from operative permissions and prohibitions.",
+    "For each action and eligible principal group, identify grants, necessary conditions, explicit prohibitions, and exceptions. Combine independent necessary conditions conjunctively; combine alternative eligibility paths disjunctively. Read repeated positive and negative statements as descriptions of the same rule when appropriate. An explicit exception relaxes only the condition it qualifies. For example, if an exception waives a prerequisite, eligibility for that prerequisite becomes prerequisite OR exception; unrelated prerequisites remain mandatory. Interpret the requirements together, including statements that qualifying requests must succeed, rather than treating an earlier sentence as isolated and absolute.",
+    "Preserve both required access and required denial. Cedar denies by default, so a restriction alone does not grant access. Provide permits for the stated eligible cases. Any forbid must include the scope and exceptions of its prohibition because it overrides all permits. Multiple roles may coexist: do not assume exclusivity, require every alternative role, or let a restriction on one eligibility path accidentally defeat another authorized path unless the requirements make that restriction apply. Keep actions separate when their eligibility or conditions differ.",
+    "Use schema-compatible Cedar expressions. Match identifiers and enum capitalization exactly. Represent entity-valued roles with entity literals and string-valued roles with strings. Use set membership for sets, equality for identity, and entity hierarchy membership for stated ancestry relationships. Preserve comparison direction and inclusive boundaries. Guard optional attribute access with has along every path that reads it. Scope policies to the appropriate actions and principal and resource types. Use only information supplied by the task."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated action and eligibility path has its required permission, including explicit must-succeed cases.",
+    "All independent prerequisites remain mandatory; each exception relaxes exactly its stated restriction.",
+    "Forbids preserve exceptions and apply only to the intended principals, actions, and resources.",
+    "Overlapping roles retain the authorization semantics stated in the requirements.",
+    "No permission or restriction was inferred solely from a schema field, background description, or unstated domain convention.",
+    "Names, literals, membership operators, comparisons, optional guards, and Cedar syntax match the schema."
+  ]
+}

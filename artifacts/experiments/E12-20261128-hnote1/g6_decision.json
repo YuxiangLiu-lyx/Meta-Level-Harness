@@ -1,0 +1,21 @@
+{
+  "gate": "G6",
+  "decision_date": "2026-11-28",
+  "statement": "The user's G6 decision after the 4a count and the E12 preparation (g6_report.md). Translated from the user's Chinese message.",
+  "decisions": [
+    "1. Add a preregistered reading to the E12 primary outcome: with note 1 removed, at most 4/8 harnesses with the principle is 'supported'; 5-6/8 is 'inconclusive'; at least 7/8 is 'not supported (no substantial drop; note 1 is not a necessary source)'. The Newcombe interval is still reported, as description only.",
+    "2. Preregister a broader descriptive variant (allowed to cross semicolons, covering the known hyphen and semicolon wordings), reported next to the frozen rule to estimate the miss bias; the conclusion follows the frozen rule.",
+    "3. Add same-batch controls: Direct r01-r03 and Manual each re-run on test150 (600 generations in all), interleaved with the 8 E12 harnesses in the same batch. Raise the cap to 8,000 and disclose it in the protocol. The secondary analysis adds the E12 harnesses against the same-batch Direct, on the subset and on the rest, for success and overdeny.",
+    "4. No stop between construction and evaluation; analyze after the run and stop at G7 to report.",
+    "5. Before any push (now; back up with git bundle before rewriting local history): move the check names in the E10 score files and data/manifest_test_v2.json to the raw store, keeping only hashes and counts in the repository; replace the requirement sentences and close paraphrases in the E10P report and g4_report.md by abstract descriptions of role categories and sentence structure, referring to scenarios by ID; change the subset-rule test fixture to obviously fictional text; rewrite the unpushed local history so that no commit contains the above; then scan all history again and report. The reflog need not be pruned. Record in STATE which freezes can no longer be checked against the working tree because of this, and that the snapshots remain valid.",
+    "6. First commit E11P, the E11 report correction, the E12 preparation, and the doc updates (no push); then do the cleanup of item 5; then freeze and start E12."
+  ],
+  "implementation_notes": [
+    "Item 6 commit: 6ed13f1, which became 75274ef in the M3 rewrite.",
+    "Item 5: artifacts/maintenance/M3-20261128-prepush-sanitization/ (commit 130ce35). The E10 score files and the test manifest stay on disk, ignored by git and byte-identical, because the runner and the analyses read them.",
+    "Item 1: with fewer than 8 built harnesses, the same proportion limits apply (k/n <= 1/2 supported; k/n >= 7/8 not supported); this extension is the research engineer's, preregistered before any call.",
+    "Item 2: scripts/e12_principle_variant_v2.py widens every window [^.;] of the frozen rule to [^.]; it is frozen in freeze-variant-rule.json before it runs on any text.",
+    "Item 3: spec.json lists the E12 harnesses, then direct-r01, direct-r02, direct-r03, and manual, generation run g1; the runner's scenario-major order with rotation interleaves all of them. The cache key includes the experiment ID, so these are new generations.",
+    "Item 4: the run freeze is freeze-g6.json (supersedes freeze.json, under which no call was made); the evaluation freeze is freeze-eval.json."
+  ]
+}

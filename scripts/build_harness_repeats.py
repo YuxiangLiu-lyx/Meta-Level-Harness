@@ -52,12 +52,15 @@ class Stop(Exception):
     pass
 
 
-def run_stage(backend, experiment, base, packet, method, repeat, stage, instruction, schema, previous, log, max_words=None):
+def run_stage(backend, experiment, base, packet, method, repeat, stage, instruction, schema, previous, log, max_words=None,
+              freeze=None):
+    """One logical stage (E7 failure rule). `freeze` is the freeze file checked before every attempt; the default,
+    `<base>/freeze.json`, is the E7 behaviour. E12 passes its G6 run freeze (G6 decision, 2026-11-28)."""
     task_id = f'{method}-{repeat}-{stage}'
     prompt = stage_prompt(packet, instruction, previous)
     attempts = []
     for attempt_id in ['a1', 'a2']:
-        check_freeze(base / 'freeze.json')
+        check_freeze(freeze or base / 'freeze.json')
         result = backend.run_with_infra_retry(experiment, task_id, repeat, attempt_id, prompt,
                                               base / 'tasks' / task_id / attempt_id, schema)
         row = {'task_id': task_id, 'method': method, 'repeat_id': repeat, 'stage': stage, 'attempt_id': attempt_id,

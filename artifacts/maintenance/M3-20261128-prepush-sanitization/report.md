@@ -50,6 +50,7 @@ Both were copied byte for byte to `harness_experiment_raw/repo_excluded_v2/<same
   - **Kept:** harness text and design-packet text, which are not held-out content.
 - **The test.** The fixture is now a fictional "cloud tower" domain with wizards, apprentices, gargoyles, and moon clerks. The other role examples in the file (vocabulary, longest-match, and or-list tests) are fictional too. Every assertion tests the same rule behaviour, and the 16 tests pass. The generic single-word morphology examples (such as "officers" → "officer") are kept.
 - **Not changed:** `E11/preregistration_g4_amendment.md` names one role, "supervisory officer", as the example of the longest-match rule. It is a frozen preregistration record, the user's decision does not list it, and the scan does not flag it. It is reported here for the user.
+  - **User's decision at G7 (2026-11-28; `E12/g7_decision.json`, item 2).** Known; a generic job title; below the fingerprint threshold; assessed and kept; history not rewritten.
 
 ## 4. History rewrite (record `history_rewrite.json`)
 

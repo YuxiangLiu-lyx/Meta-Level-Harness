@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema as the authority for names and types and the requirements as the authority for authorization. Identify each action's eligible principals, resource types, positive permissions, necessary conditions, prohibitions, and exceptions. Schema attributes describe available data; their presence does not impose authorization conditions. Do not invent ownership, assignment, membership, role, or context restrictions. Do not grant actions merely because the schema declares them.",
+    "Read related statements together before expressing their logic. Combine independent mandatory conditions with AND and alternative sufficient conditions with OR. Interpret an explicit exception as removing only the requirement or prohibition it qualifies, while retaining unrelated conditions. If condition C is waived when E holds, the resulting condition is E OR C. Do not preserve a contradictory literal reading of an earlier sentence when a later explicit exception qualifies it. Treat statements that qualifying requests must succeed as positive authorization obligations, not merely descriptions of prohibitions.",
+    "Account for overlapping roles: membership in one role does not imply absence from another. Scope every restriction to its stated principals, action, resources, and circumstances. A person qualifying through one permission must not acquire unrelated restrictions from another permission. Because any applicable forbid overrides every permit, include exceptions within the relevant forbid's applicability; an additional permit cannot override it. Use permit conditions or forbids as appropriate to express the complete intended decision without introducing broader denials.",
+    "Preserve exact schema representations: distinguish string roles from entity-valued roles, enum entities from strings, sets from entity hierarchies, and numeric comparisons from membership. Use set methods for set membership and Cedar in for entity hierarchy membership. Match action-specific context and resource types, guard optional attribute access with has, and use valid Cedar syntax. Produce only the fixed final policy JSON."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated permission and required-success case has an applicable permit.",
+    "Every mandatory condition and prohibition has its exact scope.",
+    "Exceptions remove only their qualified restrictions, including inside forbids.",
+    "Overlapping roles preserve all intended permissions and prohibitions.",
+    "No unsupported restrictions or permissions come from schema fields or domain assumptions.",
+    "Action scopes, types, optional reads, Cedar syntax, and JSON escaping are correct."
+  ]
+}

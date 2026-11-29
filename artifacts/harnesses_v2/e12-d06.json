@@ -1,0 +1,22 @@
+{
+  "instruction_blocks": [
+    "Translate the complete requirements into a Cedar policy set using the schema as the authority for names, types, and representations. Treat requirements as the authority for authorization semantics. Schema attributes and relationships describe available data; their presence alone does not impose access conditions. Do not invent role, ownership, assignment, membership, clearance, or context requirements.",
+    "Identify each action's eligible principals, resource types, grants, necessary conditions, prohibitions, and exceptions. Distinguish descriptive background from authorization rules. Preserve explicitly required successful access as well as required denials. A statement that access may occur only under a condition establishes a necessary condition; combine it with the surrounding grants and restrictions to determine the complete permission.",
+    "Resolve related sentences together. Apply an explicit exception to the particular condition or prohibition it qualifies, including when that exception modifies an earlier general statement. Other independent conditions still apply. An exception removes its stated obstacle; it does not independently grant access. Preserve conjunctions, alternatives, negation, comparison direction, and the scope of unless. Do not retain an unqualified prohibition that would defeat its stated exception.",
+    "Treat roles as potentially overlapping. Alternative eligible roles form a union unless the requirements expressly demand multiple roles. Holding an additional role does not cancel an otherwise valid grant unless an explicit prohibition applies. Keep independent action permissions separate when their conditions differ. Scope every restriction to the principals, actions, and resources it actually governs.",
+    "Construct permits that cover all stated eligible access and enforce every applicable restriction. Cedar denies by default, so lack of eligibility ordinarily needs no forbid. If using forbids, account for their override of every permit: exception conditions must narrow the relevant forbid itself. Choose a clear policy structure without adding redundant restrictions.",
+    "Use exact schema identifiers and namespaces. Distinguish string values from entity literals, entity equality from hierarchy membership, and set membership from entity ancestry. Represent numeric dominance with the stated ordering. Guard optional attributes with has before dependent reads, including nested optional paths. Use valid Cedar policy syntax and action scopes. Follow the fixed final output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required successful access is represented.",
+    "Every necessary condition and prohibition has its intended scope.",
+    "Exceptions remove exactly their stated obstacle and survive forbid precedence.",
+    "Overlapping roles and independent grants compose correctly.",
+    "No unstated restrictions or permissions were inferred from schema data.",
+    "Action coverage, literal types, hierarchy operations, optional guards, and Cedar syntax are consistent."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "gate": "G7",
+  "decision_date": "2026-11-28",
+  "statement": "The user's G7 decision after the E12 report (report.md). Translated from the user's Chinese message.",
+  "decisions": [
+    "1. Commit all E12-related files (not the held-out-derived content that is already in .gitignore).",
+    "2. The two-word role name in the E11 G4 amendment: keep it unchanged, and note in the M3 record: 'known; a generic job title; below the fingerprint threshold; assessed and kept; history not rewritten'.",
+    "3. After the commit, run the full-history scan again; if there is no new problem, push to origin, and report the commit hash after the push.",
+    "4. Prepare the confirmatory experiment E13, fully preregistered and frozen before any call and before opening the 225 unused held-out scenarios:",
+    "4a. Data: the 225 never-opened held-out scenarios (IDs = all held-out IDs in the manifest minus test150; list the hash). Extract only after the freeze.",
+    "4b. Construction (12 stages, one batch, interleaved order): with the stage instruction shared by Direct and refine-draft, build f01-f06 from the full packet and n01-n06 from the packet without note 1. The DESIGN_INVALID rule is unchanged.",
+    "4c. Evaluation (3,150 generations, scenario-major order, interleaved in one batch): f01-f06, n01-n06, Manual, and Manual plus the frozen E11 conservative block.",
+    "4d. Subset rule: the frozen E11 rule exactly as it is, applied to the 225 scenarios; list the number of hits; no modification.",
+    "4e. Preregistered confirmatory predictions (supported when the interval excludes 0 in the predicted direction; otherwise not supported or inconclusive according to direction): C1 success mean(n) - mean(f) > 0 (two-level bootstrap: resample harnesses within method, then resample scenarios jointly; 100,000 replicates; fixed seed); C2 overdeny mean(n) - mean(f) < 0 (same); C3 the C1 effect is larger on the subset than on the rest (S - R); C4 Manual plus the conservative block minus Manual: overdeny > 0 and success < 0 (paired scenario bootstrap); C5 the proportion of harnesses with the principle, n < f (frozen rule; Newcombe interval as description only; reading thresholds carried over from E12).",
+    "4f. Raise the cap to 11,000 and disclose it in the protocol. Freeze after the full test suite passes; stop at G8 to show the user; after approval, build and evaluate without a stop in between, and report at G9 when done."
+  ],
+  "implementation_notes": []
+}

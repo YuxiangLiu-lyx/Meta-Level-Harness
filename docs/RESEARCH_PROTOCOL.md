@@ -374,3 +374,28 @@ The full record is in `E12/g5_decision.json`.
   7. The secondary analysis.
   8. Stop at **G7**.
 - **Stop conditions** are those of E10/E11.
+
+#### G6 amendment to E12 (user decision, 2026-11-28; before any E12 call)
+
+Recorded in `E12/g6_decision.json` and `E12/preregistration_g6_amendment.md` (with its `.json` version). It supersedes the parts of the G5 design it names; everything else stays as frozen at G6 in `E12/freeze.json`.
+
+- **Primary decision table (user-specified).** With k of the 8 built E12 harnesses stating the principle under the frozen rule:
+  - at most 4: **supported**;
+  - 5 or 6: **inconclusive**;
+  - 7 or 8: **not supported** (no substantial drop; note 1 is not a necessary source).
+  - The Newcombe interval is reported as description only. With fewer than 8 built, the same proportion limits apply (k/n ≤ 1/2; k/n ≥ 7/8).
+- **Broader descriptive variant (user-specified).** `scripts/e12_principle_variant_v2.py`: every window of the frozen rule may cross a semicolon, and the known hyphen and semicolon wordings are covered. It is frozen in `E12/freeze-variant-rule.json` before it runs on any text. It is reported next to the frozen rule to bound the rule's miss bias; the conclusion follows the frozen rule.
+- **Same-batch controls (user-specified).** Direct r01-r03 and Manual each run on test150 in the E12 batch, interleaved with the E12 harnesses by the scenario-major order (seed 2026112812): 600 more generations, so up to 1,800 in the evaluation. The secondary analysis adds the E12 mean minus the same-batch Direct mean and minus the same-batch Manual, on the subset and the rest, for success and overdeny (overgrant is also reported).
+- **Cap amendment (disclosed).** The v2 cap rises from 7,500 to 8,000 attempts (`configs/runtime_v2.json`). The ledger stands at 5,780; E12 plans 8 construction stages and up to 1,800 generations, 7,588 in all, which leaves 412 attempts for retries and replacements. Cache re-runs of earlier v2 experiments stop at the freeze or cache check before any call, as before.
+- **Gate.** No gate between construction and evaluation. The sequence is unchanged, with the run freeze renamed:
+  1. `E12/freeze-g6.json`, after a full test-suite pass; it supersedes `E12/freeze.json`, under which no call was made;
+  2. construction (`build_e12_harnesses_v2.py --freeze freeze-g6`, checked before every attempt);
+  3. the primary analysis;
+  4. the evaluation plan from `spec.json`;
+  5. `E12/freeze-eval.json`;
+  6. the evaluation run (`run_policies_v2.py --freeze freeze-eval`);
+  7. the integrity check;
+  8. the secondary analysis;
+  9. stop at **G7**.
+- **Infrastructure change.** `scripts/build_harness_repeats.py` `run_stage` takes an optional freeze path; its default, `<experiment>/freeze.json`, keeps the E7 behaviour.
+- **Post-run note (disclosed after the E12 run).** E12 is the first experiment whose construction and evaluation attempts share one experiment ID. The frozen integrity check (`check_batch_integrity_v2.py`) compares the experiment's ledger rows with the evaluation attempts only, so it reports the 8 construction rows as a count mismatch (`E12/integrity.json`). The frozen check is not changed. A separate read-only script, `scripts/reconcile_construction_ledger_v2.py`, confirms that this is the report's only problem and that the ledger rows are exactly the evaluation plus the construction attempts (`E12/ledger_reconciliation.json`). Before any commit, `scripts/scan_worktree_heldout_v2.py` applies the held-out history scan's fingerprints to the uncommitted files that a commit would stage.

@@ -1,6 +1,15 @@
 # State
 
-## Current gate: G6 decided (2026-11-28); M3 cleanup done; E12 amendment next
+## Current gate: G7 decided (2026-11-28); E12 committed; E13 being prepared (next gate: G8)
+
+**G7 decision** (user, 2026-11-28; `E12/g7_decision.json`).
+
+- **1. Commit** all E12-related files, without the ignored held-out-derived content.
+- **2. The two-word role name** in `E11/preregistration_g4_amendment.md` stays unchanged. The M3 report records the decision: known; a generic job title; below the fingerprint threshold; assessed and kept; history not rewritten.
+- **3. Scan and push.** After the commit, scan all history again; if there is no new problem, push to origin.
+- **4. Prepare E13** (confirmatory; fully preregistered and frozen before any call and before the 225 unused held-out scenarios are opened); stop at G8.
+
+## G6 decision carried out (2026-11-28)
 
 **G6 decision** (user, 2026-11-28; recorded in `E12/g6_decision.json`). The order is item 6, then item 5, then the E12 amendment (items 1-3), freeze, and run (item 4).
 
@@ -21,7 +30,27 @@
     | `E12/freeze.json` (G6 run freeze; never used for a call) | `tests/test_v2_e11_subset.py` | 0 files |
 
     The other 11 v2 freezes already differed from the working tree through earlier disclosed changes; M3 adds nothing to them. The kept-out manifest is byte-identical on disk, so no freeze changes on this machine; in a fresh clone the seven freezes that list it would verify only against their snapshots.
-- **1-4. E12 amendment.** Not yet done: the three-level decision table, the broader descriptive principle variant, the same-batch Direct r01-r03 and Manual controls (600 extra generations), the cap 7,500 → 8,000, and no gate between construction and evaluation. A new freeze comes before any E12 call.
+- **1-4. E12 amendment (done before any E12 call;** `E12/preregistration_g6_amendment.md` and `.json`, `E12/g6_decision.json`; protocol section "G6 amendment to E12").
+  - **Primary table.** At most 4/8 supported; 5-6/8 inconclusive; at least 7/8 not supported (no substantial drop). Newcombe descriptive only. With fewer built, the same proportion limits.
+  - **Variant** (`scripts/e12_principle_variant_v2.py`; windows may cross semicolons). Frozen in `E12/freeze-variant-rule.json` (`096f0a2c…`, 188/188 tests) before it ran. Over the 4a texts: Refine drafts 8/8 (unchanged), Meta harnesses 8/8 (r06 recovered), everything else unchanged; 2 variant-only sentences.
+  - **Same-batch controls.** Direct r01-r03 and Manual join the E12 batch (`build_e12_harnesses_v2.CONTROLS`); up to 1,800 generations.
+  - **Cap** 7,500 → 8,000 (disclosed). `run_stage` takes an optional freeze path (default unchanged).
+  - **Run freeze.** `E12/freeze-g6.json` (`30d54981…`, 163 files, 188/188 tests, cap 8,000, HEAD `130ce35`). It supersedes `E12/freeze.json`.
+- **Item 4. E12 run (done; stopped at G7).** Report: `E12/report.md`; analyses: `E12A/` (`report.md`).
+  - **Construction: EXECUTED.** Launched 2026-11-28T17:57:47Z under `freeze-g6` (log `E12/runner-20261128T175747Z.log`). All 8 harnesses `e12-d01`..`e12-d08` were VALID on a1: 8 attempts, 0 DESIGN_INVALID, 0 retries, 0 tool events. Ledger 5,780 → 5,788.
+  - **Primary analysis: ANALYZED** (`E12A/primary/results.json`). **3 of 8** E12 harnesses (d01, d07, d08) state the principle under the frozen rule, against 8 / 8 Refine drafts: **supported** under the G6 table (at most 4/8). Descriptive: difference −0.625, Newcombe [−0.863, −0.170]; one-sided Fisher p = 0.013. The variant also gives 3 / 8 (no E12 harness is present only under the variant).
+  - **Evaluation: EXECUTED.** Plan 1,800 entries (`plan_sha256 43ab70d6…`; 12 units × 150, interleaved). Run freeze `E12/freeze-eval.json` (`372a2a09…`, 176 files, 188/188 tests). 2026-11-28T18:09:43Z to 23:23:39Z: 1,800 / 1,800 COMPLETED, 0 retries, 0 timeouts, 0 tool events. Ledger 5,788 → 7,588 (cap 8,000).
+  - **Integrity.** `E12/integrity.json` (`--freeze freeze-eval`) reports one problem: the ledger has 1,808 rows for E12 against 1,800 evaluation attempts, because construction and evaluation share the experiment ID (a first). Every other check passed. The new read-only `scripts/reconcile_construction_ledger_v2.py` (tested) shows the rows are exactly the 1,800 evaluation plus the 8 construction attempts (`E12/ledger_reconciliation.json`, passed). The frozen check is unchanged.
+  - **Secondary analysis: ANALYZED** (`E12A/secondary/results.json`; descriptive, no verdicts).
+    - E12 mean − same-batch Direct mean: success +10.0 [+6.3, +13.9], overdeny −14.7 [−19.4, −10.2] on all 150; on S success +23.5 [+14.0, +33.7], overdeny −31.3 [−42.8, −20.0]; on R success +5.6 [+2.2, +9.2].
+    - E12 mean − same-batch Manual: success +3.3 [−1.8, +8.6], overdeny −1.2 [−6.4, +4.0].
+    - E12 with the principle (3) − without (5), on S: success −10.3 [−18.9, −3.1], overdeny +8.3 [+0.2, +17.3].
+    - Run shift: same-batch Manual − E10 Manual success −2.7 [−7.3, +2.0] on all 150, but S − R +10.7 [+1.8, +20.6].
+    - The scenario bootstrap fixes the harnesses; harness-to-harness variation is not in the intervals.
+  - **Kept out of git** (`E12/excluded_from_git.json`, verified raw copies): the 5 snapshots, `tasks/` (5,424 files), `scores/` (1,800 files). All are in `.gitignore`.
+  - **Held-out scan of the uncommitted files.** The new `scripts/scan_worktree_heldout_v2.py` applies the history scan's fingerprints (plus E12's test-scenario outputs as held-out sources and its construction outputs as non-held-out) to every file `git add -A` would stage. Revision r1 (48 candidate files, before the reports): 0 findings. Revision r2 (55 files, after the reports and docs): 0 findings. Revision r3 (56 files, before G7) and r4 (59 files, before the G7 commit): 0 findings.
+  - **Freezes after the run** (`E12/freeze_snapshot_check-g7.json`). All 18 v2 freeze files match their own snapshots. `freeze-g6` and `freeze-eval` differ from the working tree only in `docs/RESEARCH_PROTOCOL.md` (the post-run note). Since M3, the other freezes that list `scripts/build_harness_repeats.py` also differ in it (the disclosed G6 `run_stage` change). `freeze-variant-rule` also differs in the G6 amendment `.md` (the variant count table, added after that freeze and disclosed there).
+- **Decided at G7:** commit, keep the G4 amendment unchanged, scan, and push (see the G7 decision above).
 
 ## G5 decision carried out (2026-11-28)
 

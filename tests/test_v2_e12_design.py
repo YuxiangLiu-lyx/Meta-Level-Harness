@@ -73,9 +73,36 @@ class Construction(unittest.TestCase):
         self.assertEqual(built, [f'e12-d0{i}' for i in range(1, 9)])
         self.assertTrue(all((self.repo / harness_path(h)).exists() for h in built))
         self.assertEqual(self.backend.attempts_used(), 8)
-        spec = build.evaluation_spec('E12X', built, self.plan['evaluation'])
-        self.assertEqual([u['harness'] for u in spec['unit_sets'][0]['units']], built)
+        spec = build.evaluation_spec('E12X', built, self.plan['evaluation'], build.CONTROLS)
+        self.assertEqual([u['harness'] for u in spec['unit_sets'][0]['units']], built + build.CONTROLS)
+        self.assertEqual(build.CONTROLS, ['direct-r01', 'direct-r02', 'direct-r03', 'manual'])
+        self.assertEqual(spec['same_batch_controls'], build.CONTROLS)
         self.assertEqual(spec['order_seed'], 2026112812)
+        with self.assertRaises(ValueError):
+            build.evaluation_spec('E12X', ['manual'], self.plan['evaluation'], build.CONTROLS)
+
+    def test_named_freeze_is_checked_before_every_attempt(self):
+        set_mode(self.binary, 'harness')
+        with self.assertRaises(FileNotFoundError):
+            build.construct(self.backend, 'E12X', self.base, self.repo, self.packet, self.plan, self.rows.append,
+                            freeze=self.base / 'freeze-g6.json')
+        self.assertEqual(self.backend.attempts_used(), 0)
+        create_freeze(self.base / 'freeze-g6.json', [self.base / 'packet/design_packet_no_note1.json'], {})
+        outcomes = build.construct(self.backend, 'E12X', self.base, self.repo, self.packet, self.plan, self.rows.append,
+                                   freeze=self.base / 'freeze-g6.json')
+        self.assertEqual(len(outcomes), 8)
+
+    def test_controls_must_match_the_amendment(self):
+        (self.base / 'preregistration_g6_amendment.json').write_text(json.dumps({'secondary': {'same_batch_controls': build.CONTROLS}}))
+        build.check_controls(self.base)
+        (self.base / 'preregistration_g6_amendment.json').write_text(json.dumps({'secondary': {'same_batch_controls': ['manual']}}))
+        with self.assertRaises(SystemExit):
+            build.check_controls(self.base)
+
+    def test_real_amendment_lists_the_controls(self):
+        amendment = ROOT / 'artifacts/experiments/E12-20261128-hnote1/preregistration_g6_amendment.json'
+        self.assertEqual(json.loads(amendment.read_text())['secondary']['same_batch_controls'], build.CONTROLS)
+        self.assertEqual(build.CONTROLS, an.CONTROLS)
 
     def test_invalid_outputs_build_nothing(self):
         set_mode(self.binary, 'invalid')
@@ -102,6 +129,31 @@ class Statistics(unittest.TestCase):
         self.assertEqual(an.verdict(an.newcombe(8, 8, 8, 8)[1]), 'inconclusive')
         self.assertAlmostEqual(an.fisher_one_sided_less(0, 8, 8, 8), 1 / 12870)
         self.assertAlmostEqual(an.fisher_one_sided_less(8, 8, 8, 8), 1.0)
+
+    def test_g6_decision_table(self):
+        table = {k: an.table_verdict(k, 8) for k in range(9)}
+        self.assertEqual([k for k, v in table.items() if v == 'supported'], [0, 1, 2, 3, 4])
+        self.assertEqual([k for k, v in table.items() if v == 'inconclusive'], [5, 6])
+        self.assertEqual([k for k, v in table.items() if v == an.NOT_SUPPORTED], [7, 8])
+        self.assertTrue(an.NOT_SUPPORTED.startswith('not supported'))
+        self.assertEqual([an.table_verdict(k, 7) for k in (3, 4, 6, 7)], ['supported', 'inconclusive', 'inconclusive', an.NOT_SUPPORTED])
+        self.assertEqual([an.table_verdict(k, 6) for k in (3, 4, 5, 6)], ['supported', 'inconclusive', 'inconclusive', an.NOT_SUPPORTED])
+        self.assertEqual(an.table_verdict(0, 0), 'not estimable')
+
+    def test_secondary_effect_weights(self):
+        units = [f'e12-d0{i}' for i in range(1, 9)]
+        present = {h: i % 2 == 0 for i, h in enumerate(units)}
+        effects = an.secondary_effects(units, present, e10_automatic=['meta-r01', 'refine-r01'])
+        for name, weights in effects.items():
+            if name.startswith('e12_') or name.startswith('same_batch_'):
+                self.assertAlmostEqual(sum(weights.values()), 0.0, msg=name)
+        direct = effects['e12_mean_minus_same_batch_direct_mean']
+        self.assertEqual({u for u, w in direct.items() if w < 0}, {('E12', h) for h in an.DIRECT})
+        self.assertAlmostEqual(direct[('E12', 'direct-r01')], -1 / 3)
+        self.assertEqual(effects['e12_mean_minus_same_batch_manual'][('E12', 'manual')], -1)
+        self.assertNotIn(('E12', 'manual'), effects['e12_mean_minus_e10_manual'])
+        self.assertIn('e12_with_principle_minus_without', effects)
+        self.assertNotIn('e12_with_principle_minus_without', an.secondary_effects(units, {h: True for h in units}))
 
 
 if __name__ == '__main__':

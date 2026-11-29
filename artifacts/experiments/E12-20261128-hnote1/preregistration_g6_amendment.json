@@ -1,0 +1,103 @@
+{
+  "experiment_id": "E12-20261128-hnote1",
+  "status": "EXPLORATORY; post hoc hypothesis H-note1; G6 amendment preregistered before any E12 model call",
+  "decision": "g6_decision.json",
+  "supersedes": {
+    "primary.verdict": "the G5 interval rule (reported as superseded, descriptive)",
+    "secondary.evaluation.units": "adds the same-batch controls",
+    "run_freeze": "freeze.json -> freeze-g6.json",
+    "cap": "7,500 -> 8,000"
+  },
+  "primary": {
+    "rule": "scripts/e12_principle_rule_v2.py (frozen in freeze-rule.json); unchanged",
+    "comparator": {
+      "group": "Refine drafts r01-r08",
+      "present": 8,
+      "n": 8
+    },
+    "decision_table": {
+      "supported": "k/n <= 1/2 (k <= 4 of 8)",
+      "inconclusive": "otherwise (k = 5 or 6 of 8)",
+      "not_supported": "k/n >= 7/8 (k >= 7 of 8): no substantial drop; note 1 is not a necessary source",
+      "not_estimable": "no harness built",
+      "fewer_built": {
+        "n7": {
+          "supported_at_most": 3,
+          "not_supported_at_least": 7
+        },
+        "n6": {
+          "supported_at_most": 3,
+          "not_supported_at_least": 6
+        }
+      }
+    },
+    "newcombe_interval": "95% hybrid-score (method 10), description only",
+    "code": "scripts/analyze_e12_v2.py primary (table_verdict)"
+  },
+  "variant": {
+    "status": "descriptive only; never decides the verdict",
+    "script": "scripts/e12_principle_variant_v2.py",
+    "definition": "every pattern of the frozen rule with each window [^.;] widened to [^.] (may cross a semicolon, not a period); IDs suffixed 's'",
+    "covers": [
+      "Meta r04 hyphen wording (already in the frozen rule via #2h)",
+      "Meta r06 semicolon wording (#2s)"
+    ],
+    "freeze": "freeze-variant-rule.json (before its first run on any text)",
+    "zero_call_count": "zero_call/principle_counts_variant.json",
+    "reported": [
+      "E12 and Refine-draft presence under the variant",
+      "difference and Newcombe interval",
+      "decision table read on the variant counts",
+      "variant-only sentences"
+    ]
+  },
+  "secondary": {
+    "status": "descriptive; no verdicts",
+    "same_batch_controls": [
+      "direct-r01",
+      "direct-r02",
+      "direct-r03",
+      "manual"
+    ],
+    "evaluation": {
+      "units": "every built E12 harness (d order), then the 4 same-batch controls; generation run g1",
+      "order": "runner scenario-major order with rotation, order seed 2026112812 (interleaved)",
+      "planned_generations_max": 1800,
+      "run_freeze": "freeze-eval.json"
+    },
+    "main_contrasts": [
+      "E12 mean - same-batch Direct mean",
+      "E12 mean - same-batch Manual"
+    ],
+    "other_contrasts": [
+      "E12 mean - E10 automatic mean",
+      "E12 mean - E10 Refine mean",
+      "E12 mean - E10 Manual",
+      "E12 mean - E11 e11-null",
+      "E12 mean - E11 Manual re-run",
+      "same-batch Manual - E10 Manual (run-shift reference)",
+      "same-batch Manual - E11 Manual re-run (run-shift reference)",
+      "E12 with principle - E12 without (if both non-empty)"
+    ],
+    "outcomes": [
+      "success",
+      "confirmed overdeny",
+      "confirmed overgrant"
+    ],
+    "partitions": [
+      "E11 subset S (37)",
+      "rest R (113)",
+      "S - R",
+      "all 150"
+    ],
+    "bootstrap": "unchanged: stratified paired for S, R, S - R; paired for all 150; 100,000 replicates; seed 2026112813; type 7"
+  },
+  "cap": {
+    "from": 7500,
+    "to": 8000,
+    "ledger_before_e12": 5780,
+    "planned_attempts": 1808,
+    "planned_total": 7588
+  },
+  "gate": "no gate between construction and evaluation; stop at G7"
+}

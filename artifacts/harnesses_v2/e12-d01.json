@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set grounded in the schema. Identify each stated permission, eligible principal, action, resource, necessary condition, prohibition, and exception. Background descriptions and available attributes do not independently impose access conditions. Do not invent role, ownership, assignment, membership, clearance, or context requirements.",
+    "Resolve the requirements as a whole before expressing their logic. Treat 'only when' and 'must not unless' as necessary conditions, not independent grants. Preserve stated grants and statements that qualifying requests must be able to succeed. Combine cumulative requirements with conjunction; combine alternative eligibility paths with disjunction. Repeated descriptions of the same restriction do not create additional conditions. A person holding multiple roles retains every applicable restriction; a second role does not automatically bypass one.",
+    "Apply each exception specifically to the condition or prohibition it qualifies. An exception removes that obstacle without removing unrelated requirements or independently granting access. Explicit exceptions and clarifications determine the scope of earlier general statements. A prohibition with an exception must exclude the exception from its blocking condition. Because forbids override permits, adding a permit cannot implement an exception to an applicable forbid. Use permits and, where needed, forbids so that stated permissions remain reachable and stated prohibitions remain effective.",
+    "Keep actions and eligibility paths distinct when their conditions differ. Use exact schema names and representations: entity identifiers for entities and enum members, strings for string values, set operations for set membership, and hierarchy membership only where the requirements call for it. Distinguish a role from a resource relationship; neither implies the other. Respect action applicability, namespaces, attribute types, and optionality. Guard optional attribute access with has in the relevant logical branch. Express the complete policy text using valid Cedar syntax and the fixed final response format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated permission and required successful case has an applicable grant.",
+    "Every necessary condition and prohibition has its stated scope.",
+    "Exceptions remove precisely their qualified obstacles.",
+    "Overlapping roles do not bypass applicable restrictions.",
+    "No unstated relationship or role condition narrows access.",
+    "Actions, types, literals, optional guards, and Cedar syntax match the schema."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set grounded in the schema. Treat the schema as the vocabulary and type system, not as a source of additional access restrictions. Distinguish descriptive background from operative permissions, necessary conditions, prohibitions, exceptions, and explicit requirements that access succeed. Do not infer ownership, assignment, membership, role, or context restrictions merely because corresponding attributes exist.",
+    "Interpret each rule within its stated principal, action, and resource scope. Alternative eligible roles normally form a union; a principal may hold several roles simultaneously. Combine independently required conditions conjunctively. Do not turn separate necessary conditions into independent permits that bypass one another. Preserve independent permission paths when the requirements authorize alternatives. Keep actions with different conditions separate, and leave unrequested access denied.",
+    "Read related statements together. An explicit exception removes or replaces only the condition it qualifies; preserve all other requirements. Express an exception in every affected condition, including any forbid, so that forbid precedence does not defeat it. Treat explicit statements that a qualifying request must succeed as affirmative authorization within the stated scope. Where an earlier conditional permission and a later exception or success statement interact, represent the complete authorized region, including the exception. Do not require an exception beneficiary also to satisfy the condition being waived. A prohibition limits authorization; it does not itself supply a permit.",
+    "Use permits to establish all required authorization paths. Use explicit forbids when needed to enforce prohibitions across those paths, with precisely scoped subjects and exceptions. Account for overlapping roles: a forbid affecting one role also affects a principal holding another permitted role. Preserve that outcome only when the prohibition requires it. Match schema names, capitalization, namespaces, action applicability, and value types exactly. Use entity references for entity values, strings for string values, set operations for set membership, hierarchy membership for stated ancestry, and equality for identity. Guard optional reads with has and use valid Cedar syntax."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every operative permission and required success case has an authorization path.",
+    "Each path includes all applicable necessary conditions and no invented restrictions.",
+    "Exceptions reach every affected permit and forbid without waiving unrelated conditions.",
+    "Overlapping roles and forbid precedence preserve the stated permissions and prohibitions.",
+    "Action scopes, entity relationships, comparisons, literals, and optional attributes match the schema.",
+    "The final answer follows the fixed policy JSON format."
+  ]
+}
