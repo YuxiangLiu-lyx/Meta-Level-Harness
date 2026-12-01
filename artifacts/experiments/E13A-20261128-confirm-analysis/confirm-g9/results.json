@@ -1,0 +1,925 @@
+{
+  "analysis": "E13 confirmatory analysis under deviation E13-D1 (G9 decision)",
+  "status": "CONFIRMATORY predictions (preregistered before any E13 call) on 224 scenarios; deviation E13-D1 decided before any C1-C4 result",
+  "experiment": "E13-20261128-confirm",
+  "deviation": {
+    "id": "E13-D1",
+    "file": "g9_deviation.json",
+    "sha256": "9f5960023c660d52fb2387929dee37a082c81469283e8205a09ce16dba90425d",
+    "excluded_scenarios": [
+      "policy_underwriting-chain2-T3-011"
+    ],
+    "excluded_records": 14,
+    "excluded_record_status": [
+      "EVALUATION_UNRESOLVED"
+    ]
+  },
+  "reconciliation_sha256": "d96b85ba916aeab19c654a81073b27f4bced0fcf88e2250d1ef3e62575571758",
+  "principle_results_sha256": "18358455ff02d09a9a3ba41ef2d428b6653c80ad5cdcb1c23594187af67268d7",
+  "c5_from_principle_results": {
+    "claim": "proportion n - proportion f < 0",
+    "decision_rule": "not estimable if a group is empty; inconclusive if p_f <= 2/6 (G8); otherwise E12 table relative to p_f: p_n <= p_f/2 supported; p_n >= 7/8 p_f not supported; otherwise inconclusive",
+    "verdict": "inconclusive",
+    "difference": -0.16666666666666663,
+    "interval_95_descriptive": [
+      -0.5635028250257674,
+      0.24688387707584286
+    ],
+    "fisher_one_sided_p_descriptive": 0.5
+  },
+  "scenarios": 224,
+  "subset_size": 52,
+  "rest_size": 172,
+  "methods": {
+    "f": [
+      "e13-f01",
+      "e13-f02",
+      "e13-f03",
+      "e13-f04",
+      "e13-f05",
+      "e13-f06"
+    ],
+    "n": [
+      "e13-n01",
+      "e13-n02",
+      "e13-n03",
+      "e13-n04",
+      "e13-n05",
+      "e13-n06"
+    ]
+  },
+  "bootstrap": {
+    "replicates": 100000,
+    "seed": 2026112821,
+    "quantiles": "type 7"
+  },
+  "predictions": {
+    "C1": {
+      "outcome": "success",
+      "direction": "n - f > 0",
+      "statistic": "mean(n) minus mean(f) per-harness success rate, pp",
+      "estimate_pp": 8.110119047619047,
+      "interval_pp": [
+        3.869047619047619,
+        12.872023809523808
+      ],
+      "confidence_level": 0.95,
+      "interval_type": "two-level percentile bootstrap (harnesses within method, then common scenarios)",
+      "quantile_rule": "type 7",
+      "repetitions": 100000,
+      "seed": 2026112821,
+      "rng": "Python random.Random (MT19937)",
+      "harnesses": {
+        "n": 6,
+        "f": 6
+      },
+      "scenarios": 224,
+      "caution": "An interval containing zero is not evidence of equivalence.",
+      "verdict": "supported"
+    },
+    "C2": {
+      "outcome": "overdeny",
+      "direction": "n - f < 0",
+      "statistic": "mean(n) minus mean(f) per-harness overdeny rate, pp",
+      "estimate_pp": -15.922619047619053,
+      "interval_pp": [
+        -22.619047619047617,
+        -9.598214285714285
+      ],
+      "confidence_level": 0.95,
+      "interval_type": "two-level percentile bootstrap (harnesses within method, then common scenarios)",
+      "quantile_rule": "type 7",
+      "repetitions": 100000,
+      "seed": 2026112821,
+      "rng": "Python random.Random (MT19937)",
+      "harnesses": {
+        "n": 6,
+        "f": 6
+      },
+      "scenarios": 224,
+      "caution": "An interval containing zero is not evidence of equivalence.",
+      "verdict": "supported"
+    },
+    "C3": {
+      "outcome": "success",
+      "direction": "(n - f)_S - (n - f)_R > 0",
+      "subset": {
+        "estimate_pp": 16.666666666666668,
+        "interval_pp": [
+          7.371794871794873,
+          27.564102564102566
+        ]
+      },
+      "rest": {
+        "estimate_pp": 5.523255813953487,
+        "interval_pp": [
+          1.6472868217054237,
+          9.98062015503876
+        ]
+      },
+      "estimate_pp": 11.143410852713181,
+      "interval_pp": [
+        2.019976147883126,
+        21.869409660107337
+      ],
+      "verdict": "supported"
+    },
+    "C4": {
+      "claim": "Manual+conservative - Manual: overdeny > 0 and success < 0",
+      "components": {
+        "overdeny": {
+          "outcome": "overdeny",
+          "weights": {
+            "E13:e11-manual-tp-conservative": 1,
+            "E13:manual": -1
+          },
+          "estimate_pp": 20.089285714285708,
+          "interval_pp": [
+            13.839285714285715,
+            26.339285714285715
+          ],
+          "direction": "> 0",
+          "verdict": "supported"
+        },
+        "success": {
+          "outcome": "success",
+          "weights": {
+            "E13:e11-manual-tp-conservative": 1,
+            "E13:manual": -1
+          },
+          "estimate_pp": -11.607142857142854,
+          "interval_pp": [
+            -16.517857142857146,
+            -6.696428571428569
+          ],
+          "direction": "< 0",
+          "verdict": "supported"
+        }
+      },
+      "verdict": "supported"
+    }
+  },
+  "descriptive": {
+    "overgrant_n_minus_f": {
+      "estimate_pp": 2.380952380952378,
+      "interval_pp": [
+        -1.041666666666663,
+        5.803571428571431
+      ]
+    },
+    "n_minus_f_by_partition": {
+      "success": {
+        "subset": {
+          "estimate_pp": 16.666666666666668,
+          "interval_pp": [
+            7.371794871794873,
+            27.564102564102566
+          ]
+        },
+        "rest": {
+          "estimate_pp": 5.523255813953487,
+          "interval_pp": [
+            1.6472868217054237,
+            9.98062015503876
+          ]
+        },
+        "difference": {
+          "estimate_pp": 11.143410852713181,
+          "interval_pp": [
+            2.019976147883126,
+            21.869409660107337
+          ]
+        }
+      },
+      "overdeny": {
+        "subset": {
+          "estimate_pp": -29.48717948717949,
+          "interval_pp": [
+            -44.230769230769226,
+            -15.38461538461539
+          ]
+        },
+        "rest": {
+          "estimate_pp": -11.821705426356587,
+          "interval_pp": [
+            -17.829457364341085,
+            -6.492248062015504
+          ]
+        },
+        "difference": {
+          "estimate_pp": -17.665474060822902,
+          "interval_pp": [
+            -31.462619260584376,
+            -5.0238521168753785
+          ]
+        }
+      },
+      "overgrant": {
+        "subset": {
+          "estimate_pp": 4.487179487179493,
+          "interval_pp": [
+            -1.6025641025641024,
+            11.538461538461537
+          ]
+        },
+        "rest": {
+          "estimate_pp": 1.74418604651162,
+          "interval_pp": [
+            -2.034883720930231,
+            5.426356589147286
+          ]
+        },
+        "difference": {
+          "estimate_pp": 2.7429934406678735,
+          "interval_pp": [
+            -3.905784138342278,
+            10.182058735837774
+          ]
+        }
+      }
+    },
+    "paired_scenario_contrasts": {
+      "n_mean_minus_manual_success": {
+        "outcome": "success",
+        "weights": {
+          "E13:e13-n01": 0.16666666666666666,
+          "E13:e13-n02": 0.16666666666666666,
+          "E13:e13-n03": 0.16666666666666666,
+          "E13:e13-n04": 0.16666666666666666,
+          "E13:e13-n05": 0.16666666666666666,
+          "E13:e13-n06": 0.16666666666666666,
+          "E13:manual": -1
+        },
+        "estimate_pp": -3.7946428571428568,
+        "interval_pp": [
+          -6.919642857142858,
+          -0.7440476190476206
+        ]
+      },
+      "n_mean_minus_manual_overdeny": {
+        "outcome": "overdeny",
+        "weights": {
+          "E13:e13-n01": 0.16666666666666666,
+          "E13:e13-n02": 0.16666666666666666,
+          "E13:e13-n03": 0.16666666666666666,
+          "E13:e13-n04": 0.16666666666666666,
+          "E13:e13-n05": 0.16666666666666666,
+          "E13:e13-n06": 0.16666666666666666,
+          "E13:manual": -1
+        },
+        "estimate_pp": 0.8184523809523767,
+        "interval_pp": [
+          -3.05059523809524,
+          4.538690476190476
+        ]
+      },
+      "n_mean_minus_manual_overgrant": {
+        "outcome": "overgrant",
+        "weights": {
+          "E13:e13-n01": 0.16666666666666666,
+          "E13:e13-n02": 0.16666666666666666,
+          "E13:e13-n03": 0.16666666666666666,
+          "E13:e13-n04": 0.16666666666666666,
+          "E13:e13-n05": 0.16666666666666666,
+          "E13:e13-n06": 0.16666666666666666,
+          "E13:manual": -1
+        },
+        "estimate_pp": 1.4136904761904767,
+        "interval_pp": [
+          -1.7857142857142863,
+          4.687499999999997
+        ]
+      },
+      "f_mean_minus_manual_success": {
+        "outcome": "success",
+        "weights": {
+          "E13:e13-f01": 0.16666666666666666,
+          "E13:e13-f02": 0.16666666666666666,
+          "E13:e13-f03": 0.16666666666666666,
+          "E13:e13-f04": 0.16666666666666666,
+          "E13:e13-f05": 0.16666666666666666,
+          "E13:e13-f06": 0.16666666666666666,
+          "E13:manual": -1
+        },
+        "estimate_pp": -11.904761904761903,
+        "interval_pp": [
+          -16.443452380952383,
+          -7.589285714285715
+        ]
+      },
+      "f_mean_minus_manual_overdeny": {
+        "outcome": "overdeny",
+        "weights": {
+          "E13:e13-f01": 0.16666666666666666,
+          "E13:e13-f02": 0.16666666666666666,
+          "E13:e13-f03": 0.16666666666666666,
+          "E13:e13-f04": 0.16666666666666666,
+          "E13:e13-f05": 0.16666666666666666,
+          "E13:e13-f06": 0.16666666666666666,
+          "E13:manual": -1
+        },
+        "estimate_pp": 16.741071428571423,
+        "interval_pp": [
+          11.160714285714286,
+          22.321428571428566
+        ]
+      },
+      "f_mean_minus_manual_overgrant": {
+        "outcome": "overgrant",
+        "weights": {
+          "E13:e13-f01": 0.16666666666666666,
+          "E13:e13-f02": 0.16666666666666666,
+          "E13:e13-f03": 0.16666666666666666,
+          "E13:e13-f04": 0.16666666666666666,
+          "E13:e13-f05": 0.16666666666666666,
+          "E13:e13-f06": 0.16666666666666666,
+          "E13:manual": -1
+        },
+        "estimate_pp": -0.9672619047619069,
+        "interval_pp": [
+          -4.613095238095244,
+          2.7529761904761836
+        ]
+      },
+      "with_principle_minus_without_success": {
+        "outcome": "success",
+        "weights": {
+          "E13:e13-f01": 0.09090909090909091,
+          "E13:e13-f02": 0.09090909090909091,
+          "E13:e13-f03": 0.09090909090909091,
+          "E13:e13-f04": 0.09090909090909091,
+          "E13:e13-f05": 0.09090909090909091,
+          "E13:e13-f06": 0.09090909090909091,
+          "E13:e13-n01": 0.09090909090909091,
+          "E13:e13-n02": 0.09090909090909091,
+          "E13:e13-n03": 0.09090909090909091,
+          "E13:e13-n05": 0.09090909090909091,
+          "E13:e13-n06": 0.09090909090909091,
+          "E13:e13-n04": -1.0
+        },
+        "estimate_pp": -6.128246753246754,
+        "interval_pp": [
+          -9.334415584415586,
+          -2.9626623376623384
+        ]
+      },
+      "with_principle_minus_without_overdeny": {
+        "outcome": "overdeny",
+        "weights": {
+          "E13:e13-f01": 0.09090909090909091,
+          "E13:e13-f02": 0.09090909090909091,
+          "E13:e13-f03": 0.09090909090909091,
+          "E13:e13-f04": 0.09090909090909091,
+          "E13:e13-f05": 0.09090909090909091,
+          "E13:e13-f06": 0.09090909090909091,
+          "E13:e13-n01": 0.09090909090909091,
+          "E13:e13-n02": 0.09090909090909091,
+          "E13:e13-n03": 0.09090909090909091,
+          "E13:e13-n05": 0.09090909090909091,
+          "E13:e13-n06": 0.09090909090909091,
+          "E13:e13-n04": -1.0
+        },
+        "estimate_pp": 12.987012987012985,
+        "interval_pp": [
+          8.725649350649354,
+          17.249391233765998
+        ]
+      },
+      "with_principle_minus_without_overgrant": {
+        "outcome": "overgrant",
+        "weights": {
+          "E13:e13-f01": 0.09090909090909091,
+          "E13:e13-f02": 0.09090909090909091,
+          "E13:e13-f03": 0.09090909090909091,
+          "E13:e13-f04": 0.09090909090909091,
+          "E13:e13-f05": 0.09090909090909091,
+          "E13:e13-f06": 0.09090909090909091,
+          "E13:e13-n01": 0.09090909090909091,
+          "E13:e13-n02": 0.09090909090909091,
+          "E13:e13-n03": 0.09090909090909091,
+          "E13:e13-n05": 0.09090909090909091,
+          "E13:e13-n06": 0.09090909090909091,
+          "E13:e13-n04": -1.0
+        },
+        "estimate_pp": -4.139610389610392,
+        "interval_pp": [
+          -7.26461038961039,
+          -1.1363636363636311
+        ]
+      }
+    }
+  },
+  "unit_rates": {
+    "e13-f01": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 11.538461538461538,
+        "overdeny_rate_pct": 65.38461538461539,
+        "overgrant_rate_pct": 44.23076923076923
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 26.74418604651163,
+        "overdeny_rate_pct": 43.604651162790695,
+        "overgrant_rate_pct": 52.906976744186046
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 23.214285714285715,
+        "overdeny_rate_pct": 48.660714285714285,
+        "overgrant_rate_pct": 50.892857142857146
+      }
+    },
+    "e13-f02": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 11.538461538461538,
+        "overdeny_rate_pct": 71.15384615384616,
+        "overgrant_rate_pct": 42.30769230769231
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 24.41860465116279,
+        "overdeny_rate_pct": 44.18604651162791,
+        "overgrant_rate_pct": 48.25581395348837
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 21.428571428571427,
+        "overdeny_rate_pct": 50.44642857142857,
+        "overgrant_rate_pct": 46.875
+      }
+    },
+    "e13-f03": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 17.307692307692307,
+        "overdeny_rate_pct": 63.46153846153846,
+        "overgrant_rate_pct": 44.23076923076923
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 26.74418604651163,
+        "overdeny_rate_pct": 41.27906976744186,
+        "overgrant_rate_pct": 50.0
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 24.553571428571427,
+        "overdeny_rate_pct": 46.42857142857143,
+        "overgrant_rate_pct": 48.660714285714285
+      }
+    },
+    "e13-f04": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 17.307692307692307,
+        "overdeny_rate_pct": 53.84615384615385,
+        "overgrant_rate_pct": 46.15384615384615
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 30.232558139534884,
+        "overdeny_rate_pct": 36.627906976744185,
+        "overgrant_rate_pct": 56.97674418604651
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 27.232142857142858,
+        "overdeny_rate_pct": 40.625,
+        "overgrant_rate_pct": 54.464285714285715
+      }
+    },
+    "e13-f05": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 13.461538461538462,
+        "overdeny_rate_pct": 75.0,
+        "overgrant_rate_pct": 46.15384615384615
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 25.58139534883721,
+        "overdeny_rate_pct": 41.27906976744186,
+        "overgrant_rate_pct": 51.74418604651163
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 22.767857142857142,
+        "overdeny_rate_pct": 49.107142857142854,
+        "overgrant_rate_pct": 50.44642857142857
+      }
+    },
+    "e13-f06": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 23.076923076923077,
+        "overdeny_rate_pct": 53.84615384615385,
+        "overgrant_rate_pct": 42.30769230769231
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 30.813953488372093,
+        "overdeny_rate_pct": 34.883720930232556,
+        "overgrant_rate_pct": 50.0
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 29.017857142857142,
+        "overdeny_rate_pct": 39.285714285714285,
+        "overgrant_rate_pct": 48.214285714285715
+      }
+    },
+    "e13-n01": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 34.61538461538461,
+        "overdeny_rate_pct": 30.76923076923077,
+        "overgrant_rate_pct": 44.23076923076923
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 33.13953488372093,
+        "overdeny_rate_pct": 28.488372093023255,
+        "overgrant_rate_pct": 54.06976744186046
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 33.482142857142854,
+        "overdeny_rate_pct": 29.017857142857142,
+        "overgrant_rate_pct": 51.785714285714285
+      }
+    },
+    "e13-n02": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 36.53846153846154,
+        "overdeny_rate_pct": 28.846153846153847,
+        "overgrant_rate_pct": 46.15384615384615
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 34.30232558139535,
+        "overdeny_rate_pct": 29.651162790697676,
+        "overgrant_rate_pct": 52.325581395348834
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 34.82142857142857,
+        "overdeny_rate_pct": 29.464285714285715,
+        "overgrant_rate_pct": 50.892857142857146
+      }
+    },
+    "e13-n03": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 36.53846153846154,
+        "overdeny_rate_pct": 28.846153846153847,
+        "overgrant_rate_pct": 55.76923076923077
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 35.46511627906977,
+        "overdeny_rate_pct": 24.41860465116279,
+        "overgrant_rate_pct": 52.906976744186046
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 35.714285714285715,
+        "overdeny_rate_pct": 25.446428571428573,
+        "overgrant_rate_pct": 53.57142857142857
+      }
+    },
+    "e13-n04": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 36.53846153846154,
+        "overdeny_rate_pct": 25.0,
+        "overgrant_rate_pct": 53.84615384615385
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 33.72093023255814,
+        "overdeny_rate_pct": 26.162790697674417,
+        "overgrant_rate_pct": 55.23255813953488
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 34.375,
+        "overdeny_rate_pct": 25.892857142857142,
+        "overgrant_rate_pct": 54.910714285714285
+      }
+    },
+    "e13-n05": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 30.76923076923077,
+        "overdeny_rate_pct": 36.53846153846154,
+        "overgrant_rate_pct": 46.15384615384615
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 30.232558139534884,
+        "overdeny_rate_pct": 28.488372093023255,
+        "overgrant_rate_pct": 52.325581395348834
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 30.357142857142858,
+        "overdeny_rate_pct": 30.357142857142858,
+        "overgrant_rate_pct": 50.892857142857146
+      }
+    },
+    "e13-n06": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 19.23076923076923,
+        "overdeny_rate_pct": 55.76923076923077,
+        "overgrant_rate_pct": 46.15384615384615
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 30.813953488372093,
+        "overdeny_rate_pct": 33.72093023255814,
+        "overgrant_rate_pct": 53.48837209302326
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 28.125,
+        "overdeny_rate_pct": 38.839285714285715,
+        "overgrant_rate_pct": 51.785714285714285
+      }
+    },
+    "manual": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 38.46153846153846,
+        "overdeny_rate_pct": 30.76923076923077,
+        "overgrant_rate_pct": 51.92307692307692
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 36.04651162790697,
+        "overdeny_rate_pct": 28.488372093023255,
+        "overgrant_rate_pct": 50.58139534883721
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 36.607142857142854,
+        "overdeny_rate_pct": 29.017857142857142,
+        "overgrant_rate_pct": 50.892857142857146
+      }
+    },
+    "e11-manual-tp-conservative": {
+      "subset": {
+        "scenarios": 52,
+        "success_rate_pct": 15.384615384615385,
+        "overdeny_rate_pct": 71.15384615384616,
+        "overgrant_rate_pct": 42.30769230769231
+      },
+      "rest": {
+        "scenarios": 172,
+        "success_rate_pct": 27.906976744186046,
+        "overdeny_rate_pct": 42.44186046511628,
+        "overgrant_rate_pct": 48.83720930232558
+      },
+      "all": {
+        "scenarios": 224,
+        "success_rate_pct": 25.0,
+        "overdeny_rate_pct": 49.107142857142854,
+        "overgrant_rate_pct": 47.32142857142857
+      }
+    }
+  },
+  "group_mean_rates": {
+    "n": {
+      "success": 32.8125,
+      "overdeny": 29.836309523809522,
+      "overgrant": 52.30654761904761
+    },
+    "f": {
+      "success": 24.702380952380953,
+      "overdeny": 45.75892857142858,
+      "overgrant": 49.92559523809524
+    }
+  },
+  "sensitivity_s225": {
+    "label": "S225 sensitivity (descriptive; does not change any verdict)",
+    "rule": "all 225 scenarios; the 14 units of the excluded scenario count as not successful",
+    "outcome_scope": "success only (overdeny on the excluded scenario cannot be determined)",
+    "scenarios": 225,
+    "subset_size": 53,
+    "rest_size": 172,
+    "C1_statistic": {
+      "estimate_pp": 8.074074074074074,
+      "interval_pp": [
+        3.8518518518518565,
+        12.814814814814818
+      ]
+    },
+    "C3_statistic": {
+      "subset": {
+        "estimate_pp": 16.352201257861633,
+        "interval_pp": [
+          7.232704402515725,
+          27.04402515723271
+        ]
+      },
+      "rest": {
+        "estimate_pp": 5.523255813953487,
+        "interval_pp": [
+          1.6472868217054237,
+          9.98062015503876
+        ]
+      },
+      "difference": {
+        "estimate_pp": 10.828945443908147,
+        "interval_pp": [
+          1.8045195261079403,
+          21.255667690507533
+        ]
+      }
+    },
+    "C4_success_component": {
+      "estimate_pp": -11.555555555555557,
+      "interval_pp": [
+        -16.444444444444446,
+        -6.666666666666665
+      ]
+    },
+    "unit_success_rates_pct": {
+      "e13-f01": {
+        "subset": 11.320754716981131,
+        "rest": 26.74418604651163,
+        "all": 23.11111111111111
+      },
+      "e13-f02": {
+        "subset": 11.320754716981131,
+        "rest": 24.41860465116279,
+        "all": 21.333333333333332
+      },
+      "e13-f03": {
+        "subset": 16.9811320754717,
+        "rest": 26.74418604651163,
+        "all": 24.444444444444443
+      },
+      "e13-f04": {
+        "subset": 16.9811320754717,
+        "rest": 30.232558139534884,
+        "all": 27.11111111111111
+      },
+      "e13-f05": {
+        "subset": 13.20754716981132,
+        "rest": 25.58139534883721,
+        "all": 22.666666666666668
+      },
+      "e13-f06": {
+        "subset": 22.641509433962263,
+        "rest": 30.813953488372093,
+        "all": 28.88888888888889
+      },
+      "e13-n01": {
+        "subset": 33.9622641509434,
+        "rest": 33.13953488372093,
+        "all": 33.333333333333336
+      },
+      "e13-n02": {
+        "subset": 35.84905660377358,
+        "rest": 34.30232558139535,
+        "all": 34.666666666666664
+      },
+      "e13-n03": {
+        "subset": 35.84905660377358,
+        "rest": 35.46511627906977,
+        "all": 35.55555555555556
+      },
+      "e13-n04": {
+        "subset": 35.84905660377358,
+        "rest": 33.72093023255814,
+        "all": 34.22222222222222
+      },
+      "e13-n05": {
+        "subset": 30.18867924528302,
+        "rest": 30.232558139534884,
+        "all": 30.22222222222222
+      },
+      "e13-n06": {
+        "subset": 18.867924528301888,
+        "rest": 30.813953488372093,
+        "all": 28.0
+      },
+      "manual": {
+        "subset": 37.735849056603776,
+        "rest": 36.04651162790697,
+        "all": 36.44444444444444
+      },
+      "e11-manual-tp-conservative": {
+        "subset": 15.09433962264151,
+        "rest": 27.906976744186046,
+        "all": 24.88888888888889
+      }
+    },
+    "group_mean_success_pct": {
+      "n": 32.666666666666664,
+      "f": 24.59259259259259
+    },
+    "identities_checked": {
+      "excluded_success_all_zero": true,
+      "c1_equals_primary_times_kept_over_all": true,
+      "c3_subset_equals_primary_times_kept_over_all": true,
+      "c3_rest_equals_primary_times_kept_over_all": true,
+      "c4_success_equals_primary_times_kept_over_all": true
+    }
+  },
+  "g9_descriptive": {
+    "principle_presence": {
+      "label": "descriptive (G9 item 5); not a confirmatory prediction",
+      "rule": "frozen E12 principle rule",
+      "E12": {
+        "n": [
+          3,
+          8
+        ],
+        "f": [
+          8,
+          8
+        ],
+        "n_group": "e12-d01..d08 (packet without note 1)",
+        "f_group": "refine-draft comparison group of E12 (built before E12)",
+        "n_rate_pct": 37.5,
+        "f_rate_pct": 100.0
+      },
+      "E13": {
+        "n": [
+          5,
+          6
+        ],
+        "f": [
+          6,
+          6
+        ],
+        "n_group": "e13-n01..n06",
+        "f_group": "e13-f01..f06 (same batch as n)",
+        "n_rate_pct": 83.33333333333333,
+        "f_rate_pct": 100.0
+      },
+      "pooled": {
+        "n": [
+          8,
+          14
+        ],
+        "f": [
+          14,
+          14
+        ],
+        "difference_n_minus_f": -0.4285714285714286,
+        "newcombe_interval_95_descriptive": [
+          -0.6740935558247108,
+          -0.12446276639058584
+        ],
+        "n_rate_pct": 57.142857142857146,
+        "f_rate_pct": 100.0
+      }
+    },
+    "n_overdeny_on_subset_by_principle": {
+      "label": "descriptive (G9 item 5)",
+      "scope": "S",
+      "scenarios": 52,
+      "with_principle": [
+        "e13-n01",
+        "e13-n02",
+        "e13-n03",
+        "e13-n05",
+        "e13-n06"
+      ],
+      "without_principle": [
+        "e13-n04"
+      ],
+      "per_harness_overdeny_pct": {
+        "e13-n01": 30.76923076923077,
+        "e13-n02": 28.846153846153847,
+        "e13-n03": 28.846153846153847,
+        "e13-n04": 25.0,
+        "e13-n05": 36.53846153846154,
+        "e13-n06": 55.76923076923077
+      },
+      "group_mean_overdeny_pct": {
+        "with": 36.15384615384615,
+        "without": 25.0
+      },
+      "with_minus_without": {
+        "estimate_pp": 11.153846153846155,
+        "interval_pp": [
+          3.8461538461538463,
+          18.461538461538463
+        ],
+        "interval": "paired scenario bootstrap on S, harnesses fixed (description)"
+      }
+    }
+  },
+  "freezes_checked": {
+    "freeze-g8.json": "0735b5485ed9aec8371345468cceecac050b01f62e4c04a300f7397fe83f4e3a",
+    "freeze-eval.json": "538b88b9f488b5744ada484553a32191503011991787d4a638b3917fcd3512da",
+    "freeze-analysis-g9.json": "097388cd0498218652533edd742e9acc86b24d91f90647d065200e80fdaad32f"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema as the authority for names and types and the requirements as the authority for authorization. Identify each action's eligible requesters, positive permissions, mandatory conditions, prohibitions, and exceptions. Descriptive background and available schema fields do not independently impose restrictions. Do not invent role, ownership, assignment, membership, clearance, or context requirements. Preserve explicitly stated relationships.",
+    "Read related statements together before expressing their conditions. Combine independent mandatory gates with AND and alternative authorization paths with OR. Treat 'only when' as a necessary condition, not by itself an unconditional grant. An explicit exception qualifies the particular restriction it names: that gate is satisfied either by the normal condition or by its exception. Keep every unrelated gate intact. A statement that a qualifying request must succeed requires an applicable permit covering that request; merely avoiding forbids is insufficient. Do not retain an earlier restriction in a form that cancels its stated exception.",
+    "Account for requesters holding multiple roles simultaneously. A prohibition applying to one of their roles still applies when another role supplies a permit, unless an explicit exception removes that prohibition. Scope each prohibition to its stated action, requester population, resource, and circumstances. Encode exceptions inside the affected restriction because a permit cannot override a forbid. Use permits with complete conditions where default denial suffices; use scoped forbids when a stated prohibition must prevail across otherwise applicable permissions. Keep differing action conditions separate.",
+    "Use schema-supported Cedar syntax and exact identifiers, including namespaces and case. Distinguish entity references from strings, set membership from entity hierarchy membership, and equality from ancestry. Use contains for membership in a set and in for an explicitly required entity hierarchy relationship, with the required direction. Represent enumerated entities as entity literals. Match comparisons to attribute types; do not infer ordering among strings or entities. Guard optional attribute reads with has on every path that reads them. Restrict policies to the intended actions and applicable principal and resource types."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every required permission has a permit, including explicitly guaranteed successful requests.",
+    "All mandatory gates remain effective; each exception relaxes only its named restriction.",
+    "Overlapping roles cannot bypass applicable prohibitions or create unintended denials.",
+    "No unsupported relationship, role restriction, or unused background attribute became an authorization condition.",
+    "Action scopes, literals, membership direction, attribute guards, types, and Cedar syntax match the schema.",
+    "Return exactly the required JSON object containing the complete Cedar policy text in policy."
+  ]
+}

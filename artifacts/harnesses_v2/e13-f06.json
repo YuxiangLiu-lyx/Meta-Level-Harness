@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Distinguish affirmative grants, necessary conditions, prohibitions, exceptions, and explicit requests that must succeed. Statements using 'only when' or 'unless' constrain permission; they do not independently grant it. Use explicit success requirements to identify permissions that must remain possible, with all applicable restrictions satisfied.",
+    "For each action, preserve the stated eligible principals, resource scope, and conditions. Combine jointly required conditions with conjunction; preserve genuinely alternative authorization paths with disjunction. Treat overlapping roles as simultaneous memberships, not mutually exclusive identities. A restriction applying to either role also applies to someone holding both roles.",
+    "Keep each exception local to the condition or prohibition it qualifies. Removing a restriction does not create an independent grant, enlarge the eligible principal population, or bypass other restrictions. Read apparently conflicting clauses together with their explicit exceptions and success requirements. Do not retain an unqualified prohibition that defeats its stated exception.",
+    "Use default denial for requests without a supported grant. Scope permits and forbids to the relevant actions, principals, and resources. Ensure a forbid does not override a required permission after its exception applies. Keep action rules separate when their authorization conditions differ.",
+    "Follow schema representations exactly: distinguish string roles from entity roles, entity equality from hierarchy membership, and set membership from ancestry. Preserve identifier spelling and capitalization. Guard optional attribute access with has. Use numeric ordering or hierarchy relationships only where the requirements support them. Do not infer authorization conditions from the mere presence of ownership, assignment, membership, context, or other schema fields. Do not invent roles, relationships, prerequisites, or permissions."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required success case has an applicable permit with exactly the supported conditions.",
+    "Necessary conditions have not become independent grants, and exceptions have not broadened eligibility.",
+    "All applicable restrictions remain effective for principals holding multiple roles.",
+    "Each exception removes only its designated restriction; remaining restrictions still apply.",
+    "No unsupported role, ownership, assignment, relationship, or context requirement narrows a stated permission.",
+    "Action scopes, schema types, optional attribute guards, Cedar syntax, and the fixed final output format are respected."
+  ]
+}

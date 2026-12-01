@@ -1,0 +1,63 @@
+{
+  "record": "E13 stop at the integrity step: diagnosis (read-only; no model call; no method-level result computed)",
+  "pipeline_state": "stopped",
+  "stopped_at": "integrity",
+  "preregistered_rule": "preregistration.md: \"Denominators are the 225 planned scenarios. A missing or unresolved outcome stops the analysis.\"",
+  "integrity_sha256": "48da388fd7c6fcfbe5cf8e88d25af47e98c4784ad02f7ff554ed5d8bf6cac889",
+  "problems": {
+    "unresolved_scores": 14,
+    "unresolved_share_of_planned": 0.0044444444444444444,
+    "batch_stop_threshold_share": 0.02,
+    "ledger_rows_for_experiment": 3165,
+    "recorded_evaluation_attempts": 3153
+  },
+  "unresolved_cause": {
+    "scenario_id": "policy_underwriting-chain2-T3-011",
+    "units_affected": 14,
+    "units": [
+      "e11-manual-tp-conservative-g1-policy_underwriting-chain2-T3-011",
+      "e13-f01-g1-policy_underwriting-chain2-T3-011",
+      "e13-f02-g1-policy_underwriting-chain2-T3-011",
+      "e13-f03-g1-policy_underwriting-chain2-T3-011",
+      "e13-f04-g1-policy_underwriting-chain2-T3-011",
+      "e13-f05-g1-policy_underwriting-chain2-T3-011",
+      "e13-f06-g1-policy_underwriting-chain2-T3-011",
+      "e13-n01-g1-policy_underwriting-chain2-T3-011",
+      "e13-n02-g1-policy_underwriting-chain2-T3-011",
+      "e13-n03-g1-policy_underwriting-chain2-T3-011",
+      "e13-n04-g1-policy_underwriting-chain2-T3-011",
+      "e13-n05-g1-policy_underwriting-chain2-T3-011",
+      "e13-n06-g1-policy_underwriting-chain2-T3-011",
+      "manual-g1-policy_underwriting-chain2-T3-011"
+    ],
+    "check_index": 0,
+    "check_type": "always-denies-liveness",
+    "finding": "The upstream verification plan gives this check an empty action (Action::\"\") and an empty resource type. The pinned Cedar CLI rejects the symcc command before analysis (returncode 1), for every candidate policy.",
+    "cedar_stderr": {
+      "  \u00d7 Analysis failed\n  \u251c\u2500\u25b6 Invalid --resource-type ''\n  \u2570\u2500\u25b6 unexpected end of input\n   \u256d\u2500\u2500\u2500\u2500\n   \u2570\u2500\u2500\u2500\u2500\n\n": 14
+    },
+    "verification_plan_sha256": "4390d7931a2a0d34fb5e532bb8d8c34ca54f577f392335662357e3a860ca938a",
+    "plan_sha256_matches_manifest": true,
+    "method_dependence": "none: the command does not depend on the candidate policy except for its path"
+  },
+  "plan_scan_all_225": {
+    "scenarios_scanned": 225,
+    "checks_with_empty_principal_action_or_resource": [
+      {
+        "scenario_id": "policy_underwriting-chain2-T3-011",
+        "check_index": 0,
+        "check_type": "always-denies-liveness",
+        "empty_fields": [
+          "action",
+          "resource_type"
+        ]
+      }
+    ]
+  },
+  "ledger_surplus": {
+    "construction_rows": 12,
+    "evaluation_rows": 3153,
+    "note": "Ledger rows = 3153 evaluation attempts + 12 construction attempts, as in E12."
+  },
+  "not_done": "Reconciliation, the C1-C4 analysis, and all method-level summaries were not run, so that the handling of the unresolved scenario can be decided without seeing results."
+}

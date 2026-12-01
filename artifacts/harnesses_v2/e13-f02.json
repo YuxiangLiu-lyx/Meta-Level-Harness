@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Distinguish affirmative grants, necessary conditions expressed by 'only when' or 'unless', prohibitions, exceptions, and explicit statements that a request must succeed. Descriptive background and available schema attributes do not independently establish authorization rules.",
+    "Determine the eligible principals and conditions for each affirmative grant. A necessary condition limits an applicable grant; satisfying that condition alone does not create permission. An explicit success requirement establishes permission for its stated principal class under its stated conditions and applicable restrictions. Do not extend that permission to other roles merely because they share a restriction. Do not add role, ownership, assignment, membership, or context requirements absent from the requirements.",
+    "Keep each exception attached to the exact condition or prohibition it qualifies. An exception removes that obstacle; it does not independently grant access, remove unrelated restrictions, or expand the eligible principal class. Interpret a specific exception together with the general statement it qualifies. Preserve the direction of implications, negations, conjunctions, and alternatives.",
+    "Compose overlapping roles without treating them as exclusive. A principal may satisfy several role predicates simultaneously. Preserve every applicable restriction, and ensure a forbid does not suppress an explicitly authorized exception. Cedar denies by default, so every intended successful request needs an applicable permit. Use forbids where their overriding effect matches the requirements; necessary conditions may instead constrain permits.",
+    "Use exact schema names, namespaces, action identifiers, entity literals, and attribute types. Distinguish entity equality, hierarchy membership, and set membership. Preserve the direction of hierarchy and numeric comparisons. Guard optional attribute access with has and short-circuit logic. Scope policies to the relevant actions and principal and resource types; separate rules when their authorization conditions differ. Return only the fixed required policy JSON."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and explicit success obligation has an applicable permit.",
+    "Every permission has a textual basis; necessary conditions and exceptions have not become independent grants.",
+    "Every restriction retains its intended scope, and each exception changes only its qualified restriction.",
+    "Overlapping roles preserve required permissions and applicable prohibitions.",
+    "No unstated role, relationship, or context restriction has been added.",
+    "All required actions, schema types, optional guards, Cedar syntax, and the fixed output format are respected."
+  ]
+}

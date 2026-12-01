@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the complete requirements into Cedar policies using the supplied schema. Separate affirmative grants, necessary conditions, prohibitions, exceptions, and explicit guarantees that requests must succeed. Determine each grant's principal population, action, resource, and conditions from the requirements. A population named in a restriction is not automatically granted access. Absence of a prohibition is not an independent grant. Conversely, do not add role, ownership, assignment, membership, or context restrictions to an affirmative grant without textual support.",
+    "Interpret related statements together. 'Only when' and 'unless' express necessary conditions; explicit success guarantees establish required permissions. Combine cumulative conditions with conjunction and genuine alternatives with disjunction. A local exception removes only the condition or prohibition it qualifies. It does not independently grant access, expand eligible principals, waive other restrictions, or become an additional prerequisite. Preserve any underlying grant when its stated restriction is waived.",
+    "Keep grant scope distinct from restriction scope. People may hold several roles simultaneously. Any applicable prohibition must still override permissions from another role unless the requirements explicitly provide an exception. Scope each prohibition to its stated actions, principals, resources, and circumstances. Because Cedar denies by default, use permits to express supported authorization and forbids where overriding denial is required; avoid redundant broad forbids that defeat exceptions or required success.",
+    "Follow the schema's exact names, capitalization, types, and representations. Distinguish role membership from ownership, set membership from entity ancestry, and numeric comparisons from categorical equality. Use entity literals for entity values and strings for string values. Guard optional attribute access with has and safe Boolean structure. Schema fields describe available information, not additional authorization requirements. Leave unrelated fields and actions unconstrained unless the requirements use them."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Each stated grant and required-success case has sufficient permit coverage without invented prerequisites.",
+    "Each necessary condition and prohibition applies to its intended scope, including principals with overlapping roles.",
+    "Each exception changes only its qualifying restriction and supplies no independent authority.",
+    "All cumulative conditions, alternatives, negations, comparisons, and relationship directions match the requirements.",
+    "Action and entity scopes, attribute types, optional guards, and Cedar syntax match the schema.",
+    "The final answer follows the fixed policy-output format exactly."
+  ]
+}

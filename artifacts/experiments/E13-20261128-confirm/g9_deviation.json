@@ -1,0 +1,50 @@
+{
+  "gate": "G9 (before the G9 report)",
+  "decision_date": "2026-11-29",
+  "approved": true,
+  "deviation_id": "E13-D1",
+  "statement": "The user's decision after the E13 integrity stop (stop_unresolved_diagnosis.json), made before any C1-C4 result was computed. Translated from the user's Chinese message.",
+  "decisions": [
+    "Option 1 is chosen.",
+    "1. Exclude policy_underwriting-chain2-T3-011 from every evaluation-based analysis (basis: the upstream verification plan cannot be executed; this is independent of method and of results, and was decided before any C1-C4 result was seen). C1-C4 and the descriptive contrasts use 224 scenarios, S = 52, R = 172. Recorded as a deviation in g9_deviation.json and in the final report.",
+    "2. Sensitivity analysis, fixed in advance: keep the 225 scenarios and count all 14 units of that scenario as not successful; description only. The report states that the scenario has the same outcome in every unit, contributes 0 to the paired differences, and so affects only the denominator of the absolute success rates.",
+    "3. Write the new analysis script and the ledger reconciliation script as proposed, add tests, and change no file listed in a freeze; after the full test suite passes, make an analysis freeze, then compute C1-C4 and report at G9.",
+    "4. Add a process rule to the v2 protocol: from now on, after scenarios are extracted and before evaluation, a zero-call executability scan of the verification plans is required.",
+    "5. Add a descriptive table to the G9 report: the principle presence rate pooled over E12 and E13 (f 14/14, n 8/14), and report separately the overdeny on S of the E13 n harnesses with and without the principle."
+  ],
+  "deviation": {
+    "preregistered_rule": "preregistration.md: \"Denominators are the 225 planned scenarios. A missing or unresolved outcome stops the analysis.\"",
+    "change": "Primary analyses (C1-C4 and all descriptive contrasts) use the 224 resolved scenarios.",
+    "excluded_scenarios": [
+      "policy_underwriting-chain2-T3-011"
+    ],
+    "excluded_units": 14,
+    "scenarios_primary": 224,
+    "subset_primary": 52,
+    "rest_primary": 172,
+    "basis": "Check 0 (always-denies-liveness) of the published upstream verification plan has an empty action (Action::\"\") and an empty resource type; the pinned Cedar CLI rejects the command before analysis for every candidate policy. A zero-call scan of all 225 plans found no other such check.",
+    "decided_before_results": "No C1-C4 estimate, no method-level rate, and no reconciliation had been computed when the user decided; C5 (construction only) had been computed before evaluation.",
+    "diagnosis": "stop_unresolved_diagnosis.json",
+    "diagnosis_sha256": "0cdadcb2aee141ee69c8501c71fe0950ab32cf912a01e44fc863b86302472282",
+    "integrity_report": "integrity.json",
+    "integrity_sha256": "48da388fd7c6fcfbe5cf8e88d25af47e98c4784ad02f7ff554ed5d8bf6cac889"
+  },
+  "sensitivity": {
+    "label": "S225 (descriptive; does not change any verdict)",
+    "rule": "All 225 scenarios; the 14 units of the excluded scenario count as not successful (success = 0).",
+    "quantities": [
+      "C1 statistic (success, two-level)",
+      "C3 statistic (success, stratified two-level; S = 53, R = 172)",
+      "C4 success component (paired scenario)",
+      "per-unit and group-mean absolute success rates"
+    ],
+    "outcome_scope": "Success only. Confirmed overdeny and overgrant are not part of the sensitivity: the unresolved check is an overdeny-type check, so overdeny on that scenario cannot be determined.",
+    "paired_difference_note": "The scenario adds 0 to every sum of paired success differences. Each mean success difference over 225 scenarios is therefore the 224-scenario estimate times 224/225 (on S, 52/53); the absolute success rates change through the denominator."
+  },
+  "implementation_notes": [
+    "New scripts only: scripts/analyze_e13_g9_v2.py (primary 224 analysis, S225 sensitivity, G9 descriptive table) and scripts/reconcile_e13_g9_v2.py (integrity problems limited to the 14 excluded units and the construction count mismatch; ledger reconciliation as in E12). Both pin this file by SHA-256. No file listed in freeze-g8.json or freeze-eval.json is changed before the analysis is computed.",
+    "Analysis freeze: freeze-analysis-g9.json (scripts/freeze_v2.py, unchanged), made after the full test suite passes; the analysis script refuses unless freeze-g8.json, freeze-eval.json, and freeze-analysis-g9.json check.",
+    "Protocol rule (item 4): added to docs/RESEARCH_PROTOCOL.md after the E13 analysis is computed, so that the analysis runs with every frozen file unchanged; it applies to experiments after E13.",
+    "Item 5 (G9 descriptive table): E12 n = e12-d01..d08 (3/8), E12 f = the refine-draft comparison group (8/8, built before E12); E13 f 6/6, n 5/6. Pooled f 14/14, n 8/14. Overdeny on S (52) for e13-n01, n02, n03, n05, n06 (with the principle) and e13-n04 (without), per harness and as group means; the difference with a paired scenario bootstrap (harnesses fixed), description only."
+  ]
+}

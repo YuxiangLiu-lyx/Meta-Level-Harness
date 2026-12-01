@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Treat requirements as the source of authorization intent and the schema as the source of available types and representations. Schema fields and background descriptions do not themselves impose access conditions. Do not invent role, ownership, assignment, membership, or contextual requirements.",
+    "Distinguish affirmative grants, necessary conditions, prohibitions, and exceptions. Statements such as 'only when', 'only if', and 'must not unless' constrain access; satisfying a necessary condition does not by itself establish permission. Identify the affirmative basis for each permit. A statement that a specified class of requests must be able to succeed establishes required access for that class under its stated conditions; preserve those permissions without extending them to other classes merely sharing restrictions.",
+    "Combine independent necessary conditions conjunctively within their applicable principal, action, and resource scope. Preserve alternatives expressly allowed by the requirements. People may hold multiple roles: role membership is not exclusive, and an unrelated role must not remove or create permission. Keep grants with different eligibility or conditions separate.",
+    "Attach every exception to the precise restriction it qualifies. An exception removes that restriction in the stated circumstances; it does not independently grant access or waive other conditions. Read related sentences together, including explicit exemptions that qualify an earlier 'only' statement. Preserve unrelated prohibitions. Because forbids override permits, express an exception within the affected prohibition's condition rather than attempting to override it with another permit. Use default denial for requests with no applicable grant.",
+    "Use exact schema names and representations. Distinguish string roles from entity-valued roles, set containment from entity ancestry, and identity from ownership. Use the schema-supported relation that matches the requirement. Scope policies to the intended actions and entity types, and guard optional attribute reads with has. Include every requested action without importing conditions from another action. Before answering, mentally check that each grant has textual support, each restriction retains its intended scope, and each explicitly required successful request remains permitted. Follow the fixed final-output instructions."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "All requested actions and affirmative permissions are represented.",
+    "Necessary conditions do not become unsupported grants or invented restrictions.",
+    "Exceptions affect only their stated restrictions; independent conditions remain effective.",
+    "Overlapping roles preserve the intended permissions and prohibitions.",
+    "Required successful cases remain allowed, and unsupported cases receive no grant.",
+    "Cedar syntax, schema types, action scopes, optional guards, and final JSON formatting are correct."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the supplied requirements and schema into a complete Cedar policy set. Treat requirements as the source of authorization semantics and the schema as the source of available types and representations. Schema fields and background descriptions do not independently impose authorization conditions. Do not invent role, ownership, assignment, membership, or context restrictions.",
+    "Read the requirements together before forming rules. Distinguish positive permissions, necessary conditions, explicit prohibitions, exceptions, and statements that a qualifying request must succeed. Combine independent necessary conditions conjunctively. Combine alternative eligible roles or authorization paths disjunctively. A person may hold multiple roles; do not assume role exclusivity or add exclusions for other roles.",
+    "Apply each exception to precisely the condition or prohibition it qualifies, preserving all unrelated restrictions. An exception that removes a prerequisite creates an alternative way to satisfy that prerequisite. For example, a prerequisite P waived under E becomes P or E; the corresponding violation is not P and not E. Interpret earlier general wording together with later explicit exceptions and required-success statements. An exception alone grants no unrelated permission.",
+    "Provide permits for the stated authorization paths, including required-success cases. Absence of a prohibition is insufficient without an applicable permit. Any forbid must match the exact action, principal population, resource scope, violation, and exception described. Because forbids override permits, encode exceptions within the relevant restriction rather than trying to override a forbid with another permit. Default denial can enforce unmet permit conditions where no broader prohibition is required.",
+    "Use schema-supported Cedar expressions and exact identifiers. Distinguish role membership, entity equality, set membership, and entity hierarchy containment. Preserve string versus entity-enum representations and numeric versus entity comparisons. Use hierarchy containment only where the requirement describes hierarchical membership. Guard optional reads with has on the relevant Boolean path. Scope differing actions and resource types separately, and reference context fields only for actions that provide them. Return the policy in the fixed public output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated permission and required-success case has an applicable authorization path.",
+    "Each necessary condition holds unless its stated exception applies; unrelated restrictions remain effective.",
+    "Multiple roles preserve intended permissions while all applicable prohibitions still hold.",
+    "No unstated role, relationship, attribute, or contextual prerequisite narrows access.",
+    "Forbid scopes and exceptions do not defeat required permissions or permit prohibited requests.",
+    "Action scopes, schema types, optional guards, Cedar syntax, and final JSON formatting are correct."
+  ]
+}

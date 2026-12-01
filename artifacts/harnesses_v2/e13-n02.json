@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema as the authority for names, types, and representations. Distinguish permissions, necessary conditions, explicit prohibitions, exceptions, and required successful requests. Descriptive background and available attributes do not independently impose access conditions. Do not invent role, ownership, assignment, membership, or context restrictions. Preserve permissions stated for any qualifying requester without adding a role requirement.",
+    "Interpret related statements together. Conditions attached to the same permission accumulate unless the text makes them alternatives. An 'only when' clause imposes a necessary condition; it does not create an independent grant. Preserve explicit alternatives as alternatives. Read 'A or B' as inclusive eligibility, including requesters holding both roles. Do not assume roles are exclusive. A prohibition concerning either role must retain its intended effect when the requester also holds another role.",
+    "Apply each exception precisely to the condition or prohibition it qualifies. An exception can remove a prerequisite without removing other prerequisites or granting unrelated access. When a later statement explicitly waives a condition in a particular circumstance, incorporate that waiver into the combined rule. Honor statements requiring requests to succeed: provide a permit covering the stated eligible requests when the relevant prohibitions do not apply. Absence of a prohibition alone does not authorize otherwise unspecified requesters or actions.",
+    "Express the resulting authorization conditions with appropriately scoped permits and, where needed, forbids. Since forbids override permits, place exceptions inside the affected restriction rather than attempting to override a forbid with another permit. Scope every rule to its intended actions, principal types, and resource types. Use schema-supported set membership, entity equality, hierarchy membership, and numeric comparison according to their distinct meanings. Match declared identifiers and enum values exactly; represent string roles consistently with the supplied information. Guard optional reads on the paths where they occur. Keep actions separate when their eligibility or conditions differ."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every requested permission and required successful case has an applicable permit.",
+    "Accumulated prerequisites remain mandatory; alternatives and explicit waivers remain available.",
+    "Prohibitions have the intended scope and exceptions, including for requesters with multiple roles.",
+    "No background detail or unused schema relationship became an invented restriction or grant.",
+    "Cedar syntax, action scopes, attribute types, membership operations, and optional guards match the schema.",
+    "Return only the policy JSON required by the public instructions."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "check": "zero-call verification-plan executability scan (protocol v2)",
+  "manifest": "data/manifest_e13_v2.json",
+  "manifest_sha256": "a0d4850cfdaa3c36d9aa8b874f3564e995352625ad959d6d596c8dce93c8f691",
+  "scenarios_scanned": 225,
+  "scenarios_with_failures": 1,
+  "failed_scenarios": [
+    "policy_underwriting-chain2-T3-011"
+  ],
+  "scenarios_with_warnings_only": [],
+  "findings": {
+    "policy_underwriting-chain2-T3-011": {
+      "failures": [
+        {
+          "check_index": 0,
+          "check_type": "always-denies-liveness",
+          "problem": "resource_type_empty_or_malformed"
+        },
+        {
+          "check_index": 0,
+          "check_type": "always-denies-liveness",
+          "problem": "action_empty_or_malformed"
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "passed": false
+}

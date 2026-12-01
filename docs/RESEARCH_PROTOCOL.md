@@ -195,7 +195,8 @@ Stop model calls, record the state, and ask the user on any of the following:
 - a verifier exception, or unresolved evaluations above 2% of the batch's planned evaluations;
 - the attempt cap;
 - any freeze-check failure;
-- any need to change a frozen instruction.
+- any need to change a frozen instruction;
+- a failed verification-plan executability scan (rule adopted after E13; see below).
 
 ### G0 decisions (2026-11-26)
 
@@ -413,3 +414,18 @@ E13 (`artifacts/experiments/E13-20261128-confirm/`, preregistration `preregistra
 - **Gates.** G8 after the freeze (no call and no extraction before the user's approval). After approval, `scripts/run_e13_v2.py` runs construction, C5, extraction, the subset rule, the evaluation freeze (`freeze-eval.json`), the evaluation, the integrity check with ledger reconciliation, and C1-C4 without a stop. Then G9.
 - **Infrastructure changes.** New scripts only, plus the registry entry above, the cap, the freeze metadata (E13 seeds; `g8_decision.json` as an experiment file), and a working-tree scan option that adds an extracted manifest's materials as held-out sources.
 - **G8 amendment (user, 2026-11-28; `E13/g8_decision.json`, `E13/preregistration_g8_amendment.md`).** Approved, with one C5 addition: if p_f <= 2/6, C5 is inconclusive (no room for a drop); it is applied after the not-estimable check (an empty group) and before the thresholds, so it also covers k_f = 0. The run freeze is `E13/freeze-g8.json`, which supersedes `E13/freeze.json` (no call was made under it). The committed files hold the E13 ID hashes only: the ID list (`data/unused225_ids_v2.json`) is in `.gitignore`, is reproduced by `scripts/e13_ids_v2.py` from committed files, and is checked against the preregistered `ids_sha256` by every script that reads it.
+- **Deviation E13-D1 (user decision before the G9 report, 2026-11-29; `E13/g9_deviation.json`).** The integrity step stopped the pipeline: all 14 units of `policy_underwriting-chain2-T3-011` are unresolved, because check 0 (always-denies-liveness) of its published verification plan has an empty action and resource type, which the pinned Cedar CLI rejects for every candidate (`E13/stop_unresolved_diagnosis.json`). Before any C1-C4 result was computed, the user excluded that scenario from every evaluation-based analysis: C1-C4 and the descriptive contrasts use 224 scenarios (S = 52, R = 172). A sensitivity analysis fixed in advance keeps the 225 scenarios with the 14 units counted as not successful (success only; description). New scripts only (`scripts/analyze_e13_g9_v2.py`, `scripts/reconcile_e13_g9_v2.py`), frozen in `E13/freeze-analysis-g9.json` after the full test suite passed; no file listed in `freeze-g8.json` or `freeze-eval.json` was changed before the analysis was computed.
+
+### Verification-plan executability scan (process rule adopted after E13, 2026-11-29)
+
+From E14 on, after the scenarios of an experiment are extracted and before its evaluation freeze and any evaluation call, `scripts/scan_plan_executability_v2.py --manifest <data manifest> --output <experiment>/plan_executability_scan.json` must run and pass. It is zero-call: no model call, no solver run, no candidate policy. It loads every verification plan the way the verifier does and fails a scenario when:
+
+- the plan file differs from the manifest hash or does not load;
+- the plan has no check;
+- a check type is not one the verifier runs;
+- a principal type, resource type, or action is empty or malformed;
+- a reference or floor policy file named by a check is missing.
+
+Action and entity names that do not occur in the scenario's schema text are reported as warnings. A failure is a stop condition: the experiment stops before the evaluation freeze and the user decides how to handle the scenario, before any evaluation result exists. The report lists scenario IDs, check indices, check types, and problem codes only.
+
+The rule follows deviation E13-D1, whose plan defect this scan detects. On the plans of the earlier v2 data (design20 and validation100: 120 scenarios; test150) the scan reports no failure and no warning; on the E13 plans it reports exactly `policy_underwriting-chain2-T3-011` (`tests/test_v2_plan_scan.py`).

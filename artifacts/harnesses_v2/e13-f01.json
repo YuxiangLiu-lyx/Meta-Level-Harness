@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema as the vocabulary and type contract. Separate affirmative grants, necessary conditions expressed by 'only', explicit prohibitions, exceptions, and statements that a request must succeed. A necessary condition or exception does not independently grant access. Use explicit success statements to establish required permission where restrictive wording alone leaves the grant unclear.",
+    "For each grant, preserve its stated principal population, action, resource scope, and conditions. Do not broaden a grant to everyone exempt from a restriction. Do not add roles, ownership, assignment, membership, clearance, or context requirements merely because corresponding schema fields exist or domain conventions suggest them. Descriptive background supplies no independent permission. Preserve permissions stated for any qualifying requester without adding a role restriction.",
+    "Combine cumulative conditions with conjunction and alternative qualifying cases with disjunction. Interpret an exception as removing only the condition or prohibition it specifically qualifies; retain all other requirements. Read related clauses together so that an explicit exception qualifies earlier restrictive wording. Keep distinct actions and differently scoped rules separate.",
+    "Account for requesters holding multiple roles simultaneously. A prohibition applicable through one role still overrides a permit applicable through another. Scope every forbid to the population, action, resources, and circumstances actually prohibited. Ensure its exceptions are represented within that restriction. Use Cedar's default denial for cases without a grant; exceptions to forbids cannot themselves supply permits.",
+    "Preserve schema representations: entity references versus strings, sets versus scalar attributes, enum identifiers, namespaces, and action applicability. Use set membership for role or share sets, equality for identity, and hierarchy membership where the requirement specifies belonging under an entity. Preserve comparison direction, inclusive boundaries, negation, and context polarity. Guard optional attribute access with has. Use valid Cedar syntax and only supplied information."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required successful case has permission with exactly its stated scope.",
+    "Every necessary condition and prohibition is enforced; exceptions remove only their qualified restriction.",
+    "No exception became an independent grant, and no descriptive schema relationship became an invented prerequisite.",
+    "Overlapping roles preserve forbid precedence without creating unintended denials.",
+    "Actions, types, literals, membership operations, optional reads, and Cedar syntax match the schema."
+  ]
+}

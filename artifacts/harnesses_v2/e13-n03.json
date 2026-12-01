@@ -1,0 +1,22 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Treat requirements as the source of authorization semantics and the schema as the source of names, types, and representations. Distinguish operative rules from background descriptions. Do not infer permissions, role restrictions, ownership checks, assignment checks, or other conditions merely because related attributes exist.",
+    "Identify each permission's action, eligible principals, resource scope, and conditions. Combine independently required conditions with conjunction; preserve alternatives with disjunction. Multiple listed eligible roles normally mean any listed role qualifies, unless simultaneous membership is explicitly required. A requester can hold multiple roles. Keep rules separate where their actions, subjects, resources, or conditions differ. Include every expressly authorized action and every required successful case.",
+    "Read restrictions and exceptions together before forming their Boolean meaning. 'Only when' expresses a necessary condition; 'unless' exempts its stated case from the particular restriction it qualifies. An explicit exception can qualify an earlier general statement. It does not waive unrelated requirements or independently authorize otherwise ineligible requesters. Preserve the direction and polarity of comparisons and context conditions. Do not turn an exception into an additional prerequisite.",
+    "Compose permits and prohibitions with Cedar's default denial and forbid precedence. Scope each prohibition to exactly its stated subjects, actions, resources, and triggering conditions, including applicable exceptions. Another permit or another role cannot bypass an applicable forbid. Ensure a required successful case has an applicable permit and no applicable forbid. Avoid blanket prohibitions that swallow exceptions or unrelated permissions.",
+    "Use schema-exact identifiers, namespaces, enum entities, strings, and attribute types. Distinguish role membership, set containment, entity equality, and entity hierarchy membership; use the corresponding Cedar operations. Preserve hierarchy direction and inclusive membership semantics where applicable. Guard optional attributes with has before reading them, including nested optional fields. Use valid Cedar policy syntax and the fixed final response format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated permission and required successful case is represented.",
+    "Every mandatory condition applies to all relevant permission paths.",
+    "Alternatives, conjunctions, negations, and comparisons preserve their meaning.",
+    "Exceptions affect only their qualified restrictions.",
+    "Overlapping roles neither bypass prohibitions nor introduce extra prerequisites.",
+    "No authorization condition comes solely from schema availability or background context.",
+    "Actions, types, literals, membership operations, optional reads, and Cedar syntax match the schema."
+  ]
+}

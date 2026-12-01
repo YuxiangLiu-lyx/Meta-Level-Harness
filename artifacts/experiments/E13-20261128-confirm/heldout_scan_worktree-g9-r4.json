@@ -1,0 +1,125 @@
+{
+  "scan": "held-out test content in working-tree files that a commit would add or change (zero calls)",
+  "scope": {
+    "test_scenarios_fingerprinted": 150,
+    "not_fingerprinted": "the 225 unused held-out scenarios (closed; not read)"
+  },
+  "candidate_rule": "git ls-files --modified --others --exclude-standard (ignored files never enter git)",
+  "candidate_files": 53,
+  "extra_sources": {
+    "data/manifest_e13_v2.json": {
+      "public_inputs": 225,
+      "material_files": 2599
+    },
+    "E12-20261128-hnote1": {
+      "heldout_model_outputs": 1800,
+      "heldout_verifier_outputs": 12662,
+      "excluded_model_outputs": 8
+    },
+    "E13-20261128-confirm": {
+      "heldout_model_outputs": 3150,
+      "heldout_verifier_outputs": 22431,
+      "excluded_model_outputs": 12
+    }
+  },
+  "fingerprints": {
+    "requirements": {
+      "heldout_features": 62234,
+      "dropped_as_non_heldout": 10144,
+      "used": 52090
+    },
+    "schema": {
+      "heldout_features": 13435,
+      "dropped_as_non_heldout": 3280,
+      "used": 10155
+    },
+    "reference_policy": {
+      "heldout_features": 22227,
+      "dropped_as_non_heldout": 3210,
+      "used": 19017
+    },
+    "verification_plan": {
+      "heldout_features": 86401,
+      "dropped_as_non_heldout": 5807,
+      "used": 80594
+    },
+    "check_name": {
+      "heldout_features": 2841,
+      "dropped_as_non_heldout": 26,
+      "used": 2815
+    },
+    "counterexample": {
+      "heldout_features": 228016,
+      "dropped_as_non_heldout": 13816,
+      "used": 214200
+    },
+    "generated_policy": {
+      "heldout_features": 56336,
+      "dropped_as_non_heldout": 7624,
+      "used": 48712
+    },
+    "identifier": {
+      "heldout_features": 4434,
+      "dropped_as_non_heldout": 873,
+      "used": 3561
+    }
+  },
+  "unscanned_or_partial": {},
+  "paths": [
+    "README.md",
+    "artifacts/experiments/E13-20261128-confirm/construction_attempts.jsonl",
+    "artifacts/experiments/E13-20261128-confirm/construction_metrics.json",
+    "artifacts/experiments/E13-20261128-confirm/data_preparation.json",
+    "artifacts/experiments/E13-20261128-confirm/excluded_from_git.json",
+    "artifacts/experiments/E13-20261128-confirm/freeze-analysis-g9-tests.log",
+    "artifacts/experiments/E13-20261128-confirm/freeze-analysis-g9.json",
+    "artifacts/experiments/E13-20261128-confirm/freeze-eval-tests.log",
+    "artifacts/experiments/E13-20261128-confirm/freeze-eval.json",
+    "artifacts/experiments/E13-20261128-confirm/freeze_snapshot_check-g9.json",
+    "artifacts/experiments/E13-20261128-confirm/g9_deviation.json",
+    "artifacts/experiments/E13-20261128-confirm/heldout_scan_history-g8.json",
+    "artifacts/experiments/E13-20261128-confirm/heldout_scan_worktree-g9-r2.json",
+    "artifacts/experiments/E13-20261128-confirm/heldout_scan_worktree-g9-r3.json",
+    "artifacts/experiments/E13-20261128-confirm/heldout_scan_worktree-g9.json",
+    "artifacts/experiments/E13-20261128-confirm/integrity.json",
+    "artifacts/experiments/E13-20261128-confirm/ledger_reconciliation-g9.json",
+    "artifacts/experiments/E13-20261128-confirm/pipeline_state.json",
+    "artifacts/experiments/E13-20261128-confirm/plan.json",
+    "artifacts/experiments/E13-20261128-confirm/plan_executability_scan-retrospective.json",
+    "artifacts/experiments/E13-20261128-confirm/pre_existing_upstream_bytecode.json",
+    "artifacts/experiments/E13-20261128-confirm/progress.jsonl",
+    "artifacts/experiments/E13-20261128-confirm/report.md",
+    "artifacts/experiments/E13-20261128-confirm/run_state.json",
+    "artifacts/experiments/E13-20261128-confirm/runner-20261129T044314Z.log",
+    "artifacts/experiments/E13-20261128-confirm/spec.json",
+    "artifacts/experiments/E13-20261128-confirm/stop_unresolved_diagnosis.json",
+    "artifacts/experiments/E13-20261128-confirm/subset/subset_rule_outputs.json",
+    "artifacts/experiments/E13-20261128-confirm/summary.json",
+    "artifacts/experiments/E13A-20261128-confirm-analysis/confirm-g9/results.json",
+    "artifacts/experiments/E13A-20261128-confirm-analysis/principle/results.json",
+    "artifacts/experiments/E13A-20261128-confirm-analysis/report.md",
+    "artifacts/harnesses_v2/e13-f01.json",
+    "artifacts/harnesses_v2/e13-f02.json",
+    "artifacts/harnesses_v2/e13-f03.json",
+    "artifacts/harnesses_v2/e13-f04.json",
+    "artifacts/harnesses_v2/e13-f05.json",
+    "artifacts/harnesses_v2/e13-f06.json",
+    "artifacts/harnesses_v2/e13-n01.json",
+    "artifacts/harnesses_v2/e13-n02.json",
+    "artifacts/harnesses_v2/e13-n03.json",
+    "artifacts/harnesses_v2/e13-n04.json",
+    "artifacts/harnesses_v2/e13-n05.json",
+    "artifacts/harnesses_v2/e13-n06.json",
+    "artifacts/task_ledger_v2.jsonl",
+    "docs/EXPERIMENT_LOG.md",
+    "docs/RESEARCH_PROTOCOL.md",
+    "docs/STATE.md",
+    "scripts/analyze_e13_g9_v2.py",
+    "scripts/reconcile_e13_g9_v2.py",
+    "scripts/scan_plan_executability_v2.py",
+    "tests/test_v2_e13_g9.py",
+    "tests/test_v2_plan_scan.py"
+  ],
+  "findings": {},
+  "paths_with_findings": 0
+}

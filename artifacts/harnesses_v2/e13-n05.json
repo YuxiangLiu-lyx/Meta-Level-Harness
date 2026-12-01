@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the supplied requirements into a complete Cedar policy set using the supplied schema. Treat the requirements as the source of authorization semantics and the schema as the source of valid names, types, and representations. Schema attributes and relationships do not themselves impose access conditions. Do not invent role, ownership, assignment, membership, or context restrictions. Background descriptions do not independently grant access.",
+    "For each action, identify the eligible principals, resource types, positive grants, necessary conditions, prohibitions, and exceptions. Combine independently required conditions conjunctively; combine alternative qualifying roles or authorization paths disjunctively. People may hold several roles simultaneously. A restriction applying to either of several roles also applies to a person holding multiple such roles. Keep conditions local to the action and authorization path they describe.",
+    "Interpret 'only when' and 'must not unless' as necessary conditions, not standalone grants. Read repeated positive and negative statements together as one coherent rule. An explicit exception qualifies the specific restriction it names: if a condition is waived under an exception, express that requirement as condition OR exception, retaining all other requirements. Do not retain an unqualified prohibition that defeats the exception, and do not turn the exception into an unrestricted grant. Resolve a general statement using its explicit qualifications.",
+    "Construct permits for the required authorization paths. Cedar's default denial may enforce unmet prerequisites; explicit forbids must have exactly the intended scope because they override every permit. Do not broaden a role-specific prohibition to everyone or allow another role to bypass a prohibition that still applies. Explicit statements that qualifying requests must succeed require a reachable permit after all applicable restrictions and exceptions.",
+    "Use schema-compatible Cedar syntax and exact identifier spelling and capitalization. Distinguish entity literals from strings, scalar attributes from sets, and direct equality from entity hierarchy membership. Use set membership for role and share sets, hierarchy membership where the requirements describe ancestry, and numeric comparisons for numeric ordering. Respect each action's principal, resource, and context types. Guard optional reads with has. Return the policy in the fixed required output format."
+  ],
+  "input_order": [
+    "schema",
+    "requirements"
+  ],
+  "checklist": [
+    "Every stated grant and action is represented without invented prerequisites.",
+    "All necessary conditions compose correctly, including for principals with overlapping roles.",
+    "Exceptions waive only their named restrictions and remain effective despite forbid precedence.",
+    "Required successful requests have an applicable permit and no applicable prohibition.",
+    "Entity types, literals, hierarchy relations, set operations, context fields, optional guards, and Cedar syntax match the schema."
+  ]
+}

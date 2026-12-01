@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the supplied requirements into a complete Cedar policy set using the supplied schema. Treat requirements as the source of authorization meaning and the schema as the source of available types and representations. Background descriptions and unused schema fields do not create permissions or restrictions. Do not invent role, ownership, assignment, membership, or context requirements.",
+    "Distinguish affirmative grants, necessary conditions, explicit prohibitions, exceptions, and statements that a request must succeed. A necessary condition alone does not establish an independent grant. Preserve the principal scope of each grant and success statement. An exception removes only the restriction it qualifies; it does not independently authorize its beneficiaries or waive other conditions. Combine an exception with its restriction before composing the complete authorization logic. Read repeated statements together, preserving explicit exceptions and required successful cases.",
+    "For each action, express the authorized alternatives and their applicable conditions. Conjoin conditions required together; use alternatives where either suffices. Keep independent actions and differently scoped permissions distinct. People may hold multiple roles: role membership is not exclusive, and applicable prohibitions still govern a person who also qualifies for a permit. Scope each prohibition to precisely its stated principals, actions, resources, and circumstances. Because forbids override permits, encode an exception within the relevant prohibition rather than attempting to override it with another permit.",
+    "Use exact schema identifiers and literal representations. Distinguish role membership from resource ownership, entity hierarchy membership from set membership, and entity values from strings. Use Cedar equality, ordering, hierarchy, and set operations appropriate to the declared types. Guard optional attributes with has before reading them, including nested optional attributes. Make policies valid for their action-specific principal, resource, and context types. Follow the fixed final policy-output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required successful case has an applicable permit.",
+    "No permission arises solely from an exception, background fact, or necessary condition.",
+    "Each restriction retains its original scope; exceptions waive only their qualified restriction.",
+    "Required conditions compose correctly, including for principals with overlapping roles.",
+    "No unstated role, ownership, assignment, or membership condition narrows a grant.",
+    "Identifiers, value types, operators, optional guards, and Cedar syntax match the schema."
+  ]
+}

@@ -1,8 +1,53 @@
 # State
 
-## Current gate: G8 approved (2026-11-28); E13 running (next gate: G9)
+## Current state: the experiment phase has ended (G9 decision, 2026-11-30)
 
-**G8 decision** (user, 2026-11-28; `E13/g8_decision.json`). Approved; all six readings confirmed. One C5 addition: if p_f <= 2/6, C5 is inconclusive (no room for a drop), applied after the empty-group check and before the thresholds (`E13/preregistration_g8_amendment.md`). The run freeze is `E13/freeze-g8.json` (`0735b548…`, 176 files, 217 tests OK with 1 skip, cap 11,000), which supersedes `E13/freeze.json` (no call under it). The committed files hold ID hashes only: `data/unused225_ids_v2.json` is in `.gitignore`, and the ID list was removed from `E13/preregistration.json`. Before the run: commit and push the preregistration (public timestamp), then launch `scripts/run_e13_v2.py`.
+**G9 decision** (user, 2026-11-30).
+
+1. Commit and push all E13-related files, without held-out content, after one more held-out scan before the commit.
+2. Then run the P2 zero-call analyses that respond to the midterm review (six items, received 2026-11-30 during item 1). Outputs go to `artifacts/posthoc/P2-reviewer-responses/` and are not committed until the user has reviewed them.
+3. **The experiment phase has ended.** No further model call will be made.
+
+**Carried out (item 1).**
+- **The scan.** The working-tree held-out scan was run on the final files before the commit (`E13/heldout_scan_worktree-g9-r4.json`; `-r3` was run before the last wording change to this section). It uses the same extra sources as the earlier G9 scans: E12 and E13 outputs and the 225 E13 scenarios.
+- **Scenario IDs.** The committed E13 run records name E13 scenario IDs, as the E10-E12 records name test IDs. They are IDs only: every held-out ID is already in the committed `data/manifest.json`, and the scan's identifier fingerprints exclude scenario-ID tokens by design.
+- **The commit.** It is the commit that adds this section; its hash is reported to the user and recorded in the next commit.
+- **Kept out of git.** Ignored held-out content stays out, as recorded in `E13/excluded_from_git.json`.
+
+## G9 report (E13 complete, 2026-11-29)
+
+**E13 (CONFIRMATORY): EXECUTED, ANALYZED.** Report: `E13/report.md`; analyses: `E13A/report.md`. The public timestamp of the preregistration is commit `a65b614a47dba7cef652546925ee82d152163ccc`: committed 2026-11-29T04:42:20Z, pushed 04:43:00Z, first E13 call 04:43:14.9Z.
+
+- **Construction.** 12/12 VALID on a1: 0 DESIGN_INVALID, 0 retries, 0 tool events.
+- **C5: inconclusive.** n 5/6 against f 6/6; Newcombe [−0.564, +0.247] (description only).
+- **Evaluation.**
+  - 2026-11-29T04:47:19Z to 14:39:51Z under `freeze-eval` (`538b88b9…`).
+  - 3,150/3,150 completed; 3 timeouts retried once and completed; 0 tool events.
+  - Ledger 7,588 → 10,753 (cap 11,000). No model call is running.
+- **Integrity stop and deviation E13-D1.**
+  - **The stop.** `E13/integrity.json` found 14 EVALUATION_UNRESOLVED scores, all for `policy_underwriting-chain2-T3-011`. The cause: the upstream plan's check 0 has an empty action and resource type, which Cedar rejects for every candidate (`E13/stop_unresolved_diagnosis.json`). The pipeline stopped there as preregistered.
+  - **The decision.** Before any C1-C4 result, the user excluded that scenario (`E13/g9_deviation.json`). C1-C4 use 224 scenarios (S = 52, R = 172), with an S225 sensitivity analysis, success only.
+  - **The new scripts.** `scripts/reconcile_e13_g9_v2.py` and `scripts/analyze_e13_g9_v2.py`, frozen in `E13/freeze-analysis-g9.json` (`097388cd…`, 202 files, 231 tests OK with 1 skip). The reconciliation passed (`E13/ledger_reconciliation-g9.json`).
+- **C1-C4: all supported** (`E13A/confirm-g9/results.json`).
+  - **C1.** Success n − f +8.11 [+3.87, +12.87].
+  - **C2.** Overdeny −15.92 [−22.62, −9.60].
+  - **C3.** S − R +11.14 [+2.02, +21.87].
+  - **C4.** Manual+conservative − Manual: overdeny +20.09 [+13.84, +26.34]; success −11.61 [−16.52, −6.70].
+  - **S225 sensitivity.** The same side of 0 throughout: C1 +8.07, C3 +10.83 [+1.80, +21.26], C4 success −11.56.
+- **G9 descriptive table.**
+  - Principle presence pooled over E12 and E13: n 8/14, f 14/14.
+  - E13 n overdeny on S: with the principle (5) 36.15%, without (n04) 25.0%. Most of the gap comes from n06.
+- **Protocol rule (G9 item 4).** Added to `docs/RESEARCH_PROTOCOL.md` after the analysis was computed. From E14 on, `scripts/scan_plan_executability_v2.py` must pass after extraction and before evaluation (tests in `tests/test_v2_plan_scan.py`). The scan finds 0 failures on the earlier 270 v2 scenarios, and exactly the excluded scenario in E13 (`E13/plan_executability_scan-retrospective.json`). The full suite now has 240 tests OK with 1 skip.
+- **Kept out of git** (`E13/excluded_from_git.json`, verified raw copies):
+  - the 4 snapshots;
+  - `tasks/` (9,495 files) and `scores/` (3,150 files);
+  - the subset evidence;
+  - `data/e13_unused225.jsonl`, `data/manifest_e13_v2.json`, and `data/unused225_ids_v2.json`.
+- **Not done.** No commit, no push.
+
+## G8 decision carried out (2026-11-28)
+
+**G8 decision** (user, 2026-11-28; `E13/g8_decision.json`). Approved; all six readings confirmed. One C5 addition: if p_f <= 2/6, C5 is inconclusive (no room for a drop), applied after the empty-group check and before the thresholds (`E13/preregistration_g8_amendment.md`). The run freeze is `E13/freeze-g8.json` (`0735b548…`, 176 files, 217 tests OK with 1 skip, cap 11,000), which supersedes `E13/freeze.json` (no call under it). The committed files hold ID hashes only: `data/unused225_ids_v2.json` is in `.gitignore`, and the ID list was removed from `E13/preregistration.json`. Before the run, the preregistration was committed and pushed as the public timestamp: **`a65b614a47dba7cef652546925ee82d152163ccc`** (2026-11-29T04:42:20Z; `cf42928..a65b614`). Pre-commit checks: no E13 ID in any committed file; working-tree held-out scan `E13/heldout_scan_worktree-g8.json` 0 findings; full-history scan after the commit (`E13/heldout_scan_history-g8.json`) the same 4 known paths as at G7, 0 commit-message matches. The pipeline was launched 2026-11-29T04:43:14Z (pid 61543, log `E13/runner-20261129T044314Z.log`; state `E13/pipeline_state.json`). Do not edit any file listed in `freeze-g8.json` (or, later, `freeze-eval.json`) while it runs.
 
 ## E13 preparation (G8 report)
 

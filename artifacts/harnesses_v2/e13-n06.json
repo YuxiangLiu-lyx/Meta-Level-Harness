@@ -1,0 +1,20 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Treat requirements as the source of authorization and the schema as the source of available types and representations. Descriptive background and unused schema fields do not create access conditions. Do not invent role, ownership, assignment, membership, clearance, or context requirements.",
+    "For each action, identify eligible principals, resources, grants, necessary conditions, prohibitions, and exceptions. Distinguish permission from necessity: 'only when' and 'unless' constrain access but do not independently grant it. Explicit statements that a qualifying request must succeed establish required access. Interpret all statements together, preserving both required permissions and required denials.",
+    "Combine independent requirements for the same permission conjunctively. Combine alternative eligible roles or independent permission paths disjunctively. A requester may hold multiple roles; restrictions applicable through one role still apply when another role supplies a permit. Keep actions separate when their conditions differ, and scope every restriction to the principals, actions, and resources it actually governs.",
+    "Attach each exception only to its qualified restriction. An exception removes that barrier without waiving unrelated conditions. A later explicit exception qualifies an earlier general condition. Preserve access through the exception even when the ordinary condition fails. Because forbid overrides permit, include the exception within the relevant prohibition's applicability; a separate permit cannot override a forbid. Use default denial where sufficient, and explicit forbids where required to enforce restrictions across overlapping grants.",
+    "Use exact schema names, namespaces, capitalization, enum entity values, and action identifiers. Preserve entity references, strings, numbers, booleans, sets, and extension types. Use set containment for set attributes and entity hierarchy membership for ancestry requirements; do not substitute equality for ancestry. Guard optional attribute reads with has along every relevant logical path. Keep attribute access and context fields within compatible action and entity scopes. Follow the fixed final output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated permission, required success case, and action has an authorization path.",
+    "Every necessary condition and prohibition has its stated scope, including overlapping roles and grants.",
+    "Exceptions remove exactly their qualified barrier and preserve unrelated restrictions.",
+    "No access condition comes solely from background wording or an available schema field.",
+    "Cedar syntax, types, membership operations, optional guards, and final JSON formatting are consistent with the supplied instructions."
+  ]
+}
