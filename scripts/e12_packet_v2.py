@@ -1,26 +1,19 @@
-"""E12 (H-note1): the design packet without sanitized_error_notes item 1, and prompt identity checks. Zero model calls.
+"""Build the E12 design packet without sanitized_error_notes item 1 and check prompt identity (zero model calls).
 
   e12_packet_v2.py --experiment E12-<date>-hnote1
 
-The user's G5 decision (2026-11-28), item 4b. Everything except note 1 stays byte-identical.
+Removes note 1 (index 0) and nothing else, then checks that:
+- artifacts/design_packet.json round-trips as `json.dumps(packet, indent=2) + "\n"`, and the new packet in the same
+  serialization equals it minus exactly the note-1 line;
+- the full-packet stage prompt shared by Direct and refine-draft (FIRST_INSTRUCTION, no previous artifact) has the
+  prompt_sha256 recorded for every E7 refine-draft and direct stage and for the E3 reconstruction;
+- the E12 prompt equals that prompt minus exactly the note-1 line, and the note text occurs nowhere else in it.
 
-1. **Serialization check.** `artifacts/design_packet.json` must be reproduced byte for byte by
-   `json.dumps(packet, indent=2) + "\n"`.
-2. **Removal.** Item 1 (index 0) of `sanitized_error_notes` is removed, and nothing else changes. The result is
-   written in the same serialization to `<experiment>/packet/design_packet_no_note1.json`. That file must equal
-   the original with exactly one line removed: the note-1 line.
-3. **Prompt check.** The stage prompt shared by Direct and refine-draft (construction_v2.FIRST_INSTRUCTION, no
-   previous artifact) is built with `construction_v2.stage_prompt` from both packets.
-   - The full-packet prompt's SHA-256 must equal the prompt_sha256 recorded for every E7 refine-draft and direct
-     stage, and the E3 reconstruction for refine-draft and direct.
-   - The E12 prompt must equal the full-packet prompt with exactly one line removed, the note-1 line. The
-     removed note text must occur nowhere in the E12 prompt.
-
-Writes `<experiment>/zero_call/prompt_identity.json`. Refuses to overwrite either output.
+Writes `<experiment>/packet/design_packet_no_note1.json` and `<experiment>/zero_call/prompt_identity.json`; refuses
+to overwrite either.
 """
 import argparse
 import json
-from pathlib import Path
 import sys
 
 from harness_lab.backend import digest

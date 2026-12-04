@@ -1,5 +1,4 @@
 """Protocol v2 policy-generation runner core: preregistered order, resume, stop rules."""
-import json
 from pathlib import Path
 import random
 import re
@@ -20,13 +19,10 @@ def freeze_file(base, name='freeze'):
 
 
 def build_plan(experiment_id, unit_sets, split_ids, order_seed):
-    """Scenario-major order.
+    """Scenario-major plan: shuffle the sorted union of scenarios with random.Random(order_seed),
+    then rotate the k-th scenario's units (all unit sets containing it, in spec order) left by k.
 
-    unit_sets: [{"split": name, "units": [{"harness": id, "generation_run": "g1"}, ...]}].
-    Every scenario in the union of the named splits is placed in one fixed random
-    permutation (Python random.Random(order_seed).shuffle of the sorted union). For the
-    k-th scenario, its units (concatenated over the unit sets that contain it, in spec
-    order) are rotated left by k modulo their count, then run in that order."""
+    unit_sets: [{"split": name, "units": [{"harness": id, "generation_run": "g1"}, ...]}]."""
     membership = {}
     for spec in unit_sets:
         for sid in split_ids[spec['split']]:

@@ -1,4 +1,4 @@
-"""E11 post hoc analyses (G5): generation variance, exact reproduction of the frozen bootstraps."""
+"""E11 post hoc analyses: generation variance and exact reproduction of the frozen bootstraps."""
 from pathlib import Path
 import random
 import sys

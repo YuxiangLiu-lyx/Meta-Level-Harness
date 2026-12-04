@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into one complete Cedar policy set using the supplied schema. Treat requirements as the authority for access decisions and the schema as the authority for types and representations. Schema fields and introductory descriptions do not themselves impose access conditions. Do not invent role, ownership, assignment, membership, clearance, or context restrictions.",
+    "For each action, distinguish affirmative grants, necessary conditions, explicit prohibitions, exceptions, and explicit requests that access must succeed. 'Only when' and 'unless' impose constraints; they do not independently grant permission. A statement that a specified request must succeed establishes required permission within its stated scope. Preserve all required grants while applying every relevant restriction.",
+    "Resolve qualifications and exceptions together with the clauses they modify. An exception removes only the named restriction for the stated subjects and circumstances; it neither creates an independent grant nor bypasses other restrictions. When a later explicit exception qualifies an earlier general condition, express the qualified condition rather than retaining an unconditional version that defeats the exception. Distinguish alternative sufficient conditions from cumulative necessary conditions.",
+    "Keep grants and prohibitions scoped to the correct actions, principal groups, resource types, and circumstances. Multiple roles may coexist: satisfying one grant does not neutralize an applicable prohibition arising from another role. Choose permit conditions and, where needed, forbids that preserve the complete decision logic; remember that every applicable forbid defeats every permit.",
+    "Use exact schema names and types. Distinguish enum entities from strings, set membership from hierarchy membership, and equality from ancestry. Preserve comparison direction and inclusive boundaries. Use the schema-supported representation for each stated relationship without adding unrelated relationships. Guard optional attribute access with has and keep action-specific attributes within the appropriate action scope."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every affirmative grant and required-success case has a permit path with all applicable conditions.",
+    "Every prohibition applies exactly to its stated scope, including requests whose principals hold multiple roles.",
+    "Each exception changes only its qualifying restriction and grants no additional authority.",
+    "No schema field, role, relationship, or contextual detail became an unstated access requirement.",
+    "Conjunctions, alternatives, negations, comparison boundaries, and hierarchy direction match the requirements.",
+    "Cedar syntax, entity identifiers, action scopes, attribute types, optional guards, and the fixed final output format are correct."
+  ]
+}

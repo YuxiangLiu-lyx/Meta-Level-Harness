@@ -1,5 +1,4 @@
-"""Pre-push cleanup (G6 decision item 5): text replacement with raw-store originals and history rewrite."""
-import json
+"""Pre-push cleanup: text replacement (originals kept in the raw store) and git history rewrite."""
 import os
 from pathlib import Path
 import subprocess

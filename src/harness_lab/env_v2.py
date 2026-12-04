@@ -1,8 +1,7 @@
-"""Protocol v2 environment: pinned interpreter, configs, and no bytecode in evidence.
+"""Protocol v2 environment: pinned interpreter, config paths, and no bytecode in evidence.
 
-Protocol v1/v1.1 modules (backend.py, protocol.py, verifier.py) are left byte-identical
-so that historical freezes, the P1 re-export, and the M0 verifier-version check stay
-reproducible. v2 code imports their pure helpers instead of editing them.
+The v1/v1.1 modules (backend.py, protocol.py, verifier.py) stay byte-identical so earlier freezes
+and exports remain reproducible; v2 code imports their pure helpers instead of editing them.
 """
 import json
 import os
@@ -36,8 +35,8 @@ def interpreter_status():
 def require_v2_environment():
     """Refuse to run v2 code under any interpreter other than the pinned one.
 
-    Bytecode writing is disabled for the whole process so no `__pycache__` can be
-    written next to evaluation materials, even if a caller forgot `-B`.
+    Also disables bytecode writing for the whole process, so no `__pycache__` lands next to
+    evaluation materials even if a caller forgot `-B`.
     """
     sys.dont_write_bytecode = True
     status = interpreter_status()

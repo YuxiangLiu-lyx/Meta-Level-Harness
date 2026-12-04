@@ -1,19 +1,12 @@
-"""E13 (confirmatory): the IDs of the 225 unused held-out scenarios (zero model calls; IDs only).
+"""Record the IDs of the 225 unused held-out scenarios for E13 (IDs only; zero model calls).
 
   e13_ids_v2.py            # write data/unused225_ids_v2.json (refuses to overwrite)
   e13_ids_v2.py --check    # recompute and compare with the written record
 
-The user's G7 decision (2026-11-28), item 4a: the E13 scenarios are every published held-out ID in
-`data/manifest.json` (`heldout_ids`, 375) minus the 150 test IDs already opened for E10-E12
-(`data/test_samples_v2.json` option_A, ids_sha256 `7546291504af…`).
-
-Only IDs are read. No scenario content, archive member, or scenario directory content is opened. The script also
-checks, from directory names and public-input `id` fields only, that none of the 225 IDs has been extracted to the raw
-store or appears in any public-input file of the repository.
-
-The record holds the sorted IDs, their count, `ids_sha256` (= harness_lab.backend.digest of the list, the convention
-of `data/test_samples_v2.json`), `ids_text_sha256` (one ID per line), the source hashes, and counts by domain and tier
-(both read from the ID strings).
+The IDs are data/manifest.json `heldout_ids` minus the 150 test IDs already opened (data/test_samples_v2.json
+option_A). No scenario content is opened. From directory names and public-input `id` fields only, it also checks
+that none of the 225 IDs has been extracted to the raw store or appears in data/*.jsonl. `ids_sha256` is
+backend.digest of the sorted list, the same convention as data/test_samples_v2.json.
 """
 import argparse
 from collections import Counter

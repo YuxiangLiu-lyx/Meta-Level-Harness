@@ -1,4 +1,4 @@
-"""Held-out sanitization of tracked files (G5 decision): original moved to the raw store, sanitized copy in git."""
+"""Held-out sanitization of tracked files: original moved to the raw store, sanitized copy in git."""
 import json
 from pathlib import Path
 import sys

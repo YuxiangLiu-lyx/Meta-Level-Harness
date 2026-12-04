@@ -1,21 +1,17 @@
 """Protocol v2 serial policy-generation batch: preregistered order, resumable, stop rules.
 
-  run_policies_v2.py --experiment ID --make-plan --spec spec.json   # write plan.json (no calls)
+  run_policies_v2.py --experiment ID --make-plan --spec spec.json   # write plan.json (no calls; never overwrites)
   run_policies_v2.py --experiment ID [--max-new-attempts N] [--freeze NAME]   # execute (requires <NAME>.json)
 
-Launch long batches detached (see scripts/launch_v2.sh) and monitor with scripts/status.py.
-A spec may name its own data manifest (`data_manifest`, default data/manifest_v2.json) and
-extra public-input files (`public_inputs`); the E10 test split uses this. Both are frozen
-with the experiment and the manifest hash is recorded in the plan.
-`--freeze` names the experiment freeze checked before the batch and before every entry (default
-`freeze`, i.e. `<experiment>/freeze.json`). E11 uses `freeze-g4a`, because its first run freeze
-(`freeze.json`) was superseded at G4 before any call and is never overwritten.
-Model input is built by `harness_v21.generation_input_v21`: identical to the v1 `generation_input`
-for every harness except the exact E11 null harness (protocol v2.1, E11 only).
-Stops (and records why) on: authentication failure, usage/quota limit, any tool event,
-an infrastructure failure that survives its single v1.1 retry, an incomplete earlier
-attempt, a verifier exception, unresolved evaluations above 2% of the planned batch,
-the v2 attempt cap, or any freeze-check failure.
+Launch long batches detached (scripts/launch_v2.sh) and monitor with scripts/status.py.
+A spec may name its own data manifest (`data_manifest`) and extra public-input files
+(`public_inputs`); the plan records their hashes and the run refuses if they changed.
+`--freeze NAME` (default `freeze`) is checked before the batch and before every entry.
+Model input comes from `harness_v21.generation_input_v21`, identical to v1 except for the null harness.
+Stops and records why on: authentication failure, usage/quota limit, any tool event, an
+infrastructure failure that survives its single retry, an incomplete earlier attempt, a
+verifier exception, unresolved evaluations above 2% of the plan, the attempt cap, or a
+freeze-check failure.
 """
 import argparse
 import datetime

@@ -1,24 +1,14 @@
-"""Protocol v2 test supplement (zero calls): design and execution tokens, plus a post-hoc spread note.
+"""Protocol v2 test supplement: design and execution tokens (preregistered secondary) and between-harness spread
+(post hoc). No model call, no solver run.
 
   test_supplement_v2.py --e10 E10-20261126-test --e10a E10A-<date>-test-analysis --output NEW_DIR
 
-Reads saved records only; makes no model call and runs no solver.
-
-1. Design and execution tokens per method (preregistered secondary analysis, protocol v2
-   "Design and execution tokens"; `analyze_v2.py test` does not compute design tokens, so they
-   are aggregated here):
-   - r01 construction attempts from `E3R-20261110-recovery/all_attempts.json` (E3 attempts plus
-     the E3R recovery), including the timed-out E3 Meta harness attempt, whose tokens are unknown;
-   - r02-r08 construction attempts from `E7-20261126-construction/construction_attempts.jsonl`;
-   - the compression attempt from `E9-20261126-compression/construction_attempts.jsonl`;
-   - execution tokens per harness from the E10A `per_harness.csv` (`analyze_v2.py test` output).
-   Unknown token counts are reported as missing counts, never as zero.
-
-2. POST HOC, descriptive only (not preregistered, no inference): the sample variance (n - 1) of
-   test-set success rates between harnesses within each method, for r01-r08 and r01-r04. The test
-   has one generation run per harness, so generation noise cannot be separated; the square root of
-   the mean variance is therefore an upper-side description of the harness-level SD, not an
-   estimate of sigma_h.
+1. Tokens per method. `analyze_v2.py test` does not aggregate design tokens, so this script does, from the E3R
+   (r01, including the timed-out E3 Meta attempt with unknown tokens), E7 (r02-r08), and E9 (compression) attempt
+   records; execution tokens come from the E10A per_harness.csv. Unknown counts are reported as missing, never zero.
+2. Spread: the sample variance of test success between harnesses within each method. With one generation run per
+   harness, generation noise is not separable, so sqrt(mean S2) is an upper-side description, not a sigma_h estimate.
+Refuses an existing output directory.
 """
 import argparse
 import csv

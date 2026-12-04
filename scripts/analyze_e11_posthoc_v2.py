@@ -1,38 +1,26 @@
-"""E11 post hoc analyses requested at G5 (POST HOC; not preregistered; zero model calls, zero solver runs).
+"""E11 post hoc analyses (post hoc; not preregistered). No model call, no solver run.
 
   analyze_e11_posthoc_v2.py --e11 E11-20261127-mechanism --e10 E10-20261126-test --output NEW_DIR
 
-The user's G5 decision (2026-11-28), item 3. The frozen E11 analysis functions are imported unchanged
-(`analyze_e11_v2`, `analyze_e11_subset_v2`). The preregistered verdicts are not changed. Every result here is
-labelled post hoc.
+Report: artifacts/experiments/E11P-20261128-mechanism-posthoc/report.md. The frozen E11 analysis functions are
+imported unchanged, and the preregistered verdicts are not changed.
 
-- **(a) Seen-cases sensitivity.** The 3 E10P cases in subset S, whose test text the user and the research
-  engineer had seen, are removed from the analysis (S: 37 -> 34; R unchanged, 113; n = 147). M1-M4 are
-  re-evaluated with the frozen subset bootstrap (seed 2026112713, 100,000 replicates) and verdict rules.
-- **(b) Extended-variant partition (descriptive).** S_ext is the 55 scenarios the frozen subset rule flags
-  under its extended "only when/if/while/after/once/during" variant (`in_subset_extended_only_variant`); S is
-  contained in it. Reported:
-  - unit rates on S_ext and R_ext (95);
-  - the frozen effects within S_ext, within R_ext, and as S_ext − R_ext;
-  - the same for the 18 extended-only scenarios (S_ext − S) against R_ext.
-
-  There are no verdicts.
-- **(c) Generation-noise-inclusive intervals (robustness check).**
-  - **Per-cell variance.** For each outcome, the per-cell generation variance tau^2 is estimated from the 5
-    re-run pairs (E11 − E10 of the same harness on the same scenario): tau^2 = sum of squared differences /
-    (2 x 5 x n). Within S and R it is estimated separately.
-  - **Variance of a contrast.** For a contrast with unit weights w, the generation variance of its estimate
-    is tau^2 x sum(w^2) / n, assuming independent generations per unit and a common tau^2.
-  - **Draws.** Each bootstrap replicate of the preregistered analysis (same seeds; reproduced exactly and
-    checked against the E11A results) gets an independent normal draw with that variance, from a separate
-    random.Random(2026112801) stream. For subset scopes, the draws for S and R are independent, and the
-    difference takes e_S − e_R.
-  - **Intervals and verdicts.** Type-7 95% percentile intervals; the preregistered verdict rules are applied
-    as a robustness label.
-  - **Caveat.** With one generation per cell, the scenario bootstrap already contains per-cell generation
-    noise, so adding tau^2 again counts it twice: these intervals are conservative.
-  - **Run-level shift.** The scenario bootstrap does not cover a shift between the E10 and E11 runs. The mean
-    of the 5 E11 − E10 contrasts estimates it, and it is reported with its scenario-bootstrap interval.
+(a) Seen-cases sensitivity: M1-M4 re-evaluated with the 3 seen E10P cases (SEEN_IN_SUBSET) removed from S.
+(b) Extended-variant partition (descriptive, no verdicts): the effects on S_ext, the scenarios flagged by the
+    subset rule's extended variant (it contains S), and on the extended-only scenarios S_ext - S, each against R_ext.
+(c) Generation-noise-inclusive intervals (robustness label only):
+    - tau^2, the per-cell generation variance, comes from the re-run pairs (E11 - E10 of the same harness and
+      scenario): sum of squared differences / (2 x pairs x n), separately within S and R.
+    - A contrast with unit weights w gets generation variance tau^2 x sum(w^2) / n (independent generations,
+      common tau^2).
+    - Each replicate of the preregistered bootstrap, reproduced exactly and checked against the E11A intervals,
+      gets an independent normal draw with that variance from separate streams (NOISE_SEED for the main
+      contrasts, NOISE_SEED + 1 for the subset effects); S and R draws are independent, and S - R takes
+      their difference.
+    - The scenario bootstrap already contains per-cell noise, so this counts it twice: the intervals are conservative.
+    - The run-level E10-to-E11 shift, which the scenario bootstrap does not cover, is the mean of the re-run
+      contrasts, reported with its scenario-bootstrap interval.
+Refuses an existing output directory.
 """
 import argparse
 from array import array
@@ -41,7 +29,6 @@ import json
 import math
 from pathlib import Path
 import random
-import statistics
 import sys
 
 import analyze_e11_subset_v2 as sub
@@ -119,7 +106,7 @@ def noisy(values, sd, rng):
 
 
 def noise_main(rows, contrasts, predictions, pairs, stored):
-    """(c) for the 150-scenario contrasts. stored: E11A main results, for the reproduction check."""
+    """(c) for the all-scenario contrasts. stored: E11A main results, for the reproduction check."""
     n = len(rows[('E11', 'manual')]['success'])
     every = list(range(n))
     t2 = {o: tau2(rows, pairs, o, every) for o in OUTCOMES}

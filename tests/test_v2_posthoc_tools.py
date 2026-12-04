@@ -1,4 +1,4 @@
-"""Zero-call protocol v2 analysis and archive tools added at G2/G3: synthetic-data unit tests.
+"""Zero-call protocol v2 analysis and archive tools, tested on synthetic data.
 
 Covers scripts/archive_excluded_v2.py, scripts/test_supplement_v2.py, scripts/posthoc_test_v2.py,
 scripts/drift_check_v2.py, scripts/design_precision_v2.py, and scripts/harness_content_v2.py.

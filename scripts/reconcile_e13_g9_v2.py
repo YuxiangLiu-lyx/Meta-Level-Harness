@@ -1,28 +1,19 @@
-"""E13 integrity reconciliation under deviation E13-D1 (the user's G9 decision, 2026-11-29); read-only, zero calls.
+"""E13 integrity reconciliation under deviation E13-D1 (read-only). No model call, no solver run.
 
   reconcile_e13_g9_v2.py --experiment E13-20261128-confirm --integrity FILE [--output FILE]
 
-The frozen batch integrity check (`check_batch_integrity_v2.py`) reported two kinds of problem for E13:
+The frozen integrity check (`check_batch_integrity_v2.py`) flags two expected problems for E13: the unresolved
+scores of the scenario excluded by g9_deviation.json, and a ledger-row count mismatch because construction attempts
+share the experiment ID. This script leaves that check and its report unchanged, and passes only if:
 
-1. the 14 unresolved scores of policy_underwriting-chain2-T3-011, the scenario excluded by deviation E13-D1
-   (`g9_deviation.json`, pinned by SHA-256 as in `analyze_e13_g9_v2.py`);
-2. the ledger-row count mismatch caused by the 12 construction attempts that share the experiment ID (as in E12).
+- the report's problems are exactly those two kinds, and its unresolved count equals the excluded units;
+- every excluded score is EVALUATION_UNRESOLVED only at check 0, whose raw verifier record re-hashes and shows the
+  Cedar CLI rejecting the empty resource type, and the plan's check 0 is empty and matches the data manifest hash;
+- the ledger reconciles as in `reconcile_construction_ledger_v2`: each row is exactly one evaluation or construction
+  attempt, with no duplicates or leftovers.
 
-This script changes neither that check nor its report. It passes only if:
-
-- the integrity report's problems are exactly the unresolved-score lines of the excluded scenario's planned units plus
-  that count mismatch, and the report's unresolved count equals the number of those units;
-- every score of the excluded scenario is EVALUATION_UNRESOLVED, its only unresolved check is check 0
-  (always-denies-liveness), that check's raw verifier record re-hashes to the recorded SHA-256 and shows the Cedar
-  CLI rejecting the empty resource type (returncode 1, no timeout), and the plan's check 0 has an empty action and
-  resource type, with the plan file hash equal to the data manifest;
-- the ledger reconciles exactly as in E12 (`reconcile_construction_ledger_v2`): every ledger row of the experiment is
-  an evaluation attempt or a construction attempt, never both, none duplicated or left over; every construction
-  attempt has the experiment identity, a cache key equal to the digest of its input identity, zero tool events, and
-  raw model files that re-hash.
-
-From the command line, the analysis freeze (`freeze-analysis-g9.json`) must check. Writes a new report (default
-<experiment>/ledger_reconciliation-g9.json); never overwrites. Exit status 0 only when every check passes.
+From the command line, ANALYSIS_FREEZE must also check. Writes a new report (default
+<experiment>/ledger_reconciliation-g9.json) and never overwrites. Exits 0 only when every check passes.
 """
 import argparse
 from collections import Counter

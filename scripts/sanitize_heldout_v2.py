@@ -3,22 +3,15 @@
   sanitize_heldout_v2.py apply --path <repo-relative file> --kind e11_zero_call --record <repo-relative JSON>
   sanitize_heldout_v2.py verify --record <repo-relative JSON>
 
-The G5 decision (2026-11-28) removes held-out entity fragments from
-`artifacts/experiments/E11-20261127-mechanism/zero_call/results.json`. `apply`:
+`apply` copies the original byte for byte to `<raw_root>/repo_excluded_v2/<same path>` and re-hashes the copy,
+writes the sanitized version over the repository path, and writes the record (original and sanitized SHA-256 and
+size, external path, what was removed, hash rule). It refuses an existing destination or record. The sanitized
+version holds only scenario IDs, harness names, labels, counts, statuses, and SHA-256 hashes; an unknown key stops
+the sanitizer (fail closed). Hashes cover whole objects only (a whole denied-request case, a whole harness
+sentence), never short fragments, so they cannot be reversed by guessing a role or attribute name.
 
-1. copies the original byte for byte to `<raw_root>/repo_excluded_v2/<same repo-relative path>` (raw_root
-   from configs/runtime_v2.json), refusing an existing destination, and re-hashes the copy;
-2. builds the sanitized version from the original and writes it over the repository path. The sanitized
-   version holds only scenario IDs, harness names, labels, counts, statuses, and SHA-256 hashes. A key the
-   sanitizer does not know stops it (fail closed);
-3. writes the record (refusing an existing record): the original's SHA-256 and size, the external path,
-   the sanitized SHA-256 and size, what was removed, and the hash rule.
-
-Hashes are taken only over whole objects (a whole denied-request case, a whole harness sentence), never over
-short fragments, so they cannot be reversed by guessing a role or attribute name.
-
-`verify` re-hashes the external original and the repository file against the record, and rebuilds the
-sanitized file from the external original to check that it is byte-identical.
+`verify` re-hashes both files against the record and rebuilds the sanitized file from the external original to
+check it is byte-identical. Used in artifacts/maintenance/M2-20261128-heldout-sanitization/report.md.
 """
 import argparse
 import hashlib
@@ -43,9 +36,8 @@ def require_keys(obj, keys, where):
 
 
 def sanitize_e11_zero_call(original):
-    """The E11 pre-G4 zero-call results: keep part (a) (counts and correlations); in part (b) replace the
-    harness sentence texts and the denied-request contents (check name, principal, principal entity,
-    context) by hashes and counts."""
+    """E11 zero-call results: keep part (a) (counts and correlations); in part (b) replace harness sentence texts
+    and denied-request contents (check name, principal, principal entity, context) by hashes and counts."""
     require_keys(original, ['analysis', 'a_conservative_vs_overdeny', 'b_qualitative_material'], 'top level')
     a = original['a_conservative_vs_overdeny']
     require_keys(a, ['status', 'conservative_count', 'e10_test_confirmed_overdeny', 'manual_plus_automatic', 'automatic_only'], 'part a')

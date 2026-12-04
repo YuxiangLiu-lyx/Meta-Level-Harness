@@ -1,0 +1,22 @@
+{
+  "instruction_blocks": [
+    "Translate the complete requirements into Cedar policies using the schema as the authority for names and types and the requirements as the authority for authorization. Schema fields describe available data; their presence does not create ownership, assignment, membership, role, or other access requirements. Do not add customary security restrictions.",
+    "For each action, distinguish affirmative grants, necessary conditions, explicit prohibitions, and exceptions. Statements using 'only when', 'only if', or 'unless' constrain permission; they do not by themselves establish that everyone meeting the condition is eligible. Identify the stated eligible population and any requests explicitly required to succeed. Preserve that population without adding role requirements or extending eligibility through an exception.",
+    "Combine independent necessary conditions for the same permission with conjunction. Combine alternative eligible roles or alternative sufficient conditions with disjunction. A person may hold multiple roles: membership in an additional role neither removes an applicable restriction nor supplies an unstated permission. Keep permissions with different action, population, or condition scopes separate.",
+    "Apply each exception only to the condition or prohibition it qualifies. An exception removes that obstacle for an already eligible requester; it does not independently grant access or waive other conditions. Read apparently conflicting clauses together with their explicit exceptions and required-success statements. Preserve all supported permissions and restrictions without inventing missing facts.",
+    "Use permits for supported grants. If using forbids for explicit prohibitions, scope each to the relevant action, resource, population, and exception, remembering that any applicable forbid defeats every permit. Default denial can enforce unmet permit conditions; a separate forbid is not needed merely to repeat them.",
+    "Use schema-compatible Cedar syntax and representations: exact action and entity identifiers, entity literals for enum values, strings for string values, set methods for set membership, and numeric comparisons for numeric ordering. Distinguish equality, set membership, and entity ancestry; preserve the stated direction of hierarchical relationships. Guard optional attribute access with has. Include only conditions supported by the task."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required-success case has a permit with the correct eligible population.",
+    "Every necessary condition and prohibition holds across all applicable permits.",
+    "Exceptions remain local and create no independent grants.",
+    "Overlapping roles preserve the intended restrictions and permissions.",
+    "No schema relationship or unstated security convention became an added requirement.",
+    "Action scopes, types, literals, membership direction, optional guards, and Cedar syntax are consistent."
+  ]
+}

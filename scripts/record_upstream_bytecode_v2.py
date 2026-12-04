@@ -1,13 +1,10 @@
-"""Protocol v2: record bytecode that arrived inside the upstream scenario archive (read-only).
+"""Record the bytecode that shipped inside the upstream scenario archive (read-only).
 
   record_upstream_bytecode_v2.py --experiment E10-<date>-test --scenario-dir selected_scenarios_test_v2
 
-The upstream archive (`raise/data/cedarforge-scenarios.tar.gz`) ships `__pycache__/*.pyc`
-files for some scenarios. When such scenarios are extracted, those files are upstream
-artefacts, not bytecode written by this project. Before any evaluation, this script
-lists every `.pyc` below the extracted directory and proves each one is byte-identical
-to its archive member. The record is the baseline that the batch integrity check uses,
-together with the 40 files listed in M0. Never overwrites.
+The upstream archive ships `__pycache__/*.pyc` for some scenarios, so extraction brings in bytecode this project did
+not write. Run before any evaluation: it lists every `.pyc` under the extracted directory and proves each one is
+byte-identical to its archive member. check_batch_integrity_v2.py uses the record as a baseline. Never overwrites.
 """
 import argparse
 import json

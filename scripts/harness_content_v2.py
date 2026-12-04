@@ -1,25 +1,14 @@
-"""Protocol v2 supplementary S2 (zero calls): harness content versus error types. EXPLORATORY.
+"""Supplementary S2: harness content versus error types (exploratory; descriptive, no inference).
+No model call, no solver run.
 
   harness_content_v2.py --outcomes E8-20261126-validation100 --output NEW_DIR    # validation100, g1
   harness_content_v2.py --outcomes E10-<date>-test --output NEW_DIR              # test set, g1
 
-Requested by the user at G2. NOT preregistered; descriptive only; no inference.
-
-For the 16 automatic harnesses (Meta r01-r08, Refine r01-r08), mechanical text features are
-counted over the editable text (instruction blocks plus checklist), with the lexicon below fixed
-in this file before any correlation was computed:
-
-- length: editable words, instruction blocks, checklist items;
-- default-deny / forbid terms; general restrictive terms; their total;
-- type-operation mentions: datetime, decimal, duration, IP address, extension functions, and
-  Cedar comparison/extension method names.
-
-Outcomes per harness from the named experiment's g1 runs: confirmed overdeny, confirmed
-overgrant, schema/type failures, syntax failures, and passes. Harnesses without outcomes in that
-experiment (r05-r08 have no validation100 runs) are listed with null outcomes and left out of the
-correlations. Spearman (average ranks for ties) and Pearson correlations over the harnesses with
-outcomes are reported as descriptive numbers only, with n. Harness text is read only by this
-script; nothing is edited.
+Counts LEXICON matches and length features over the editable text (instruction blocks plus checklist) of the 16
+automatic harnesses, and correlates them with each harness's g1 outcomes in the named experiment. The lexicon was
+fixed before any correlation was computed. Harnesses without outcomes there (r05-r08 on validation100) get null
+outcomes and are left out of the correlations. Harness files are read, never edited.
+Refuses an existing output directory.
 """
 import argparse
 import json

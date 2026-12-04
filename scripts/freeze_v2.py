@@ -2,16 +2,14 @@
 
   freeze_v2.py                                            # E6 Phase 0 freeze (freeze.json, snapshot.zip)
   freeze_v2.py --experiment E6-20261126-v2-infra --name freeze-g0 --kind g0-amendment
-  freeze_v2.py --experiment E7-<date>-construction --kind construction    # Phase 1 experiments: freeze.json
+  freeze_v2.py --experiment E7-<date>-construction --kind construction    # <experiment>/freeze.json
 
-Every freeze covers all v2 code, scripts, tests, configs, data, harnesses (v1 and v2),
-the protocol, agent rules, and E6 preregistration records, plus the experiment's own
-plan/spec/decision/data-preparation files. Phase 1 scripts check `<experiment>/freeze.json`
-before every call.
+A freeze covers all v2 code, scripts, tests, configs, data, harnesses, the protocol, the agent
+rules, and the E6 preregistration records, plus the experiment's own plan, spec, decision, and
+preparation files. Runners check the freeze before every call.
 
-Before writing anything, the full test suite runs with the pinned interpreter (protocol v2
-process rule, adopted at G2). Any failure or error refuses the freeze. The test output is
-kept next to the freeze as `<name>-tests.log` and summarized in the freeze metadata.
+The full test suite runs first with the pinned interpreter; any failure or error refuses the
+freeze. The test output is kept as `<name>-tests.log` and summarized in the freeze metadata.
 """
 import argparse
 import datetime
@@ -84,14 +82,14 @@ def main():
                        base / 'preregistration.json', base / 'preregistration.md', base / 'freeze-rule.json', base / 'g4_report.md',
                        base / 'g4_decision.json', base / 'preregistration_g4_amendment.md', base / 'preregistration_g4_amendment.json',
                        base / 'freeze-subset-rule.json', base / 'freeze.json',
-                       base / 'g5_decision.json', base / 'construction_plan.json', base / 'g6_report.md',  # E12 (G5 decision)
-                       base / 'g6_decision.json', base / 'preregistration_g6_amendment.md',  # E12 (G6 decision)
+                       base / 'g5_decision.json', base / 'construction_plan.json', base / 'g6_report.md',  # E12
+                       base / 'g6_decision.json', base / 'preregistration_g6_amendment.md',  # E12
                        base / 'preregistration_g6_amendment.json', base / 'freeze-variant-rule.json', base / 'freeze-g6.json',
                        base / 'construction_metrics.json', base / 'construction_attempts.jsonl',
-                       base / 'g8_decision.json', base / 'preregistration_g8_amendment.md',  # E13 (G7, G8 decisions)
-                       base / 'freeze-g8.json']
+                       base / 'g8_decision.json', base / 'preregistration_g8_amendment.md',  # E13
+                       base / 'freeze-g8.json', base / 'plan_executability_scan.json']  # E14
            if (REPO / p).exists() and p != base / f'{args.name}.json']
-    # E11 rule outputs, pre-G4 zero-call analyses, G4-amendment subset; E12 zero-call outputs and modified packet.
+    # Rule outputs, zero-call analyses, subset files, and modified packets (E11 onward).
     for sub in ('rules', 'zero_call', 'subset', 'packet'):
         own += sorted(p.relative_to(REPO) for p in (REPO / base / sub).rglob('*') if p.is_file())
     files = sorted(set(common_files() + own))
@@ -109,9 +107,9 @@ def main():
         'decision_rule': 'sigma_h point estimate >= 4 pp -> Option A, else Option B',
         'seeds': {'grouping': 20261110, 'test_sample': 20261126, 'analysis': 20261126,
                   'order': {'E8': 2026112608, 'E9V': 2026112609, 'E10': 2026112610, 'E11': 2026112611, 'E12': 2026112812,
-                            'E13': 2026112820},
+                            'E13': 2026112820, 'E14': 2026120314},
                   'E11_analysis': 20261127, 'E11_subset_analysis': 2026112713, 'E11P_noise': 2026112801,
-                  'E12_analysis': 2026112813, 'E13_analysis': 2026112821},
+                  'E12_analysis': 2026112813, 'E13_analysis': 2026112821, 'E14_analysis': 2026120315},
         'compression_instruction_sha256': COMPRESSION_INSTRUCTION_SHA256 if (REPO / E6 / 'g0_decisions.json').exists() else None,
         'g0_approved': (REPO / E6 / 'g0_decisions.json').exists(),
         'own_files': [str(p) for p in own],

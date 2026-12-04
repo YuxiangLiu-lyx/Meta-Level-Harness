@@ -1,4 +1,4 @@
-"""Zero-call verification-plan executability scan (protocol v2 rule after E13)."""
+"""Zero-call scan that each verification plan can actually be run by the verifier."""
 import json
 from pathlib import Path
 import sys

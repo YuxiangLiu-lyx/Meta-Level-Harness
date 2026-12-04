@@ -3,12 +3,11 @@
   check_freeze_snapshot.py --freeze artifacts/experiments/E8-.../freeze.json [--freeze ...] [--output FILE]
   check_freeze_snapshot.py --all-v2 [--output FILE]
 
-A freeze JSON lists repository-relative files and their SHA-256. Its snapshot zip
-(`freeze.json` -> `snapshot.zip`, `freeze-<name>.json` -> `snapshot-<name>.zip`) stores
-the same files. Once a frozen file is legitimately changed for later work, the freeze
-no longer checks against the working tree; it is then verified against its snapshot:
-every listed file must be present in the snapshot with exactly the recorded SHA-256.
-The working-tree comparison is reported separately and is informational.
+A freeze lists repository-relative files with their SHA-256, and its snapshot zip
+(`freeze.json` -> `snapshot.zip`, `freeze-<name>.json` -> `snapshot-<name>.zip`) stores the
+same files. Once later work legitimately changes a frozen file, the freeze is verified against
+its snapshot instead: every listed file must be in the zip with the recorded SHA-256.
+Working-tree drift is reported separately, for information only.
 
 Exit status 0 only when every requested freeze matches its snapshot.
 """

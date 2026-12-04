@@ -1,33 +1,22 @@
-"""Protocol v2 post-hoc test analyses requested by the user at G3 (zero calls). POST HOC.
+"""Protocol v2 E10 test analyses (post hoc; not preregistered). No model call, no solver run.
 
   posthoc_test_v2.py --e10 E10-20261126-test --e10a E10A-20261127-test-analysis \
       --e8a E8A-20261126-validation-analysis --output NEW_DIR
 
-Nothing here is preregistered, and nothing changes a preregistered result. The script reads saved
-scores only; it makes no model call and runs no solver.
+Report: artifacts/experiments/E10P-20261127-test-posthoc/report.md. Reads saved scores only and changes no
+preregistered result.
 
-a. Manual minus the mean of the 16 automatic harnesses (Meta r01-r08 and Refine r01-r08), Manual
-   minus the Meta mean, and Manual minus the Refine mean. These use the same two-level bootstrap
-   settings as the preregistered primary analysis: 100,000 replicates, seed 20261126, Meta harness
-   draws, then Refine harness draws, then one scenario resample common to every harness (Manual
-   included), with type-7 quantiles. Manual is a single fixed harness, so it is not resampled at the
-   harness level. The draw sequence is identical to `two_level_bootstrap`, so the Meta - Refine
-   interval from these replicates must reproduce E10A exactly; the script asserts this.
-b. The 64 single-harness differences (Meta r_i minus Refine r_j): min, max, median, and the share
-   whose sign is opposite to the overall estimate. The r01-r01 pair (the midterm comparison) is
-   listed separately, with discordant scenarios and a paired scenario bootstrap using the P1
-   settings (100,000 replicates, seed 20261111, type-7 quantiles).
-c. Spearman and Pearson correlations between validation100 and test success, over the harnesses
-   with both (g1 runs), plus the scatter data.
-d. An approximate test-set sigma_h. Generation noise on the test is not observed, so the validation
-   V_gen is rescaled by scenario count, V_gen_test = V_gen_val * n_val / n_test, and subtracted
-   from the test S2. The assumptions are listed in the output.
-e. Test success by tier for every harness and method, and per-harness overgrant/overdeny counts
-   (overgrant only, overdeny only, both).
-f. A mechanical selection of qualitative cases: Manual PASS and at least 9 of the 16 automatic
-   harnesses failing; ranked by the number of automatic harnesses with a confirmed overdeny, then by
-   the number of automatic failures, then by scenario ID; at most one scenario per domain; top 4.
-   The rule is fixed here before any policy or counterexample is read.
+a. Manual minus the automatic, Meta, and Refine means, on the same replicates as the preregistered primary.
+   Manual is one fixed harness, so it is not resampled at the harness level. Because the draw sequence matches
+   `two_level_bootstrap`, the Meta - Refine interval must reproduce E10A exactly; the script refuses otherwise.
+b. All single-harness Meta r_i - Refine r_j differences, plus the r01-r01 (midterm) pair with a paired scenario
+   bootstrap using the P1 settings.
+c. Validation100 versus test success correlations over the harnesses with both (g1).
+d. An approximate test sigma_h: test generation noise is not observed, so validation V_gen is rescaled by
+   n_val / n_test and subtracted from the test S2. The assumptions are written to the output.
+e. Success by tier and overgrant/overdeny counts per harness.
+f. A mechanical case selection (rule in `select_cases`), fixed before any policy or counterexample was read.
+Refuses an existing output directory.
 """
 import argparse
 from collections import Counter
@@ -54,12 +43,10 @@ STATUS = 'POST HOC; requested by the user at G3; not preregistered; does not cha
 
 
 def fixed_vs_methods_bootstrap(fixed_row, meta_rows, refine_rows, repetitions=TEST_BOOTSTRAP_REPLICATES, seed=ANALYSIS_SEED):
-    """A fixed single harness against the method means, on the same replicates as two_level_bootstrap.
+    """A fixed harness against the method means, on the same replicates as two_level_bootstrap.
 
-    Each replicate draws Meta harness indices, then Refine harness indices, then one scenario resample
-    (exactly the sequence of two_level_bootstrap). The fixed harness is evaluated on the same scenario
-    resample. Returns pp estimates and type-7 percentile intervals for fixed - automatic mean,
-    fixed - Meta mean, fixed - Refine mean, and Meta - Refine (the reproduction check)."""
+    Each replicate draws Meta indices, then Refine indices, then one scenario resample, exactly as two_level_bootstrap
+    does; the fixed harness uses the same scenario resample. Meta - Refine is returned for the reproduction check."""
     n = len(fixed_row)
     if any(len(r) != n for r in meta_rows + refine_rows):
         raise ValueError('All harness rows must cover the same scenarios')

@@ -1,25 +1,21 @@
-"""Zero-call executability scan of verification plans (protocol v2 rule after E13; read-only).
+"""Scan every verification plan in a data manifest for executability (zero model calls; read-only).
 
   scan_plan_executability_v2.py --manifest data/manifest_X.json --output NEW_FILE
 
-Required by docs/RESEARCH_PROTOCOL.md (rule added after E13, deviation E13-D1): after scenarios are extracted and
-before any evaluation call, every verification plan of the data manifest is scanned. A failure stops the experiment
-and goes to the user before the evaluation freeze. No model call, no solver run, no candidate policy.
+Run after extraction and before the evaluation freeze; a failure stops the experiment. See "Verification-plan
+executability scan" in docs/RESEARCH_PROTOCOL.md. Plans are loaded the way the verifier loads them
+(verifier_v2.load_plan_no_bytecode); no solver run and no candidate policy.
 
-For each manifest record (the scenario's `verification_plan.py` is loaded the way the verifier loads it,
-`verifier_v2.load_plan_no_bytecode`):
+Failures (the pinned verifier would return UNRESOLVED for every candidate, or the material is not the frozen one):
+- the plan file differs from the SHA-256 in the manifest, or does not load;
+- the plan has no check;
+- a check type the verifier does not run;
+- an empty or malformed principal type, resource type, or action (`Action::"name"`, optionally namespaced);
+- a missing policy file named by `reference_path` (implies, liveness, liveness-overlap) or `floor_path` (floor).
+Warnings, for review only: the action name, principal type, or resource type is not a word in the schema text.
 
-- **Failures** (the pinned verifier would return UNRESOLVED for every candidate, or the material is not the frozen one):
-  - the plan file differs from the SHA-256 in the manifest, or does not load;
-  - the plan has no check (the verifier then marks every evaluation unresolved);
-  - a check type the verifier does not run;
-  - an empty or malformed principal type, resource type, or action (`Action::"name"`, optionally namespaced);
-  - a missing policy file named by `reference_path` (implies, liveness, liveness-overlap) or `floor_path` (floor).
-- **Warnings** (reported for review, not failures): the action name, principal type, or resource type does not occur
-  as a word in the scenario's `schema.cedarschema` text.
-
-The report lists scenario IDs, check indices, check types, and problem codes only; no plan, schema, or requirement
-text. Exit status 0 only when there is no failure. Never overwrites.
+The report holds scenario IDs, check indices, check types, and problem codes only, never plan, schema, or
+requirement text. Exits 0 only when there is no failure. Never overwrites.
 """
 import argparse
 import json

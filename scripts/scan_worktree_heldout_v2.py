@@ -1,30 +1,24 @@
-"""Scan the files a commit would add or change (working tree) for held-out test content (zero model calls).
+"""Scan the working-tree files a commit would add or change for held-out test content (zero model calls).
 
   scan_worktree_heldout_v2.py --output <repo-relative JSON> --evidence <absolute JSON path in the raw store>
                               [--extra-heldout-experiment ID ...] [--extra-excluded-construction ID ...]
                               [--extra-heldout-manifest MANIFEST --extra-heldout-inputs INPUTS]
 
-`scan_heldout_v2.py` scans blobs reachable in git history. Files that are not committed yet are not in that history,
-so this script applies the same fingerprints and the same matching (`load_fingerprints`, `Fingerprints.final`,
-`blob_texts`, `match`) to the working-tree files that `git add -A` would stage: tracked files that are modified and
-untracked files that git does not ignore. Ignored files are not scanned; they never enter git.
+scan_heldout_v2.py covers git history only, so this applies the same fingerprints and matching to the files
+`git add -A` would stage: modified tracked files and untracked files git does not ignore. Ignored files never enter
+git and are not scanned.
 
-**Extra sources.** Experiments run after the history scan was written can be added:
+Extra sources, for experiments run after the history scan was written:
+- `--extra-heldout-experiment ID`: its model outputs (codex_v2/<ID>/**/final.txt) and verifier outputs
+  (verifier_v2/<ID>/**/check-*.json) on test scenarios become held-out sources, as E10 and E11 are in the history scan.
+- `--extra-excluded-construction ID`: its construction outputs (tasks matching no test scenario, e.g. e12-d01-draft)
+  become non-held-out sources, so harnesses built from the design packet are not reported.
+- `--extra-heldout-manifest M --extra-heldout-inputs I`: another extracted held-out manifest (for E13,
+  data/manifest_e13_v2.json and data/e13_unused225.jsonl) adds held-out sources of the same kinds as the test
+  scenarios; its IDs also count as scenario IDs for --extra-heldout-experiment.
 
-- `--extra-heldout-experiment ID`: that experiment's saved model outputs (`codex_v2/<ID>/**/final.txt`) and verifier
-  outputs (`verifier_v2/<ID>/**/check-*.json`) on test scenarios become held-out sources (kinds `generated_policy`
-  and `counterexample`, plus `identifier`), exactly as E10 and E11 are in the history scan;
-- `--extra-excluded-construction ID`: that experiment's construction outputs (tasks whose name matches no test
-  scenario, e.g. `e12-d01-draft`) become non-held-out sources, so harness texts built from the design packet are not
-  reported as held-out.
-- `--extra-heldout-manifest M --extra-heldout-inputs I` (E13): the scenarios of another extracted held-out manifest
-  (for E13, `data/manifest_e13_v2.json` and `data/e13_unused225.jsonl`) become held-out sources with the same kinds as
-  the test scenarios: requirements and schema from the public inputs; intent, schema, reference policies (and their
-  file names as check names), and verification plans from the raw scenario directories. Their IDs also count as
-  scenario IDs for `--extra-heldout-experiment`.
-
-**Outputs.** The repository report holds paths, kinds, and counts only, never matched text. The evidence file, in
-the raw store, holds the matched features. Neither file may already exist.
+Outputs (neither may already exist): the repository report holds paths, kinds, and counts only, never matched text.
+The evidence file, in the raw store, holds the matched features.
 """
 import argparse
 from collections import defaultdict

@@ -1,15 +1,15 @@
-"""Protocol v2 E9: one compression call with the instruction approved verbatim at G0.
+"""Protocol v2 E9: one compression call with the frozen compression instruction.
 
   compress_harness_v2.py --experiment E9-<date>-compression --e8 E8-ID --plan   # no calls
   compress_harness_v2.py --experiment E9-<date>-compression --dry-run           # no calls
   compress_harness_v2.py --experiment E9-<date>-compression                     # execute (requires freeze.json)
 
-The source is selected mechanically from complete E8 validation100 results (generation
-run g1): the Meta harness among r01-r03 with the highest success; ties go to fewer
-schema/type failures, then the lower repeat number (G0 amendment). The stage input is the
-E3 common block and design packet plus the selected harness as allowed_previous_artifact.
-The output must have at most floor(0.5 * input words) editable words. DESIGN_INVALID and
-v1.1 retry rules apply. The compressed harness is saved, never edited.
+The source Meta harness is selected mechanically from complete E8 validation100 results
+(`analysis_v2.select_compression_source`). The stage input is the E3 common block and design
+packet, with the source as `allowed_previous_artifact`. The output may have at most
+floor(0.5 * input words) editable words; the DESIGN_INVALID and retry rules apply.
+The compressed harness is saved as returned, never edited or overwritten.
+Specification: docs/RESEARCH_PROTOCOL.md (section "Compression").
 """
 import argparse
 import json

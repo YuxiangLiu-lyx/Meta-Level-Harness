@@ -1,14 +1,11 @@
-"""Protocol v2 supplementary description (zero calls): bootstrap intervals for S2_Meta,
-S2_Refine, V_gen, and sigma_h on validation100.
+"""Bootstrap intervals for S2_Meta, S2_Refine, V_gen, and sigma_h on validation100 (post hoc description).
+No model call, no solver run.
 
   variance_intervals_v2.py --e8 E8-ID --output NEW_DIR
 
-Requested by the user at G1; NOT preregistered and NOT used by the decision rule, which
-uses the sigma_h point estimate from analyze_v2.py. The resampling is exactly the
-preregistered sigma_h bootstrap (analysis_v2.sigma_h_bootstrap): 10,000 replicates,
-seed 20261126, one common scenario resample per replicate across all units, type-7
-quantiles. The sigma_h interval must therefore reproduce analyze_v2.py's interval; the
-script asserts this.
+Not used by the decision rule, which uses the sigma_h point estimate. The draws are exactly those of
+analysis_v2.sigma_h_bootstrap, so the sigma_h interval must reproduce analyze_v2.py's; the script asserts this.
+Refuses an existing output directory.
 """
 import argparse
 import json

@@ -1,0 +1,22 @@
+{
+  "instruction_blocks": [
+    "Translate the supplied requirements into a complete Cedar policy set using the supplied schema. Treat requirements as the authority for authorization semantics and the schema as the authority for names, types, and representations. Schema fields describe available facts; their existence does not impose authorization conditions. Do not invent ownership, assignment, role, membership, or context restrictions.",
+    "For each action, distinguish affirmative grants, necessary conditions, explicit prohibitions, exceptions, and statements requiring a request to succeed. 'Only when' and 'must not unless' express necessary conditions; satisfying them does not independently establish permission. Absence of a prohibition is not a universal grant. A stated success guarantee does require a permit covering the described requester and circumstances. Preserve every explicit grant without adding unstated restrictions.",
+    "Keep each exception attached to the exact restriction it qualifies. An exception removes that restriction under its stated condition; it does not independently grant access, expand eligible principals, or bypass other restrictions. Read related clauses together so that a stated exception qualifies an earlier general condition. Keep independent prerequisites conjunctive and alternative qualifying cases disjunctive.",
+    "Preserve the scope of every prohibition: action, principal population, resource, and triggering condition. Use forbids for explicit denials where needed to preserve their overriding effect across permits and overlapping roles. A requester can hold multiple roles; a permit from one role cannot defeat an applicable forbid from another. Do not broaden a role-specific denial to everyone.",
+    "Use exact schema identifiers and case. Distinguish entity-valued roles from string-valued roles, set containment from entity hierarchy membership, and role membership from ownership or assignment. Use schema-supported comparisons and extension operations. Scope policies to the appropriate actions and entity types. Guard optional attribute access with has along the accessed path.",
+    "Before producing the required policy JSON, mentally check coverage and boundaries: each affirmative grant and required success case has a sufficient permit; each necessary condition and prohibition remains effective; each exception changes only its qualified restriction. Consider overlapping roles, missing optional attributes, and both sides of each condition. Return only the fixed final policy-output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "All required actions, grants, and guaranteed successful cases are covered.",
+    "No exception or satisfied prerequisite creates an unstated grant.",
+    "No schema relationship or inferred role adds an unstated restriction.",
+    "Prohibitions retain their exact scope and override applicable permits.",
+    "Conditions, alternatives, and exceptions compose correctly across overlapping roles.",
+    "Cedar syntax, identifiers, types, optional guards, and final JSON conform."
+  ]
+}

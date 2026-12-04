@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the supplied schema. Distinguish affirmative permissions, necessary conditions, explicit prohibitions, exceptions, and statements that a request must succeed. Background descriptions and available schema attributes do not independently impose access conditions. Do not invent roles, ownership checks, assignment requirements, or other restrictions.",
+    "Read related statements together. Interpret 'only when' and 'must not unless' as constraints, not unconditional grants. An exception removes only the condition or prohibition it explicitly qualifies; it does not independently authorize access or remove other restrictions. Preserve permissions explicitly required to succeed, including when a stated exception removes their remaining blocker. Do not mechanically conjoin an earlier condition with a later exception that expressly waives it.",
+    "For each action, identify the principals entitled to permission and the exact conditions governing that entitlement. Keep alternatives disjunctive and simultaneous requirements conjunctive. Preserve the scope of every restriction across principals, actions, resources, and circumstances. A requirement naming several alternative roles generally covers each role, not just people holding all of them. Account for principals holding multiple roles: an applicable forbid still overrides a permit from another role. Do not interpret one role as excluding another.",
+    "Use scoped permits for affirmative entitlements and scoped forbids where explicit prohibitions must override permissions. Denial by default can enforce unmet permit conditions; do not add broad forbids that suppress legitimate alternative permissions. An exception to a forbid must be represented within that forbid's applicability. Keep action rules separate when their conditions differ.",
+    "Follow the schema exactly: preserve namespaces, capitalization, entity identifiers, attribute types, action applicability, and context availability. Use entity literals for entity-valued roles or enumerations, strings for string-valued data, set membership operations for sets, and Cedar hierarchy membership for stated ancestry relationships. Guard optional attributes before reading them. Use valid Cedar syntax and return the policy in the required final output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated entitlement and required-success case has a supporting permit.",
+    "Every explicit prohibition has its intended scope and exceptions.",
+    "Exceptions remove local blockers without creating new entitlements.",
+    "No unstated role, relationship, or contextual requirement narrows access.",
+    "Overlapping roles, logical alternatives, and combined conditions preserve the intended permissions.",
+    "All policy expressions match schema types and guard optional reads."
+  ]
+}

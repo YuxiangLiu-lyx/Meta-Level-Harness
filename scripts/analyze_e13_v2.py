@@ -1,51 +1,14 @@
-"""E13 confirmatory analysis (preregistered before any E13 call and before the 225 scenarios were opened).
+"""E13 confirmatory analysis (preregistered before any E13 call). No model call, no solver run.
 
-  analyze_e13_v2.py principle --experiment E13-<date>-confirm --output NEW_DIR          # C5, after construction
+  analyze_e13_v2.py principle --experiment E13-<date>-confirm --output NEW_DIR      # C5, after construction
   analyze_e13_v2.py confirm   --experiment E13-<date>-confirm --principle-results FILE --output NEW_DIR   # C1-C4
 
-No model call, no solver run. The user's G7 decision (2026-11-28), item 4e.
-
-**Groups.** f = the built e13-f harnesses (full packet); n = the built e13-n harnesses (packet without note 1), both
-from the stage instruction shared by Direct and refine-draft. Manual and Manual plus the frozen E11 conservative block
-(`e11-manual-tp-conservative`) are the C4 units. A construction failure is reported and never replaced; the analyses
-use the built harnesses.
-
-**Outcomes.** Per scenario and unit, over the 225 planned scenarios: success (PASS), confirmed overdeny, confirmed
-overgrant (as in E11). A missing or unresolved outcome stops the analysis.
-
-**Subset.** S = the scenarios flagged by the frozen E11 subset rule (`e13_subset_v2.py`); R = the rest.
-
-**Predictions (confirmatory).**
-
-- **C1.** Success: mean(n) − mean(f) > 0.
-- **C2.** Confirmed overdeny: mean(n) − mean(f) < 0.
-  - C1 and C2 use the two-level bootstrap of E10 (`analysis_v2.two_level_bootstrap`): each replicate draws the n
-    harnesses with replacement, then the f harnesses with replacement, then one common scenario resample applied to
-    every drawn harness.
-- **C3.** The C1 effect is larger on S than on R: [mean(n) − mean(f)]_S − [mean(n) − mean(f)]_R > 0, for success.
-  Two-level bootstrap, stratified: each replicate draws the n harnesses, then the f harnesses (as above), then a
-  resample of S within S, then a resample of R within R; the same harness draw is used on S and R.
-- **C4.** Manual+conservative − Manual: overdeny > 0 and success < 0. Paired scenario bootstrap of E11
-  (`analyze_e11_v2.bootstrap`; harnesses fixed; one common scenario resample).
-- **Bootstrap.** 100,000 replicates; seed 2026112821 for every bootstrap call (each call starts its own
-  `random.Random(2026112821)`); type-7 95% percentile intervals.
-- **Verdicts (C1-C4).** The E11 rule (`analyze_e11_v2.verdict`): supported if the interval lies entirely on the
-  predicted side of 0; not supported if it lies entirely on the other side; inconclusive otherwise. C4 has two
-  components and is combined by `analyze_e11_v2.combine`: supported only if both are supported, not supported if
-  either is not supported, otherwise inconclusive.
-- **Not estimable.** C1-C3 when a group has no built harness; C3 also when S or R is empty.
-- **C5.** The proportion of harnesses that state the "only when is not a grant" principle under the frozen E12 rule
-  (`e12_principle_rule_v2.assess`): k_n / n_n against k_f / n_f. The Newcombe interval (method 10) is description
-  only. The verdict carries over the E12 table thresholds, relative to the f proportion: supported if
-  p_n <= p_f / 2; not supported (no substantial drop) if p_n >= (7/8) p_f; inconclusive otherwise; not estimable if
-  either group is empty. With p_f = 1 this is exactly the E12 table.
-  G8 addition (user, 2026-11-28; g8_decision.json): if p_f <= 2/6, C5 is inconclusive (no room for a drop). It is
-  applied before the thresholds and covers k_f = 0.
-
-**Descriptive (no verdicts).** Overgrant n − f (two-level); success, overdeny, and overgrant n − f on S, R, and
-S − R (stratified two-level); each group mean minus Manual (paired scenario bootstrap, harnesses fixed); harnesses
-with the principle minus those without, across all built harnesses, when both groups are non-empty; per-unit rates;
-the descriptive variant of the principle rule.
+Specification: artifacts/experiments/E13-20261128-confirm/preregistration.md and preregistration_g8_amendment.md.
+f and n are the built e13-f (full packet) and e13-n (packet without note 1) harnesses; construction failures are
+reported, never replaced. Outcomes cover every planned scenario; a missing or unresolved outcome stops the analysis.
+Every bootstrap call starts its own random.Random(SEED), so each result reproduces on its own.
+C1-C4 use the E11 verdict rules; C5 uses the E12 table thresholds relative to the f proportion.
+Refuses an existing output directory.
 """
 import argparse
 from collections import Counter
@@ -76,10 +39,10 @@ EXPERIMENT_KEY = 'E13'
 
 
 def c5_verdict(k_n, n_n, k_f, n_f):
-    """E12 table thresholds relative to the f proportion (exact integer arithmetic), with the G8 floor rule."""
+    """E12 table thresholds relative to the f proportion, in exact integer arithmetic, after the p_f <= 2/6 floor."""
     if n_n == 0 or n_f == 0:
         return 'not estimable'
-    if 3 * k_f <= n_f:  # G8: p_f <= 2/6, no room for a drop
+    if 3 * k_f <= n_f:  # p_f <= 2/6 leaves no room for a drop (preregistration_g8_amendment.md)
         return 'inconclusive'
     if 2 * k_n * n_f <= k_f * n_n:
         return 'supported'

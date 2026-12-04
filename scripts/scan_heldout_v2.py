@@ -1,23 +1,15 @@
-"""Scan every file in all reachable git history for held-out test content (zero model calls).
+"""Scan every blob in all reachable git history for held-out test content (zero model calls).
 
   scan_heldout_v2.py --output <repo-relative JSON> --evidence <absolute JSON path in the raw store>
 
-G5 decision (2026-11-28), item 2. The scan answers: does any blob reachable from any ref (local branches,
-remote-tracking branches, tags), or any commit message, contain held-out requirement text, schema text,
-policy text (reference or model-generated), verification-plan content, or counterexample fragments?
+Checks whether any blob reachable from any ref (local branches, remote-tracking branches, tags), or any commit
+message, contains held-out requirement, schema, policy (reference or generated), verification-plan, or
+counterexample text. Only the 150 opened test scenarios (data/manifest_test_v2.json, option_A) are fingerprinted;
+the 225 unused held-out scenarios stay closed and unread. Reference policies and plans are read only as fingerprints.
 
-**Scope.** The 150 opened test scenarios (`data/manifest_test_v2.json`, split option_A). The 225 unused
-held-out scenarios stay closed: their content is not read, so it cannot be fingerprinted. Reference
-policies and verification plans are read here only as scan fingerprints (evaluation-side code); nothing
-enters any model input.
-
-**Fingerprints.** For each kind, features are taken from the held-out sources. Every feature that also
-occurs in any non-held-out source is dropped as not held-out-specific. The non-held-out sources are:
-
-- the design and validation scenarios and their materials;
-- the saved non-test model and verifier outputs, both v1 and v2.
-
-The exclusions are pooled across kinds (revision r2).
+Fingerprints. Each kind takes features from its held-out source below, then drops every feature that also occurs in
+any non-held-out source: design and validation scenarios and their materials, and saved non-test v1 and v2 model
+and verifier outputs. The drop is pooled across kinds.
 
 | kind | held-out source | feature |
 | --- | --- | --- |
@@ -30,13 +22,12 @@ The exclusions are pooled across kinds (revision r2).
 | generated_policy | E10 and E11 model outputs on test scenarios | identifier 6-gram |
 | identifier | test schemas, references, plans, counterexamples, generated policies | distinctive identifier (length >= 6, with '_' inside or camelCase), minus every token of any scenario ID |
 
-**Matching.** Each blob is decoded as UTF-8 (with replacement). Its text, and every string value inside it
-when it parses as JSON or JSON Lines, are tokenized the same way. Zip blobs are scanned member by member;
-PDF blobs are scanned through their zlib-decompressed streams (partial: font-encoded text may not be
-recoverable); other binary blobs are listed as unscanned.
+Matching. Each blob's UTF-8 text, plus every string value when it parses as JSON or JSON Lines, is tokenized the
+same way. Zip blobs are scanned member by member; PDFs only through zlib-decompressed streams (partial); other
+binary blobs are listed as unscanned.
 
-**Outputs.** The repository report holds paths, commit IDs, kinds, and counts only, never matched text.
-The evidence file (raw store, outside git) lists the matched features for inspection. Both refuse to overwrite.
+Outputs (neither may already exist): the repository report holds paths, commit IDs, kinds, and counts only, never
+matched text. The evidence file, which must be outside the repository, lists the matched features.
 """
 import argparse
 from collections import defaultdict
@@ -83,18 +74,17 @@ def id_tokens(ids):
 
 
 class Fingerprints:
-    """kind -> {feature: set(scenario ids)} for the held-out side. The exclusions are pooled across kinds
-    (revision r2): every non-held-out text adds its word 8-grams, identifier 6-grams, and all identifiers,
-    whatever its kind, so a test feature that also occurs in, say, a validation intent.md is dropped from
-    every kind, not only from 'requirements'."""
+    """Held-out features (kind -> {feature: scenario IDs}) and pooled non-held-out exclusions.
+
+    Every non-held-out text adds its word 8-grams, identifier 6-grams, and identifiers whatever its kind, so a test
+    feature that also occurs in, say, a validation intent.md is dropped from every kind."""
 
     def __init__(self):
         self.heldout = {k: defaultdict(set) for k in KINDS}
         self.pools = {'prose': set(), 'code': set(), 'ident': set()}
 
     def add(self, side, kind, text, scenario=None):
-        """Adds the text and, when it parses as JSON or JSON Lines, its string values (revision r3), so that
-        escaped and unescaped copies of the same content give the same features."""
+        """Add the text and its JSON / JSON Lines string values, so escaped and unescaped copies give the same features."""
         variants = [t for _, t in blob_texts(text.encode(), '')[0]] or [text]
         for variant in variants:
             self._add(side, kind, variant, scenario)
@@ -259,11 +249,10 @@ EXTRACTION_MARKER = 'data/manifest_test_v2.json'
 
 
 def summarize(result, prints):
-    """A matching blob is 'pre-extraction' when some commit predating the test extraction (a tree without
-    data/manifest_test_v2.json) already holds it at that path. Test content was first opened at that
-    extraction (after G2), so a pre-extraction blob cannot hold opened test content; its matches are
-    overlaps with text shared across scenario families. A finding is 'pre_extraction_only' when every
-    matching blob of the path is pre-extraction (revision r3)."""
+    """Mark findings whose matching blobs all predate the test extraction ('pre_extraction_only').
+
+    A blob is pre-extraction when a commit whose tree lacks data/manifest_test_v2.json already holds it at that path.
+    Test content was first opened at that extraction, so such matches are text shared across scenario families."""
     trees, pushed, head = result['trees'], result['pushed'], result['head']
     report, evidence = [], []
     for path, f in sorted(result['findings'].items()):

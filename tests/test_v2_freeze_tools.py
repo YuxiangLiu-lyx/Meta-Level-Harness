@@ -1,4 +1,4 @@
-"""Protocol v2 freeze tools: snapshot verification (M1) and the G2 test-configuration check."""
+"""Protocol v2 freeze tools: snapshot verification and the check of a test spec against the approved proposal."""
 import hashlib
 import json
 from pathlib import Path

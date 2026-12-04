@@ -1,11 +1,9 @@
-"""Protocol v2: derive validation80 by extending the original grouped selection.
+"""Derive validation80 by extending the original grouped selection.
 
-Reproduces the original grouping and shuffled group order (seed 20261110) and asserts
-that it re-derives design20 and validation20 exactly, including their public input
-bytes and material hashes. Shuffled groups 41-120 then contribute one scenario each,
-drawn by continuing the same RNG stream. Only those 80 non-held-out scenario
-directories are extracted, into a new raw-store directory. Existing splits, manifests,
-and extracted scenarios are never overwritten. Held-out scenarios are used by ID only.
+First re-derives design20 and validation20 exactly (IDs, public input bytes, material hashes), then takes one
+scenario from each of shuffled groups 41-120 by continuing the same RNG stream. Extracts only those 80
+non-held-out scenarios into a new raw-store directory; held-out scenarios are used by ID only. Never overwrites
+existing splits, manifests, or extracted scenarios.
 """
 from collections import Counter
 import json

@@ -1,0 +1,158 @@
+{
+  "experiment_id": "E14-20261203-direct8",
+  "status": "EXPLORATORY supplement; post hoc; predictions and analysis frozen before any E14 call",
+  "requested": "2026-12-03, by the user, after E13 and the G9 decision",
+  "purpose": "Give Direct 8 harnesses, as many as Meta and Refine, and evaluate them with a same-batch Manual anchor",
+  "harnesses": {
+    "ids": [
+      "e14-draft-r01",
+      "e14-draft-r02",
+      "e14-draft-r03",
+      "e14-draft-r04",
+      "e14-draft-r05",
+      "e14-draft-r06",
+      "e14-draft-r07",
+      "e14-draft-r08"
+    ],
+    "source": "the saved refine-draft output of Refine r01 (E3-20261110-construction) and r02-r08 (E7-20261126-construction), parsed and saved unchanged",
+    "identity_check": {
+      "script": "scripts/e14_drafts_v2.py",
+      "record": "zero_call/draft_identity.json",
+      "result": "PASS: every draft prompt, packet, instruction, schema, and same-batch runtime equals the Direct one",
+      "direct_prompt_sha256": "125171830baf3ba9f17efb86e9f948b49b459fd49ad6f51f7853be72a78c035e",
+      "packet_sha256": "f4dc079b1cfff5462d01dd8b8520ebdea85ac410d7a1474b38eed71f99d9813b",
+      "stage_instruction_sha256": "f3abb419a071d15f20ad5022e89220b872f8386ff3205c2b243191ad52160a26",
+      "direct_stages_compared": [
+        "artifacts/experiments/E3-20261110-construction/tasks/direct",
+        "artifacts/experiments/E7-20261126-construction/tasks/direct-r02-direct/a1",
+        "artifacts/experiments/E7-20261126-construction/tasks/direct-r03-direct/a1"
+      ]
+    },
+    "construction_batch": {
+      "e14-draft-r01": "E3",
+      "e14-draft-r02": "E7",
+      "e14-draft-r03": "E7",
+      "e14-draft-r04": "E7",
+      "e14-draft-r05": "E7",
+      "e14-draft-r06": "E7",
+      "e14-draft-r07": "E7",
+      "e14-draft-r08": "E7"
+    },
+    "words": {
+      "e14-draft-r01": 381,
+      "e14-draft-r02": 361,
+      "e14-draft-r03": 390,
+      "e14-draft-r04": 358,
+      "e14-draft-r05": 381,
+      "e14-draft-r06": 365,
+      "e14-draft-r07": 393,
+      "e14-draft-r08": 364
+    },
+    "sha256": {
+      "e14-draft-r01": "2c4dde74b5081240fb05160d01dc49c9d2783426835438ebd10b3d76b0cafeff",
+      "e14-draft-r02": "efeee4158eb0419e2539c547e8b4369cc9a7c6869c0245bf71988a51f2b08e0b",
+      "e14-draft-r03": "654173efdadea68c63782805db6d9a4fd14c146e606cd5fd57ec0b5bd07363f1",
+      "e14-draft-r04": "1eefc3d602e25b653a16d3e01d0814945e5f21b0e28e186ed73c2e6a9d20a392",
+      "e14-draft-r05": "c90a28aceb8d488582c6ff742b15f020581e2bb5a07f3be2e3da808e04f38437",
+      "e14-draft-r06": "145911157ec494ed9c472d4d743c307b7c2f52f8ed3f114ec45821a33bcc6d8a",
+      "e14-draft-r07": "936b648f69c2b376686d9eb46e43f3d2cc64fd1c80cd07632eb8e713b564b88b",
+      "e14-draft-r08": "38e3c63283ecba6930f5dbc523545775222ff8591339e2ff8291670a46b20e6d"
+    },
+    "not_used": "the Direct-stage harnesses direct-r01..r03 (E3/E7); E12 evaluated them on test150 and P2 shows them as a reference row"
+  },
+  "evaluation": {
+    "units": [
+      "e14-draft-r01",
+      "e14-draft-r02",
+      "e14-draft-r03",
+      "e14-draft-r04",
+      "e14-draft-r05",
+      "e14-draft-r06",
+      "e14-draft-r07",
+      "e14-draft-r08",
+      "manual"
+    ],
+    "manual_sha256": "5c5f32c9fad523a5563f5d69f0da1d150ec814713f6456d5736a47999bb8a92f",
+    "generation_run": "g1",
+    "scenarios": "test150 (data/test_samples_v2.json option_A)",
+    "ids_sha256": "7546291504af21af9a1360413dc2078c4410875a1a8f1d98d8761f223e43dcfe",
+    "generations": 1350,
+    "order": "scenario-major; scenarios shuffled with random.Random(order_seed); units rotated left by scenario position",
+    "order_seed": 2026120314,
+    "plan_sha256": "264fd92659f00c5360fcc80e9a48e93685b4b441d1f45e16453199bc906d039c",
+    "data_files": {
+      "data/manifest_test_v2.json": "6d1b531325eae8c691dd75141f1d21dcc69c349f36a3bdacd314e838cda247f9",
+      "data/test_option_A.jsonl": "443e916c10277b6f4912954714e5b1fff2a7e9333000f594f8728599be940608"
+    },
+    "plan_executability_scan": {
+      "file": "plan_executability_scan.json",
+      "passed": true,
+      "scenarios_scanned": 150,
+      "failures": 0,
+      "warnings": 0
+    }
+  },
+  "subset": {
+    "source": "artifacts/experiments/E11-20261127-mechanism/subset/subset_rule_outputs.json",
+    "rule_script_sha256": "d836476e388550e7efa540a40c9266d6aac12bf7a7daceeaa4d690085a3a57b8",
+    "rule_sha256": "5efbf7f23b960880ebdc272e205b856174c6ad9278670bc36738ab55a2a4c67d",
+    "subset_size": 37,
+    "rest_size": 113,
+    "subset_ids_sha256": "f17f0ff0b753eb1340900587c0a5b54bc93c549969423df8378bafb2a515cacc"
+  },
+  "outcomes": [
+    "success (PASS)",
+    "confirmed overdeny",
+    "confirmed overgrant"
+  ],
+  "denominator": "all 150 planned scenarios; a missing or unresolved outcome stops the analysis",
+  "predictions": {
+    "P1": {
+      "claim": "mean(Direct) - same-batch Manual success < 0",
+      "outcome": "success",
+      "interval": "analysis_v2.two_level_bootstrap (E10 procedure): per replicate, Direct harnesses with replacement, then Manual (one harness), then one common scenario resample",
+      "verdict_rule": "analyze_e11_v2.verdict, direction -1: supported if the 95% interval is entirely below 0; not supported if entirely above 0; otherwise inconclusive"
+    },
+    "P2": {
+      "claim": "(Direct - Manual) in E14 is close to (Meta - Manual) and (Refine - Manual) in E10",
+      "verdict": "none; description only; cross-batch",
+      "interval": "analyze_e14_v2.anchored_bootstrap: per replicate, harnesses within each group, then one common scenario resample for both batches",
+      "reported": [
+        "direct_minus_manual_E14",
+        "meta_minus_manual_E10",
+        "refine_minus_manual_E10",
+        "e12_direct_r01_r03_minus_manual_E12 (reference)",
+        "differences of the E14 contrast from each other contrast"
+      ],
+      "outcomes": [
+        "success",
+        "overdeny",
+        "overgrant"
+      ]
+    }
+  },
+  "descriptive": [
+    "Direct - Manual overdeny and overgrant (P1 procedure)",
+    "Direct mean and Direct - Manual on S, R, and S - R (analyze_e13_v2.two_level_stratified)",
+    "per-harness rates on S, R, all; status counts; each harness - Manual (paired scenario bootstrap)",
+    "Manual rates in E10, E11, E12, E14 and Manual E14 - E10 (paired scenario bootstrap)"
+  ],
+  "bootstrap": {
+    "replicates": 100000,
+    "seed": 2026120315,
+    "quantiles": "type 7",
+    "note": "every bootstrap call starts its own random.Random(seed)"
+  },
+  "analysis_script": "scripts/analyze_e14_v2.py",
+  "budget": {
+    "cap_before": 11000,
+    "cap_after": 12200,
+    "ledger_at_freeze": 10753,
+    "planned_generations": 1350,
+    "margin_for_retries": 97
+  },
+  "gates": {
+    "G10": "after this freeze: stop; no call before the user approves",
+    "G11": "after the run, the integrity check, and the analysis: report and stop; no commit"
+  }
+}

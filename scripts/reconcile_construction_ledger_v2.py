@@ -2,18 +2,16 @@
 
   reconcile_construction_ledger_v2.py --experiment ID --integrity FILE [--output FILE]
 
-E12 (G6 decision, 2026-11-28) is the first experiment whose construction stages and evaluation batch share one
-experiment ID. The frozen batch integrity check (`check_batch_integrity_v2.py`) compares the ledger rows of the
-experiment with the evaluation attempts only, so the construction rows appear as a count mismatch. This script does
-not change that check or its report. It checks, separately, that:
+The frozen batch integrity check (`check_batch_integrity_v2.py`) compares the experiment's ledger rows with the
+evaluation attempts only, so when construction shares the experiment ID (E12, E13) its rows show up as a count
+mismatch. This script leaves that check and its report unchanged and checks, separately, that:
 
 - the integrity report's only problem is that count mismatch;
-- every ledger row of the experiment is either an evaluation attempt (plan entries, `tasks/<task>/result.json` and
-  its retry folder) or a construction attempt (`construction_attempts.jsonl`, `tasks/<task>/<attempt>/result.json`),
-  never both, with no duplicates and none left over, matched on (task, repeat, attempt, cache key);
-- every construction attempt record has the experiment identity, a cache key equal to the digest of its recorded
-  `input.json` identity, zero tool events, and raw model files that re-hash to their recorded SHA-256;
-- the construction log and the attempt results agree on the status of every attempt.
+- every ledger row of the experiment is exactly one evaluation attempt (plan entries and their retry folders) or
+  one construction attempt (`construction_attempts.jsonl`), with no duplicates and none left over;
+- every construction attempt has the experiment identity, a cache key equal to the digest of its recorded
+  `input.json`, zero tool events, and raw model files that re-hash to their recorded SHA-256;
+- the construction log and the attempt results agree on every attempt's status.
 
 Writes a JSON report to a new file (default <experiment>/ledger_reconciliation.json); never overwrites.
 Exit status 0 only when every check passes.

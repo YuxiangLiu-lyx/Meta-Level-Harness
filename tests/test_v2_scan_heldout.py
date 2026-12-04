@@ -1,4 +1,4 @@
-"""History-wide held-out scan (G5 decision): fingerprints, exclusions, blob decoding, git history walk."""
+"""History-wide held-out scan: fingerprints, exclusions, blob decoding, git history walk."""
 import io
 import json
 from pathlib import Path

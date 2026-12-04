@@ -1,22 +1,14 @@
-"""E13 (confirmatory): the frozen E11 subset rule, unchanged, applied to the 225 unused held-out scenarios (zero calls).
+"""Apply the frozen E11 subset rule, unchanged, to the 225 unused held-out scenarios (zero model calls).
 
   e13_subset_v2.py --experiment E13-<date>-confirm
 
-The user's G7 decision (2026-11-28), item 4d: "the frozen E11 rule exactly as it is, applied to the 225 scenarios;
-list the number of hits; no modification".
+Refuses unless the E13 run freeze checks, scripts/e11_subset_rule_v2.py still has the SHA-256 recorded in the E11
+subset-rule freeze and the frozen rule hash, and the input IDs equal the preregistered 225. Reads only the `id` and
+`requirements` fields of data/e13_unused225.jsonl and no model output or evaluation result; run it after extraction
+and before the evaluation freeze.
 
-- **The rule.** `e11_subset_rule_v2.apply`, imported unchanged. The script file must have the SHA-256 recorded in the
-  E11 subset-rule freeze (`E11/freeze-subset-rule.json`, `d836476e…`), and its rule hash must equal the one in the E11
-  subset output (`5efbf7f2…`). Otherwise the script refuses.
-- **Input.** Only the `id` and `requirements` fields of `data/e13_unused225.jsonl`, which `prepare_e13_v2.py`
-  writes after the freeze and the G8 approval. The ID set must equal the preregistered 225.
-- **When.** After extraction and before the evaluation freeze. It reads no model output and no evaluation result.
-  The E13 run freeze (`freeze-g8.json`) must check. The IDs come from `data/unused225_ids_v2.json`, checked against
-  the preregistered `ids_sha256`.
-
-Outputs (never overwritten):
-- `<experiment>/subset/subset_rule_outputs.json`: IDs, flags, counts, and hashes, with no requirement text.
-- `<experiment>/subset/subset_evidence_heldout.json`: the matched sentences and roles (held-out text; in .gitignore).
+Writes, never overwriting, `<experiment>/subset/subset_rule_outputs.json` (IDs, flags, counts, hashes; no requirement
+text) and `subset/subset_evidence_heldout.json` (matched held-out sentences; gitignored).
 """
 import argparse
 import json

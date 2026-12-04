@@ -1,20 +1,13 @@
-"""E11 pre-G4 zero-call analyses (EXPLORATORY; post hoc hypotheses). No model call, no solver run.
+"""E11 zero-call analyses run before any E11 call (exploratory; post hoc hypotheses). No model call, no solver run.
 
   e11_zero_call_v2.py --experiment E11-<date>-mechanism --e10 E10-20261126-test --e10p E10P-20261127-test-posthoc
 
-(a) Spearman and Pearson correlations between the frozen-rule conservative-sentence count
-    (`<E11>/rules/rule_outputs.json`) and E10 test confirmed-overdeny counts. They are computed over
-    Manual plus the 16 automatic harnesses (n = 17) and over the 16 automatic harnesses alone.
-(b) Mechanical material for the qualitative error analysis. The cases are the 4 scenarios already
-    selected by the fixed E10P rule (Manual passes, most automatic harnesses fail, ranked by
-    automatic overdeny), so no new selection is made. For each case the script records:
-    - the denied request, taken from the counterexample of every failed floor check (principal
-      entity block and context), for every automatic harness;
-    - each harness's status;
-    - each harness's frozen-rule sentences in the scope-narrowing families (only_when_necessary_condition,
-      grant_only_stated, do_not_infer_permission), plus its counter sentences.
-    Whether a sentence plausibly causes the failure is judged in the report: it is descriptive and
-    makes no causal claim.
+(a) Correlations between each harness's frozen-rule conservative-sentence count (`<E11>/rules/rule_outputs.json`)
+    and its E10 confirmed-overdeny count, over Manual plus the automatic harnesses and over the automatic ones alone.
+(b) Material for the qualitative error analysis on the cases already chosen by the E10P rule (no new selection):
+    per harness, its status, the denied request from each failed floor check's counterexample, and its
+    frozen-rule sentences in SCOPE_FAMILIES plus counter sentences. Descriptive; no causal claim.
+Writes <experiment>/zero_call/results.json and refuses if zero_call/ exists.
 """
 import argparse
 import json

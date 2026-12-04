@@ -1,28 +1,19 @@
-"""E13 (confirmatory) pipeline after the G8 approval: construction to analysis, without a stop in between.
+"""E13 (confirmatory) pipeline: construction through analysis in one resumable run.
 
   scripts/launch_v2.sh E13-<date>-confirm scripts/run_e13_v2.py --experiment E13-<date>-confirm
   run_e13_v2.py --experiment E13-<date>-confirm --dry-run    # list the steps and which are done (no calls)
 
-The user's G7 decision (2026-11-28), item 4f: after the G8 approval, build and evaluate without a stop in between,
-and report at G9. Each step is one existing script, run with the pinned interpreter; a step whose output exists is
-skipped, so the pipeline is resumable. Any failing step ends the pipeline (`pipeline_state.json`, exit status 3):
-nothing later runs. The steps, in order:
+Refuses to run without the user's approval in `g8_decision.json`. Each step in `steps()` is one existing
+script run with the pinned interpreter; a step whose output exists is skipped. Any failing step stops the
+pipeline (`pipeline_state.json`, exit status 3) and nothing later runs. Construction, extraction, and the
+subset step check `freeze-g8.json`; the evaluation runs under `freeze-eval`.
 
-1. `build_e13_harnesses_v2.py` (12 construction stages; checks `freeze-g8.json` before every attempt).
-2. `analyze_e13_v2.py principle` (C5; zero calls).
-3. `prepare_e13_v2.py` (extract the 225 scenarios; checks `freeze-g8.json`).
-4. `record_upstream_bytecode_v2.py` (upstream bytecode baseline for the integrity check).
-5. `e13_subset_v2.py` (the frozen E11 subset rule on the 225; checks `freeze-g8.json`).
-6. `run_policies_v2.py --make-plan` (evaluation plan from `spec.json`).
-7. `freeze_v2.py --name freeze-eval` (full test suite, then the evaluation freeze).
-8. `run_policies_v2.py --freeze freeze-eval` (3,150 generations if all 12 are built; resumable).
-9. `check_batch_integrity_v2.py --freeze freeze-eval`. Construction and evaluation share the experiment ID, so the
-   frozen check reports the construction ledger rows as a count mismatch (as in E12). The step passes only if that
-   is its only problem and step 10 passes.
-10. `reconcile_construction_ledger_v2.py` (the ledger rows are exactly the evaluation plus construction attempts).
-11. `analyze_e13_v2.py confirm` (C1-C4 and the descriptive analyses; zero calls).
+Construction and evaluation share the experiment ID, so the frozen integrity check reports the construction
+ledger rows as a count mismatch. That step passes only if this is its only problem; the reconciliation step
+then matches every ledger row exactly.
 
 The pipeline never writes or edits a harness, never selects outputs, and never changes a frozen file.
+Specification: artifacts/experiments/E13-20261128-confirm/preregistration.md (section 7).
 """
 import argparse
 import datetime
@@ -76,7 +67,7 @@ def done(repo, experiment, name, output):
 
 
 def integrity_ok(repo, experiment, returncode):
-    """The frozen integrity check may fail only on the construction ledger-row count (checked again in step 10)."""
+    """The frozen integrity check may fail only on the construction ledger-row count (the reconciliation step checks it)."""
     report = json.loads((Path(repo) / f'artifacts/experiments/{experiment}/integrity.json').read_text())
     problems = report.get('problems', [])
     return returncode == 0 or (len(problems) == 1 and problems[0].startswith('ledger rows ('))

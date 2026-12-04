@@ -1,14 +1,17 @@
-# Research engineering rules
+# Rules for the development agent
 
 - Read this file and `docs/STATE.md` before resuming work.
-- Communicate with the user in Chinese. Author repository files, code, comments, prompts, logs, reports, and commit messages in English.
-- Preserve raw evidence unchanged. Store non-English third-party evidence outside this repository and record its path and SHA-256.
-- Work in small steps: implement, test relevant invariants, execute, analyze, update state.
-- Use the existing Codex subscription through an official local interface. Never extract credentials, switch billing paths, or train a model.
-- Keep development context separate from fresh experimental sessions. No tools, references, verifier feedback, history reuse, repair, or best-of-N in policy generation.
-- Keep held-out data closed. Split by template/near-duplicate groups before observing model performance.
-- Freeze prompts, model settings, data, and implementation before each formal batch. Version changes; never pool incompatible protocols.
-- Preserve every attempt and protocol violation. Never invent results, overwrite old experiments, select only favorable runs, or retry semantic failures.
-- Every experiment, including failed experiments, needs real counts, analysis, limitations, reproduction instructions, and a next action.
-- Distinguish IMPLEMENTED, TESTED, EXECUTED, and ANALYZED. Update README, protocol, experiment log, and state as work progresses.
-- Execute serially. Maximum 120 logical model tasks for the first round (protocol v1/v1.1, ledger `artifacts/task_ledger.jsonl`). Protocol v2 cap: 6,500 actual subject-model attempts in total across all phases, retries, replacements, and smoke tests (ledger `artifacts/task_ledger_v2.jsonl`); amended from 4,500 for E11 (disclosed in `docs/RESEARCH_PROTOCOL.md`). Stop model calls on authentication or usage-limit failure; complete independent work.
+- Talk to the user in Chinese. Write everything in the repository in English.
+- The experiment phase ended on 2026-11-30. Make no model call without a new user decision.
+- Use the Codex subscription only through the official local CLI. Never extract credentials, switch billing paths, or train a model.
+- Subject sessions get no development context, tools, references, verifier feedback, history, repair, or best-of-N.
+- Keep held-out data closed until the user opens it. Split by template and near-duplicate groups before looking at performance.
+- Freeze prompts, settings, data, and code before each formal batch. Version every change. Never pool incompatible protocols.
+- Run calls one at a time, within the caps:
+  - v1: 120, in `artifacts/task_ledger.jsonl`.
+  - v2: `max_attempts` in `configs/runtime_v2.json`, in `artifacts/task_ledger_v2.jsonl`. Amendments are disclosed in the protocol.
+- Stop calls on an authentication or usage-limit failure.
+- Keep raw evidence unchanged. Store non-English third-party evidence outside the repository, with its path and SHA-256.
+- Keep every attempt and every violation. Never invent results, overwrite experiments, report only favorable runs, or retry semantic failures.
+- Every experiment reports counts, analysis, limitations, reproduction, and a next action, including experiments that failed. Label each IMPLEMENTED, TESTED, EXECUTED, or ANALYZED.
+- Work in small steps, and keep the README, protocol, experiment log, and state up to date.

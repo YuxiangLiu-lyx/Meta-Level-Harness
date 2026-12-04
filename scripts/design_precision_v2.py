@@ -1,25 +1,18 @@
-"""Protocol v2 post-hoc note (zero calls): approximate precision of test Options A and B.
+"""Approximate precision of test Options A and B (post hoc; not used by any decision). No model call, no solver run.
 
   design_precision_v2.py --e8 E8-ID --output NEW_DIR
 
-NOT preregistered and NOT used by any decision. Requested at G2 to document whether the
-Option A/B choice is sensitive to where sigma_h lies within its descriptive interval.
-
-Approximation for the Meta - Refine difference of mean per-harness success, with H
-harnesses per method evaluated on the same S scenarios:
+Checks whether the Option A/B choice depends on where sigma_h lies in its descriptive interval. A plug-in
+approximation from E8 validation100 (g1), not a power analysis. For the Meta - Refine difference with H harnesses
+per method on S shared scenarios:
 
   Var(D) ~= 2 sigma_h^2 / H + (tau^2 + 2 omega^2 / H) / S
 
-- omega^2: within-scenario, within-method variance of single harness outcomes (mean
-  over scenarios and methods of the sample variance across the r01-r04 outcomes);
-- tau^2: scenario-by-method interaction variance, estimated as Var_s(d_s) - 2 omega^2 / 4,
-  where d_s is the Meta minus Refine mean outcome on scenario s with four harnesses each,
-  truncated at zero;
-- sigma_h: harness-level SD (point estimate and the ends of its descriptive interval
-  from analyze_v2.py).
-
-Option A: H = 8, S = 150. Option B: H = 3, S = 375. All inputs come from E8 validation100
-(generation run g1). This is a plug-in approximation, not a power analysis.
+- omega^2: mean over scenarios and methods of the sample variance across the r01-r04 harness outcomes;
+- tau^2: scenario-by-method interaction, Var_s(d_s) - 2 omega^2 / 4 truncated at zero, where d_s is the Meta minus
+  Refine mean outcome on scenario s;
+- sigma_h: the analyze_v2.py point estimate and the ends of its interval.
+Refuses an existing output directory.
 """
 import argparse
 import json

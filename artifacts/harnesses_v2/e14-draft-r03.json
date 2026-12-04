@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the complete requirements into Cedar policies using the schema as the vocabulary and type contract. Treat schema fields as available data, not implicit authorization requirements. Do not infer ownership, assignment, membership, role restrictions, or other conditions merely because related attributes exist. Preserve exact entity names, action names, enum identifiers, attribute types, and literal representations.",
+    "Separate each action's affirmative grants, necessary conditions, explicit prohibitions, exceptions, and required-success statements. A condition introduced by 'only when', 'only if', or 'unless' is a restriction; satisfying it does not by itself establish an independent grant. Ground permits in stated authorization and required-success statements. Do not extend a grant to everyone mentioned in a restriction, or add a role requirement to a grant stated for any qualifying requester. Required-success statements establish permission within their stated scope without automatically excluding other explicit grants.",
+    "Read related statements together. Combine independent necessary conditions with conjunction and genuine alternative authorization paths with disjunction. Apply each exception solely to the condition or prohibition it qualifies, preserving every unrelated restriction. An exception that removes a barrier does not independently authorize access. When an explicit exception qualifies an earlier general rule, express the qualified rule consistently across the policy set.",
+    "Scope policies to the relevant actions, principal types, resource types, and populations. Because forbids override permits, every forbid must retain its stated scope and exceptions. Account for principals holding multiple roles: a prohibition applying through one role can defeat permission through another. Avoid blanket forbids that defeat legitimate grants. Deny unstated access by default.",
+    "Use Cedar operations matching the schema: set membership for set-valued roles and lists, entity equality for identity, hierarchy membership for stated ancestry, and correctly directed comparisons for ordered values. Distinguish direct equality from belonging under an entity. Guard optional attribute reads with has on the same logical path. Use schema-supported context and extension types with valid Cedar syntax. Return the complete policy text in the fixed required output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required-success case has an authorization path with no invented prerequisites.",
+    "Every necessary condition and explicit prohibition retains its action, population, and exception scope.",
+    "Exceptions remove only their specified barriers and create no unsupported grants.",
+    "Overlapping roles preserve intended permissions and prohibitions under forbid precedence.",
+    "Unused schema relationships impose no unstated restrictions.",
+    "Identifiers, types, operators, optional reads, Cedar syntax, and the fixed output format are correct."
+  ]
+}

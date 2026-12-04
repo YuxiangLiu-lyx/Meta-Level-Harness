@@ -1,23 +1,14 @@
-"""Protocol v2 supplementary S1 (zero calls): drift check against E4, and subset rates.
+"""Supplementary S1: drift check against E4, and validation20/validation80 subset rates (post hoc, descriptive).
+No model call, no solver run.
 
   drift_check_v2.py --e8 E8-20261126-validation100 --output NEW_DIR
 
-Requested by the user at G2; NOT preregistered; descriptive only. Reads saved results.
-
-1. Drift. Manual, Meta r01, and Refine r01 on the original validation20 scenarios: E8 (protocol v2,
-   2026-11-26) against E4 (protocol v1.1, 2026-11-10), paired by scenario. Reported per harness:
-   - paired counts (both pass, E4 only, E8 only, both fail), rates, and E8 - E4 difference (pp);
-   - an exact two-sided McNemar p-value (binomial on discordant pairs), descriptive;
-   - exact status agreement (including the failure type);
-   - whether the model input (prompt bytes) is identical between E4 and E8;
-   - mean input/output tokens per final attempt where known.
-   For Meta r01 and Refine r01, the E8 second generation run (g2) is also compared with E4 and
-   with E8 g1, as a same-time regeneration reference.
-2. Subsets. For every E8 unit: success on the validation20 subset and on the validation80
-   subset, and their difference.
-
-The verifier differs (v1 in E4, v2 in E8). E6S showed 18/18 identical control outcomes, but E4
-policies were not re-scored under v2, so verifier and model drift are not separated here.
+1. Drift: Manual, Meta r01, and Refine r01 on validation20, E8 against E4, paired by scenario: counts, an exact
+   McNemar p-value (descriptive), status agreement, prompt identity, and tokens. For Meta and Refine r01, E8 g2 is
+   also compared with E4 and with E8 g1 as a same-time regeneration reference.
+2. Subsets: success of every E8 unit on validation20 and validation80, and the difference.
+E4 used the v1 verifier and E8 the v2 verifier, and E4 policies were not re-scored, so verifier drift and model
+drift are not separated. Refuses an existing output directory.
 """
 import argparse
 import csv

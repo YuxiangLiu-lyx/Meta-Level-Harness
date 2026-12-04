@@ -1,4 +1,4 @@
-"""Pre-push cleanup (G6 decision, 2026-11-28, item 5; zero model calls).
+"""Remove held-out text from unpushed history before a push (zero model calls).
 
   prepush_cleanup_v2.py replace-text --path <repo file> --replacement <file> [--path ... --replacement ...] \
       --record <repo-relative JSON>
@@ -6,26 +6,20 @@
   prepush_cleanup_v2.py rewrite --base origin/main --drop <repo path> [--drop ...] --text-record <repo JSON> \
       --note <file> --record <repo-relative JSON> [--dry-run]
 
-**replace-text.** For each pair, the original is copied byte for byte to
-`<raw_root>/repo_excluded_v2/<same repo-relative path>` (raw_root from configs/runtime_v2.json; an existing
-destination is refused; the copy is re-hashed). The replacement is then written over the repository path.
-The record lists, per path, the original and sanitized SHA-256, sizes, and git blob IDs.
+replace-text copies each original byte for byte to `<raw_root>/repo_excluded_v2/<same path>` (refuses an existing
+destination; re-hashes the copy), then writes the replacement over it. The record lists original and sanitized
+SHA-256, sizes, and git blob IDs per path.
 
-**rewrite.** Every commit in `<base>..HEAD` is replayed onto `<base>`. The history there must be linear.
-- Every path at or under a `--drop` path is removed from the tree.
-- Every path in the text record is set to its sanitized blob, but only where the commit holds the recorded
-  original blob. Any other blob at that path stops the rewrite (fail closed).
-- Each commit object is rebuilt from its raw bytes. Only the tree and parent lines change, plus the message
-  note for commits whose tree changed. Author, committer, dates, and the rest of the message stay as they
-  were. A commit with an unchanged tree and parent therefore keeps its ID.
-- `refs/heads/<branch>` is updated with a compare-and-swap on the old ID. The index is then reset to the new
-  HEAD with `git reset -q`; the working tree is not touched.
-- The record lists old and new commit IDs, which commits changed, and the removed blob IDs. After the rewrite,
-  every removed blob is checked against every ref. A removed blob that is still reachable is listed with its
-  paths (for example, the same bytes kept legitimately elsewhere).
+rewrite replays every commit in `<base>..HEAD` (must be linear) onto `<base>`, removing every path under a `--drop`
+path and swapping each recorded original text blob for its sanitized blob; any other blob at a recorded path stops
+the rewrite (fail closed). Commits are rebuilt from their raw bytes and only the tree and parent lines change, plus
+a message note where the tree changed, so a commit with unchanged tree and parent keeps its ID. The branch ref moves
+by compare-and-swap and `git reset -q` resets the index; the working tree is not touched. The record lists old and
+new commit IDs, changed commits, removed blob IDs, and any removed blob still reachable from a ref (e.g. the same
+bytes kept legitimately elsewhere).
 
-`--dry-run` builds the trees and reports the plan without writing commits or moving any ref (it writes only
-the sanitized blobs and the trees as loose objects).
+--dry-run reports the plan without writing commits or moving refs; it writes only sanitized blobs and trees as loose
+objects. Used in artifacts/maintenance/M3-20261128-prepush-sanitization/report.md.
 """
 import argparse
 import hashlib

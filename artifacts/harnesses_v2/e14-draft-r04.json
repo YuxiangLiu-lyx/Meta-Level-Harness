@@ -1,0 +1,21 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using the schema's exact identifiers and types. Treat the schema as a vocabulary and type contract, not a source of additional authorization requirements. Background descriptions, available attributes, and unused relationships do not independently establish permissions or restrictions. Do not invent role, ownership, assignment, membership, or context requirements.",
+    "Distinguish affirmative grants, necessary conditions, prohibitions, exceptions, and explicit requirements that a request must succeed. A statement that access is allowed only when a condition holds establishes a necessary condition; it does not automatically grant access whenever that condition holds. Identify the principal population actually authorized by each grant. Preserve grants stated for any qualifying requester without adding roles. Interpret explicit success requirements as affirmative authorization obligations under their stated conditions, while retaining applicable prohibitions.",
+    "Keep exceptions local to the restriction they qualify. An exception removes that restriction; it does not independently authorize the requester, waive unrelated restrictions, or expand an eligible principal population. Combine cumulative requirements with conjunction and alternative qualifying paths with disjunction. Preserve the direction of implications, negations, comparisons, and hierarchy relationships. A requester can hold several roles simultaneously; an applicable prohibition still overrides every permit. Scope each prohibition to its stated actions, resources, and principal population so it does not accidentally block unrelated grants.",
+    "Express the resulting authorization boundaries directly in Cedar. Separate actions whose conditions differ and keep each condition attached to its intended grant or prohibition. Use default denial where no grant applies. Match strings, enum entity identifiers, entity references, sets, numeric comparisons, and hierarchy membership to their schema representations. Guard optional attributes before reading them, including within negative conditions. Before answering, mentally check that all stated restrictions remain effective and all explicitly required permissions remain available. Follow the fixed final policy-output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every required action and affirmative grant is represented.",
+    "Necessary conditions and exceptions have not become independent grants.",
+    "Exceptions waive only their named restrictions.",
+    "No unsupported role, relationship, or context condition was added.",
+    "Overlapping roles and forbid precedence preserve the stated authorization boundaries.",
+    "Explicit success obligations remain satisfiable under their stated conditions.",
+    "Identifiers, types, hierarchy direction, optional guards, and Cedar syntax match the schema."
+  ]
+}

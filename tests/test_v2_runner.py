@@ -8,7 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from v2_fakes import RAW, build_repo, set_mode
+from v2_fakes import RAW, build_repo
 import run_policies_v2
 import status
 from harness_lab.protocol import create_freeze, parse_json
@@ -109,7 +109,7 @@ class RunnerEndToEnd(unittest.TestCase):
         self.assertEqual(self.ledger(repo), 0)
 
     def test_named_freeze(self):
-        """E11 path: a superseded freeze stays in place; the runner checks the freeze named by --freeze."""
+        """A superseded freeze stays in place; the runner checks the freeze named by --freeze."""
         repo, base, _ = self.prepare('policy')
         files = [Path(f) for f in json.loads((base / 'freeze.json').read_text())['files']]
         notes = repo / 'notes.txt'
@@ -140,8 +140,8 @@ class RunnerEndToEnd(unittest.TestCase):
         self.assertEqual(self.ledger(repo), 0)
 
     def test_spec_named_test_manifest_inputs_and_interim_coverage(self):
-        """E10 path: a spec names its own data manifest and public inputs; the default
-        validation files are absent. The interim loader counts only complete scenarios."""
+        """A spec names its own data manifest and public inputs, with the default validation files absent.
+        The interim loader counts only complete scenarios."""
         import analyze_v2
         from unittest import mock
         repo, raw, binary, record = build_repo(self.tmp / 'EX-T', 'policy')

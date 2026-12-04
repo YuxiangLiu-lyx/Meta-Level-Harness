@@ -1,8 +1,8 @@
 """Protocol v2 preregistered analysis: harness variance, generation noise, decision rule,
 and the two-level bootstrap for the test comparison. Standard library only.
 
-Units: success rates are proportions in [0, 1]; reported sigma/differences are
-percentage points (pp) = 100 * proportion.
+Success rates are proportions in [0, 1]; sigma and differences are reported in percentage points (pp).
+Specification: docs/RESEARCH_PROTOCOL.md (section "Analysis").
 """
 from collections import Counter
 import math
@@ -30,9 +30,9 @@ def quantile(ordered, p):
 
 
 def outcome_matrix(records, units, scenarios):
-    """records: dicts with scenario_id, harness, generation_run, score_status.
-    units: list of (harness, generation_run). Returns {unit: [0/1 per scenario]} in
-    scenario order; raises IncompleteData on any missing, duplicate, or unresolved cell."""
+    """Return {(harness, generation_run): [0/1 per scenario]} in scenario order.
+
+    Raises IncompleteData on any missing, duplicate, or unresolved cell."""
     cells = {}
     for r in records:
         key = (r['harness'], r['generation_run'], r['scenario_id'])
@@ -60,9 +60,8 @@ def rate(row, idx=None):
 
 
 def variance_components(harness_rates, generation_pairs):
-    """harness_rates: {'Meta': [rates r01..r04], 'Refine': [...]} from generation run g1.
-    generation_pairs: {'Meta': (r01 rate run 1, r01 rate run 2), 'Refine': (...)}.
-    S2_m = sample variance (n - 1); V_gen = mean_m (run1 - run2)^2 / 2;
+    """S2_m: sample variance of r01..r04 rates (run g1); V_gen: mean over methods of (r01 run1 - run2)^2 / 2.
+
     sigma_h = sqrt(max(0, mean(S2_Meta, S2_Refine) - V_gen)), reported in pp."""
     s2 = {m: statistics.variance(v) for m, v in harness_rates.items()}
     v_gen = statistics.fmean([(a - b) ** 2 / 2 for a, b in generation_pairs.values()])
@@ -102,12 +101,10 @@ def _masks(row):
 
 
 def two_level_bootstrap(meta_rows, refine_rows, repetitions=TEST_BOOTSTRAP_REPLICATES, seed=ANALYSIS_SEED):
-    """Meta minus Refine success difference (pp).
+    """Meta minus Refine difference of mean per-harness success (pp).
 
-    Estimate: mean of per-harness rates (Meta) minus mean of per-harness rates (Refine).
-    Each replicate draws, in this order: Meta harness indices with replacement, Refine
-    harness indices with replacement, then one scenario resample with replacement that
-    is applied to every selected harness of both methods."""
+    Each replicate draws, in this order, Meta harness indices, Refine harness indices, then one scenario
+    resample (with replacement) applied to every selected harness. The draw order fixes the seeded stream."""
     n = len(meta_rows[0])
     if any(len(r) != n for r in meta_rows + refine_rows):
         raise ValueError('All harness rows must cover the same scenarios')
@@ -145,11 +142,10 @@ COMPRESSION_CANDIDATES = ('meta-r01', 'meta-r02', 'meta-r03')
 
 
 def select_compression_source(rows):
-    """rows: [{'harness': 'meta-r0k', 'pass': int, 'schema_fail': int}] on validation100 (g1).
+    """Pick the compression source among Meta r01-r03 from validation100 (g1) rows.
 
-    G0 amendment (2026-11-26): only Meta r01-r03 are eligible, so the source is in both
-    test options. Highest success; ties: fewer schema/type failures, then lower repeat
-    number. Candidates without a harness (construction failure) are simply absent."""
+    Only r01-r03 are eligible so the source is in both test options. Highest success wins; ties go
+    to fewer schema/type failures, then the lower repeat. A repeat without a harness is simply absent."""
     def repeat(h):
         return int(re.fullmatch(r'meta-r(\d{2})', h).group(1))
     eligible = [r for r in rows if r['harness'] in COMPRESSION_CANDIDATES]
@@ -163,9 +159,9 @@ def family_of(scenario_id):
 
 
 def family_exposure(scenario_id, design_families, validation_families):
-    """Preregistered at G0: whether a test scenario's family occurs in design20 (whose first
-    three inputs and Manual errors were in the design packet), in validation100, or neither.
-    design20 and validation100 families are disjoint by construction."""
+    """Whether a test scenario's family occurs in design20 (seen in the design packet), validation100, or neither.
+
+    The two family sets are disjoint by construction."""
     family = family_of(scenario_id)
     if family in design_families:
         return 'design20_family'

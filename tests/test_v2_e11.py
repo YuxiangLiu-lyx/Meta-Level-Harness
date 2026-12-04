@@ -1,5 +1,6 @@
-"""E11 (exploratory) rule script and protocol v2.1 null-harness case. Synthetic sentences only:
-these tests never read the real automatic harness texts, so they can run before the rule freeze."""
+"""E11 sentence rules and analysis, and the protocol v2.1 null harness.
+
+The rule tests use synthetic sentences only, never the real automatic harness texts."""
 import json
 from pathlib import Path
 import sys

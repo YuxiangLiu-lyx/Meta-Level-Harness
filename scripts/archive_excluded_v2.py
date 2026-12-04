@@ -1,19 +1,16 @@
-"""Copy repository paths that are kept out of git to the external raw store, verified by hash (zero calls).
+"""Copy repository paths kept out of git to the external raw store, verified by hash (zero model calls).
 
   archive_excluded_v2.py copy --source data/test_option_A.jsonl \
       --source artifacts/experiments/E10-20261126-test/tasks --record <repo-relative JSON>
   archive_excluded_v2.py verify --record <repo-relative JSON>
 
-The G3 decision (2026-11-27) keeps held-out test content out of git. Each source (a file or a
-directory) is copied byte for byte to `<raw_root>/repo_excluded_v2/<same repo-relative path>`, where
-raw_root comes from configs/runtime_v2.json. Nothing is moved, edited, or deleted: the repository
-copy stays in place (ignored by git) because the runner, the integrity check, and the analysis read it
-there. The copy refuses an existing destination. After copying, every destination file is re-hashed
-and must equal its source; the destination must contain no extra files.
+Held-out test content stays out of git. Each source (file or directory) is copied byte for byte to
+`<raw_root>/repo_excluded_v2/<same path>`. The repository copy stays in place (gitignored) because the runner, the
+integrity check, and the analysis read it there. Refuses an existing destination; afterwards every destination file
+must re-hash to its source, with no extra files.
 
-The record lists every file with its SHA-256 and size, plus a tree hash per source:
-SHA-256 over the sorted lines "<relative path>\\t<sha256>\\t<bytes>\\n". `verify` re-hashes both the
-repository copy and the external copy against the record.
+The record lists every file's SHA-256 and size and a tree hash per source (SHA-256 over the sorted lines
+"<relative path>\\t<sha256>\\t<bytes>\\n"). `verify` re-hashes both copies against the record.
 """
 import argparse
 import hashlib

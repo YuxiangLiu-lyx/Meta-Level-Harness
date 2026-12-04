@@ -1,4 +1,5 @@
-"""E13 under deviation E13-D1 (G9 decision): primary analysis on 224 scenarios, S225 sensitivity, reconciliation."""
+"""E13 under deviation E13-D1 (one unresolved scenario excluded): primary analysis, the all-225 sensitivity
+check (S225), and ledger reconciliation."""
 import json
 from pathlib import Path
 import random

@@ -1,0 +1,22 @@
+{
+  "instruction_blocks": [
+    "Translate the requirements into a complete Cedar policy set using only the supplied information. Treat the schema as a type and representation contract, not a source of additional authorization requirements. Preserve exact entity names, action names, attribute names, enum values, and value types. Do not impose ownership, assignment, membership, clearance, or role conditions merely because related attributes exist.",
+    "Distinguish affirmative grants, necessary conditions expressed by 'only' or 'unless', explicit prohibitions, and exceptions. A necessary condition constrains a permission; satisfying it does not independently grant access. An exception removes or modifies only the restriction it qualifies and does not create a grant or broaden eligible principals. Explicit statements that a request must succeed establish required permission within their stated scope. Combine these statements into coherent authorization conditions without treating each sentence as an independent permit.",
+    "Preserve logical scope. Conditions joined by 'and' must hold together; alternatives joined by 'or' remain alternatives. Apply every applicable restriction to a grant. Keep different actions and independently qualified permission branches distinct. A person may hold multiple roles: possessing another role must neither erase an applicable prohibition nor introduce an unstated restriction. Scope forbids precisely because they override every permit.",
+    "Use Cedar expressions matching the schema: distinguish role membership from identity or ownership, set containment from entity hierarchy membership, and strings from entity identifiers. Use the stated hierarchy direction and comparison boundaries. Guard optional attribute reads with has along every path that reads them. Restrict policies to the intended actions and principal/resource types. Leave requests without a stated grant denied by default.",
+    "Before answering, mentally confirm that required successful requests have an applicable permit and no applicable forbid, and that stated prohibited requests remain denied. Give explicit local exceptions effect without bypassing unrelated requirements. Return the policy text in the fixed final output format."
+  ],
+  "input_order": [
+    "requirements",
+    "schema"
+  ],
+  "checklist": [
+    "Every stated grant and required successful case is represented.",
+    "Necessary conditions do not become independent grants.",
+    "Exceptions affect only their qualifying restrictions.",
+    "All applicable restrictions compose correctly, including for principals with multiple roles.",
+    "No unstated role, ownership, assignment, membership, or contextual condition was added.",
+    "Actions, types, identifiers, literals, hierarchy direction, optional reads, and Cedar syntax match the supplied schema.",
+    "No unrelated actions or principals receive permission."
+  ]
+}

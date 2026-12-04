@@ -1,7 +1,7 @@
-"""E6S: re-run the E1 verifier controls under the protocol v2 verifier (no model calls).
+"""Re-run the E1 verifier controls under the v2 verifier (E6S; no model calls).
 
-Five unmodified references, ten semantic mutants, three syntax/schema controls: the same
-18 candidate policies as E1 (asserted byte-identical to the saved E1 policy files).
+Five unmodified references, ten semantic mutants, and three syntax/schema controls: the same 18 candidate policies
+as E1, asserted byte-identical to the saved E1 policy files. Refuses to overwrite the experiment directory.
 """
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ from harness_lab.verifier_v2 import VerifierV2
 
 EXPERIMENT_ID = 'E6S-20261126-v2-sanity'
 E1 = REPO / 'artifacts/experiments/E1-20261110-sanity'
-# Identical to scripts/sanity.py.
+# Identical to scripts/archive/sanity.py.
 CHANGES = [
     ("context.mfaUsed == false", "false", "Remove the MFA prohibition"),
     (" &&\n  resource.hasVersionLock == true", "", "Remove the document version-lock requirement"),

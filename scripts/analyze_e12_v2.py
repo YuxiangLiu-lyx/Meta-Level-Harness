@@ -1,61 +1,22 @@
-"""E12 (H-note1) preregistered analysis (EXPLORATORY; post hoc hypothesis). No model call, no solver run.
+"""E12 H-note1 analysis (exploratory; post hoc hypothesis, preregistered before any E12 call).
+No model call, no solver run.
 
-  analyze_e12_v2.py primary   --experiment E12-<date>-hnote1 --output NEW_DIR                 # after construction
+  analyze_e12_v2.py primary   --experiment E12-<date>-hnote1 --output NEW_DIR      # after construction
   analyze_e12_v2.py secondary --experiment E12-<date>-hnote1 --e10 E10-20261126-test \\
-                              --e11 E11-20261127-mechanism --primary-results <primary results.json> \\
-                              --output NEW_DIR                                                # after evaluation
+                              --e11 E11-20261127-mechanism --primary-results <primary results.json> --output NEW_DIR
 
-**Primary outcome (preregistered; decision table amended at G6, 2026-11-28, before any E12 call).**
+Specification: artifacts/experiments/E12-20261128-hnote1/preregistration.md and preregistration_g6_amendment.md.
 
-- **Measure.** The proportion of E12 harnesses that state the "only when is not a grant" principle, under the
-  frozen E12 rule (`scripts/e12_principle_rule_v2.py`).
-- **Comparator.** The proportion among the Refine drafts r01-r08 (full packet, same stage instruction), from the
-  frozen 4a count (`<experiment>/zero_call/principle_counts.json`): 8 / 8.
-- **Denominators.** The built E12 harnesses (construction failures are reported, never replaced) and the 8 drafts.
-- **Prediction (H-note1).** E12 proportion − draft proportion < 0.
-- **Verdict (G6 decision table, user).** With k of n built E12 harnesses stating the principle:
-  - Supported: k ≤ 4 of 8, that is k / n ≤ 1/2.
-  - Inconclusive: k = 5 or 6 of 8.
-  - Not supported (no substantial drop; note 1 is not a necessary source): k ≥ 7 of 8, that is k / n ≥ 7/8.
-  - Not estimable: no harness was built.
-  - With fewer than 8 built, the same proportion limits apply (research engineer's extension, preregistered): with
-    7 built, k ≤ 3 is supported and k = 7 is not supported; with 6 built, k ≤ 3 and k = 6.
-- **Interval.** A 95% Newcombe hybrid-score interval (method 10, Wilson limits, z = 1.959964), descriptive only.
-  The superseded G5 interval rule is also reported, labelled superseded.
-- **Also reported (descriptive).**
-  - the same comparison against all 11 full-packet first-stage outputs (Refine drafts and Direct r01-r03);
-  - a one-sided Fisher exact p-value;
-  - the principle sentences of each harness;
-  - **the broader descriptive variant** (`scripts/e12_principle_variant_v2.py`, G6 item 2): E12 and Refine-draft
-    presence under the variant (drafts from `<experiment>/zero_call/principle_counts_variant.json`), the
-    difference with its Newcombe interval, the decision table read on the variant counts, and the sentences only
-    the variant matches. It never decides the verdict.
+primary: the share of built E12 harnesses that state the "only when is not a grant" principle under the frozen rule
+(`e12_principle_rule_v2.py`), against the Refine drafts counted in `<experiment>/zero_call/principle_counts.json`.
+The verdict comes from the decision table; the Newcombe interval and Fisher p-value are descriptive. Construction
+failures are reported, never replaced. The broader variant rule (`e12_principle_variant_v2.py`) is reported beside
+it and never decides the verdict.
 
-**Secondary outcome (descriptive; no verdicts).** Test150 success, confirmed overdeny, and confirmed overgrant
-of the E12 harnesses, on the E11 subset S (37), the rest R (113), and all 150.
-
-- **Same-batch controls (G6 item 3).** Direct r01-r03 and Manual run in the E12 batch, interleaved with the E12
-  harnesses (`spec.json`, `same_batch_controls`).
-- **Units.** Per-unit rates for the E12 harnesses, the same-batch controls, and the earlier comparators: E10 Manual,
-  the 16 E10 automatic harnesses, E10 Refine r01-r08, E11 `e11-null`, and the E11 Manual re-run.
-- **Contrasts.** The main ones, requested at G6, are same-batch:
-  - the E12 mean minus the same-batch Direct mean (the same stage and instruction, with the full packet);
-  - the E12 mean minus the same-batch Manual.
-
-  Cross-run contrasts, the E12 mean minus each of:
-  - the E10 automatic mean;
-  - the E10 Refine mean;
-  - E10 Manual;
-  - E11 `e11-null`;
-  - the E11 Manual re-run.
-
-  Run-shift references: the same-batch Manual minus E10 Manual and minus the E11 Manual re-run.
-  When both groups are non-empty, also the E12 harnesses with the principle minus those without.
-- **Bootstrap.** For S, R, and S − R, the stratified paired bootstrap of `analyze_e11_subset_v2` with seed
-  2026112813. For all 150, the paired bootstrap of `analyze_e11_v2` with the same seed. 100,000 replicates; type-7
-  95% intervals.
-- **Caveat.** The cross-run contrasts (E12 versus E10 or E11) do not cover a run-level shift. The E11 estimate of
-  that shift is +2.00 [−0.40, +4.40] pp for overdeny. The same-batch contrasts do not cross runs.
+secondary (descriptive, no verdicts): success, overdeny, and overgrant of the E12 harnesses against the same-batch
+controls and the E10/E11 comparators, on the E11 subset S, the rest R, and all scenarios, using the E11 bootstraps.
+Cross-run contrasts do not cover a run-level shift; the same-batch contrasts do not cross runs.
+Refuses an existing output directory.
 """
 import argparse
 import json
@@ -107,13 +68,13 @@ def fisher_one_sided_less(k1, n1, k2, n2):
 
 
 def verdict(interval):
-    """The G5 interval rule, superseded at G6 (reported, labelled superseded)."""
+    """The original interval rule, superseded by table_verdict; still reported, labelled superseded."""
     lo, hi = interval
     return 'supported' if hi < 0 else 'not supported' if lo > 0 else 'inconclusive'
 
 
 def table_verdict(k, n):
-    """The G6 decision table: k / n <= 1/2 supported; k / n >= 7/8 not supported; otherwise inconclusive."""
+    """Decision table: k / n <= 1/2 supported; k / n >= 7/8 not supported; otherwise inconclusive."""
     if n == 0:
         return 'not estimable'
     if 2 * k <= n:

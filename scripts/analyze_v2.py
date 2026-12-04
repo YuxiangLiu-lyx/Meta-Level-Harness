@@ -1,18 +1,15 @@
-"""Protocol v2 preregistered analysis (no model calls, no solver runs).
+"""Protocol v2 validation and test analysis (preregistered). No model call, no solver run.
 
   analyze_v2.py validation --e8 E8-ID [--e9 E9-ID --e9v E9V-ID] --output NEW_DIR
-      Per-harness validation100 table, S2_Meta, S2_Refine, V_gen, sigma_h (+ descriptive
-      scenario-bootstrap interval), the Option A/B decision, the compression source (Meta
-      r01-r03 only, G0 amendment), and (with --e9/--e9v) compression retention on validation100.
+      Validation100 per-harness table, variance components and sigma_h, the Option A/B decision,
+      the compression source, and (with --e9/--e9v) compression retention.
   analyze_v2.py test --e10 E10-ID --e9 E9-ID --output NEW_DIR
-      Primary Meta - Refine two-level bootstrap; secondary tables including family exposure
-      (design20 / validation100 / unseen family) and compression retention on the test set.
+      Primary Meta - Refine two-level bootstrap plus the secondary tables.
   analyze_v2.py interim --e10 E10-ID --e9 E9-ID --output NEW_DIR
-      PRELIMINARY export while E10 runs (read-only; never stops the run): the same test
-      analysis restricted to scenarios where every planned unit already has a resolved score.
+      PRELIMINARY read-only test analysis while E10 runs, on scenarios whose planned units all have a resolved score.
 
-Outputs go to a new directory; existing paths are rejected. Missing or unresolved
-outcomes raise IncompleteData instead of being dropped.
+Specification: docs/RESEARCH_PROTOCOL.md, Protocol v2 "Analysis".
+Refuses an existing output directory. Missing or unresolved outcomes raise IncompleteData instead of being dropped.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -62,8 +59,8 @@ def load_records(experiment):
 
 
 def load_complete_scenarios(experiment):
-    """Interim: records of scenarios where every planned unit has a resolved score.
-    A score file that cannot be parsed yet (being written) counts as not complete."""
+    """Records of scenarios where every planned unit has a resolved score.
+    A score file that does not parse yet (still being written) counts as not complete."""
     base = REPO / 'artifacts/experiments' / experiment
     plan = json.loads((base / 'plan.json').read_text())
     units = {(e['harness'], e['generation_run']) for e in plan['entries']}

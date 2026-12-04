@@ -1,10 +1,9 @@
-"""Read-time resolution of recorded external raw-store paths after a store move.
+"""Read-time resolution of recorded raw-store paths after the external store moved.
 
-Historical records keep the absolute raw-store paths that were true when they were
-written. Those records are never rewritten. Readers that need the bytes map a
-recorded path under a known former root to the same relative path under the
-current root. Paths outside every known root are rejected instead of guessed.
-Standard library only, so standalone scripts can import it.
+Records keep the absolute paths that were true when written and are never rewritten. A recorded
+path under a known former root maps to the same relative path under the current root; paths
+outside every known root are rejected, not guessed. Standard library only, so standalone
+scripts can import it.
 """
 import json
 from pathlib import Path, PurePosixPath
@@ -37,8 +36,7 @@ class RawStore:
 
 def from_configs(repo, current_config='configs/runtime_v2.json', recorded_configs=('configs/runtime.json',),
                  current_root=None):
-    """Current root comes from an explicit argument or the current runtime config;
-    former roots come from the historical runtime configs that wrote the records."""
+    """Current root from the argument or the current runtime config; former roots from the configs that wrote the records."""
     repo = Path(repo)
     recorded = [json.loads((repo / name).read_text())['raw_root'] for name in recorded_configs]
     current = current_root or json.loads((repo / current_config).read_text())['raw_root']

@@ -1,7 +1,7 @@
 """Protocol v2 Codex CLI backend.
 
-Same official subprocess command, flags, environment allowlist, and v1.1 recovery
-rule as protocol v1.1 (src/harness_lab/backend.py, which is left unchanged). v2 adds:
+Same subprocess command, flags, environment allowlist, and retry rule as the v1.1 backend
+(backend.py, left unchanged). v2 adds:
 
 - attempt identity: experiment, task, repeat, and attempt IDs are in the cache key;
 - an attempt ledger separate from v1 with the v2 cap (`max_attempts`);
@@ -160,8 +160,7 @@ class CodexBackendV2(CodexBackend):
             'cache_key': key, 'elapsed_seconds': mono_ended - mono_started, 'elapsed_clock': 'time.monotonic',
             'wall_started_unix': wall_started, 'wall_ended_unix': wall_ended,
             'wall_elapsed_seconds': wall_ended - wall_started,
-            # Positive values mean wall time advanced faster than the monotonic clock (e.g. host
-            # suspension on macOS); recorded as an observation, not interpreted as compute.
+            # Positive when wall time outran the monotonic clock (e.g. macOS host sleep); an observation, not compute.
             'wall_minus_monotonic_seconds': (wall_ended - wall_started) - (mono_ended - mono_started),
             'timeout_limit_seconds': self.config['task_timeout_seconds'], 'process_group_stragglers_killed': stragglers_killed,
             'raw_directory': str(raw), 'malformed_event_lines': len(malformed), 'final_response': final,

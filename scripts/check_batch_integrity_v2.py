@@ -5,22 +5,18 @@
 For a completed scripts/run_policies_v2.py batch, checks that:
 
 - every planned entry has its attempt chain (a1, plus a1-retry-1 only after a retryable
-  infrastructure failure) bound to the entry's identity, ending in COMPLETED;
+  infrastructure failure) bound to the entry's identity and ending in COMPLETED;
 - every entry has one resolved score bound to the same scenario, task, and final attempt,
-  under a single verifier version equal to the current v2 verifier version;
-- every raw model file and every raw verifier file re-hashes to its recorded SHA-256;
-- verifier raw directories are distinct (one per evaluation);
-- the v2 ledger rows for the experiment match the recorded attempts one to one
-  (task, repeat, attempt, cache key), with no duplicates;
+  all under the current v2 verifier version;
+- every raw model and verifier file re-hashes to its recorded SHA-256, and verifier raw
+  directories are distinct;
+- the experiment's v2 ledger rows match the recorded attempts one to one, with no duplicates;
 - there are no tool events and no incomplete attempt directories;
-- evaluation materials of every scenario used still match the data manifest named by the
-  plan's spec (default data/manifest_v2.json);
-- the bytecode files in the raw scenario directories are exactly the 40 listed in M0 plus
-  the upstream-archive bytecode recorded before evaluation in any
-  `<experiment>/pre_existing_upstream_bytecode.json`, with unchanged hashes for the latter
-  (nothing new was written);
-- the experiment freeze still checks (`--freeze NAME`, default `freeze`, i.e. `<experiment>/freeze.json`;
-  E11 uses `freeze-g4a`), and the runner state names the same freeze when it records one.
+- every scenario's evaluation materials still match the plan's data manifest;
+- the raw scenario directories hold only the bytecode in the M0 baseline plus the upstream
+  bytecode recorded before evaluation (`pre_existing_upstream_bytecode.json`), unchanged;
+- the experiment freeze (`--freeze NAME`, default `freeze`) still checks, and the runner state
+  names the same freeze when it records one.
 
 Writes a JSON report to a new file (default <experiment>/integrity.json); never overwrites.
 Exit status 0 only when every check passes.

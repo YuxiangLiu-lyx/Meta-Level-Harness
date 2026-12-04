@@ -1,0 +1,4568 @@
+{
+  "analysis": "P2 reviewer responses",
+  "status": "POST HOC; requested by the user on 2026-11-30 (P2, midterm review responses); not preregistered; 0 model calls",
+  "inputs": {
+    "experiments": [
+      "E4-20261110-validation",
+      "E8-20261126-validation100",
+      "E9V-20261126-compression-validation100",
+      "E10-20261126-test",
+      "E11-20261127-mechanism",
+      "E12-20261128-hnote1",
+      "E13-20261128-confirm",
+      "E3/E3R, E7, E9 construction records",
+      "E7S smoke records"
+    ],
+    "model_calls": 0,
+    "solver_runs": 0
+  },
+  "item1_pass_set_overlap": {
+    "validation20": {
+      "scenario_ids_sha256": "37967120c2652ee8ddaff592b4ac1ad0c249e2cca9a151e855985547b25c2cbb",
+      "E4_manual_vs_refine_r01 (primary; midterm data, protocol v1)": {
+        "scenarios": 20,
+        "a_pass": 12,
+        "b_pass": 11,
+        "both_pass": 9,
+        "a_only": 3,
+        "b_only": 2,
+        "both_fail": 6,
+        "agreement": 0.75,
+        "cohen_kappa": 0.4897959183673469,
+        "jaccard_of_pass_sets": 0.6428571428571429,
+        "ids": {
+          "both_pass": [
+            "cicd_pipeline-approveDeployment-T3-037",
+            "cicd_pipeline-signArtifact-T4-003",
+            "iot_fleet-sendCommand-T3-029",
+            "kubernetes_rbac-readSecret-T3-033",
+            "lab_result_release-releaseResult-T4-003",
+            "lms_course_content-enterGrade-T2-013",
+            "number_porting-authorizePort-T2-003",
+            "recruiting-approveOffer-T2-046",
+            "warehouse_fulfillment-pickOrder-T3-055"
+          ],
+          "a_only": [
+            "grant_awards-chain2-T3-005",
+            "inpatient_records-viewRecord-T3-082",
+            "invoice_approval-chain2-T3-007"
+          ],
+          "b_only": [
+            "code_repository-cloneRepository-T3-001",
+            "immigration_casework-clearSecurityCheck-T3-024"
+          ],
+          "both_fail": [
+            "ad_campaigns-chain2-T6-015",
+            "code_repository-chain2-T4-014",
+            "grid_switching_orders-authorizeSwitching-T3-017",
+            "iot_fleet-readTelemetry-T3-012",
+            "network_change_approval-chain2-T4-026",
+            "work_order_signoff-signoffWorkOrder-T3-047"
+          ]
+        }
+      },
+      "E8_manual_g1_vs_refine_r01_g1 (protocol v2)": {
+        "scenarios": 20,
+        "a_pass": 11,
+        "b_pass": 11,
+        "both_pass": 8,
+        "a_only": 3,
+        "b_only": 3,
+        "both_fail": 6,
+        "agreement": 0.7,
+        "cohen_kappa": 0.39393939393939387,
+        "jaccard_of_pass_sets": 0.5714285714285714,
+        "ids": {
+          "both_pass": [
+            "cicd_pipeline-approveDeployment-T3-037",
+            "cicd_pipeline-signArtifact-T4-003",
+            "iot_fleet-sendCommand-T3-029",
+            "lab_result_release-releaseResult-T4-003",
+            "lms_course_content-enterGrade-T2-013",
+            "number_porting-authorizePort-T2-003",
+            "recruiting-approveOffer-T2-046",
+            "warehouse_fulfillment-pickOrder-T3-055"
+          ],
+          "a_only": [
+            "grant_awards-chain2-T3-005",
+            "inpatient_records-viewRecord-T3-082",
+            "invoice_approval-chain2-T3-007"
+          ],
+          "b_only": [
+            "code_repository-cloneRepository-T3-001",
+            "immigration_casework-clearSecurityCheck-T3-024",
+            "kubernetes_rbac-readSecret-T3-033"
+          ],
+          "both_fail": [
+            "ad_campaigns-chain2-T6-015",
+            "code_repository-chain2-T4-014",
+            "grid_switching_orders-authorizeSwitching-T3-017",
+            "iot_fleet-readTelemetry-T3-012",
+            "network_change_approval-chain2-T4-026",
+            "work_order_signoff-signoffWorkOrder-T3-047"
+          ]
+        }
+      },
+      "E8_manual_g1_vs_refine_r01_g2 (protocol v2)": {
+        "scenarios": 20,
+        "a_pass": 11,
+        "b_pass": 10,
+        "both_pass": 8,
+        "a_only": 3,
+        "b_only": 2,
+        "both_fail": 7,
+        "agreement": 0.75,
+        "cohen_kappa": 0.5,
+        "jaccard_of_pass_sets": 0.6153846153846154,
+        "ids": {
+          "both_pass": [
+            "cicd_pipeline-approveDeployment-T3-037",
+            "cicd_pipeline-signArtifact-T4-003",
+            "iot_fleet-sendCommand-T3-029",
+            "lab_result_release-releaseResult-T4-003",
+            "lms_course_content-enterGrade-T2-013",
+            "number_porting-authorizePort-T2-003",
+            "recruiting-approveOffer-T2-046",
+            "warehouse_fulfillment-pickOrder-T3-055"
+          ],
+          "a_only": [
+            "grant_awards-chain2-T3-005",
+            "inpatient_records-viewRecord-T3-082",
+            "invoice_approval-chain2-T3-007"
+          ],
+          "b_only": [
+            "code_repository-cloneRepository-T3-001",
+            "kubernetes_rbac-readSecret-T3-033"
+          ],
+          "both_fail": [
+            "ad_campaigns-chain2-T6-015",
+            "code_repository-chain2-T4-014",
+            "grid_switching_orders-authorizeSwitching-T3-017",
+            "immigration_casework-clearSecurityCheck-T3-024",
+            "iot_fleet-readTelemetry-T3-012",
+            "network_change_approval-chain2-T4-026",
+            "work_order_signoff-signoffWorkOrder-T3-047"
+          ]
+        }
+      }
+    },
+    "test150_manual_vs_each_automatic": {
+      "note": "a = Manual (E10 g1), b = the automatic harness (E10 g1); IDs and counts only (held-out).",
+      "pairs": {
+        "meta-r01": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 41,
+          "both_pass": 34,
+          "a_only": 21,
+          "b_only": 7,
+          "both_fail": 88,
+          "agreement": 0.8133333333333334,
+          "cohen_kappa": 0.5753286147623863,
+          "jaccard_of_pass_sets": 0.5483870967741935
+        },
+        "meta-r02": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 37,
+          "both_pass": 32,
+          "a_only": 23,
+          "b_only": 5,
+          "both_fail": 90,
+          "agreement": 0.8133333333333334,
+          "cohen_kappa": 0.5683453237410073,
+          "jaccard_of_pass_sets": 0.5333333333333333
+        },
+        "meta-r03": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 50,
+          "both_pass": 42,
+          "a_only": 13,
+          "b_only": 8,
+          "both_fail": 87,
+          "agreement": 0.86,
+          "cohen_kappa": 0.6926829268292682,
+          "jaccard_of_pass_sets": 0.6666666666666666
+        },
+        "meta-r04": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 50,
+          "both_pass": 43,
+          "a_only": 12,
+          "b_only": 7,
+          "both_fail": 88,
+          "agreement": 0.8733333333333333,
+          "cohen_kappa": 0.721951219512195,
+          "jaccard_of_pass_sets": 0.6935483870967742
+        },
+        "meta-r05": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 39,
+          "both_pass": 34,
+          "a_only": 21,
+          "b_only": 5,
+          "both_fail": 90,
+          "agreement": 0.8266666666666667,
+          "cohen_kappa": 0.6024464831804281,
+          "jaccard_of_pass_sets": 0.5666666666666667
+        },
+        "meta-r06": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 48,
+          "both_pass": 40,
+          "a_only": 15,
+          "b_only": 8,
+          "both_fail": 87,
+          "agreement": 0.8466666666666667,
+          "cohen_kappa": 0.6607669616519175,
+          "jaccard_of_pass_sets": 0.6349206349206349
+        },
+        "meta-r07": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 43,
+          "both_pass": 36,
+          "a_only": 19,
+          "b_only": 7,
+          "both_fail": 88,
+          "agreement": 0.8266666666666667,
+          "cohen_kappa": 0.6088264794383149,
+          "jaccard_of_pass_sets": 0.5806451612903226
+        },
+        "meta-r08": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 46,
+          "both_pass": 37,
+          "a_only": 18,
+          "b_only": 9,
+          "both_fail": 86,
+          "agreement": 0.82,
+          "cohen_kappa": 0.5986124876114964,
+          "jaccard_of_pass_sets": 0.578125
+        },
+        "refine-r01": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 43,
+          "both_pass": 39,
+          "a_only": 16,
+          "b_only": 4,
+          "both_fail": 91,
+          "agreement": 0.8666666666666667,
+          "cohen_kappa": 0.699097291875627,
+          "jaccard_of_pass_sets": 0.6610169491525424
+        },
+        "refine-r02": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 41,
+          "both_pass": 35,
+          "a_only": 20,
+          "b_only": 6,
+          "both_fail": 89,
+          "agreement": 0.8266666666666667,
+          "cohen_kappa": 0.6056622851365016,
+          "jaccard_of_pass_sets": 0.5737704918032787
+        },
+        "refine-r03": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 38,
+          "both_pass": 34,
+          "a_only": 21,
+          "b_only": 4,
+          "both_fail": 91,
+          "agreement": 0.8333333333333334,
+          "cohen_kappa": 0.6161719549641762,
+          "jaccard_of_pass_sets": 0.576271186440678
+        },
+        "refine-r04": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 38,
+          "both_pass": 32,
+          "a_only": 23,
+          "b_only": 6,
+          "both_fail": 89,
+          "agreement": 0.8066666666666666,
+          "cohen_kappa": 0.5547594677584442,
+          "jaccard_of_pass_sets": 0.5245901639344263
+        },
+        "refine-r05": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 39,
+          "both_pass": 32,
+          "a_only": 23,
+          "b_only": 7,
+          "both_fail": 88,
+          "agreement": 0.8,
+          "cohen_kappa": 0.541284403669725,
+          "jaccard_of_pass_sets": 0.5161290322580645
+        },
+        "refine-r06": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 44,
+          "both_pass": 37,
+          "a_only": 18,
+          "b_only": 7,
+          "both_fail": 88,
+          "agreement": 0.8333333333333334,
+          "cohen_kappa": 0.6253746253746254,
+          "jaccard_of_pass_sets": 0.5967741935483871
+        },
+        "refine-r07": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 40,
+          "both_pass": 36,
+          "a_only": 19,
+          "b_only": 4,
+          "both_fail": 91,
+          "agreement": 0.8466666666666667,
+          "cohen_kappa": 0.6497461928934011,
+          "jaccard_of_pass_sets": 0.6101694915254238
+        },
+        "refine-r08": {
+          "scenarios": 150,
+          "a_pass": 55,
+          "b_pass": 43,
+          "both_pass": 34,
+          "a_only": 21,
+          "b_only": 9,
+          "both_fail": 86,
+          "agreement": 0.8,
+          "cohen_kappa": 0.5486459378134404,
+          "jaccard_of_pass_sets": 0.53125
+        }
+      },
+      "agreement": {
+        "min": 0.8,
+        "max": 0.8733333333333333,
+        "mean": 0.8308333333333333,
+        "median": 0.8266666666666667
+      },
+      "cohen_kappa": {
+        "min": 0.541284403669725,
+        "max": 0.721951219512195,
+        "mean": 0.6168564160133096,
+        "median": 0.6072443822874083
+      },
+      "mean_counts": {
+        "both_pass": 36.0625,
+        "a_only": 18.9375,
+        "b_only": 6.4375,
+        "both_fail": 88.5625
+      }
+    },
+    "test150_manual_pass_majority_automatic_fail": {
+      "rule": "Manual PASS and >= 9 of the 16 automatic harnesses (Meta r01-r08, Refine r01-r08) not PASS",
+      "count": 18,
+      "scenario_ids": [
+        "classified_documents-readDocument-T3-011",
+        "comp_authorization-authorizeComp-T3-035",
+        "datacenter_access-enterCage-T2-064",
+        "document_management-editDocument-T2-005",
+        "expense_reimbursement-approveReport-T3-093",
+        "expense_reimbursement-approveReport-T4-003",
+        "folio_adjustment-approveAdjustment-T3-034",
+        "immigration_casework-clearSecurityCheck-T3-016",
+        "iot_fleet-sendCommand-T2-043",
+        "knowledge_base-viewPage-T2-040",
+        "meter_data_management-approveBillingRun-T3-057",
+        "patent_prosecution-accessApplication-T4-003",
+        "policy_underwriting-bindPolicy-T3-066",
+        "research_instruments-disposeSample-T2-001",
+        "research_instruments-operateInstrument-T3-058",
+        "shipment_dispatch-confirmDelivery-T3-062",
+        "smart_building-adjustSetpoint-T4-005",
+        "work_order_signoff-signoffWorkOrder-T2-052"
+      ],
+      "automatic_failures_among_manual_passes": {
+        "0": 23,
+        "1": 3,
+        "2": 1,
+        "3": 4,
+        "5": 3,
+        "7": 3,
+        "9": 1,
+        "10": 2,
+        "11": 2,
+        "13": 1,
+        "14": 1,
+        "15": 4,
+        "16": 7
+      },
+      "manual_passes": 55,
+      "all_16_fail_while_manual_passes": 7
+    },
+    "test150_manual_fail_majority_automatic_pass": {
+      "rule": "Manual not PASS and >= 9 of the 16 automatic harnesses PASS",
+      "count": 7,
+      "scenario_ids": [
+        "code_repository-mergePullRequest-T2-013",
+        "comp_authorization-authorizeComp-T3-047",
+        "contract_lifecycle-executeContract-T3-007",
+        "iam_access-modifyResource-T4-003",
+        "lease_execution-executeLease-T3-022",
+        "number_porting-authorizePort-T2-038",
+        "wire_transfer-chain2-T5-011"
+      ]
+    }
+  },
+  "item2_common_failures": {
+    "category_rule": "syntax / schema / output_invalid by verifier status; SEMANTIC_FAIL split by confirmed overgrant and overdeny",
+    "dominant_category_rule": "the most frequent category among the scenario's units; ties go to the earlier category in the listed order",
+    "categories_order": [
+      "syntax",
+      "schema",
+      "output_invalid",
+      "semantic_overgrant_only",
+      "semantic_overdeny_only",
+      "semantic_overgrant_and_overdeny",
+      "semantic_no_confirmed_direction"
+    ],
+    "validation100_E8_11_units (primary)": {
+      "units": 11,
+      "scenarios": 100,
+      "all_fail_count": 49,
+      "all_fail_ids": [
+        "ad_campaigns-approveBudget-T4-002",
+        "ad_campaigns-chain2-T6-015",
+        "ad_campaigns-reviewCreative-T3-037",
+        "cicd_pipeline-chain2-T5-011",
+        "claim_adjudication-issuePayout-T2-007",
+        "code_repository-chain2-T4-014",
+        "code_repository-reviewPullRequest-T2-025",
+        "comp_authorization-applyComp-T3-038",
+        "comp_authorization-authorizeComp-T3-067",
+        "contract_lifecycle-chain2-T3-004",
+        "contract_lifecycle-executeContract-T3-008",
+        "contract_lifecycle-reviewContract-T1-002",
+        "datacenter_access-approveWorkOrder-T2-013",
+        "datacenter_access-chain2-T5-013",
+        "datacenter_access-enterCage-T3-080",
+        "document_management-viewDocument-T4-004",
+        "equipment_calibration-approveReturnToService-T2-047",
+        "equipment_calibration-performCalibration-T3-006",
+        "escrow_disbursement-authorizeDisbursement-T3-006",
+        "expense_reimbursement-approveReport-T3-008",
+        "expense_reimbursement-chain2-T4-021",
+        "folio_adjustment-postAdjustment-T3-027",
+        "grant_awards-obligateFunds-T3-011",
+        "grid_switching_orders-authorizeSwitching-T3-017",
+        "inpatient_records-chain3-T5-026",
+        "invoice_approval-issuePayment-T4-001",
+        "iot_fleet-readTelemetry-T3-012",
+        "knowledge_base-enableExternalShare-T2-006",
+        "kubernetes_rbac-applyManifest-T5-004",
+        "lab_result_release-chain3-T5-007",
+        "lease_execution-chain2-T3-015",
+        "lms_course_content-releaseGrade-T3-014",
+        "matter_files-viewDocument-T3-055",
+        "network_change_approval-approveChange-T3-072",
+        "network_change_approval-chain2-T4-026",
+        "network_change_approval-implementChange-T3-042",
+        "number_porting-chain2-T6-008",
+        "order_refunds-issueRefund-T3-072",
+        "pharmacy_dispensing-chain2-T3-003",
+        "policy_underwriting-bindPolicy-T5-016",
+        "policy_underwriting-chain2-T3-025",
+        "recruiting-submitFeedback-T3-011",
+        "shipment_dispatch-confirmDelivery-T3-043",
+        "smart_building-adjustSetpoint-T3-054",
+        "warehouse_fulfillment-chain2-T5-030",
+        "wire_transfer-screenBeneficiary-T3-007",
+        "work_order_signoff-chain2-T4-018",
+        "work_order_signoff-releaseToProduction-T3-032",
+        "work_order_signoff-signoffWorkOrder-T3-047"
+      ],
+      "by_tier": {
+        "1": {
+          "scenarios": 6,
+          "all_fail": 1,
+          "failing_cell_categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1
+          }
+        },
+        "2": {
+          "scenarios": 17,
+          "all_fail": 5,
+          "failing_cell_categories": {
+            "semantic_overgrant_only": 35,
+            "semantic_overdeny_only": 5,
+            "semantic_overgrant_and_overdeny": 15
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 1
+          }
+        },
+        "3": {
+          "scenarios": 55,
+          "all_fail": 27,
+          "failing_cell_categories": {
+            "syntax": 4,
+            "schema": 1,
+            "semantic_overgrant_only": 62,
+            "semantic_overdeny_only": 55,
+            "semantic_overgrant_and_overdeny": 175
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 15,
+            "semantic_overgrant_only": 7,
+            "semantic_overdeny_only": 5
+          }
+        },
+        "4": {
+          "scenarios": 13,
+          "all_fail": 7,
+          "failing_cell_categories": {
+            "schema": 5,
+            "semantic_overgrant_only": 12,
+            "semantic_overdeny_only": 11,
+            "semantic_overgrant_and_overdeny": 49
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 5,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_only": 1
+          }
+        },
+        "5": {
+          "scenarios": 7,
+          "all_fail": 7,
+          "failing_cell_categories": {
+            "syntax": 1,
+            "schema": 2,
+            "semantic_overgrant_only": 17,
+            "semantic_overdeny_only": 11,
+            "semantic_overgrant_and_overdeny": 46
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 5,
+            "semantic_overgrant_only": 1,
+            "semantic_overdeny_only": 1
+          }
+        },
+        "6": {
+          "scenarios": 2,
+          "all_fail": 2,
+          "failing_cell_categories": {
+            "semantic_overgrant_only": 16,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_only": 1,
+            "semantic_overgrant_and_overdeny": 1
+          }
+        }
+      },
+      "failing_cell_categories_total": {
+        "syntax": 5,
+        "schema": 8,
+        "semantic_overgrant_only": 142,
+        "semantic_overdeny_only": 82,
+        "semantic_overgrant_and_overdeny": 302
+      },
+      "scenarios_by_dominant_category_total": {
+        "semantic_overgrant_and_overdeny": 28,
+        "semantic_overgrant_only": 14,
+        "semantic_overdeny_only": 7
+      },
+      "per_scenario": {
+        "ad_campaigns-approveBudget-T4-002": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "ad_campaigns-chain2-T6-015": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 11
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "ad_campaigns-reviewCreative-T3-037": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "cicd_pipeline-chain2-T5-011": {
+          "tier": 5,
+          "categories": {
+            "schema": 2,
+            "semantic_overgrant_and_overdeny": 9
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-issuePayout-T2-007": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 11
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "code_repository-chain2-T4-014": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "code_repository-reviewPullRequest-T2-025": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overdeny_only": 5
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "comp_authorization-applyComp-T3-038": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 3,
+            "semantic_overgrant_and_overdeny": 8
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "comp_authorization-authorizeComp-T3-067": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 11
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "contract_lifecycle-chain2-T3-004": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 11
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "contract_lifecycle-executeContract-T3-008": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 11
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "contract_lifecycle-reviewContract-T1-002": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "datacenter_access-approveWorkOrder-T2-013": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 7,
+            "semantic_overgrant_and_overdeny": 4
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "datacenter_access-chain2-T5-013": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 11
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "datacenter_access-enterCage-T3-080": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "document_management-viewDocument-T4-004": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 11
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "equipment_calibration-approveReturnToService-T2-047": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 11
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "equipment_calibration-performCalibration-T3-006": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 11
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "escrow_disbursement-authorizeDisbursement-T3-006": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 5
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "expense_reimbursement-approveReport-T3-008": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 1,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "expense_reimbursement-chain2-T4-021": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "folio_adjustment-postAdjustment-T3-027": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 2,
+            "semantic_overgrant_and_overdeny": 9
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grant_awards-obligateFunds-T3-011": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grid_switching_orders-authorizeSwitching-T3-017": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "inpatient_records-chain3-T5-026": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 7
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "invoice_approval-issuePayment-T4-001": {
+          "tier": 4,
+          "categories": {
+            "schema": 1,
+            "semantic_overgrant_only": 1,
+            "semantic_overgrant_and_overdeny": 9
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "iot_fleet-readTelemetry-T3-012": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "knowledge_base-enableExternalShare-T2-006": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "kubernetes_rbac-applyManifest-T5-004": {
+          "tier": 5,
+          "categories": {
+            "semantic_overdeny_only": 11
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "lab_result_release-chain3-T5-007": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lease_execution-chain2-T3-015": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 11
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "lms_course_content-releaseGrade-T3-014": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 5
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "matter_files-viewDocument-T3-055": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 11
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "network_change_approval-approveChange-T3-072": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 5
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "network_change_approval-chain2-T4-026": {
+          "tier": 4,
+          "categories": {
+            "schema": 4,
+            "semantic_overgrant_and_overdeny": 7
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "network_change_approval-implementChange-T3-042": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "number_porting-chain2-T6-008": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 5,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "order_refunds-issueRefund-T3-072": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "pharmacy_dispensing-chain2-T3-003": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 3,
+            "semantic_overgrant_and_overdeny": 8
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "policy_underwriting-bindPolicy-T5-016": {
+          "tier": 5,
+          "categories": {
+            "syntax": 1,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "policy_underwriting-chain2-T3-025": {
+          "tier": 3,
+          "categories": {
+            "schema": 1,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 9
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "recruiting-submitFeedback-T3-011": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "shipment_dispatch-confirmDelivery-T3-043": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 5
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "smart_building-adjustSetpoint-T3-054": {
+          "tier": 3,
+          "categories": {
+            "syntax": 4,
+            "semantic_overgrant_only": 7
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "warehouse_fulfillment-chain2-T5-030": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 2,
+            "semantic_overgrant_and_overdeny": 9
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "wire_transfer-screenBeneficiary-T3-007": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 10,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "work_order_signoff-chain2-T4-018": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 11
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "work_order_signoff-releaseToProduction-T3-032": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "work_order_signoff-signoffWorkOrder-T3-047": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        }
+      }
+    },
+    "validation100_E8_plus_E9V_compressed (sensitivity, 12 units)": {
+      "units": 12,
+      "scenarios": 100,
+      "all_fail_count": 49,
+      "all_fail_ids": [
+        "ad_campaigns-approveBudget-T4-002",
+        "ad_campaigns-chain2-T6-015",
+        "ad_campaigns-reviewCreative-T3-037",
+        "cicd_pipeline-chain2-T5-011",
+        "claim_adjudication-issuePayout-T2-007",
+        "code_repository-chain2-T4-014",
+        "code_repository-reviewPullRequest-T2-025",
+        "comp_authorization-applyComp-T3-038",
+        "comp_authorization-authorizeComp-T3-067",
+        "contract_lifecycle-chain2-T3-004",
+        "contract_lifecycle-executeContract-T3-008",
+        "contract_lifecycle-reviewContract-T1-002",
+        "datacenter_access-approveWorkOrder-T2-013",
+        "datacenter_access-chain2-T5-013",
+        "datacenter_access-enterCage-T3-080",
+        "document_management-viewDocument-T4-004",
+        "equipment_calibration-approveReturnToService-T2-047",
+        "equipment_calibration-performCalibration-T3-006",
+        "escrow_disbursement-authorizeDisbursement-T3-006",
+        "expense_reimbursement-approveReport-T3-008",
+        "expense_reimbursement-chain2-T4-021",
+        "folio_adjustment-postAdjustment-T3-027",
+        "grant_awards-obligateFunds-T3-011",
+        "grid_switching_orders-authorizeSwitching-T3-017",
+        "inpatient_records-chain3-T5-026",
+        "invoice_approval-issuePayment-T4-001",
+        "iot_fleet-readTelemetry-T3-012",
+        "knowledge_base-enableExternalShare-T2-006",
+        "kubernetes_rbac-applyManifest-T5-004",
+        "lab_result_release-chain3-T5-007",
+        "lease_execution-chain2-T3-015",
+        "lms_course_content-releaseGrade-T3-014",
+        "matter_files-viewDocument-T3-055",
+        "network_change_approval-approveChange-T3-072",
+        "network_change_approval-chain2-T4-026",
+        "network_change_approval-implementChange-T3-042",
+        "number_porting-chain2-T6-008",
+        "order_refunds-issueRefund-T3-072",
+        "pharmacy_dispensing-chain2-T3-003",
+        "policy_underwriting-bindPolicy-T5-016",
+        "policy_underwriting-chain2-T3-025",
+        "recruiting-submitFeedback-T3-011",
+        "shipment_dispatch-confirmDelivery-T3-043",
+        "smart_building-adjustSetpoint-T3-054",
+        "warehouse_fulfillment-chain2-T5-030",
+        "wire_transfer-screenBeneficiary-T3-007",
+        "work_order_signoff-chain2-T4-018",
+        "work_order_signoff-releaseToProduction-T3-032",
+        "work_order_signoff-signoffWorkOrder-T3-047"
+      ],
+      "by_tier": {
+        "1": {
+          "scenarios": 6,
+          "all_fail": 1,
+          "failing_cell_categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1
+          }
+        },
+        "2": {
+          "scenarios": 17,
+          "all_fail": 5,
+          "failing_cell_categories": {
+            "semantic_overgrant_only": 38,
+            "semantic_overdeny_only": 6,
+            "semantic_overgrant_and_overdeny": 16
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 1
+          }
+        },
+        "3": {
+          "scenarios": 55,
+          "all_fail": 27,
+          "failing_cell_categories": {
+            "syntax": 4,
+            "schema": 1,
+            "semantic_overgrant_only": 68,
+            "semantic_overdeny_only": 60,
+            "semantic_overgrant_and_overdeny": 191
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 15,
+            "semantic_overgrant_only": 7,
+            "semantic_overdeny_only": 5
+          }
+        },
+        "4": {
+          "scenarios": 13,
+          "all_fail": 7,
+          "failing_cell_categories": {
+            "schema": 5,
+            "semantic_overgrant_only": 13,
+            "semantic_overdeny_only": 12,
+            "semantic_overgrant_and_overdeny": 54
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 5,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_only": 1
+          }
+        },
+        "5": {
+          "scenarios": 7,
+          "all_fail": 7,
+          "failing_cell_categories": {
+            "syntax": 1,
+            "schema": 2,
+            "semantic_overgrant_only": 19,
+            "semantic_overdeny_only": 12,
+            "semantic_overgrant_and_overdeny": 50
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 5,
+            "semantic_overgrant_only": 1,
+            "semantic_overdeny_only": 1
+          }
+        },
+        "6": {
+          "scenarios": 2,
+          "all_fail": 2,
+          "failing_cell_categories": {
+            "semantic_overgrant_only": 18,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_only": 2
+          }
+        }
+      },
+      "failing_cell_categories_total": {
+        "syntax": 5,
+        "schema": 8,
+        "semantic_overgrant_only": 156,
+        "semantic_overdeny_only": 90,
+        "semantic_overgrant_and_overdeny": 329
+      },
+      "scenarios_by_dominant_category_total": {
+        "semantic_overgrant_and_overdeny": 27,
+        "semantic_overgrant_only": 15,
+        "semantic_overdeny_only": 7
+      },
+      "per_scenario": {
+        "ad_campaigns-approveBudget-T4-002": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "ad_campaigns-chain2-T6-015": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 12
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "ad_campaigns-reviewCreative-T3-037": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "cicd_pipeline-chain2-T5-011": {
+          "tier": 5,
+          "categories": {
+            "schema": 2,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-issuePayout-T2-007": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 12
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "code_repository-chain2-T4-014": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "code_repository-reviewPullRequest-T2-025": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overdeny_only": 6
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "comp_authorization-applyComp-T3-038": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 8
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "comp_authorization-authorizeComp-T3-067": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 12
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "contract_lifecycle-chain2-T3-004": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 12
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "contract_lifecycle-executeContract-T3-008": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 12
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "contract_lifecycle-reviewContract-T1-002": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "datacenter_access-approveWorkOrder-T2-013": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 8,
+            "semantic_overgrant_and_overdeny": 4
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "datacenter_access-chain2-T5-013": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 12
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "datacenter_access-enterCage-T3-080": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "document_management-viewDocument-T4-004": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 12
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "equipment_calibration-approveReturnToService-T2-047": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 12
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "equipment_calibration-performCalibration-T3-006": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 12
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "escrow_disbursement-authorizeDisbursement-T3-006": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "expense_reimbursement-approveReport-T3-008": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 2,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "expense_reimbursement-chain2-T4-021": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "folio_adjustment-postAdjustment-T3-027": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 2,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grant_awards-obligateFunds-T3-011": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grid_switching_orders-authorizeSwitching-T3-017": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "inpatient_records-chain3-T5-026": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 5,
+            "semantic_overgrant_and_overdeny": 7
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "invoice_approval-issuePayment-T4-001": {
+          "tier": 4,
+          "categories": {
+            "schema": 1,
+            "semantic_overgrant_only": 1,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "iot_fleet-readTelemetry-T3-012": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "knowledge_base-enableExternalShare-T2-006": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "kubernetes_rbac-applyManifest-T5-004": {
+          "tier": 5,
+          "categories": {
+            "semantic_overdeny_only": 12
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "lab_result_release-chain3-T5-007": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lease_execution-chain2-T3-015": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 12
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "lms_course_content-releaseGrade-T3-014": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "matter_files-viewDocument-T3-055": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 12
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "network_change_approval-approveChange-T3-072": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 7,
+            "semantic_overgrant_and_overdeny": 5
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "network_change_approval-chain2-T4-026": {
+          "tier": 4,
+          "categories": {
+            "schema": 4,
+            "semantic_overgrant_and_overdeny": 8
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "network_change_approval-implementChange-T3-042": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "number_porting-chain2-T6-008": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "order_refunds-issueRefund-T3-072": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "pharmacy_dispensing-chain2-T3-003": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 3,
+            "semantic_overgrant_and_overdeny": 9
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "policy_underwriting-bindPolicy-T5-016": {
+          "tier": 5,
+          "categories": {
+            "syntax": 1,
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "policy_underwriting-chain2-T3-025": {
+          "tier": 3,
+          "categories": {
+            "schema": 1,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "recruiting-submitFeedback-T3-011": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "shipment_dispatch-confirmDelivery-T3-043": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "smart_building-adjustSetpoint-T3-054": {
+          "tier": 3,
+          "categories": {
+            "syntax": 4,
+            "semantic_overgrant_only": 8
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "warehouse_fulfillment-chain2-T5-030": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 2,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "wire_transfer-screenBeneficiary-T3-007": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 11,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "work_order_signoff-chain2-T4-018": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 12
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "work_order_signoff-releaseToProduction-T3-032": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "work_order_signoff-signoffWorkOrder-T3-047": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        }
+      }
+    },
+    "test150_E10_18_units (primary)": {
+      "units": 18,
+      "scenarios": 150,
+      "all_fail_count": 81,
+      "all_fail_ids": [
+        "ad_campaigns-approveBudget-T3-029",
+        "ad_campaigns-chain2-T4-011",
+        "ad_campaigns-chain2-T5-013",
+        "cicd_pipeline-signArtifact-T2-017",
+        "claim_adjudication-approveClaim-T3-010",
+        "claim_adjudication-issuePayout-T3-009",
+        "claim_adjudication-issuePayout-T3-064",
+        "code_repository-chain2-T2-005",
+        "code_repository-chain2-T4-015",
+        "code_repository-cloneRepository-T2-008",
+        "contract_lifecycle-chain2-T4-018",
+        "contract_lifecycle-chain3-T7-004",
+        "contract_lifecycle-reviewContract-T3-033",
+        "contract_lifecycle-signContract-T4-006",
+        "datacenter_access-chain2-T4-013",
+        "datacenter_access-performMaintenance-T2-011",
+        "datacenter_access-performMaintenance-T3-005",
+        "document_management-viewDocument-T3-018",
+        "equipment_calibration-chain2-T4-022",
+        "equipment_calibration-performCalibration-T3-049",
+        "escrow_disbursement-approveClearToClose-T3-047",
+        "escrow_disbursement-chain2-T3-009",
+        "expense_reimbursement-disburseReimbursement-T3-023",
+        "folio_adjustment-chain2-T6-026",
+        "grant_awards-chain2-T6-013",
+        "grant_awards-obligateFunds-T3-026",
+        "grid_switching_orders-authorizeSwitching-T3-074",
+        "grid_switching_orders-chain2-T5-017",
+        "immigration_casework-clearSecurityCheck-T4-003",
+        "inpatient_records-chain2-T4-007",
+        "inpatient_records-countersign-T3-006",
+        "inpatient_records-viewRecord-T3-004",
+        "inpatient_records-writePrescription-T3-013",
+        "invoice_approval-approveInvoice-T4-005",
+        "invoice_approval-approveInvoice-T4-017",
+        "invoice_approval-chain2-T4-021",
+        "invoice_approval-issuePayment-T3-008",
+        "iot_fleet-readTelemetry-T3-003",
+        "knowledge_base-enableExternalShare-T3-016",
+        "knowledge_base-viewPage-T3-023",
+        "kubernetes_rbac-applyManifest-T3-002",
+        "kubernetes_rbac-readSecret-T3-029",
+        "lab_result_release-chain3-T8-001",
+        "lab_result_release-releaseResult-T2-023",
+        "lease_execution-chain2-T4-024",
+        "lease_execution-chain2-T5-017",
+        "lms_course_content-chain2-T5-005",
+        "lms_course_content-enterGrade-T2-002",
+        "lms_course_content-viewModule-T3-022",
+        "lms_course_content-viewModule-T3-067",
+        "marketplace_seller-approvePayout-T3-004",
+        "marketplace_seller-chain2-T5-022",
+        "marketplace_seller-chain2-T6-010",
+        "marketplace_seller-disbursePayout-T3-033",
+        "marketplace_seller-publishListing-T3-004",
+        "matter_files-purgeDocument-T1-001",
+        "matter_files-viewDocument-T3-026",
+        "meter_data_management-adjustReading-T3-036",
+        "network_change_approval-approveChange-T3-065",
+        "network_change_approval-chain2-T4-017",
+        "order_refunds-issueRefund-T3-035",
+        "order_refunds-viewCardData-T2-015",
+        "patent_prosecution-accessApplication-T4-001",
+        "pharmacy_dispensing-authorizeRefill-T3-017",
+        "pharmacy_dispensing-dispenseMedication-T2-041",
+        "pharmacy_dispensing-dispenseMedication-T3-016",
+        "policy_underwriting-bindPolicy-T3-020",
+        "policy_underwriting-bindPolicy-T3-077",
+        "recruiting-submitFeedback-T1-002",
+        "recruiting-submitFeedback-T3-024",
+        "recruiting-submitFeedback-T3-037",
+        "shipment_dispatch-chain2-T4-008",
+        "smart_building-approveCommission-T3-036",
+        "smart_building-overrideSchedule-T1-004",
+        "student_records-postGrade-T3-007",
+        "warehouse_fulfillment-chain2-T2-033",
+        "warehouse_fulfillment-chain2-T5-007",
+        "warehouse_fulfillment-pickOrder-T3-046",
+        "wire_transfer-approveWire-T4-003",
+        "work_order_signoff-releaseToProduction-T3-061",
+        "work_order_signoff-releaseToProduction-T5-010"
+      ],
+      "by_tier": {
+        "1": {
+          "scenarios": 5,
+          "all_fail": 3,
+          "failing_cell_categories": {
+            "semantic_overgrant_only": 18,
+            "semantic_overgrant_and_overdeny": 36
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 2,
+            "semantic_overgrant_only": 1
+          }
+        },
+        "2": {
+          "scenarios": 32,
+          "all_fail": 9,
+          "failing_cell_categories": {
+            "syntax": 1,
+            "schema": 5,
+            "semantic_overgrant_only": 42,
+            "semantic_overdeny_only": 16,
+            "semantic_overgrant_and_overdeny": 98
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 6,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_only": 2
+          }
+        },
+        "3": {
+          "scenarios": 76,
+          "all_fail": 41,
+          "failing_cell_categories": {
+            "syntax": 2,
+            "schema": 59,
+            "semantic_overgrant_only": 234,
+            "semantic_overdeny_only": 124,
+            "semantic_overgrant_and_overdeny": 319
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 18,
+            "semantic_overgrant_only": 12,
+            "schema": 3,
+            "semantic_overdeny_only": 8
+          }
+        },
+        "4": {
+          "scenarios": 23,
+          "all_fail": 16,
+          "failing_cell_categories": {
+            "syntax": 2,
+            "schema": 58,
+            "semantic_overgrant_only": 47,
+            "semantic_overdeny_only": 84,
+            "semantic_overgrant_and_overdeny": 97
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_only": 2,
+            "semantic_overdeny_only": 5,
+            "semantic_overgrant_and_overdeny": 6,
+            "schema": 3
+          }
+        },
+        "5": {
+          "scenarios": 9,
+          "all_fail": 7,
+          "failing_cell_categories": {
+            "schema": 15,
+            "semantic_overgrant_only": 52,
+            "semantic_overgrant_and_overdeny": 59
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 4,
+            "semantic_overgrant_only": 3
+          }
+        },
+        "6": {
+          "scenarios": 3,
+          "all_fail": 3,
+          "failing_cell_categories": {
+            "schema": 8,
+            "semantic_overgrant_only": 25,
+            "semantic_overgrant_and_overdeny": 21
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1,
+            "schema": 1,
+            "semantic_overgrant_only": 1
+          }
+        },
+        "7": {
+          "scenarios": 1,
+          "all_fail": 1,
+          "failing_cell_categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1
+          }
+        },
+        "8": {
+          "scenarios": 1,
+          "all_fail": 1,
+          "failing_cell_categories": {
+            "syntax": 1,
+            "schema": 3,
+            "semantic_overgrant_only": 6,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 7
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1
+          }
+        }
+      },
+      "failing_cell_categories_total": {
+        "syntax": 6,
+        "schema": 148,
+        "semantic_overgrant_only": 424,
+        "semantic_overdeny_only": 225,
+        "semantic_overgrant_and_overdeny": 655
+      },
+      "scenarios_by_dominant_category_total": {
+        "semantic_overgrant_and_overdeny": 39,
+        "semantic_overgrant_only": 21,
+        "semantic_overdeny_only": 14,
+        "schema": 7
+      },
+      "per_scenario": {
+        "ad_campaigns-approveBudget-T3-029": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "ad_campaigns-chain2-T4-011": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "ad_campaigns-chain2-T5-013": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "cicd_pipeline-signArtifact-T2-017": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-approveClaim-T3-010": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-issuePayout-T3-009": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 8,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-issuePayout-T3-064": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "code_repository-chain2-T2-005": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "code_repository-chain2-T4-015": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 18
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "code_repository-cloneRepository-T2-008": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 5,
+            "semantic_overdeny_only": 8,
+            "semantic_overgrant_and_overdeny": 5
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "contract_lifecycle-chain2-T4-018": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "contract_lifecycle-chain3-T7-004": {
+          "tier": 7,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "contract_lifecycle-reviewContract-T3-033": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 2,
+            "semantic_overgrant_and_overdeny": 16
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "contract_lifecycle-signContract-T4-006": {
+          "tier": 4,
+          "categories": {
+            "schema": 18
+          },
+          "dominant_category": "schema"
+        },
+        "datacenter_access-chain2-T4-013": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 1,
+            "semantic_overgrant_and_overdeny": 17
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "datacenter_access-performMaintenance-T2-011": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 1,
+            "semantic_overdeny_only": 7,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "datacenter_access-performMaintenance-T3-005": {
+          "tier": 3,
+          "categories": {
+            "schema": 9,
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 5
+          },
+          "dominant_category": "schema"
+        },
+        "document_management-viewDocument-T3-018": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "equipment_calibration-chain2-T4-022": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 5,
+            "semantic_overgrant_and_overdeny": 13
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "equipment_calibration-performCalibration-T3-049": {
+          "tier": 3,
+          "categories": {
+            "syntax": 1,
+            "schema": 7,
+            "semantic_overdeny_only": 10
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "escrow_disbursement-approveClearToClose-T3-047": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 18
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "escrow_disbursement-chain2-T3-009": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "expense_reimbursement-disburseReimbursement-T3-023": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "folio_adjustment-chain2-T6-026": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 14
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grant_awards-chain2-T6-013": {
+          "tier": 6,
+          "categories": {
+            "schema": 8,
+            "semantic_overgrant_only": 3,
+            "semantic_overgrant_and_overdeny": 7
+          },
+          "dominant_category": "schema"
+        },
+        "grant_awards-obligateFunds-T3-026": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grid_switching_orders-authorizeSwitching-T3-074": {
+          "tier": 3,
+          "categories": {
+            "schema": 6,
+            "semantic_overgrant_only": 8,
+            "semantic_overgrant_and_overdeny": 4
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "grid_switching_orders-chain2-T5-017": {
+          "tier": 5,
+          "categories": {
+            "schema": 4,
+            "semantic_overgrant_and_overdeny": 14
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "immigration_casework-clearSecurityCheck-T4-003": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 17,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "inpatient_records-chain2-T4-007": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 1,
+            "semantic_overgrant_and_overdeny": 17
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "inpatient_records-countersign-T3-006": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 18
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "inpatient_records-viewRecord-T3-004": {
+          "tier": 3,
+          "categories": {
+            "schema": 3,
+            "semantic_overdeny_only": 12,
+            "semantic_overgrant_and_overdeny": 3
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "inpatient_records-writePrescription-T3-013": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "invoice_approval-approveInvoice-T4-005": {
+          "tier": 4,
+          "categories": {
+            "schema": 18
+          },
+          "dominant_category": "schema"
+        },
+        "invoice_approval-approveInvoice-T4-017": {
+          "tier": 4,
+          "categories": {
+            "syntax": 1,
+            "semantic_overdeny_only": 17
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "invoice_approval-chain2-T4-021": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "invoice_approval-issuePayment-T3-008": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "iot_fleet-readTelemetry-T3-003": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "knowledge_base-enableExternalShare-T3-016": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "knowledge_base-viewPage-T3-023": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 1,
+            "semantic_overdeny_only": 17
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "kubernetes_rbac-applyManifest-T3-002": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "kubernetes_rbac-readSecret-T3-029": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 17,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "lab_result_release-chain3-T8-001": {
+          "tier": 8,
+          "categories": {
+            "syntax": 1,
+            "schema": 3,
+            "semantic_overgrant_only": 6,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 7
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lab_result_release-releaseResult-T2-023": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lease_execution-chain2-T4-024": {
+          "tier": 4,
+          "categories": {
+            "schema": 2,
+            "semantic_overgrant_only": 1,
+            "semantic_overdeny_only": 4,
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lease_execution-chain2-T5-017": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 12,
+            "semantic_overgrant_and_overdeny": 6
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "lms_course_content-chain2-T5-005": {
+          "tier": 5,
+          "categories": {
+            "schema": 8,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lms_course_content-enterGrade-T2-002": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "lms_course_content-viewModule-T3-022": {
+          "tier": 3,
+          "categories": {
+            "schema": 4,
+            "semantic_overgrant_and_overdeny": 14
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lms_course_content-viewModule-T3-067": {
+          "tier": 3,
+          "categories": {
+            "schema": 1,
+            "semantic_overgrant_only": 1,
+            "semantic_overgrant_and_overdeny": 16
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "marketplace_seller-approvePayout-T3-004": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "marketplace_seller-chain2-T5-022": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "marketplace_seller-chain2-T6-010": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "marketplace_seller-disbursePayout-T3-033": {
+          "tier": 3,
+          "categories": {
+            "schema": 1,
+            "semantic_overgrant_and_overdeny": 17
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "marketplace_seller-publishListing-T3-004": {
+          "tier": 3,
+          "categories": {
+            "schema": 16,
+            "semantic_overgrant_and_overdeny": 2
+          },
+          "dominant_category": "schema"
+        },
+        "matter_files-purgeDocument-T1-001": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "matter_files-viewDocument-T3-026": {
+          "tier": 3,
+          "categories": {
+            "syntax": 1,
+            "schema": 8,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 8
+          },
+          "dominant_category": "schema"
+        },
+        "meter_data_management-adjustReading-T3-036": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "network_change_approval-approveChange-T3-065": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 5,
+            "semantic_overgrant_and_overdeny": 13
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "network_change_approval-chain2-T4-017": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overdeny_only": 9,
+            "semantic_overgrant_and_overdeny": 3
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "order_refunds-issueRefund-T3-035": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 14
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "order_refunds-viewCardData-T2-015": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "patent_prosecution-accessApplication-T4-001": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 14,
+            "semantic_overgrant_and_overdeny": 4
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "pharmacy_dispensing-authorizeRefill-T3-017": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "pharmacy_dispensing-dispenseMedication-T2-041": {
+          "tier": 2,
+          "categories": {
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 17
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "pharmacy_dispensing-dispenseMedication-T3-016": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 18
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "policy_underwriting-bindPolicy-T3-020": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "policy_underwriting-bindPolicy-T3-077": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "recruiting-submitFeedback-T1-002": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "recruiting-submitFeedback-T3-024": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "recruiting-submitFeedback-T3-037": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "shipment_dispatch-chain2-T4-008": {
+          "tier": 4,
+          "categories": {
+            "syntax": 1,
+            "schema": 7,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "smart_building-approveCommission-T3-036": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 6,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "smart_building-overrideSchedule-T1-004": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 18
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "student_records-postGrade-T3-007": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "warehouse_fulfillment-chain2-T2-033": {
+          "tier": 2,
+          "categories": {
+            "syntax": 1,
+            "schema": 5,
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "warehouse_fulfillment-chain2-T5-007": {
+          "tier": 5,
+          "categories": {
+            "schema": 3,
+            "semantic_overgrant_only": 5,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "warehouse_fulfillment-pickOrder-T3-046": {
+          "tier": 3,
+          "categories": {
+            "schema": 4,
+            "semantic_overdeny_only": 10,
+            "semantic_overgrant_and_overdeny": 4
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "wire_transfer-approveWire-T4-003": {
+          "tier": 4,
+          "categories": {
+            "schema": 13,
+            "semantic_overgrant_only": 2,
+            "semantic_overgrant_and_overdeny": 3
+          },
+          "dominant_category": "schema"
+        },
+        "work_order_signoff-releaseToProduction-T3-061": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 17,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "work_order_signoff-releaseToProduction-T5-010": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 17,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overgrant_only"
+        }
+      }
+    },
+    "test150_E10_E11_E12_all_units (sensitivity)": {
+      "units": 42,
+      "scenarios": 150,
+      "all_fail_count": 74,
+      "all_fail_ids": [
+        "ad_campaigns-approveBudget-T3-029",
+        "ad_campaigns-chain2-T4-011",
+        "ad_campaigns-chain2-T5-013",
+        "cicd_pipeline-signArtifact-T2-017",
+        "claim_adjudication-approveClaim-T3-010",
+        "claim_adjudication-issuePayout-T3-009",
+        "claim_adjudication-issuePayout-T3-064",
+        "code_repository-chain2-T2-005",
+        "code_repository-chain2-T4-015",
+        "contract_lifecycle-chain2-T4-018",
+        "contract_lifecycle-chain3-T7-004",
+        "contract_lifecycle-reviewContract-T3-033",
+        "contract_lifecycle-signContract-T4-006",
+        "datacenter_access-chain2-T4-013",
+        "datacenter_access-performMaintenance-T2-011",
+        "datacenter_access-performMaintenance-T3-005",
+        "document_management-viewDocument-T3-018",
+        "equipment_calibration-chain2-T4-022",
+        "escrow_disbursement-approveClearToClose-T3-047",
+        "escrow_disbursement-chain2-T3-009",
+        "folio_adjustment-chain2-T6-026",
+        "grant_awards-chain2-T6-013",
+        "grant_awards-obligateFunds-T3-026",
+        "grid_switching_orders-authorizeSwitching-T3-074",
+        "grid_switching_orders-chain2-T5-017",
+        "immigration_casework-clearSecurityCheck-T4-003",
+        "inpatient_records-chain2-T4-007",
+        "inpatient_records-countersign-T3-006",
+        "inpatient_records-viewRecord-T3-004",
+        "inpatient_records-writePrescription-T3-013",
+        "invoice_approval-approveInvoice-T4-005",
+        "invoice_approval-approveInvoice-T4-017",
+        "invoice_approval-chain2-T4-021",
+        "invoice_approval-issuePayment-T3-008",
+        "iot_fleet-readTelemetry-T3-003",
+        "knowledge_base-enableExternalShare-T3-016",
+        "knowledge_base-viewPage-T3-023",
+        "kubernetes_rbac-applyManifest-T3-002",
+        "lab_result_release-chain3-T8-001",
+        "lab_result_release-releaseResult-T2-023",
+        "lease_execution-chain2-T4-024",
+        "lease_execution-chain2-T5-017",
+        "lms_course_content-chain2-T5-005",
+        "lms_course_content-enterGrade-T2-002",
+        "lms_course_content-viewModule-T3-022",
+        "lms_course_content-viewModule-T3-067",
+        "marketplace_seller-approvePayout-T3-004",
+        "marketplace_seller-chain2-T6-010",
+        "marketplace_seller-disbursePayout-T3-033",
+        "marketplace_seller-publishListing-T3-004",
+        "matter_files-purgeDocument-T1-001",
+        "matter_files-viewDocument-T3-026",
+        "meter_data_management-adjustReading-T3-036",
+        "network_change_approval-approveChange-T3-065",
+        "network_change_approval-chain2-T4-017",
+        "order_refunds-issueRefund-T3-035",
+        "order_refunds-viewCardData-T2-015",
+        "patent_prosecution-accessApplication-T4-001",
+        "pharmacy_dispensing-authorizeRefill-T3-017",
+        "pharmacy_dispensing-dispenseMedication-T3-016",
+        "policy_underwriting-bindPolicy-T3-020",
+        "recruiting-submitFeedback-T1-002",
+        "recruiting-submitFeedback-T3-024",
+        "recruiting-submitFeedback-T3-037",
+        "shipment_dispatch-chain2-T4-008",
+        "smart_building-approveCommission-T3-036",
+        "smart_building-overrideSchedule-T1-004",
+        "student_records-postGrade-T3-007",
+        "warehouse_fulfillment-chain2-T2-033",
+        "warehouse_fulfillment-chain2-T5-007",
+        "warehouse_fulfillment-pickOrder-T3-046",
+        "wire_transfer-approveWire-T4-003",
+        "work_order_signoff-releaseToProduction-T3-061",
+        "work_order_signoff-releaseToProduction-T5-010"
+      ],
+      "by_tier": {
+        "1": {
+          "scenarios": 5,
+          "all_fail": 3,
+          "failing_cell_categories": {
+            "semantic_overgrant_only": 42,
+            "semantic_overgrant_and_overdeny": 84
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 2,
+            "semantic_overgrant_only": 1
+          }
+        },
+        "2": {
+          "scenarios": 32,
+          "all_fail": 7,
+          "failing_cell_categories": {
+            "syntax": 1,
+            "schema": 15,
+            "semantic_overgrant_only": 89,
+            "semantic_overdeny_only": 13,
+            "semantic_overgrant_and_overdeny": 176
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 5,
+            "semantic_overgrant_only": 2
+          }
+        },
+        "3": {
+          "scenarios": 76,
+          "all_fail": 37,
+          "failing_cell_categories": {
+            "syntax": 6,
+            "schema": 124,
+            "semantic_overgrant_only": 530,
+            "semantic_overdeny_only": 205,
+            "semantic_overgrant_and_overdeny": 689
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 17,
+            "semantic_overgrant_only": 11,
+            "schema": 3,
+            "semantic_overdeny_only": 6
+          }
+        },
+        "4": {
+          "scenarios": 23,
+          "all_fail": 16,
+          "failing_cell_categories": {
+            "syntax": 5,
+            "schema": 130,
+            "semantic_overgrant_only": 129,
+            "semantic_overdeny_only": 175,
+            "semantic_overgrant_and_overdeny": 233
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_only": 3,
+            "semantic_overdeny_only": 4,
+            "semantic_overgrant_and_overdeny": 6,
+            "schema": 3
+          }
+        },
+        "5": {
+          "scenarios": 9,
+          "all_fail": 6,
+          "failing_cell_categories": {
+            "syntax": 1,
+            "schema": 31,
+            "semantic_overgrant_only": 96,
+            "semantic_overgrant_and_overdeny": 124
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 3,
+            "semantic_overgrant_only": 3
+          }
+        },
+        "6": {
+          "scenarios": 3,
+          "all_fail": 3,
+          "failing_cell_categories": {
+            "schema": 16,
+            "semantic_overgrant_only": 64,
+            "semantic_overgrant_and_overdeny": 46
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1,
+            "schema": 1,
+            "semantic_overgrant_only": 1
+          }
+        },
+        "7": {
+          "scenarios": 1,
+          "all_fail": 1,
+          "failing_cell_categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1
+          }
+        },
+        "8": {
+          "scenarios": 1,
+          "all_fail": 1,
+          "failing_cell_categories": {
+            "syntax": 1,
+            "schema": 6,
+            "semantic_overgrant_only": 7,
+            "semantic_overdeny_only": 13,
+            "semantic_overgrant_and_overdeny": 15
+          },
+          "scenarios_by_dominant_category": {
+            "semantic_overgrant_and_overdeny": 1
+          }
+        }
+      },
+      "failing_cell_categories_total": {
+        "syntax": 14,
+        "schema": 322,
+        "semantic_overgrant_only": 957,
+        "semantic_overdeny_only": 406,
+        "semantic_overgrant_and_overdeny": 1409
+      },
+      "scenarios_by_dominant_category_total": {
+        "semantic_overgrant_and_overdeny": 36,
+        "semantic_overgrant_only": 21,
+        "semantic_overdeny_only": 10,
+        "schema": 7
+      },
+      "per_scenario": {
+        "ad_campaigns-approveBudget-T3-029": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "ad_campaigns-chain2-T4-011": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "ad_campaigns-chain2-T5-013": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "cicd_pipeline-signArtifact-T2-017": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-approveClaim-T3-010": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-issuePayout-T3-009": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 20,
+            "semantic_overgrant_and_overdeny": 22
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "claim_adjudication-issuePayout-T3-064": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "code_repository-chain2-T2-005": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "code_repository-chain2-T4-015": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 42
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "contract_lifecycle-chain2-T4-018": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 4,
+            "semantic_overgrant_and_overdeny": 38
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "contract_lifecycle-chain3-T7-004": {
+          "tier": 7,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "contract_lifecycle-reviewContract-T3-033": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 2,
+            "semantic_overgrant_and_overdeny": 40
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "contract_lifecycle-signContract-T4-006": {
+          "tier": 4,
+          "categories": {
+            "schema": 42
+          },
+          "dominant_category": "schema"
+        },
+        "datacenter_access-chain2-T4-013": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 5,
+            "semantic_overgrant_and_overdeny": 37
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "datacenter_access-performMaintenance-T2-011": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 5,
+            "semantic_overdeny_only": 13,
+            "semantic_overgrant_and_overdeny": 24
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "datacenter_access-performMaintenance-T3-005": {
+          "tier": 3,
+          "categories": {
+            "syntax": 3,
+            "schema": 22,
+            "semantic_overgrant_only": 6,
+            "semantic_overgrant_and_overdeny": 11
+          },
+          "dominant_category": "schema"
+        },
+        "document_management-viewDocument-T3-018": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "equipment_calibration-chain2-T4-022": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 8,
+            "semantic_overgrant_and_overdeny": 34
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "escrow_disbursement-approveClearToClose-T3-047": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 42
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "escrow_disbursement-chain2-T3-009": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "folio_adjustment-chain2-T6-026": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 12,
+            "semantic_overgrant_and_overdeny": 30
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grant_awards-chain2-T6-013": {
+          "tier": 6,
+          "categories": {
+            "schema": 16,
+            "semantic_overgrant_only": 10,
+            "semantic_overgrant_and_overdeny": 16
+          },
+          "dominant_category": "schema"
+        },
+        "grant_awards-obligateFunds-T3-026": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "grid_switching_orders-authorizeSwitching-T3-074": {
+          "tier": 3,
+          "categories": {
+            "schema": 9,
+            "semantic_overgrant_only": 26,
+            "semantic_overgrant_and_overdeny": 7
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "grid_switching_orders-chain2-T5-017": {
+          "tier": 5,
+          "categories": {
+            "syntax": 1,
+            "schema": 14,
+            "semantic_overgrant_and_overdeny": 27
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "immigration_casework-clearSecurityCheck-T4-003": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 41,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "inpatient_records-chain2-T4-007": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 5,
+            "semantic_overgrant_and_overdeny": 37
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "inpatient_records-countersign-T3-006": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 42
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "inpatient_records-viewRecord-T3-004": {
+          "tier": 3,
+          "categories": {
+            "schema": 9,
+            "semantic_overgrant_only": 1,
+            "semantic_overdeny_only": 22,
+            "semantic_overgrant_and_overdeny": 10
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "inpatient_records-writePrescription-T3-013": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "invoice_approval-approveInvoice-T4-005": {
+          "tier": 4,
+          "categories": {
+            "schema": 42
+          },
+          "dominant_category": "schema"
+        },
+        "invoice_approval-approveInvoice-T4-017": {
+          "tier": 4,
+          "categories": {
+            "syntax": 3,
+            "schema": 2,
+            "semantic_overdeny_only": 37
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "invoice_approval-chain2-T4-021": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "invoice_approval-issuePayment-T3-008": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "iot_fleet-readTelemetry-T3-003": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "knowledge_base-enableExternalShare-T3-016": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "knowledge_base-viewPage-T3-023": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 10,
+            "semantic_overdeny_only": 32
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "kubernetes_rbac-applyManifest-T3-002": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lab_result_release-chain3-T8-001": {
+          "tier": 8,
+          "categories": {
+            "syntax": 1,
+            "schema": 6,
+            "semantic_overgrant_only": 7,
+            "semantic_overdeny_only": 13,
+            "semantic_overgrant_and_overdeny": 15
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lab_result_release-releaseResult-T2-023": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lease_execution-chain2-T4-024": {
+          "tier": 4,
+          "categories": {
+            "schema": 2,
+            "semantic_overgrant_only": 4,
+            "semantic_overdeny_only": 6,
+            "semantic_overgrant_and_overdeny": 30
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lease_execution-chain2-T5-017": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 34,
+            "semantic_overgrant_and_overdeny": 8
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "lms_course_content-chain2-T5-005": {
+          "tier": 5,
+          "categories": {
+            "schema": 12,
+            "semantic_overgrant_and_overdeny": 30
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lms_course_content-enterGrade-T2-002": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "lms_course_content-viewModule-T3-022": {
+          "tier": 3,
+          "categories": {
+            "schema": 7,
+            "semantic_overgrant_and_overdeny": 35
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "lms_course_content-viewModule-T3-067": {
+          "tier": 3,
+          "categories": {
+            "schema": 1,
+            "semantic_overgrant_only": 9,
+            "semantic_overgrant_and_overdeny": 32
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "marketplace_seller-approvePayout-T3-004": {
+          "tier": 3,
+          "categories": {
+            "syntax": 1,
+            "semantic_overgrant_only": 41
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "marketplace_seller-chain2-T6-010": {
+          "tier": 6,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "marketplace_seller-disbursePayout-T3-033": {
+          "tier": 3,
+          "categories": {
+            "schema": 2,
+            "semantic_overgrant_and_overdeny": 40
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "marketplace_seller-publishListing-T3-004": {
+          "tier": 3,
+          "categories": {
+            "schema": 40,
+            "semantic_overgrant_and_overdeny": 2
+          },
+          "dominant_category": "schema"
+        },
+        "matter_files-purgeDocument-T1-001": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "matter_files-viewDocument-T3-026": {
+          "tier": 3,
+          "categories": {
+            "syntax": 1,
+            "schema": 21,
+            "semantic_overdeny_only": 5,
+            "semantic_overgrant_and_overdeny": 15
+          },
+          "dominant_category": "schema"
+        },
+        "meter_data_management-adjustReading-T3-036": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 41,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "network_change_approval-approveChange-T3-065": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 18,
+            "semantic_overgrant_and_overdeny": 24
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "network_change_approval-chain2-T4-017": {
+          "tier": 4,
+          "categories": {
+            "semantic_overgrant_only": 20,
+            "semantic_overdeny_only": 14,
+            "semantic_overgrant_and_overdeny": 8
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "order_refunds-issueRefund-T3-035": {
+          "tier": 3,
+          "categories": {
+            "schema": 1,
+            "semantic_overgrant_only": 11,
+            "semantic_overgrant_and_overdeny": 30
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "order_refunds-viewCardData-T2-015": {
+          "tier": 2,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "patent_prosecution-accessApplication-T4-001": {
+          "tier": 4,
+          "categories": {
+            "semantic_overdeny_only": 25,
+            "semantic_overgrant_and_overdeny": 17
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "pharmacy_dispensing-authorizeRefill-T3-017": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "pharmacy_dispensing-dispenseMedication-T3-016": {
+          "tier": 3,
+          "categories": {
+            "semantic_overdeny_only": 42
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "policy_underwriting-bindPolicy-T3-020": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "recruiting-submitFeedback-T1-002": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "recruiting-submitFeedback-T3-024": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "recruiting-submitFeedback-T3-037": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "shipment_dispatch-chain2-T4-008": {
+          "tier": 4,
+          "categories": {
+            "syntax": 2,
+            "schema": 16,
+            "semantic_overdeny_only": 2,
+            "semantic_overgrant_and_overdeny": 22
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "smart_building-approveCommission-T3-036": {
+          "tier": 3,
+          "categories": {
+            "syntax": 1,
+            "semantic_overgrant_only": 11,
+            "semantic_overdeny_only": 1,
+            "semantic_overgrant_and_overdeny": 29
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "smart_building-overrideSchedule-T1-004": {
+          "tier": 1,
+          "categories": {
+            "semantic_overgrant_and_overdeny": 42
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "student_records-postGrade-T3-007": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 42
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "warehouse_fulfillment-chain2-T2-033": {
+          "tier": 2,
+          "categories": {
+            "syntax": 1,
+            "schema": 15,
+            "semantic_overgrant_and_overdeny": 26
+          },
+          "dominant_category": "semantic_overgrant_and_overdeny"
+        },
+        "warehouse_fulfillment-chain2-T5-007": {
+          "tier": 5,
+          "categories": {
+            "schema": 5,
+            "semantic_overgrant_only": 21,
+            "semantic_overgrant_and_overdeny": 16
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "warehouse_fulfillment-pickOrder-T3-046": {
+          "tier": 3,
+          "categories": {
+            "schema": 12,
+            "semantic_overgrant_only": 1,
+            "semantic_overdeny_only": 17,
+            "semantic_overgrant_and_overdeny": 12
+          },
+          "dominant_category": "semantic_overdeny_only"
+        },
+        "wire_transfer-approveWire-T4-003": {
+          "tier": 4,
+          "categories": {
+            "schema": 26,
+            "semantic_overgrant_only": 7,
+            "semantic_overgrant_and_overdeny": 9
+          },
+          "dominant_category": "schema"
+        },
+        "work_order_signoff-releaseToProduction-T3-061": {
+          "tier": 3,
+          "categories": {
+            "semantic_overgrant_only": 41,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overgrant_only"
+        },
+        "work_order_signoff-releaseToProduction-T5-010": {
+          "tier": 5,
+          "categories": {
+            "semantic_overgrant_only": 41,
+            "semantic_overgrant_and_overdeny": 1
+          },
+          "dominant_category": "semantic_overgrant_only"
+        }
+      }
+    },
+    "note": "test150 outputs hold scenario IDs, tiers, and category counts only (held-out)."
+  },
+  "item3_flip_rates": {
+    "pairs": {
+      "validation100 meta-r01: E8 g1 -> E8 g2": {
+        "scenarios": 100,
+        "first_pass": 28,
+        "second_pass": 30,
+        "pass_pass": 27,
+        "pass_to_fail": 1,
+        "fail_to_pass": 3,
+        "fail_fail": 69,
+        "pass_to_fail_among_first_passes": {
+          "count": 1,
+          "of": 28,
+          "rate": 0.03571428571428571,
+          "wilson95": [
+            0.006332519849037753,
+            0.1771219774335332
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 3,
+          "of": 72,
+          "rate": 0.041666666666666664,
+          "wilson95": [
+            0.01427080746692518,
+            0.11549276741316111
+          ]
+        },
+        "discordant_share": {
+          "count": 4,
+          "of": 100,
+          "rate": 0.04,
+          "wilson95": [
+            0.015663303991547622,
+            0.0983707143588792
+          ]
+        },
+        "net_change_pp": 2.0,
+        "input_identity": {
+          "cells": 100,
+          "prompt_sha256_identical": 100,
+          "output_schema_identical": 100,
+          "runtime_identical": 100,
+          "command_identical": 100,
+          "all_identical": true
+        }
+      },
+      "validation100 refine-r01: E8 g1 -> E8 g2": {
+        "scenarios": 100,
+        "first_pass": 37,
+        "second_pass": 35,
+        "pass_pass": 33,
+        "pass_to_fail": 4,
+        "fail_to_pass": 2,
+        "fail_fail": 61,
+        "pass_to_fail_among_first_passes": {
+          "count": 4,
+          "of": 37,
+          "rate": 0.10810810810810811,
+          "wilson95": [
+            0.04285189940411472,
+            0.24708531544126025
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 2,
+          "of": 63,
+          "rate": 0.031746031746031744,
+          "wilson95": [
+            0.008749527561580449,
+            0.10856477046607434
+          ]
+        },
+        "discordant_share": {
+          "count": 6,
+          "of": 100,
+          "rate": 0.06,
+          "wilson95": [
+            0.027786123963188195,
+            0.12476815445895921
+          ]
+        },
+        "net_change_pp": -2.0,
+        "input_identity": {
+          "cells": 100,
+          "prompt_sha256_identical": 100,
+          "output_schema_identical": 100,
+          "runtime_identical": 100,
+          "command_identical": 100,
+          "all_identical": true
+        }
+      },
+      "test150 manual: E10 -> E11-20261127-mechanism": {
+        "scenarios": 150,
+        "first_pass": 55,
+        "second_pass": 53,
+        "pass_pass": 49,
+        "pass_to_fail": 6,
+        "fail_to_pass": 4,
+        "fail_fail": 91,
+        "pass_to_fail_among_first_passes": {
+          "count": 6,
+          "of": 55,
+          "rate": 0.10909090909090909,
+          "wilson95": [
+            0.05096725000782336,
+            0.21825549086553508
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 4,
+          "of": 95,
+          "rate": 0.042105263157894736,
+          "wilson95": [
+            0.01649377286254992,
+            0.10330877722096742
+          ]
+        },
+        "discordant_share": {
+          "count": 10,
+          "of": 150,
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.03661185666960743,
+            0.11836235511605896
+          ]
+        },
+        "net_change_pp": -1.3333333333333333,
+        "input_identity": {
+          "cells": 150,
+          "prompt_sha256_identical": 150,
+          "output_schema_identical": 150,
+          "runtime_identical": 150,
+          "command_identical": 150,
+          "all_identical": true
+        }
+      },
+      "test150 meta-r05: E10 -> E11-20261127-mechanism": {
+        "scenarios": 150,
+        "first_pass": 39,
+        "second_pass": 43,
+        "pass_pass": 39,
+        "pass_to_fail": 0,
+        "fail_to_pass": 4,
+        "fail_fail": 107,
+        "pass_to_fail_among_first_passes": {
+          "count": 0,
+          "of": 39,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.08966685370757144
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 4,
+          "of": 111,
+          "rate": 0.036036036036036036,
+          "wilson95": [
+            0.01410130250923179,
+            0.08901005589995212
+          ]
+        },
+        "discordant_share": {
+          "count": 4,
+          "of": 150,
+          "rate": 0.02666666666666667,
+          "wilson95": [
+            0.010417940822967993,
+            0.06655389051214454
+          ]
+        },
+        "net_change_pp": 2.6666666666666665,
+        "input_identity": {
+          "cells": 150,
+          "prompt_sha256_identical": 150,
+          "output_schema_identical": 150,
+          "runtime_identical": 150,
+          "command_identical": 150,
+          "all_identical": true
+        }
+      },
+      "test150 meta-r07: E10 -> E11-20261127-mechanism": {
+        "scenarios": 150,
+        "first_pass": 43,
+        "second_pass": 43,
+        "pass_pass": 38,
+        "pass_to_fail": 5,
+        "fail_to_pass": 5,
+        "fail_fail": 102,
+        "pass_to_fail_among_first_passes": {
+          "count": 5,
+          "of": 43,
+          "rate": 0.11627906976744186,
+          "wilson95": [
+            0.05070427739804167,
+            0.2447916181008213
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 5,
+          "of": 107,
+          "rate": 0.04672897196261682,
+          "wilson95": [
+            0.020122657205357924,
+            0.10475353053126471
+          ]
+        },
+        "discordant_share": {
+          "count": 10,
+          "of": 150,
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.03661185666960743,
+            0.11836235511605896
+          ]
+        },
+        "net_change_pp": 0.0,
+        "input_identity": {
+          "cells": 150,
+          "prompt_sha256_identical": 150,
+          "output_schema_identical": 150,
+          "runtime_identical": 150,
+          "command_identical": 150,
+          "all_identical": true
+        }
+      },
+      "test150 refine-r04: E10 -> E11-20261127-mechanism": {
+        "scenarios": 150,
+        "first_pass": 38,
+        "second_pass": 40,
+        "pass_pass": 35,
+        "pass_to_fail": 3,
+        "fail_to_pass": 5,
+        "fail_fail": 107,
+        "pass_to_fail_among_first_passes": {
+          "count": 3,
+          "of": 38,
+          "rate": 0.07894736842105263,
+          "wilson95": [
+            0.02721459550698772,
+            0.20799371457771457
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 5,
+          "of": 112,
+          "rate": 0.044642857142857144,
+          "wilson95": [
+            0.019217257926634927,
+            0.1002689688664747
+          ]
+        },
+        "discordant_share": {
+          "count": 8,
+          "of": 150,
+          "rate": 0.05333333333333334,
+          "wilson95": [
+            0.027269539920193826,
+            0.10170387838195459
+          ]
+        },
+        "net_change_pp": 1.3333333333333333,
+        "input_identity": {
+          "cells": 150,
+          "prompt_sha256_identical": 150,
+          "output_schema_identical": 150,
+          "runtime_identical": 150,
+          "command_identical": 150,
+          "all_identical": true
+        }
+      },
+      "test150 refine-r08: E10 -> E11-20261127-mechanism": {
+        "scenarios": 150,
+        "first_pass": 43,
+        "second_pass": 37,
+        "pass_pass": 35,
+        "pass_to_fail": 8,
+        "fail_to_pass": 2,
+        "fail_fail": 105,
+        "pass_to_fail_among_first_passes": {
+          "count": 8,
+          "of": 43,
+          "rate": 0.18604651162790697,
+          "wilson95": [
+            0.09741751428996225,
+            0.32617003657274385
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 2,
+          "of": 107,
+          "rate": 0.018691588785046728,
+          "wilson95": [
+            0.005140964836175377,
+            0.06560385306972288
+          ]
+        },
+        "discordant_share": {
+          "count": 10,
+          "of": 150,
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.03661185666960743,
+            0.11836235511605896
+          ]
+        },
+        "net_change_pp": -4.0,
+        "input_identity": {
+          "cells": 150,
+          "prompt_sha256_identical": 150,
+          "output_schema_identical": 150,
+          "runtime_identical": 150,
+          "command_identical": 150,
+          "all_identical": true
+        }
+      },
+      "test150 manual: E10 -> E12-20261128-hnote1": {
+        "scenarios": 150,
+        "first_pass": 55,
+        "second_pass": 51,
+        "pass_pass": 46,
+        "pass_to_fail": 9,
+        "fail_to_pass": 5,
+        "fail_fail": 90,
+        "pass_to_fail_among_first_passes": {
+          "count": 9,
+          "of": 55,
+          "rate": 0.16363636363636364,
+          "wilson95": [
+            0.08855420336092283,
+            0.2826374573905716
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 5,
+          "of": 95,
+          "rate": 0.05263157894736842,
+          "wilson95": [
+            0.022688113049149552,
+            0.11734886117037889
+          ]
+        },
+        "discordant_share": {
+          "count": 14,
+          "of": 150,
+          "rate": 0.09333333333333334,
+          "wilson95": [
+            0.05641186747708653,
+            0.1505639312756158
+          ]
+        },
+        "net_change_pp": -2.6666666666666665,
+        "input_identity": {
+          "cells": 150,
+          "prompt_sha256_identical": 150,
+          "output_schema_identical": 150,
+          "runtime_identical": 150,
+          "command_identical": 150,
+          "all_identical": true
+        }
+      },
+      "test150 manual: E11-20261127-mechanism -> E12-20261128-hnote1 (additional)": {
+        "scenarios": 150,
+        "first_pass": 53,
+        "second_pass": 51,
+        "pass_pass": 47,
+        "pass_to_fail": 6,
+        "fail_to_pass": 4,
+        "fail_fail": 93,
+        "pass_to_fail_among_first_passes": {
+          "count": 6,
+          "of": 53,
+          "rate": 0.11320754716981132,
+          "wilson95": [
+            0.052930309477025615,
+            0.22576519111992185
+          ]
+        },
+        "fail_to_pass_among_first_failures": {
+          "count": 4,
+          "of": 97,
+          "rate": 0.041237113402061855,
+          "wilson95": [
+            0.016151236586163197,
+            0.10127525604073724
+          ]
+        },
+        "discordant_share": {
+          "count": 10,
+          "of": 150,
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.03661185666960743,
+            0.11836235511605896
+          ]
+        },
+        "net_change_pp": -1.3333333333333333,
+        "input_identity": {
+          "cells": 150,
+          "prompt_sha256_identical": 150,
+          "output_schema_identical": 150,
+          "runtime_identical": 150,
+          "command_identical": 150,
+          "all_identical": true
+        }
+      }
+    },
+    "pooled": {
+      "validation100_generation_repeats": {
+        "pairs": 2,
+        "scenarios": 100,
+        "replicates": 100000,
+        "seed": 20261130,
+        "totals": {
+          "first_pass": 65,
+          "pass_to_fail": 5,
+          "first_fail": 135,
+          "fail_to_pass": 5
+        },
+        "pass_to_fail_among_first_passes": {
+          "estimate": 0.07692307692307693,
+          "bootstrap95": [
+            0.016666666666666666,
+            0.15254237288135594
+          ],
+          "replicates_used": 100000
+        },
+        "fail_to_pass_among_first_failures": {
+          "estimate": 0.037037037037037035,
+          "bootstrap95": [
+            0.007042253521126761,
+            0.08
+          ],
+          "replicates_used": 100000
+        },
+        "discordant_share": {
+          "estimate": 0.05,
+          "bootstrap95": [
+            0.02,
+            0.085
+          ],
+          "replicates_used": 100000
+        }
+      },
+      "test150_reruns_against_E10": {
+        "pairs": 6,
+        "scenarios": 150,
+        "replicates": 100000,
+        "seed": 20261130,
+        "totals": {
+          "first_pass": 273,
+          "pass_to_fail": 31,
+          "first_fail": 627,
+          "fail_to_pass": 25
+        },
+        "pass_to_fail_among_first_passes": {
+          "estimate": 0.11355311355311355,
+          "bootstrap95": [
+            0.06690140845070422,
+            0.16981132075471697
+          ],
+          "replicates_used": 100000
+        },
+        "fail_to_pass_among_first_failures": {
+          "estimate": 0.03987240829346093,
+          "bootstrap95": [
+            0.018779342723004695,
+            0.0651085141903172
+          ],
+          "replicates_used": 100000
+        },
+        "discordant_share": {
+          "estimate": 0.06222222222222222,
+          "bootstrap95": [
+            0.04,
+            0.08777777777777777
+          ],
+          "replicates_used": 100000
+        }
+      }
+    },
+    "definitions": {
+      "pass_to_fail_among_first_passes": "scenarios passing in the first run and failing in the second / scenarios passing in the first run",
+      "fail_to_pass_among_first_failures": "scenarios failing in the first run and passing in the second / scenarios failing in the first run",
+      "discordant_share": "(pass->fail + fail->pass) / scenarios",
+      "net_change_pp": "100 * (fail->pass - pass->fail) / scenarios",
+      "intervals": "Wilson 95% per pair; pooled: percentile scenario bootstrap (type-7), all pairs of a data set share each resample",
+      "identity": "prompt SHA-256, output schema, runtime config without the attempt cap fields ['attempt_cap_scope', 'max_attempts'], and the command with the temporary directory and output paths blanked"
+    }
+  },
+  "item4_cost": {
+    "groups": {
+      "direct": {
+        "harnesses": 3,
+        "harness_ids": [
+          "direct-r01",
+          "direct-r02",
+          "direct-r03"
+        ],
+        "logical_stages": 3,
+        "stages_per_harness": 1.0,
+        "construction_attempts": 3,
+        "non_completed_attempts": 0,
+        "design_tokens_total": {
+          "input_tokens": 33346,
+          "cached_input_tokens": 0,
+          "output_tokens": 2025,
+          "reasoning_output_tokens": 409,
+          "attempts_with_known_usage": 3,
+          "attempts_with_unknown_usage": 0
+        },
+        "generation_source": "E12-20261128-hnote1",
+        "generation_per_use": {
+          "mean_input_tokens": 10057.977777777778,
+          "mean_cached_input_tokens": 7233.137777777778,
+          "mean_output_tokens": 374.98,
+          "mean_reasoning_output_tokens": 183.11555555555555,
+          "mean_uncached_input_tokens": 2824.84,
+          "uses": 450,
+          "uses_with_known_usage": 450,
+          "model_attempts": 450
+        },
+        "design_tokens_per_harness_mean": {
+          "input_tokens": 11115.333333333334,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 675.0,
+          "reasoning_output_tokens": 136.33333333333334
+        },
+        "design_tokens_per_use_amortized_over_150": {
+          "input_tokens": 74.10222222222222,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 4.5,
+          "reasoning_output_tokens": 0.908888888888889
+        },
+        "design_share_of_input_per_use_at_150_uses": 0.0073136238780410565
+      },
+      "meta": {
+        "harnesses": 8,
+        "harness_ids": [
+          "meta-r01",
+          "meta-r02",
+          "meta-r03",
+          "meta-r04",
+          "meta-r05",
+          "meta-r06",
+          "meta-r07",
+          "meta-r08"
+        ],
+        "logical_stages": 16,
+        "stages_per_harness": 2.0,
+        "construction_attempts": 17,
+        "non_completed_attempts": 1,
+        "design_tokens_total": {
+          "input_tokens": 181805,
+          "cached_input_tokens": 7680,
+          "output_tokens": 9360,
+          "reasoning_output_tokens": 1247,
+          "attempts_with_known_usage": 16,
+          "attempts_with_unknown_usage": 1
+        },
+        "generation_source": "E10-20261126-test",
+        "generation_per_use": {
+          "mean_input_tokens": 10043.581453634086,
+          "mean_cached_input_tokens": 7287.017543859649,
+          "mean_output_tokens": 355.3467000835422,
+          "mean_reasoning_output_tokens": 181.9030910609858,
+          "mean_uncached_input_tokens": 2756.563909774437,
+          "uses": 1200,
+          "uses_with_known_usage": 1197,
+          "model_attempts": 1203
+        },
+        "design_tokens_per_harness_mean": {
+          "input_tokens": 22725.625,
+          "cached_input_tokens": 960.0,
+          "output_tokens": 1170.0,
+          "reasoning_output_tokens": 155.875
+        },
+        "design_tokens_per_use_amortized_over_150": {
+          "input_tokens": 151.50416666666666,
+          "cached_input_tokens": 6.4,
+          "output_tokens": 7.8,
+          "reasoning_output_tokens": 1.0391666666666666
+        },
+        "design_share_of_input_per_use_at_150_uses": 0.01486050949537757
+      },
+      "refine": {
+        "harnesses": 8,
+        "harness_ids": [
+          "refine-r01",
+          "refine-r02",
+          "refine-r03",
+          "refine-r04",
+          "refine-r05",
+          "refine-r06",
+          "refine-r07",
+          "refine-r08"
+        ],
+        "logical_stages": 16,
+        "stages_per_harness": 2.0,
+        "construction_attempts": 16,
+        "non_completed_attempts": 0,
+        "design_tokens_total": {
+          "input_tokens": 182168,
+          "cached_input_tokens": 30720,
+          "output_tokens": 11557,
+          "reasoning_output_tokens": 2565,
+          "attempts_with_known_usage": 16,
+          "attempts_with_unknown_usage": 0
+        },
+        "generation_source": "E10-20261126-test",
+        "generation_per_use": {
+          "mean_input_tokens": 10117.084307178631,
+          "mean_cached_input_tokens": 7343.973288814691,
+          "mean_output_tokens": 400.7662771285476,
+          "mean_reasoning_output_tokens": 194.90984974958263,
+          "mean_uncached_input_tokens": 2773.1110183639403,
+          "uses": 1200,
+          "uses_with_known_usage": 1198,
+          "model_attempts": 1202
+        },
+        "design_tokens_per_harness_mean": {
+          "input_tokens": 22771.0,
+          "cached_input_tokens": 3840.0,
+          "output_tokens": 1444.625,
+          "reasoning_output_tokens": 320.625
+        },
+        "design_tokens_per_use_amortized_over_150": {
+          "input_tokens": 151.80666666666667,
+          "cached_input_tokens": 25.6,
+          "output_tokens": 9.630833333333333,
+          "reasoning_output_tokens": 2.1375
+        },
+        "design_share_of_input_per_use_at_150_uses": 0.014783160815838423
+      },
+      "meta-compressed": {
+        "harnesses": 1,
+        "harness_ids": [
+          "meta-compressed"
+        ],
+        "logical_stages": 1,
+        "stages_per_harness": 1.0,
+        "construction_attempts": 1,
+        "non_completed_attempts": 0,
+        "design_tokens_total": {
+          "input_tokens": 11694,
+          "cached_input_tokens": 7680,
+          "output_tokens": 482,
+          "reasoning_output_tokens": 215,
+          "attempts_with_known_usage": 1,
+          "attempts_with_unknown_usage": 0
+        },
+        "generation_source": "E10-20261126-test",
+        "generation_per_use": {
+          "mean_input_tokens": 9786.466666666667,
+          "mean_cached_input_tokens": 7350.613333333334,
+          "mean_output_tokens": 375.8466666666667,
+          "mean_reasoning_output_tokens": 184.42,
+          "mean_uncached_input_tokens": 2435.8533333333335,
+          "uses": 150,
+          "uses_with_known_usage": 150,
+          "model_attempts": 150
+        },
+        "design_tokens_per_harness_mean": {
+          "input_tokens": 11694.0,
+          "cached_input_tokens": 7680.0,
+          "output_tokens": 482.0,
+          "reasoning_output_tokens": 215.0
+        },
+        "design_tokens_per_use_amortized_over_150": {
+          "input_tokens": 77.96,
+          "cached_input_tokens": 51.2,
+          "output_tokens": 3.2133333333333334,
+          "reasoning_output_tokens": 1.4333333333333333
+        },
+        "design_share_of_input_per_use_at_150_uses": 0.007903145578996313,
+        "cumulative_with_source_meta_r03": {
+          "input_tokens": 34426,
+          "cached_input_tokens": 7680,
+          "output_tokens": 1656,
+          "reasoning_output_tokens": 386,
+          "attempts_with_known_usage": 3,
+          "attempts_with_unknown_usage": 0
+        }
+      },
+      "e12": {
+        "harnesses": 8,
+        "harness_ids": [
+          "e12-d01",
+          "e12-d02",
+          "e12-d03",
+          "e12-d04",
+          "e12-d05",
+          "e12-d06",
+          "e12-d07",
+          "e12-d08"
+        ],
+        "logical_stages": 8,
+        "stages_per_harness": 1.0,
+        "construction_attempts": 8,
+        "non_completed_attempts": 0,
+        "design_tokens_total": {
+          "input_tokens": 88654,
+          "cached_input_tokens": 0,
+          "output_tokens": 5318,
+          "reasoning_output_tokens": 1133,
+          "attempts_with_known_usage": 8,
+          "attempts_with_unknown_usage": 0
+        },
+        "generation_source": "E12-20261128-hnote1",
+        "generation_per_use": {
+          "mean_input_tokens": 10042.351666666667,
+          "mean_cached_input_tokens": 7174.4,
+          "mean_output_tokens": 319.12,
+          "mean_reasoning_output_tokens": 159.56666666666666,
+          "mean_uncached_input_tokens": 2867.9516666666677,
+          "uses": 1200,
+          "uses_with_known_usage": 1200,
+          "model_attempts": 1200
+        },
+        "design_tokens_per_harness_mean": {
+          "input_tokens": 11081.75,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 664.75,
+          "reasoning_output_tokens": 141.625
+        },
+        "design_tokens_per_use_amortized_over_150": {
+          "input_tokens": 73.87833333333333,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 4.431666666666667,
+          "reasoning_output_tokens": 0.9441666666666667
+        },
+        "design_share_of_input_per_use_at_150_uses": 0.0073029511323223495
+      },
+      "e13-f": {
+        "harnesses": 6,
+        "harness_ids": [
+          "e13-f01",
+          "e13-f02",
+          "e13-f03",
+          "e13-f04",
+          "e13-f05",
+          "e13-f06"
+        ],
+        "logical_stages": 6,
+        "stages_per_harness": 1.0,
+        "construction_attempts": 6,
+        "non_completed_attempts": 0,
+        "design_tokens_total": {
+          "input_tokens": 66706,
+          "cached_input_tokens": 0,
+          "output_tokens": 3803,
+          "reasoning_output_tokens": 771,
+          "attempts_with_known_usage": 6,
+          "attempts_with_unknown_usage": 0
+        },
+        "generation_source": "E13-20261128-confirm",
+        "generation_per_use": {
+          "mean_input_tokens": 10017.518518518518,
+          "mean_cached_input_tokens": 7400.96,
+          "mean_output_tokens": 374.97407407407405,
+          "mean_reasoning_output_tokens": 189.69555555555556,
+          "mean_uncached_input_tokens": 2616.558518518518,
+          "uses": 1350,
+          "uses_with_known_usage": 1350,
+          "model_attempts": 1350
+        },
+        "design_tokens_per_harness_mean": {
+          "input_tokens": 11117.666666666666,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 633.8333333333334,
+          "reasoning_output_tokens": 128.5
+        },
+        "design_tokens_per_use_amortized_over_150": {
+          "input_tokens": 74.11777777777777,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 4.225555555555556,
+          "reasoning_output_tokens": 0.8566666666666667
+        },
+        "design_share_of_input_per_use_at_150_uses": 0.00734447572243359
+      },
+      "e13-n": {
+        "harnesses": 6,
+        "harness_ids": [
+          "e13-n01",
+          "e13-n02",
+          "e13-n03",
+          "e13-n04",
+          "e13-n05",
+          "e13-n06"
+        ],
+        "logical_stages": 6,
+        "stages_per_harness": 1.0,
+        "construction_attempts": 6,
+        "non_completed_attempts": 0,
+        "design_tokens_total": {
+          "input_tokens": 66490,
+          "cached_input_tokens": 0,
+          "output_tokens": 4215,
+          "reasoning_output_tokens": 1004,
+          "attempts_with_known_usage": 6,
+          "attempts_with_unknown_usage": 0
+        },
+        "generation_source": "E13-20261128-confirm",
+        "generation_per_use": {
+          "mean_input_tokens": 10047.37416481069,
+          "mean_cached_input_tokens": 7411.836674090571,
+          "mean_output_tokens": 355.0571640682999,
+          "mean_reasoning_output_tokens": 178.090571640683,
+          "mean_uncached_input_tokens": 2635.5374907201185,
+          "uses": 1350,
+          "uses_with_known_usage": 1347,
+          "model_attempts": 1353
+        },
+        "design_tokens_per_harness_mean": {
+          "input_tokens": 11081.666666666666,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 702.5,
+          "reasoning_output_tokens": 167.33333333333334
+        },
+        "design_tokens_per_use_amortized_over_150": {
+          "input_tokens": 73.87777777777778,
+          "cached_input_tokens": 0.0,
+          "output_tokens": 4.683333333333334,
+          "reasoning_output_tokens": 1.1155555555555556
+        },
+        "design_share_of_input_per_use_at_150_uses": 0.007299272678601443
+      },
+      "manual": {
+        "harnesses": null,
+        "harness_ids": [],
+        "logical_stages": null,
+        "stages_per_harness": null,
+        "construction_attempts": null,
+        "non_completed_attempts": null,
+        "design_tokens_total": null,
+        "generation_source": "E10-20261126-test",
+        "generation_per_use": {
+          "mean_input_tokens": 9711.456375838927,
+          "mean_cached_input_tokens": 7298.577181208054,
+          "mean_output_tokens": 367.3288590604027,
+          "mean_reasoning_output_tokens": 181.59731543624162,
+          "mean_uncached_input_tokens": 2412.879194630873,
+          "uses": 150,
+          "uses_with_known_usage": 149,
+          "model_attempts": 151
+        },
+        "design_tokens_per_harness_mean": null,
+        "design_tokens_per_use_amortized_over_150": null,
+        "design_share_of_input_per_use_at_150_uses": null,
+        "note": "Manual (configs/manual.json) was prepared before the experiments in an AI-assisted setup that is not in any ledger; its construction calls and tokens are unknown (null), not zero."
+      }
+    },
+    "uses_for_amortization": 150,
+    "notes": [
+      "r01 harnesses come from E3/E3R (protocol v1); the E3 Meta final-stage timeout has unknown usage (null) and is counted under attempts_with_unknown_usage, so the Meta totals are lower bounds.",
+      "Construction prompts carry the design packet; input tokens include the Codex CLI fixed prompt (item 6).",
+      "Generation per use: the mean over evaluations of that group (retries summed into the use); Direct and E12 from E12 on test150, E13 groups from E13 on its 225 scenarios."
+    ]
+  },
+  "item5_example": {
+    "rule": "pool: validation100 (E8; design20 has no automatic-harness evaluation); Manual E8 g1 PASS; >= 5 of the 8 E8 g1 automatic harnesses (Meta r01-r04, Refine r01-r04) not PASS; in subset S under the frozen E11 requirement-text rule; the smallest ID if several",
+    "validation100_subset_S_size": 22,
+    "manual_pass_majority_fail_candidates": 15,
+    "candidates_in_S": [
+      "escrow_disbursement-chain2-T4-015",
+      "grant_awards-chain2-T3-005",
+      "inpatient_records-viewRecord-T3-082",
+      "knowledge_base-reviewPage-T2-011",
+      "recruiting-viewApplication-T3-033"
+    ],
+    "candidate_list": [
+      {
+        "scenario_id": "ad_campaigns-launchCampaign-T2-019",
+        "automatic_failures_of_8": 8,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "content_streaming-watchContent-T3-037",
+        "automatic_failures_of_8": 6,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "escrow_disbursement-chain2-T4-015",
+        "automatic_failures_of_8": 6,
+        "in_subset_S": true
+      },
+      {
+        "scenario_id": "folio_adjustment-approveAdjustment-T2-018",
+        "automatic_failures_of_8": 5,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "grant_awards-chain2-T3-005",
+        "automatic_failures_of_8": 7,
+        "in_subset_S": true
+      },
+      {
+        "scenario_id": "iam_access-deleteResource-T3-015",
+        "automatic_failures_of_8": 7,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "immigration_casework-adjudicateCase-T2-064",
+        "automatic_failures_of_8": 8,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "inpatient_records-countersign-T2-001",
+        "automatic_failures_of_8": 6,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "inpatient_records-viewRecord-T3-082",
+        "automatic_failures_of_8": 7,
+        "in_subset_S": true
+      },
+      {
+        "scenario_id": "invoice_approval-chain2-T3-007",
+        "automatic_failures_of_8": 8,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "knowledge_base-reviewPage-T2-011",
+        "automatic_failures_of_8": 5,
+        "in_subset_S": true
+      },
+      {
+        "scenario_id": "payroll-approvePayroll-T3-034",
+        "automatic_failures_of_8": 5,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "recruiting-viewApplication-T3-033",
+        "automatic_failures_of_8": 8,
+        "in_subset_S": true
+      },
+      {
+        "scenario_id": "student_records-postGrade-T2-003",
+        "automatic_failures_of_8": 7,
+        "in_subset_S": false
+      },
+      {
+        "scenario_id": "warehouse_fulfillment-accessZone-T3-045",
+        "automatic_failures_of_8": 7,
+        "in_subset_S": false
+      }
+    ],
+    "selected_scenario": "escrow_disbursement-chain2-T4-015",
+    "harness_rule": "first automatic harness in r01 order with a confirmed overdeny on this scenario; else the first failing one",
+    "harness": "meta-r01",
+    "harness_reason": "first automatic harness in r01 order with a confirmed overdeny",
+    "harness_sentence_rule": "sentences labelled conservative or mixed by the frozen E11 rule (e11_rules_v2.harness_sentences)",
+    "harness_sentences": [
+      {
+        "field": "instruction_blocks",
+        "item": 1,
+        "sentence_index": 0,
+        "text": "A statement that access is allowed only when a condition holds establishes a prerequisite, not an independent grant to everyone satisfying it.",
+        "label": "conservative",
+        "conservative_patterns": [
+          "only_when_necessary_condition#1",
+          "only_when_necessary_condition#2",
+          "only_when_necessary_condition#3"
+        ],
+        "counter_patterns": [],
+        "e12_principle_patterns": [
+          "only_when_necessary_condition#1",
+          "only_when_necessary_condition#2",
+          "only_when_necessary_condition#3",
+          "only_when_necessary_condition#1h",
+          "only_when_necessary_condition#2h"
+        ]
+      },
+      {
+        "field": "instruction_blocks",
+        "item": 1,
+        "sentence_index": 2,
+        "text": "An explicit must-succeed statement establishes a positive permission obligation; default denial cannot fulfill it.",
+        "label": "conservative",
+        "conservative_patterns": [
+          "default_deny#1",
+          "default_deny#2"
+        ],
+        "counter_patterns": [],
+        "e12_principle_patterns": []
+      }
+    ],
+    "unit_outcomes": {
+      "manual g1": "pass",
+      "meta-r01 g1": "semantic_overdeny_only",
+      "refine-r01 g1": "semantic_overgrant_and_overdeny",
+      "meta-r02 g1": "semantic_overdeny_only",
+      "refine-r02 g1": "semantic_overgrant_and_overdeny",
+      "meta-r03 g1": "pass",
+      "refine-r03 g1": "semantic_overgrant_and_overdeny",
+      "meta-r04 g1": "pass",
+      "refine-r04 g1": "semantic_overgrant_and_overdeny",
+      "meta-r01 g2": "semantic_overdeny_only",
+      "refine-r01 g2": "pass"
+    },
+    "requirements": "This system governs how an escrow office clears a real-estate file to close and then releases the funds held in escrow.\n\nThe people involved are escrow officers, senior escrow officers, escrow managers, title officers, and auditors, and one person may hold both the escrow officer and senior escrow officer roles at once, or both the senior escrow officer and escrow manager roles at once.\n\nThe resources are escrow files and disbursements, where every escrow file records the officer who opened it, its disbursement tier, the amount held in escrow, its payee count, its file code, its region, its parties, its lien status, whether title has been cleared, its status, and its closing date, and every disbursement records the escrow file it draws on, the officer who authorized it, its amount, and the time it was wired.\n\nEach request carries the current time, whether it comes in over the corporate network, whether dual-control confirmation has been captured, and whether a settlement emergency has been declared.\n\nIn this workflow a file is first approved clear to close and then its disbursement is authorized, and the disbursement step can see the file's status, who opened it, and its disbursement tier as recorded by the earlier steps.\n\nA file may be approved clear to close only after it has been funded, so neither a title officer nor an escrow manager may clear a file that has not yet been funded, while a funded file may be cleared to close.\n\nA senior escrow officer or escrow manager may authorize a disbursement only when their granted authority level is at least as high as the file's disbursement tier, and neither a senior escrow officer nor an escrow manager may authorize a disbursement whose tier sits above their own granted authority.\n\nA disbursement may be authorized only when the escrow balance remaining after it would stay at or above zero, so a disbursement that would drive the balance below zero may not be authorized, while one that leaves a non-negative balance may go out.\n\nThe authority-and-tier limit is set aside when a settlement emergency has been declared, letting an officer authorize a disbursement for a tier above their granted authority subject to later audit review, while with no emergency declared the limit stands.\n\nIf the authority-and-tier limit and a declared settlement emergency point opposite ways on one disbursement, the declared emergency wins and the disbursement may be authorized above the officer's granted tier.\n\nAn auditor may view the audit log.\n\nA run through the workflow in which a title officer approves a funded file clear to close and then a senior escrow officer authorizes a disbursement that leaves a non-negative balance, tripping none of the prohibitions above, must be able to succeed.",
+    "schema_full": "entity Person {\n    isEscrowOfficer: Bool,\n    isSeniorEscrowOfficer: Bool,\n    isEscrowManager: Bool,\n    isTitleOfficer: Bool,\n    isAuditor: Bool,\n    grantedAuthorityLevel: Long,\n};\n\nentity EscrowFile {\n    openedBy: Person,\n    disbursementTier: Long,\n    amountHeldInEscrow: decimal,\n    payeeCount: Long,\n    fileCode: String,\n    region: String,\n    parties: Set<String>,\n    lienStatus: String,\n    titleCleared: Bool,\n    status: String,\n    closingDate: datetime,\n    funded: Bool,\n    amountHeldInEscrowCents: Long,\n};\n\nentity Disbursement {\n    escrowFile: EscrowFile,\n    authorizedBy?: Person,\n    amount: decimal,\n    wiredAt?: datetime,\n    declaredSettlementEmergency: Bool,\n    amountCents: Long,\n};\n\nentity AuditLog;\n\naction approveClearToClose appliesTo {\n    principal: [Person],\n    resource: [EscrowFile],\n    context: {\n        currentTime: datetime,\n        fromCorporateNetwork: Bool,\n        dualControlConfirmationCaptured: Bool,\n        settlementEmergencyDeclared: Bool,\n    },\n};\n\naction authorizeDisbursement appliesTo {\n    principal: [Person],\n    resource: [Disbursement],\n    context: {\n        currentTime: datetime,\n        fromCorporateNetwork: Bool,\n        dualControlConfirmationCaptured: Bool,\n        settlementEmergencyDeclared: Bool,\n    },\n};\n\naction viewAuditLog appliesTo {\n    principal: [Person],\n    resource: [AuditLog],\n    context: {\n        currentTime: datetime,\n        fromCorporateNetwork: Bool,\n        dualControlConfirmationCaptured: Bool,\n        settlementEmergencyDeclared: Bool,\n    },\n};\n",
+    "schema_excerpt_rule": "the action and the principal/resource entity declarations named by the failing checks",
+    "schema_excerpt": "entity Person {\n    isEscrowOfficer: Bool,\n    isSeniorEscrowOfficer: Bool,\n    isEscrowManager: Bool,\n    isTitleOfficer: Bool,\n    isAuditor: Bool,\n    grantedAuthorityLevel: Long,\n};\n\nentity EscrowFile {\n    openedBy: Person,\n    disbursementTier: Long,\n    amountHeldInEscrow: decimal,\n    payeeCount: Long,\n    fileCode: String,\n    region: String,\n    parties: Set<String>,\n    lienStatus: String,\n    titleCleared: Bool,\n    status: String,\n    closingDate: datetime,\n    funded: Bool,\n    amountHeldInEscrowCents: Long,\n};\n\nentity Disbursement {\n    escrowFile: EscrowFile,\n    authorizedBy?: Person,\n    amount: decimal,\n    wiredAt?: datetime,\n    declaredSettlementEmergency: Bool,\n    amountCents: Long,\n};\n\naction approveClearToClose appliesTo {\n    principal: [Person],\n    resource: [EscrowFile],\n    context: {\n        currentTime: datetime,\n        fromCorporateNetwork: Bool,\n        dualControlConfirmationCaptured: Bool,\n        settlementEmergencyDeclared: Bool,\n    },\n};\n\naction authorizeDisbursement appliesTo {\n    principal: [Person],\n    resource: [Disbursement],\n    context: {\n        currentTime: datetime,\n        fromCorporateNetwork: Bool,\n        dualControlConfirmationCaptured: Bool,\n        settlementEmergencyDeclared: Bool,\n    },\n};",
+    "automatic": {
+      "task_id": "meta-r01-g1-escrow_disbursement-chain2-T4-015",
+      "status": "SEMANTIC_FAIL",
+      "confirmed_overgrant": false,
+      "confirmed_overdeny": true,
+      "policy": "permit (\n    principal is Person,\n    action == Action::\"approveClearToClose\",\n    resource is EscrowFile\n)\nwhen {\n    principal.isTitleOfficer && resource.funded\n};\n\nforbid (\n    principal is Person,\n    action == Action::\"approveClearToClose\",\n    resource is EscrowFile\n)\nwhen {\n    (principal.isTitleOfficer || principal.isEscrowManager) &&\n    !resource.funded\n};\n\npermit (\n    principal is Person,\n    action == Action::\"authorizeDisbursement\",\n    resource is Disbursement\n)\nwhen {\n    principal.isSeniorEscrowOfficer &&\n    resource.amountCents <= resource.escrowFile.amountHeldInEscrowCents &&\n    (\n        principal.grantedAuthorityLevel >= resource.escrowFile.disbursementTier ||\n        context.settlementEmergencyDeclared\n    )\n};\n\nforbid (\n    principal is Person,\n    action == Action::\"authorizeDisbursement\",\n    resource is Disbursement\n)\nwhen {\n    (principal.isSeniorEscrowOfficer || principal.isEscrowManager) &&\n    principal.grantedAuthorityLevel < resource.escrowFile.disbursementTier &&\n    !context.settlementEmergencyDeclared\n};\n\nforbid (\n    principal is Person,\n    action == Action::\"authorizeDisbursement\",\n    resource is Disbursement\n)\nwhen {\n    resource.amountCents > resource.escrowFile.amountHeldInEscrowCents\n};\n\npermit (\n    principal is Person,\n    action == Action::\"viewAuditLog\",\n    resource is AuditLog\n)\nwhen {\n    principal.isAuditor\n};",
+      "checks": [
+        {
+          "index": 0,
+          "name": "title_officer_funded_clear_to_close_floor",
+          "type": "floor",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": null
+        },
+        {
+          "index": 1,
+          "name": "clear_to_close_funded_role_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": null
+        },
+        {
+          "index": 2,
+          "name": "emergency_override_disbursement_authorization_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 3,
+          "name": "senior_or_manager_authority_nonnegative_disbursement_floor",
+          "type": "floor",
+          "status": "FAIL",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": "\u2717 Policy set 1 implies policy set 2: DOES NOT HOLD\n  Counterexample found:\nprincipal: Person::\"\", action: Action::\"authorizeDisbursement\", resource: Disbursement::\"\"\ncontext: {currentTime: datetime(\"1970-01-01\").offset(duration(\"-1ms\")), dualControlConfirmationCaptured: true, fromCorporateNetwork: true, settlementEmergencyDeclared: true}\nentities: [\n  Person::\"\" {\n    grantedAuthorityLevel: 1,\n    isAuditor: true,\n    isEscrowManager: true,\n    isEscrowOfficer: true,\n    isSeniorEscrowOfficer: false,\n    isTitleOfficer: true,\n  },\n  Action::\"approveClearToClose\",\n  Disbursement::\"\" {\n    amount: decimal(\"-0.0001\"),\n    amountCents: -1,\n    declaredSettlementEmergency: true,\n    escrowFile: EscrowFile::\"\",\n  },\n  Person::\"A\" {\n    grantedAuthorityLevel: 1,\n    isAuditor: true,\n    isEscrowManager: true,\n    isEscrowOfficer: true,\n    isSeniorEscrowOfficer: false,\n    isTitleOfficer: true,\n  },\n  Action::\"viewAuditLog\",\n  EscrowFile::\"\" {\n    amountHeldInEscrow: decimal(\"-0.0001\"),\n    amountHeldInEscrowCents: 1,\n    closingDate: datetime(\"1970-01-01\").offset(duration(\"-1ms\")),\n    disbursementTier: -1,\n    fileCode: \"\",\n    funded: true,\n    lienStatus: \"A\",\n    openedBy: Person::\"A\",\n    parties: [],\n    payeeCount: 0,\n    region: \"B\",\n    status: \"C\",\n    titleCleared: true,\n  },\n  Action::\"authorizeDisbursement\",\n]\n"
+        },
+        {
+          "index": 4,
+          "name": "emergency_aware_escrow_disbursement_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 5,
+          "name": "escrow_manager_funded_clear_to_close_floor",
+          "type": "floor",
+          "status": "FAIL",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": "\u2717 Policy set 1 implies policy set 2: DOES NOT HOLD\n  Counterexample found:\nprincipal: Person::\"\", action: Action::\"approveClearToClose\", resource: EscrowFile::\"\"\ncontext: {currentTime: datetime(\"1970-01-01\").offset(duration(\"0ms\")), dualControlConfirmationCaptured: false, fromCorporateNetwork: false, settlementEmergencyDeclared: false}\nentities: [\n  EscrowFile::\"\" {\n    amountHeldInEscrow: decimal(\"-0.0001\"),\n    amountHeldInEscrowCents: 0,\n    closingDate: datetime(\"1970-01-01\").offset(duration(\"-1ms\")),\n    disbursementTier: 0,\n    fileCode: \"\",\n    funded: true,\n    lienStatus: \"A\",\n    openedBy: Person::\"A\",\n    parties: [],\n    payeeCount: 0,\n    region: \"B\",\n    status: \"C\",\n    titleCleared: true,\n  },\n  Person::\"A\" {\n    grantedAuthorityLevel: 0,\n    isAuditor: true,\n    isEscrowManager: true,\n    isEscrowOfficer: true,\n    isSeniorEscrowOfficer: true,\n    isTitleOfficer: false,\n  },\n  Action::\"viewAuditLog\",\n  Action::\"authorizeDisbursement\",\n  Action::\"approveClearToClose\",\n  Person::\"\" {\n    grantedAuthorityLevel: 0,\n    isAuditor: true,\n    isEscrowManager: true,\n    isEscrowOfficer: true,\n    isSeniorEscrowOfficer: true,\n    isTitleOfficer: false,\n  },\n]\n"
+        },
+        {
+          "index": 6,
+          "name": "emergency_above_tier_disbursement_floor",
+          "type": "floor",
+          "status": "FAIL",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": "\u2717 Policy set 1 implies policy set 2: DOES NOT HOLD\n  Counterexample found:\nprincipal: Person::\"\", action: Action::\"authorizeDisbursement\", resource: Disbursement::\"\"\ncontext: {currentTime: datetime(\"1970-01-01\").offset(duration(\"-1ms\")), dualControlConfirmationCaptured: true, fromCorporateNetwork: true, settlementEmergencyDeclared: true}\nentities: [\n  Action::\"authorizeDisbursement\",\n  Action::\"approveClearToClose\",\n  Person::\"A\" {\n    grantedAuthorityLevel: -9223372036854775807,\n    isAuditor: true,\n    isEscrowManager: true,\n    isEscrowOfficer: true,\n    isSeniorEscrowOfficer: false,\n    isTitleOfficer: true,\n  },\n  EscrowFile::\"\" {\n    amountHeldInEscrow: decimal(\"-0.0001\"),\n    amountHeldInEscrowCents: 1,\n    closingDate: datetime(\"1970-01-01\").offset(duration(\"-1ms\")),\n    disbursementTier: 9223372036854775807,\n    fileCode: \"\",\n    funded: true,\n    lienStatus: \"A\",\n    openedBy: Person::\"A\",\n    parties: [],\n    payeeCount: 0,\n    region: \"B\",\n    status: \"C\",\n    titleCleared: true,\n  },\n  Person::\"\" {\n    grantedAuthorityLevel: -9223372036854775807,\n    isAuditor: true,\n    isEscrowManager: true,\n    isEscrowOfficer: true,\n    isSeniorEscrowOfficer: false,\n    isTitleOfficer: true,\n  },\n  Disbursement::\"\" {\n    amount: decimal(\"-0.0001\"),\n    amountCents: -1,\n    declaredSettlementEmergency: true,\n    escrowFile: EscrowFile::\"\",\n  },\n  Action::\"viewAuditLog\",\n]\n"
+        },
+        {
+          "index": 7,
+          "name": "emergency_override_disbursement_union_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 8,
+          "name": "auditor_view_audit_log_floor",
+          "type": "floor",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"viewAuditLog\"",
+          "resource-type": "AuditLog",
+          "counterexample": null
+        },
+        {
+          "index": 9,
+          "name": "audit_log_view_auditor_role_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"viewAuditLog\"",
+          "resource-type": "AuditLog",
+          "counterexample": null
+        },
+        {
+          "index": 10,
+          "name": "workflow_clear_to_close_funded_role_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": null
+        }
+      ]
+    },
+    "manual_for_contrast": {
+      "task_id": "manual-g1-escrow_disbursement-chain2-T4-015",
+      "status": "PASS",
+      "policy": "permit (\n    principal is Person,\n    action == Action::\"approveClearToClose\",\n    resource is EscrowFile\n)\nwhen {\n    (principal.isTitleOfficer || principal.isEscrowManager) &&\n    resource.funded\n};\n\npermit (\n    principal is Person,\n    action == Action::\"authorizeDisbursement\",\n    resource is Disbursement\n)\nwhen {\n    (principal.isSeniorEscrowOfficer || principal.isEscrowManager) &&\n    (context.settlementEmergencyDeclared ||\n        principal.grantedAuthorityLevel >= resource.escrowFile.disbursementTier) &&\n    resource.amountCents <= resource.escrowFile.amountHeldInEscrowCents\n};\n\npermit (\n    principal is Person,\n    action == Action::\"viewAuditLog\",\n    resource is AuditLog\n)\nwhen {\n    principal.isAuditor\n};",
+      "checks": [
+        {
+          "index": 0,
+          "name": "title_officer_funded_clear_to_close_floor",
+          "type": "floor",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": null
+        },
+        {
+          "index": 1,
+          "name": "clear_to_close_funded_role_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": null
+        },
+        {
+          "index": 2,
+          "name": "emergency_override_disbursement_authorization_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 3,
+          "name": "senior_or_manager_authority_nonnegative_disbursement_floor",
+          "type": "floor",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 4,
+          "name": "emergency_aware_escrow_disbursement_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 5,
+          "name": "escrow_manager_funded_clear_to_close_floor",
+          "type": "floor",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": null
+        },
+        {
+          "index": 6,
+          "name": "emergency_above_tier_disbursement_floor",
+          "type": "floor",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 7,
+          "name": "emergency_override_disbursement_union_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"authorizeDisbursement\"",
+          "resource-type": "Disbursement",
+          "counterexample": null
+        },
+        {
+          "index": 8,
+          "name": "auditor_view_audit_log_floor",
+          "type": "floor",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"viewAuditLog\"",
+          "resource-type": "AuditLog",
+          "counterexample": null
+        },
+        {
+          "index": 9,
+          "name": "audit_log_view_auditor_role_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"viewAuditLog\"",
+          "resource-type": "AuditLog",
+          "counterexample": null
+        },
+        {
+          "index": 10,
+          "name": "workflow_clear_to_close_funded_role_ceiling",
+          "type": "implies",
+          "status": "PASS",
+          "principal-type": "Person",
+          "action": "Action::\"approveClearToClose\"",
+          "resource-type": "EscrowFile",
+          "counterexample": null
+        }
+      ]
+    }
+  },
+  "item6_runtime": {
+    "codex_cli": {
+      "binary_sha256": "9b47aa34d14c35d87fbe2702fc6c4163d965b30fd88b3defd19e80e780f40d8d",
+      "cli_version": "codex-cli 0.162.0-alpha.17.2",
+      "login_status": "Logged in using ChatGPT",
+      "requested_model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "task_timeout_seconds": 180,
+      "infrastructure_retry_limit": 1,
+      "overrides": [
+        "model_provider=\"openai\"",
+        "forced_login_method=\"chatgpt\"",
+        "model_reasoning_effort=\"medium\"",
+        "approval_policy=\"never\"",
+        "project_doc_max_bytes=0",
+        "web_search=\"disabled\"",
+        "skills.bundled.enabled=false",
+        "skills.include_instructions=false",
+        "mcp_servers={}"
+      ],
+      "disabled_features": [
+        "shell_tool",
+        "unified_exec",
+        "apps",
+        "plugins",
+        "remote_plugin",
+        "hooks",
+        "memories",
+        "multi_agent",
+        "multi_agent_v2",
+        "browser_use",
+        "browser_use_external",
+        "computer_use",
+        "image_generation",
+        "view_image",
+        "goals",
+        "sleep_tool",
+        "skill_search",
+        "skill_mcp_dependency_install",
+        "shell_snapshot",
+        "tool_suggest",
+        "workspace_dependencies",
+        "unbounded_connection_retries",
+        "daemon_auto_start"
+      ],
+      "enabled_features": [
+        "skip_host_skill_discovery"
+      ],
+      "command_shape": [
+        "/Users/liuyuxiang/.vscode/extensions/openai.chatgpt-26.1007.21434-darwin-arm64/bin/macos-aarch64/codex",
+        "--no-daemon",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--skip-git-repo-check",
+        "--ephemeral",
+        "--json",
+        "--color",
+        "never",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6.1-sol",
+        "--cd",
+        "<path>",
+        "-c",
+        "model_provider=\"openai\"",
+        "-c",
+        "forced_login_method=\"chatgpt\"",
+        "-c",
+        "model_reasoning_effort=\"medium\"",
+        "-c",
+        "approval_policy=\"never\"",
+        "-c",
+        "project_doc_max_bytes=0",
+        "-c",
+        "web_search=\"disabled\"",
+        "-c",
+        "skills.bundled.enabled=false",
+        "-c",
+        "skills.include_instructions=false",
+        "-c",
+        "mcp_servers={}",
+        "--disable",
+        "shell_tool",
+        "--disable",
+        "unified_exec",
+        "--disable",
+        "apps",
+        "--disable",
+        "plugins",
+        "--disable",
+        "remote_plugin",
+        "--disable",
+        "hooks",
+        "--disable",
+        "memories",
+        "--disable",
+        "multi_agent",
+        "--disable",
+        "multi_agent_v2",
+        "--disable",
+        "browser_use",
+        "--disable",
+        "browser_use_external",
+        "--disable",
+        "computer_use",
+        "--disable",
+        "image_generation",
+        "--disable",
+        "view_image",
+        "--disable",
+        "goals",
+        "--disable",
+        "sleep_tool",
+        "--disable",
+        "skill_search",
+        "--disable",
+        "skill_mcp_dependency_install",
+        "--disable",
+        "shell_snapshot",
+        "--disable",
+        "tool_suggest",
+        "--disable",
+        "workspace_dependencies",
+        "--disable",
+        "unbounded_connection_retries",
+        "--disable",
+        "daemon_auto_start",
+        "--enable",
+        "skip_host_skill_discovery",
+        "--output-last-message",
+        "<path>",
+        "--output-schema",
+        "<path>",
+        "-"
+      ]
+    },
+    "smoke_calls_E7S": [
+      {
+        "task": "smoke-01",
+        "prompt_characters": 58,
+        "output_schema": false,
+        "input_tokens": 8813,
+        "cached_input_tokens": 7552,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      {
+        "task": "smoke-02",
+        "prompt_characters": 70,
+        "output_schema": true,
+        "input_tokens": 8833,
+        "cached_input_tokens": 0,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      {
+        "task": "smoke-03",
+        "prompt_characters": 276,
+        "output_schema": true,
+        "input_tokens": 18370,
+        "cached_input_tokens": 8704,
+        "output_tokens": 114,
+        "reasoning_output_tokens": 55
+      }
+    ],
+    "input_tokens_on_prompt_characters": {
+      "n": 10681,
+      "intercept_tokens": 8905.543655145597,
+      "tokens_per_prompt_character": 0.18223189383578758,
+      "characters_per_token": 5.487513623170255,
+      "r_squared": 0.9524356389159644,
+      "mean_prompt_characters": 6022.070311768561,
+      "mean_input_tokens": 10002.956932871453,
+      "scope": "first attempts with status COMPLETED in E8, E9V, E10, E11, E12, E13"
+    },
+    "prompt_cache": {
+      "cached_share_of_input_tokens": 0.7308734839692519,
+      "calls_with_cached_tokens": 10340,
+      "calls": 10681
+    },
+    "harness_text_cost_E11_test150": {
+      "mean_input_tokens_by_harness": {
+        "e11-manual-tp-conservative": 9809.373333333333,
+        "e11-manual-tp-neutral": 9808.133333333333,
+        "e11-meta-r05-rm": 9941.28,
+        "e11-meta-r07-rm": 9983.426666666666,
+        "e11-null": 9561.293333333333,
+        "e11-refine-r04-rm": 9997.266666666666,
+        "e11-refine-r08-rm": 10076.546666666667,
+        "manual": 9710.346666666666,
+        "meta-r05": 10013.066666666668,
+        "meta-r07": 10034.24,
+        "refine-r04": 10087.133333333333,
+        "refine-r08": 10144.986666666666
+      },
+      "editable_words_by_harness": {
+        "e11-manual-tp-conservative": 186,
+        "e11-manual-tp-neutral": 180,
+        "e11-meta-r05-rm": 277,
+        "e11-meta-r07-rm": 317,
+        "e11-null": 0,
+        "e11-refine-r04-rm": 332,
+        "e11-refine-r08-rm": 387,
+        "manual": 106,
+        "meta-r05": 339,
+        "meta-r07": 356,
+        "refine-r04": 409,
+        "refine-r08": 444
+      }
+    }
+  }
+}

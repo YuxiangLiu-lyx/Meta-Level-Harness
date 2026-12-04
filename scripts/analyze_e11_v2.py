@@ -1,28 +1,17 @@
-"""E11 preregistered analysis (EXPLORATORY; post hoc hypotheses). No model call, no solver run.
+"""E11 mechanism analysis (exploratory; post hoc hypotheses, preregistered before any E11 call).
+No model call, no solver run.
 
   analyze_e11_v2.py --e11 E11-<date>-mechanism --e10 E10-20261126-test --output NEW_DIR
 
-Frozen with the E11 run, before the first E11 model call (see E11/preregistration.md).
-
-- **Outcomes.** Per scenario and unit: PASS (success); confirmed overdeny (at least one confirmed overdeny
-  counterexample); confirmed overgrant. Denominators are all 150 planned scenarios. A missing or
-  unresolved outcome stops the analysis.
-- **Contrasts.** Each contrast is a linear combination of unit means on the same 150 scenarios. The
-  units are E11 units and the E10 units used as comparators.
-- **Bootstrap.** A paired scenario bootstrap with harnesses fixed: 100,000 replicates, seed 20261127,
-  Python random.Random, one common scenario resample per replicate applied to every unit, and type-7
-  95% percentile intervals.
-- **Verdicts.** A directional component is 'supported' if its interval lies entirely on the predicted
-  side of 0, 'not supported' if it lies entirely on the other side, and 'inconclusive' otherwise.
-  A prediction with several components is supported only if every component is supported. It is not
-  supported if any component is not supported. Otherwise it is inconclusive.
-- **Also reported.** The generation-noise reference (E11 re-run controls minus their E10 results),
-  failure gates, and success by tier (descriptive).
+Specification: artifacts/experiments/E11-20261127-mechanism/preregistration.md.
+Outcomes are 0/1 per scenario and unit (success, confirmed overdeny, confirmed overgrant) over all planned
+scenarios; a missing or unresolved outcome stops the analysis. Contrasts mix E11 and E10 units, so each bootstrap
+replicate applies one common scenario resample to every unit of both experiments (harnesses fixed).
+Refuses an existing output directory.
 """
 import argparse
 from collections import Counter
 import json
-import math
 from pathlib import Path
 import random
 import statistics

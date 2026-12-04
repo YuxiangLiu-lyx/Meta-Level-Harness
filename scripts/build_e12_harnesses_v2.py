@@ -1,36 +1,22 @@
-"""E12 (H-note1) construction: harnesses d01-d08 from the design packet without note 1 (model calls).
+"""Build E12 harnesses d01-d08 from the design packet without note 1 (model calls).
 
-  build_e12_harnesses_v2.py --experiment E12-<date>-hnote1 --plan      # write construction_plan.json (no calls)
-  build_e12_harnesses_v2.py --experiment E12-<date>-hnote1 --dry-run   # print the plan (no calls)
-  build_e12_harnesses_v2.py --experiment E12-<date>-hnote1 --freeze freeze-g6   # execute (requires that freeze)
+  build_e12_harnesses_v2.py --experiment E12-<date>-hnote1 --plan              # write construction_plan.json (no calls)
+  build_e12_harnesses_v2.py --experiment E12-<date>-hnote1 --dry-run           # print the plan (no calls)
+  build_e12_harnesses_v2.py --experiment E12-<date>-hnote1 --freeze freeze-g6  # execute under that run freeze
 
-The user's G5 decision (2026-11-28), item 4b, amended by the G6 decision (2026-11-28) before any call.
+Each harness is one fresh, tool-free session, run serially in d order, with the shared Direct/refine-draft stage
+instruction and `<experiment>/packet/design_packet_no_note1.json`. The prompt must match
+`zero_call/prompt_identity.json`; the repeat ID enters only the task identity and cache key, never the prompt.
+Failures follow the E7 rule (build_harness_repeats.run_stage). Any stop status (auth failure, quota limit, tool
+event, unrecovered infrastructure failure) ends construction with interruption.json and exit status 3. The run
+freeze is checked before every attempt.
 
-- **Prompt.** Each harness is one fresh, tool-free session with the stage instruction shared by Direct and
-  refine-draft (`construction_v2.FIRST_INSTRUCTION`, no previous artifact). The design packet is
-  `<experiment>/packet/design_packet_no_note1.json`. The prompt is the E7 refine-draft/direct prompt with the
-  note-1 line removed (`<experiment>/zero_call/prompt_identity.json`, checked here before any call). The repeat
-  identity (d01-d08) enters only the task identity and cache key, never the prompt.
-- **Order.** d01, d02, ..., d08, serially.
-- **Failure rule.** The E7 rule, preregistered:
-  - a completed output that is invalid JSON, violates the harness schema, or exceeds 500 words is DESIGN_INVALID;
-    it is kept and replaced once (attempt a2);
-  - a timeout or transport failure without a final response gets one same-input retry (v1.1);
-  - a stage that fails twice yields no harness, and no substitute is drawn.
-- **Stops.** Any stop status ends construction at once (interruption.json, exit status 3): authentication failure,
-  usage or quota limit, a tool event, or an unrecovered infrastructure failure. The freeze is checked before every
-  attempt.
-- **Freeze.** `--freeze NAME` names the run freeze in the experiment directory (default `freeze`, the G5 run freeze).
-  The G6 run is `--freeze freeze-g6`; that freeze is checked before every attempt.
-- **After construction.** The script writes `construction_metrics.json` and the evaluation `spec.json`. The units are
-  the built harnesses in d order, followed by the same-batch controls of the G6 amendment (`CONTROLS`: Direct
-  r01-r03 and Manual, generation run g1), all interleaved by the runner's scenario-major order. The order seed is
-  2026112812; option_A with the test manifest and public inputs. `CONTROLS` must equal
-  `preregistration_g6_amendment.json`. It refuses to overwrite any output; existing harness files must be identical.
+Afterwards writes construction_metrics.json and the evaluation spec.json: built harnesses in d order, then CONTROLS,
+which must equal preregistration_g6_amendment.json. Never overwrites; existing harness files must be identical.
+The full rules are in the E12 preregistration and its G6 amendment.
 """
 import argparse
 import json
-from pathlib import Path
 import sys
 
 from build_harness_repeats import Stop, run_stage
@@ -45,7 +31,7 @@ REPEATS = [f'd{i:02}' for i in range(1, 9)]
 METHOD, STAGE = 'e12', 'draft'
 EVALUATION = {'order_seed': 2026112812, 'test_option': 'option_A', 'data_manifest': 'data/manifest_test_v2.json',
               'public_inputs': ['data/test_option_A.jsonl']}
-CONTROLS = ['direct-r01', 'direct-r02', 'direct-r03', 'manual']  # G6 amendment: same-batch controls (600 generations)
+CONTROLS = ['direct-r01', 'direct-r02', 'direct-r03', 'manual']  # same-batch controls (preregistration_g6_amendment.json)
 
 
 def load_packet(repo, base):

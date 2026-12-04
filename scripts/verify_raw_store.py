@@ -1,10 +1,9 @@
-"""Read-only SHA-256 verification of the external raw store after a location move.
+"""Verify the external raw store by SHA-256 after a location move (read-only).
 
-Every recorded hash claim that points into the raw store is collected from saved
-repository records and checked against the bytes at the current location. Nothing
-is written into the raw store or into any existing record; results go to a new
-output directory. Files under the published held-out split directory are counted by
-name only and their bytes are never read. No model, solver, or network is used.
+Collects every recorded hash claim that points into the raw store from saved repository records and checks it
+against the bytes at the current location. Results go only to a new output directory, never into the raw store or
+an existing record. Files under the held-out split directory are counted by name only; their bytes are never read.
+No model, solver, or network is used. See artifacts/maintenance/M0-20261126-raw-store-migration/report.md.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -117,7 +116,7 @@ def collect_claims(store):
                             continue
                         add('record_path_sha256_pair', rel_record, rel, value[pair], target)
 
-    # P1 export captured available bytes on 2026-11-11 for every external/upstream file.
+    # The P1 review bundle recorded the available bytes of every external/upstream file.
     bundle = load(BUNDLE + '/manifest.json')
     unmapped = []
     for entry in bundle['files']:

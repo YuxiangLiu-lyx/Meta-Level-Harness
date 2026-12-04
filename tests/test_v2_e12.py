@@ -1,4 +1,4 @@
-"""E12 (H-note1): principle rule (frozen E11 family plus the hyphen amendment) and its 4a count."""
+"""E12 principle rule (the frozen E11 pattern family plus hyphenated twins) and its count over the construction texts."""
 from pathlib import Path
 import sys
 import unittest

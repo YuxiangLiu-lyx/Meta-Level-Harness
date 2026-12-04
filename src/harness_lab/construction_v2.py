@@ -1,9 +1,9 @@
 """Protocol v2 harness construction: the E3 procedure, byte for byte, with repeat identity.
 
-The common block, stage instructions, output schemas, and design packet are those of
-E3 (scripts/build_harnesses.py in the E3 frozen snapshot). `verify_against_e3()` asserts
-byte equality against that snapshot and reconstructs every saved E3/E3R stage prompt.
-Repeat identity (r01..r08) enters the task identity and cache key, never the prompt.
+The common block, stage instructions, output schemas, and design packet are those of E3.
+`verify_against_e3()` asserts byte equality with the E3 frozen snapshot and reconstructs every
+saved E3/E3R stage prompt. Repeat identity (r01..r08) enters the task identity and cache key,
+never the prompt. The prompt constants below are frozen experimental inputs.
 """
 import ast
 import json
@@ -44,8 +44,8 @@ STAGES = {
                ('refine-revision', REFINE_REVISION_INSTRUCTION, HARNESS_SCHEMA, 'refine-draft')],
 }
 
-# Item 6. Drafted in Phase 0 and approved verbatim by the user at gate G0 (2026-11-26).
-# Frozen: any change requires a new protocol version. {max_words} = floor(0.5 * input words).
+# Frozen wording (docs/RESEARCH_PROTOCOL.md, section "Compression"); any change needs a new protocol version.
+# {max_words} = floor(0.5 * input words).
 COMPRESSION_INSTRUCTION = (
     "Compress the supplied final harness into a shorter final reusable harness for the same task, using the same common "
     "design packet. Keep the instructions and checks that matter most for producing correct policies, and remove "
@@ -97,16 +97,16 @@ def compression_prompt(packet, harness, template):
 E11_HARNESS_ID = re.compile(r'e11-(null|(meta|refine)-r0[1-8]-rm|manual-tp-(conservative|neutral))')
 E12_HARNESS_ID = re.compile(r'e12-d0[1-8]')
 E13_HARNESS_ID = re.compile(r'e13-[fn]0[1-6]')
+# E14: the saved refine-draft outputs of Refine r01-r08, used unchanged as Direct samples.
+E14_HARNESS_ID = re.compile(r'e14-draft-r0[1-8]')
 
 
 def harness_path(harness_id):
-    """Registry: r01 harnesses are the existing E3/E3R files; later repeats live in harnesses_v2.
+    """Map a harness ID to its file; unknown IDs raise ValueError.
 
-    E11 (exploratory, protocol v2.1) adds script-derived harnesses, all in harnesses_v2 under an
-    explicit allowlist of IDs. E12 (H-note1) adds the model-built e12-d01..e12-d08 the same way, and
-    E13 (confirmatory) adds e13-f01..e13-f06 (full packet) and e13-n01..e13-n06 (packet without note 1).
-    Every earlier ID maps exactly as before."""
-    if any(p.fullmatch(harness_id) for p in (E11_HARNESS_ID, E12_HARNESS_ID, E13_HARNESS_ID)):
+    r01 harnesses are the E3/E3R files and Manual is configs/manual.json. Later repeats, meta-compressed,
+    and the E11-E14 IDs (explicit patterns above) live in artifacts/harnesses_v2."""
+    if any(p.fullmatch(harness_id) for p in (E11_HARNESS_ID, E12_HARNESS_ID, E13_HARNESS_ID, E14_HARNESS_ID)):
         return Path('artifacts/harnesses_v2') / f'{harness_id}.json'
     if harness_id == 'manual':
         return Path('configs/manual.json')

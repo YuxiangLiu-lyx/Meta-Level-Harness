@@ -1,27 +1,14 @@
-"""E13 (confirmatory): extract exactly the 225 unused held-out scenarios, after the freeze and the G8 approval.
+"""Extract the 225 unused held-out scenarios for the confirmatory E13 run.
 
   prepare_e13_v2.py --experiment E13-<date>-confirm
 
-The user's G7 decision (2026-11-28), item 4a: "extract only after the freeze". This script refuses unless
+Refuses unless the run freeze (`build_e13_harnesses_v2.RUN_FREEZE`) checks, `g8_decision.json` records
+`"approved": true`, `data/unused225_ids_v2.json` recomputes from data/manifest.json minus test150 and matches the
+preregistered `ids_sha256`, the upstream split and archive hashes match data/manifest.json, and no output exists yet.
 
-- the E13 run freeze `<experiment>/freeze-g8.json` (`build_e13_harnesses_v2.RUN_FREEZE`) checks;
-- the user's G8 approval is recorded (`<experiment>/g8_decision.json`, `"approved": true`);
-- the ID record `data/unused225_ids_v2.json` recomputes from `data/manifest.json` minus test150 and its `ids_sha256`
-  equals the preregistered value in `<experiment>/preregistration.json`;
-- the upstream split metadata and the scenario archive match the hashes in `data/manifest.json`;
-- every chosen ID is a published held-out ID, and no output exists yet.
-
-Steps (the same construction as `prepare_test_v2.py` for E10):
-
-1. Extract only the chosen IDs' archive members into a new raw-store directory, `selected_scenarios_e13_v2/`. No
-   other held-out scenario is extracted; the 150 test scenarios are not re-extracted.
-2. Write the answer-free public inputs `data/e13_unused225.jsonl` (`id`, `requirements`, `schema`; the same
-   `data_v2.public_record` as every split) and the data manifest `data/manifest_e13_v2.json`, with split `unused225`
-   and material hashes. Both are held-out content and are listed in `.gitignore`.
-3. Write `<experiment>/data_preparation.json` (counts and hashes only).
-
-No scenario content is printed. Reference policies and verification plans stay in the raw store and are read only by
-the verifier.
+Same construction as prepare_test_v2.py: extracts only the chosen IDs to `selected_scenarios_e13_v2/` (test150 is
+not re-extracted), writes `data/e13_unused225.jsonl` and `data/manifest_e13_v2.json` (held-out content, gitignored),
+and writes `<experiment>/data_preparation.json` with counts and hashes only. Prints no scenario content.
 """
 import argparse
 from collections import Counter

@@ -1,29 +1,14 @@
-"""E11 G4-amendment subset analysis (EXPLORATORY; post hoc hypotheses). No model call, no solver run.
+"""E11 subset analysis, mechanism predictions M1-M4 (exploratory; preregistered before any E11 call).
+No model call, no solver run.
 
   analyze_e11_subset_v2.py --e11 E11-20261127-mechanism --e10 E10-20261126-test --output NEW_DIR
 
-Frozen, with the mechanism predictions (`<E11>/preregistration_g4_amendment.md`), before the subset
-rule was first run and before the first E11 model call.
-
-- **Partition.** S is `subset_ids` in `<E11>/subset/subset_rule_outputs.json`, the output of the frozen
-  requirement-text rule `scripts/e11_subset_rule_v2.py`. R is the other planned test scenarios.
-- **Outcomes.** These are the same per-scenario indicators as `analyze_e11_v2.py` (success, confirmed
-  overdeny, confirmed overgrant). The denominators are the scenarios of each partition.
-- **Descriptive tables.** Counts and rates on S, on R, and on all scenarios, for every E11 unit, E10
-  Manual, the 16 E10 automatic harnesses, and the E10 automatic mean.
-- **Effects.** Each effect is a fixed linear combination of unit rates; these are the main E11 contrasts.
-  Each is estimated within S, within R, and as the difference S - R, in percentage points.
-- **Bootstrap.** Stratified paired scenario bootstrap with harnesses fixed: 100,000 replicates, seed
-  2026112713, Python random.Random.
-  - In each replicate, |S| scenarios are drawn with replacement from S, and then |R| from R.
-  - The same draw is applied to every unit of both experiments.
-  - Intervals are 95% percentile intervals with type-7 quantiles.
-- **Mechanism predictions.** Each component is a directional claim about one of: the subset effect, the
-  rest effect, or the difference. Verdicts use the `analyze_e11_v2.py` rules.
-  - Supported: every component's interval is on the predicted side of 0.
-  - Not supported: any component's interval is entirely on the opposite side.
-  - Inconclusive: otherwise.
-  - Not estimable: a needed partition is empty.
+Specification: artifacts/experiments/E11-20261127-mechanism/preregistration_g4_amendment.md.
+S is `subset_ids` in `<E11>/subset/subset_rule_outputs.json` (frozen rule `e11_subset_rule_v2.py`); R is the
+other planned scenarios. Each effect is estimated within S, within R, and as S - R. The bootstrap is stratified
+because S is fixed by a text rule: each replicate resamples S and R separately at their own sizes, and applies
+that draw to every unit of both experiments. A prediction is 'not estimable' when a needed partition is empty.
+Refuses an existing output directory.
 """
 import argparse
 from collections import Counter

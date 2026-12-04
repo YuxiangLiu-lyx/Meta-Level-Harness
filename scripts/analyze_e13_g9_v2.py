@@ -1,30 +1,23 @@
-"""E13 analysis under deviation E13-D1 (the user's G9 decision, 2026-11-29; `<experiment>/g9_deviation.json`).
+"""E13 confirmatory analysis under deviation E13-D1 (excluded unevaluable scenario). No model call, no solver run.
 
   analyze_e13_g9_v2.py --experiment E13-20261128-confirm --principle-results FILE --reconciliation FILE --output NEW_DIR
 
-No model call, no solver run. The preregistered analysis (`analyze_e13_v2.confirm`) stops on an unresolved outcome.
-All 14 units of one scenario, policy_underwriting-chain2-T3-011, are unresolved because check 0 of its published
-verification plan has an empty action and resource type, which the pinned Cedar CLI rejects for every candidate
-(`stop_unresolved_diagnosis.json`). Before any C1-C4 result was computed, the user decided:
+Deviation record: artifacts/experiments/E13-20261128-confirm/g9_deviation.json.
+The frozen `analyze_e13_v2.confirm` stops on an unresolved outcome, and every unit of the `EXCLUDED` scenario is
+unresolved because its verification plan cannot run. So:
 
-- **Primary (the deviation).** The preregistered C1-C4 and every descriptive contrast of `analyze_e13_v2.confirm`, on
-  the 224 resolved scenarios (S = 52, R = 172). `core` is a line-by-line copy of the frozen `confirm` body that takes
-  the indicator rows as input, so that the only change is the scenario set; with nothing excluded it equals the frozen
-  function (tests/test_v2_e13_g9.py). Same estimators, seed (2026112821), replicates (100,000), and verdict rules.
-- **Sensitivity S225 (descriptive; no verdict).** All 225 scenarios, with the 14 units of the excluded scenario
-  counted as not successful. Success only: the unresolved check is an overdeny-type check, so overdeny on that
-  scenario cannot be determined. The scenario adds 0 to every sum of paired success differences, so each mean success
-  difference equals the primary estimate times 224/225 (on S, 52/53); the absolute rates change through the
-  denominator. The script checks these identities.
-- **G9 descriptive table.** The principle presence rate pooled over E12 and E13 (E12: e12-d01..d08 against the
-  refine-draft comparison group of E12; E13: n against f), with the Newcombe interval as description; and confirmed
-  overdeny on S of the E13 n harnesses with and without the principle (per harness, group means, and the difference
-  with a paired scenario bootstrap on S, harnesses fixed).
+- Primary: C1-C4 and the descriptive contrasts on the remaining scenarios. `core` copies the frozen `confirm` body
+  but takes indicator rows as input, so only the scenario set changes; with nothing excluded it equals `confirm`
+  (tests/test_v2_e13_g9.py). Same estimators, seed, replicates, and verdict rules.
+- Sensitivity S225 (descriptive): all scenarios, with the excluded one counted as not successful. Success only,
+  because the unresolved check is overdeny-type. That scenario adds 0 to every paired success difference, so each
+  mean difference is the primary estimate times kept / all scenarios; the script checks these identities.
+- Descriptive table: principle presence pooled over E12 and E13, and overdeny on S of the E13 n harnesses with and
+  without the principle.
 
-The script refuses unless `g9_deviation.json` has the pinned SHA-256; the reconciliation report
-(`reconcile_e13_g9_v2.py`) passed for the same deviation; the principle results are the pinned E13 C5 results; the
-dropped records are exactly the unresolved records of the excluded scenario; and (from the command line) the freezes
-freeze-g8, freeze-eval, and freeze-analysis-g9 check. Outputs go to a new directory.
+Refuses unless g9_deviation.json, the E12 and E13 principle results match their pinned SHA-256, the reconciliation
+report passed for this deviation, the dropped records are exactly the excluded scenario's unresolved records, and
+(from the command line) the freezes in FREEZES check. Refuses an existing output directory.
 """
 import argparse
 import json
@@ -183,7 +176,7 @@ def sensitivity(rows, scenarios, subset_ids, methods, primary, excluded=EXCLUDED
 
 
 def principle_table(e12_results, e13_principle):
-    """G9 item 5: principle presence, E12 and E13 and pooled (description)."""
+    """Principle presence in E12, E13, and pooled (descriptive)."""
     rows = {'E12': {'n': [e12_results['e12']['present'], e12_results['e12']['n']],
                     'f': [e12_results['refine_drafts']['present'], e12_results['refine_drafts']['n']],
                     'n_group': 'e12-d01..d08 (packet without note 1)',
@@ -202,7 +195,7 @@ def principle_table(e12_results, e13_principle):
 
 
 def n_overdeny_on_subset(rows, scenarios, subset_ids, methods, present):
-    """G9 item 5: confirmed overdeny on S of the E13 n harnesses with and without the principle (description)."""
+    """Confirmed overdeny on S of the E13 n harnesses with and without the principle (descriptive)."""
     K = frozen.EXPERIMENT_KEY
     S = e11_subset.partition(scenarios, subset_ids)['subset']
     with_p = [h for h in methods['n'] if present[h]['present']]

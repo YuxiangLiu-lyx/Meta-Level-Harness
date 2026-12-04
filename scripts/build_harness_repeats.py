@@ -1,25 +1,17 @@
-"""Protocol v2: independent construction repeats with the exact E3 procedure.
+"""Protocol v2 construction repeats with the exact E3 procedure, one fresh session per stage.
 
-Each repeat is a fresh session per stage: same common block, same stage instructions,
-same design packet bytes, same schemas, no evaluation between stages. Byte equality
-with the E3 frozen snapshot is asserted before any call. Repeat identity is part of the
-task identity and cache key; existing E3/E3R harnesses are r01 and are never rebuilt.
-
-Construction failure rule (preregistered): a completed output that is invalid JSON,
-violates the harness schema, or exceeds the word limit is DESIGN_INVALID, is kept, and
-is replaced by one fresh attempt with a new attempt ID (a2); at most one replacement per
-stage. Timeouts/transport failures without a final response follow the v1.1 rule (one
-same-input retry per attempt). If a stage fails twice, that repeat yields no harness and
-its dependent stage is not run; no further substitute is drawn.
-
-Usage:
   build_harness_repeats.py --experiment E7-<date>-construction --plan        # write plan.json (no calls)
   build_harness_repeats.py --experiment E7-<date>-construction --dry-run     # print the plan
   build_harness_repeats.py --experiment E7-<date>-construction               # execute (requires freeze.json)
+
+Byte equality with the E3 frozen snapshot is asserted before any call. Repeat identity enters the task
+identity and cache key, never the prompt; the E3/E3R harnesses are r01 and are never rebuilt.
+Failure rule: an invalid output is DESIGN_INVALID, kept, and replaced once by a fresh attempt (a2). A stage
+that fails twice leaves its repeat without a harness, and no substitute is drawn.
+Specification: docs/RESEARCH_PROTOCOL.md (section "Construction repeats").
 """
 import argparse
 import json
-from pathlib import Path
 import sys
 
 from harness_lab.backend import digest, write_json
@@ -28,7 +20,7 @@ from harness_lab.construction_v2 import PACKET, REPEAT_IDS, STAGES, harness_path
 from harness_lab.env_v2 import LEDGER, REPO, RUNTIME, load, require_v2_environment
 from harness_lab.protocol import check_freeze
 
-# Preregistered E7 scope: Meta r02-r08, Refine r02-r08, Direct r02-r03 (about 30 calls).
+# Preregistered E7 scope (30 logical stages).
 DEFAULT_SCOPE = {'meta': REPEAT_IDS[1:], 'refine': REPEAT_IDS[1:], 'direct': REPEAT_IDS[1:3]}
 METHOD_ROTATION = ['meta', 'refine', 'direct']
 
@@ -54,8 +46,7 @@ class Stop(Exception):
 
 def run_stage(backend, experiment, base, packet, method, repeat, stage, instruction, schema, previous, log, max_words=None,
               freeze=None):
-    """One logical stage (E7 failure rule). `freeze` is the freeze file checked before every attempt; the default,
-    `<base>/freeze.json`, is the E7 behaviour. E12 passes its G6 run freeze (G6 decision, 2026-11-28)."""
+    """One logical stage under the E7 failure rule. `freeze` (default `<base>/freeze.json`) is checked before every attempt."""
     task_id = f'{method}-{repeat}-{stage}'
     prompt = stage_prompt(packet, instruction, previous)
     attempts = []
@@ -148,7 +139,7 @@ def main():
         return 3
     rows = [json.loads(x) for x in results_path.read_text().splitlines()]
     stage_rows = [o for o in outcomes if 'attempts' in o]
-    # Construction failure is a method-level result (G0): reported per method, never repaired.
+    # Construction failure is a method-level result: reported per method, never repaired.
     per_method = {}
     for method in sorted({i['method'] for i in plan}):
         items = [i for i in plan if i['method'] == method]

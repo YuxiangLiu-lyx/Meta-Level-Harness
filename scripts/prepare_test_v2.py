@@ -1,23 +1,15 @@
-"""Protocol v2 Phase 2: extract exactly the frozen test sample's held-out scenarios (after G2).
+"""Extract exactly the frozen test sample's held-out scenarios into the raw store.
 
   prepare_test_v2.py --experiment E10-<date>-test
 
-Run only after the user approved the test configuration at G2 and the configuration
-freeze `<experiment>/freeze-config.json` exists and checks. Steps:
+Refuses unless `<experiment>/freeze-config.json` checks, `g2_decision.json` approves the option in
+`spec.json`, and the spec's units, test-ID hash, and harness file hashes equal
+E8A/test_configuration_proposed.json. Also checks the upstream split and archive hashes against
+data/manifest.json and that every chosen ID is a published held-out ID.
 
-1. Check the configuration: `<experiment>/g2_decision.json` approves the option named in
-   `<experiment>/spec.json`; the spec's units, the test-ID hash, and every harness file
-   hash equal `E8A/test_configuration_proposed.json`.
-2. Check the upstream split metadata and scenario archive hashes against data/manifest.json,
-   and that every chosen ID is a published held-out ID.
-3. Extract only the chosen IDs' scenario directories into a new raw-store directory
-   (`selected_scenarios_test_v2/`). No other held-out scenario is extracted or opened.
-4. Write the answer-free public inputs (`data/test_<option>.jsonl`, same construction as
-   every other split) and a separate data manifest (`data/manifest_test_v2.json`) with
-   material hashes. Existing files, manifests, and directories are never overwritten.
-
-No scenario content is printed. Reference policies and verification plans stay in the
-raw store and are read only by the verifier.
+Extracts only the chosen IDs to `selected_scenarios_test_v2/`, then writes the answer-free public inputs
+(`data/test_<option>.jsonl`) and `data/manifest_test_v2.json`. Never overwrites existing outputs and prints no
+scenario content. Reference policies and verification plans stay in the raw store for the verifier only.
 """
 import argparse
 from collections import Counter

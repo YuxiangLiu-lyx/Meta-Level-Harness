@@ -1,5 +1,26 @@
 # Research protocol
 
+## Reader's guide
+
+This guide was added on 2026-12-01 (M4). It is not part of any frozen protocol text.
+
+This file is the study protocol, written as the study went. Each section was added before the work it governs. It is kept unchanged as a record, including its amendments and later corrections. Read it in order:
+
+- **First round (v1/v1.1, E0–E5).** From "Question and hypothesis" through "P1 post-hoc analysis".
+- **Protocol v2 (from 2026-11-26).** "Protocol v2" and its subsections. They cover data, test samples, construction repeats, compression, evaluation, the runner, the preregistered analysis, gates, and stop conditions. After them come the gate decisions G0–G3, in date order.
+- **Follow-up experiments.** E11 (mechanism), E12 (design-packet note 1), E13 (confirmatory), and the verification-plan executability rule added after E13.
+
+Terms used throughout:
+
+- **Gate (G0–G9).** A point where the user approved the next step before any model call.
+- **Freeze.** A JSON list of file hashes, plus a snapshot zip, taken before a run.
+- **S and R.** S is the set of scenarios selected by the frozen E11 subset rule; R is the rest.
+- **Overgrant and overdeny.** Semantic failures with a confirmed counterexample in that direction.
+
+Results are in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) and the reports it links. The current status is in [STATE.md](STATE.md).
+
+---
+
 Protocol: `v1` (generation/evaluation implementation frozen for E2). User-facing date: 2026-11-10, America/New_York.
 
 ## Question and hypothesis
@@ -429,3 +450,14 @@ From E14 on, after the scenarios of an experiment are extracted and before its e
 Action and entity names that do not occur in the scenario's schema text are reported as warnings. A failure is a stop condition: the experiment stops before the evaluation freeze and the user decides how to handle the scenario, before any evaluation result exists. The report lists scenario IDs, check indices, check types, and problem codes only.
 
 The rule follows deviation E13-D1, whose plan defect this scan detects. On the plans of the earlier v2 data (design20 and validation100: 120 scenarios; test150) the scan reports no failure and no warning; on the E13 plans it reports exactly `policy_underwriting-chain2-T3-011` (`tests/test_v2_plan_scan.py`).
+
+### E14 supplementary Direct experiment (requested 2026-12-03; post hoc, frozen before any call)
+
+E14 (`artifacts/experiments/E14-20261203-direct8/`, preregistration `preregistration.md` and `.json`) is an exploratory supplement requested by the user after E13 and the G9 decision. It gives Direct 8 harnesses, as many as Meta and Refine, and evaluates them next to a same-batch Manual anchor. Earlier results do not change.
+
+- **Direct harnesses.** The saved refine-draft outputs of Refine r01 (E3) and r02-r08 (E7), used unchanged as `e14-draft-r01..r08`. A draft stage uses the Direct prompt. Before saving, `scripts/e14_drafts_v2.py` checked that every draft's prompt, packet, stage instruction, output schema, and same-batch runtime equal the Direct ones byte for byte (`E14/zero_call/draft_identity.json`). `construction_v2.harness_path` registers the 8 IDs; every earlier ID maps as before.
+- **Evaluation.** The 8 drafts and Manual on test150, one interleaved scenario-major batch, order seed 2026120314: 9 × 150 = 1,350 generations. The verification-plan executability scan passed on all 150 scenarios before the freeze.
+- **Predictions.** P1: mean Direct success − same-batch Manual < 0 (E10 two-level bootstrap; E11 verdict rule). P2: Direct − Manual (E14) next to Meta − Manual and Refine − Manual (E10), description only, labelled cross-batch. Descriptive results on the E11 subset and the rest, and per harness. Analysis `scripts/analyze_e14_v2.py`, 100,000 replicates, seed 2026120315.
+- **Cap amendment (disclosed).** The v2 cap rises from 11,000 to 12,200 attempts (`configs/runtime_v2.json`). The ledger stands at 10,753; E14 plans 1,350 generations (12,103 in all), which leaves 97 attempts for infrastructure retries. Cache re-runs of earlier v2 experiments stop at the freeze or cache check before any call, as before.
+- **Gates.** G10 after the freeze (`E14/freeze.json`): no call before the user's approval. After approval: the run, the integrity check, and the analysis, then G11.
+- **Infrastructure changes.** New scripts only, plus the registry entry above, the cap, and the freeze metadata (E14 seeds; `plan_executability_scan.json` as an experiment file).

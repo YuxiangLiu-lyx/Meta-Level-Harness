@@ -1,10 +1,8 @@
-"""Protocol v2.1 harness handling: an explicit null-harness case for E11 (exploratory).
+"""Protocol v2.1 harness handling: accept the exact null harness (no instruction blocks, no checklist).
 
-The v1 validator (`protocol.validate_harness`) rejects a harness with zero editable words, and
-`protocol.generation_input` validates every harness before building the model input. E11-NH needs
-a harness with no instruction blocks and no checklist. This module adds exactly that one case and
-delegates every other harness to the unchanged v1 functions, so their behaviour and the generated
-model input stay byte-identical. `protocol.py` itself is not modified.
+The v1 validator rejects a harness with zero editable words, but E11 needs one. This module handles
+only that case and delegates every other harness to the unchanged v1 functions in protocol.py, so
+their model input stays byte-identical.
 """
 import json
 
@@ -28,8 +26,7 @@ def validate_harness_v21(harness):
 
 
 def generation_input_v21(scenario, harness, public):
-    """Model input. For the exact null harness the same JSON construction as `protocol.generation_input`
-    is used without the non-empty word check; every other harness goes through the v1 function."""
+    """Model input: the v1 JSON construction, minus its non-empty word check for the exact null harness only."""
     if not is_null_harness(harness):
         return generation_input(scenario, harness, public)
     value = {'public_instructions': public, 'harness': harness}

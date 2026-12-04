@@ -1,4 +1,4 @@
-"""E12 (H-note1) design: packet without note 1, prompt identity, construction runner (fake CLI), primary statistics."""
+"""E12 design: packet without note 1, prompt identity, construction runner (fake CLI), primary statistics."""
 import json
 from pathlib import Path
 import sys

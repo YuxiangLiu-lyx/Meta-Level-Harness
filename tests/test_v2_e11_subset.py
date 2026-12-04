@@ -1,4 +1,4 @@
-"""E11 G4 amendment: requirement-text subset rule and subset analysis (synthetic data only)."""
+"""E11 requirement-text subset rule and subset analysis (synthetic data only)."""
 from pathlib import Path
 import sys
 import unittest
@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import analyze_e11_subset_v2 as sub
 import e11_subset_rule_v2 as rule
 
-# Obviously fictional fixture (sanitized before push, M3, 2026-11-28): no benchmark scenario uses this domain.
+# Fictional fixture: no benchmark scenario uses this domain, so no real requirement text is kept here.
 ROLES = ['wizards', 'apprentices', 'gargoyles', 'moon clerks']
 
 SCENARIO = ("The cloud tower manages enchanting spellbooks.\n\n"

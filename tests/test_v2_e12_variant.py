@@ -1,4 +1,4 @@
-"""E12 G6 amendment: the broader descriptive principle variant (semicolon-crossing windows; never decides a verdict)."""
+"""E12 descriptive principle variant: match windows may cross semicolons. It never decides a verdict."""
 from pathlib import Path
 import sys
 import unittest

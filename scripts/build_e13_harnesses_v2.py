@@ -1,33 +1,19 @@
-"""E13 (confirmatory) construction: e13-f01..f06 (full packet) and e13-n01..n06 (packet without note 1).
+"""Build E13 harnesses e13-f01..f06 (full packet) and e13-n01..n06 (packet without note 1) (model calls).
 
   build_e13_harnesses_v2.py --experiment E13-<date>-confirm --plan      # packet copy, prompt identity, plan (no calls)
   build_e13_harnesses_v2.py --experiment E13-<date>-confirm --dry-run   # print the plan (no calls)
-  build_e13_harnesses_v2.py --experiment E13-<date>-confirm             # execute (after G8 approval; checks freeze-g8.json)
+  build_e13_harnesses_v2.py --experiment E13-<date>-confirm             # execute (needs RUN_FREEZE and g8_decision.json)
 
-The user's G7 decision (2026-11-28), item 4b.
+Each harness is one fresh, tool-free Codex session with the shared Direct/refine-draft stage instruction. `f` uses
+artifacts/design_packet.json and must reproduce the recorded E7 prompt; `n` uses the E12 packet, copied byte for
+byte into the experiment, and must reproduce the E12 prompt. The repeat ID enters only the task identity and cache
+key, never the prompt. Both kinds run in one batch in ABBA order (ORDER) under the E7 failure rule; any stop status
+ends construction with interruption.json and exit status 3.
 
-- **Prompt.** Each harness is one fresh, tool-free Codex session with the stage instruction shared by Direct and
-  refine-draft (`construction_v2.FIRST_INSTRUCTION`, no previous artifact).
-  - `f`: the full design packet `artifacts/design_packet.json`. The prompt must equal the recorded E7 refine-draft
-    and Direct prompt (sha256 `12517183…`).
-  - `n`: the E12 packet without note 1, copied byte for byte to `<experiment>/packet/design_packet_no_note1.json`
-    (sha256 `d8c04302…`). The prompt must equal the E12 prompt (sha256 `c213afbe…`).
-  - The repeat identity enters only the task identity and the cache key, never the prompt.
-- **Order (one batch, interleaved).** ABBA by pair: f01 n01 n02 f02 f03 n03 n04 f04 f05 n05 n06 f06. Each method is
-  first in three pairs, and both methods have the same mean position (6.5).
-- **Failure rule.** The E7 rule, unchanged: a completed output that is invalid JSON, violates the harness schema, or
-  exceeds 500 words is DESIGN_INVALID; it is kept and replaced once (a2). A timeout or transport failure without a
-  final response gets one same-input retry (v1.1). A stage that fails twice yields no harness, and no substitute is
-  drawn.
-- **Stops.** Any stop status ends construction at once (interruption.json, exit status 3). The run freeze
-  `<experiment>/freeze-g8.json` (RUN_FREEZE) is checked before every attempt. It supersedes `freeze.json`, under
-  which no call was made, because the G8 decision added a C5 rule. Execution also requires the user's G8 approval
-  (`<experiment>/g8_decision.json` with `"approved": true`).
-- **After construction.** `construction_metrics.json` and the evaluation `spec.json`. The units are the built `f`
-  harnesses (f01..f06), the built `n` harnesses (n01..n06), `manual`, and `e11-manual-tp-conservative` (Manual plus
-  the frozen E11 conservative block), all with generation run g1 on the split `unused225`, interleaved by the
-  runner's scenario-major order with order seed 2026112820. The two control harness files must have their frozen
-  hashes. Nothing is overwritten.
+Execution refuses unless RUN_FREEZE checks (also before every attempt) and g8_decision.json records
+`"approved": true`. Afterwards writes construction_metrics.json and spec.json: built f, built n, then the two CONTROLS
+(checked against their frozen hashes), generation run g1 on `unused225`. Never overwrites. The full rules are in the
+E13 preregistration and preregistration_g8_amendment.md.
 """
 import argparse
 import json
@@ -51,7 +37,7 @@ PROMPT_SHA256 = {'f': '125171830baf3ba9f17efb86e9f948b49b459fd49ad6f51f7853be72a
 CONTROLS = {'manual': '5c5f32c9fad523a5563f5d69f0da1d150ec814713f6456d5736a47999bb8a92f',
             'e11-manual-tp-conservative': 'cc9bcd1a09012e3004e598609fd7720129ff6857e96177613e467faf05b0d567'}
 SPLIT = 'unused225'
-RUN_FREEZE = 'freeze-g8.json'  # G8 decision (2026-11-28); supersedes freeze.json (no call under it)
+RUN_FREEZE = 'freeze-g8.json'  # supersedes freeze.json, under which no call was made
 EVALUATION = {'order_seed': 2026112820, 'split': SPLIT, 'data_manifest': 'data/manifest_e13_v2.json',
               'public_inputs': ['data/e13_unused225.jsonl']}
 
