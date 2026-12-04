@@ -1,18 +1,36 @@
-# Current status (2026-12-03)
+# Current status (2026-12-04)
 
 ## Summary
 
-- **E14 is frozen and awaits approval (G10).** On 2026-12-03 the author requested one supplement, E14: Direct with 8 harnesses (the unchanged Refine r01-r08 drafts) and Manual on test150, 1,350 planned generations. Its predictions, plan, and analysis are frozen in `artifacts/experiments/E14-20261203-direct8/freeze.json`. No E14 call has been made; nothing runs before the author approves.
-- **Earlier experiments are finished.** The last model calls were the E13 confirmatory run (2026-11-29). The experiment phase had ended on 2026-11-30; E14 is the author's new decision.
-- **Model attempts used.** First round: 110 of 120 (`artifacts/task_ledger.jsonl`). Protocol v2: 10,753 of 12,200 (`artifacts/task_ledger_v2.jsonl`). The cap rose from 11,000 for E14 (disclosed in the protocol).
+- **E14R is finished and analyzed; G11 decided (2026-12-04).**
+  - **What E14 is.** A supplement requested on 2026-12-03: Direct with 8 harnesses (the unchanged Refine r01-r08 drafts) and Manual on test150, 1,350 generations.
+  - **E14 was aborted.** Its first run stopped after 55 seconds on a "429 Too Many Requests", and the author aborted it. Its 5 scored entries are discarded unanalyzed ([E14 report](../artifacts/experiments/E14-20261203-direct8/report.md)).
+  - **E14R.** It reran the same frozen plan, predictions, and analysis from the start (freeze `92ce9c30…`), under a disclosed amendment that retries a 429 up to 4 times after 10-40 minute waits.
+  - **The run.** 2026-12-04, 03:34-10:58 UTC. All 1,350 entries were scored, and the integrity check passed.
+    - 12 attempts hit a 429, and each was cleared by its first 10-minute retry.
+    - 3 attempts timed out (one while the host slept), and each was recovered by the standard infrastructure retry.
+    - 0 tool events.
+  - **Results.** Direct mean success 30.75% and same-batch Manual 37.33%.
+    - **P1 supported.** Direct − Manual −6.58 pp [−12.33, −1.25].
+    - **The subset.** The gap is on the "only when" subset S (−21.96 pp) rather than on R (−1.55 pp).
+  - **Reports.** The [E14R report](../artifacts/experiments/E14R-20261203-direct8/report.md) and the [E14RA analysis](../artifacts/experiments/E14RA-20261204-direct8-analysis/report.md).
+  - **G11 decisions.**
+    - The E14 and E14R held-out files were archived to the raw store and verified.
+    - A post hoc, cross-batch supplement compares each draft (E14R) with the Refine revision built from it (E10). Pooled draft − revision success is +3.58 pp [+0.25, +7.50]; with each batch's Manual as anchor, +2.92 [−2.00, +8.17]. Pairs r05, r06, and r08 differ most on S.
+    - Everything was committed locally on branch `cleanup`. Nothing is pushed.
+- **Earlier experiments are finished.** Before E14, the last model calls were the E13 confirmatory run (2026-11-29). The experiment phase had ended on 2026-11-30; E14 is the author's new decision. The last model call is the final E14R entry (2026-12-04, 10:58 UTC).
+- **Model attempts used.** First round: 110 of 120 (`artifacts/task_ledger.jsonl`). Protocol v2: 12,125 of 12,400 after E14R (`artifacts/task_ledger_v2.jsonl`): 10,753 before E14, plus 6 for E14, 1 smoke call, and 1,365 for E14R. The cap rose from 11,000 to 12,200 for E14 and to 12,400 for E14R (both disclosed in the protocol).
 - **Last pushed commit.** `538cbe2`, the E13 run and analysis.
 
-## Not committed yet
+## Committed locally, not pushed (branch `cleanup`)
+
+Two local commits are not pushed: `fbba07f` (P2, M4, and the E14 preparation) and the G11 commit that holds this page.
 
 - **P2 reviewer-response analyses.** These are in `artifacts/posthoc/P2-reviewer-responses/`, `scripts/posthoc_reviewer_p2_v2.py`, and `tests/test_v2_posthoc_p2.py`. They are post hoc, made no model calls, and await the author's review. The summary is in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md).
 - **The full-history held-out scan after the E13 push.** File: `artifacts/experiments/E13-20261128-confirm/heldout_scan_history-g9.json`. It found the same 4 known paths as before and no commit-message matches.
 - **M4 repository cleanup.** It is on branch `cleanup`; see [its report](../artifacts/maintenance/M4-cleanup/report.md).
-- **E14 preparation.** Made on the same working tree, after M4. New files: the E14 folder, `artifacts/harnesses_v2/e14-draft-r01..r08.json`, `scripts/e14_drafts_v2.py`, `scripts/analyze_e14_v2.py`, and `tests/test_v2_e14.py`. Changed files: `src/harness_lab/construction_v2.py` (E14 harness IDs), `scripts/freeze_v2.py` (E14 seeds and one experiment file), `configs/runtime_v2.json` (cap), `tests/test_v2_env.py` (cap), `docs/RESEARCH_PROTOCOL.md` (E14 section), and `.gitignore` (E14 held-out files).
+- **E14 abort, E14R, and E14RA (the G11 commit).** `aborted.json`, `report.md`, the run files, and `excluded_from_git.json` in the E14 folder; the E14R folder (preparation, run files, report, and `excluded_from_git.json`); the E14RS smoke folder; the E14RA analysis folder with its supplement; `scripts/smoke_e14r_v2.py`, `scripts/posthoc_e14_pairs_v2.py`, `tests/test_v2_rate_limit.py`, and `tests/test_v2_e14_pairs.py`. Changed: `src/harness_lab/backend_v2.py` (429 retry), `scripts/run_policies_v2.py`, `scripts/check_batch_integrity_v2.py`, `scripts/freeze_v2.py`, `configs/runtime_v2.json` (rule and cap), four test files, the protocol, and `.gitignore`.
+- **E14 preparation (in `fbba07f`).** Made on the same working tree, after M4. New files: the E14 folder, `artifacts/harnesses_v2/e14-draft-r01..r08.json`, `scripts/e14_drafts_v2.py`, `scripts/analyze_e14_v2.py`, and `tests/test_v2_e14.py`. Changed files: `src/harness_lab/construction_v2.py` (E14 harness IDs), `scripts/freeze_v2.py` (E14 seeds and one experiment file), `configs/runtime_v2.json` (cap), `tests/test_v2_env.py` (cap), `docs/RESEARCH_PROTOCOL.md` (E14 section), and `.gitignore` (E14 held-out files).
 
 ## Where things are
 
@@ -25,7 +43,7 @@
 These files stay on disk for the runner and the analyses, but are listed in `.gitignore`:
 
 - the held-out inputs and manifests;
-- the E10–E13 task records and score files;
+- the E10–E14R task records and score files;
 - the snapshots that contain held-out inputs;
 - the subset evidence.
 
@@ -36,6 +54,7 @@ Each record below lists file hashes and a verified copy in the external raw stor
 - `artifacts/experiments/E11-20261127-mechanism/excluded_from_git.json` and `excluded_from_git-scores.json`
 - `artifacts/experiments/E12-20261128-hnote1/excluded_from_git.json`
 - `artifacts/experiments/E13-20261128-confirm/excluded_from_git.json`
+- `artifacts/experiments/E14-20261203-direct8/excluded_from_git.json` and `artifacts/experiments/E14R-20261203-direct8/excluded_from_git.json`
 
 ## Freezes and the working tree
 
@@ -58,7 +77,7 @@ The M4 cleanup (2026-12-01) changed or moved the files listed below. Every freez
 
 ## Open items
 
-- **E14.** The author approves or changes the frozen plan at G10 (`artifacts/experiments/E14-20261203-direct8/preregistration.md`).
+- **After G11.** Whether to push the local commits and whether to take any further step. The poster is unchanged, by instruction.
 - **P2 and M4.** The author reviews them and decides whether to commit.
 - **The M4 held-out scan.** It found 2 matches of one generic Cedar 6-gram in the E1 control line that `scripts/archive/sanity.py` and `scripts/sanity_v2.py` have contained since 2026-11-11. M4 did not add them, and they await the author's decision. See the M4 report.
 - **Known evidence gap.** 61 first-round solver-log hashes are unavailable ([P1](../artifacts/posthoc/P1-20261111-midreport/report.md)). This cannot be repaired.

@@ -1,0 +1,99 @@
+{
+  "experiment_id": "E14R-20261203-direct8",
+  "status": "EXPLORATORY supplement; post hoc; a rerun of the frozen E14 preregistration from the start",
+  "requested": "2026-12-03, by the user, after E14 stopped on a 429 rate limit",
+  "inherits": {
+    "preregistration_md": {
+      "path": "artifacts/experiments/E14-20261203-direct8/preregistration.md",
+      "sha256": "56475e20742a21be3f984e39ce8a660ce4020c14e61c38f9460c087627b3f203"
+    },
+    "preregistration_json": {
+      "path": "artifacts/experiments/E14-20261203-direct8/preregistration.json",
+      "sha256": "35aef2b10427a2e6517a9dcca950de0a961c9438d0380b26a7ced87e3c6a63fc"
+    },
+    "note": "Every harness, unit, scenario, outcome, prediction (P1, P2), descriptive result, bootstrap setting, and limitation is that of E14, unchanged."
+  },
+  "identical_to_E14": {
+    "plan_sha256": "264fd92659f00c5360fcc80e9a48e93685b4b441d1f45e16453199bc906d039c",
+    "order_seed": 2026120314,
+    "analysis_seed": 2026120315,
+    "replicates": 100000,
+    "units": [
+      "e14-draft-r01",
+      "e14-draft-r02",
+      "e14-draft-r03",
+      "e14-draft-r04",
+      "e14-draft-r05",
+      "e14-draft-r06",
+      "e14-draft-r07",
+      "e14-draft-r08",
+      "manual"
+    ],
+    "harness_files": {
+      "e14-draft-r01": "2c4dde74b5081240fb05160d01dc49c9d2783426835438ebd10b3d76b0cafeff",
+      "e14-draft-r02": "efeee4158eb0419e2539c547e8b4369cc9a7c6869c0245bf71988a51f2b08e0b",
+      "e14-draft-r03": "654173efdadea68c63782805db6d9a4fd14c146e606cd5fd57ec0b5bd07363f1",
+      "e14-draft-r04": "1eefc3d602e25b653a16d3e01d0814945e5f21b0e28e186ed73c2e6a9d20a392",
+      "e14-draft-r05": "c90a28aceb8d488582c6ff742b15f020581e2bb5a07f3be2e3da808e04f38437",
+      "e14-draft-r06": "145911157ec494ed9c472d4d743c307b7c2f52f8ed3f114ec45821a33bcc6d8a",
+      "e14-draft-r07": "936b648f69c2b376686d9eb46e43f3d2cc64fd1c80cd07632eb8e713b564b88b",
+      "e14-draft-r08": "38e3c63283ecba6930f5dbc523545775222ff8591339e2ff8291670a46b20e6d",
+      "manual": "5c5f32c9fad523a5563f5d69f0da1d150ec814713f6456d5736a47999bb8a92f"
+    },
+    "data_files": {
+      "data/manifest_test_v2.json": "6d1b531325eae8c691dd75141f1d21dcc69c349f36a3bdacd314e838cda247f9",
+      "data/test_option_A.jsonl": "443e916c10277b6f4912954714e5b1fff2a7e9333000f594f8728599be940608"
+    },
+    "analysis_script": {
+      "path": "scripts/analyze_e14_v2.py",
+      "sha256": "443373b77a0fe4c49862431eab285fe7a929c3511d15f1e4a51e8d43409f75bf"
+    },
+    "draft_identity_record": {
+      "path": "zero_call/draft_identity.json",
+      "sha256": "551724234446c23fce1e43ab84dad4b446c15a0c6800c454b8c8d4beb937d733",
+      "byte_copy_of": "artifacts/experiments/E14-20261203-direct8/zero_call/draft_identity.json"
+    }
+  },
+  "differences_from_E14": [
+    "Experiment ID E14R-20261203-direct8; every output is new (the cache key includes the experiment ID).",
+    "The 429 rate-limit retry amendment (protocol section \"E14 abort and E14R\"; configs/runtime_v2.json rate_limit_retry_waits_seconds [600, 1200, 1800, 2400]).",
+    "Attempt cap 12,200 -> 12,400 (disclosed).",
+    "One smoke call (E14RS-20261203-smoke, E0 prompt smoke-01) before the run.",
+    "E14 is aborted; its 5 completed entries are discarded as a whole by rule and are not analyzed."
+  ],
+  "plan_executability_scan": {
+    "file": "plan_executability_scan.json",
+    "passed": true,
+    "scenarios_scanned": 150,
+    "failures": 0
+  },
+  "rate_limit_rule": {
+    "waits_seconds": [
+      600,
+      1200,
+      1800,
+      2400
+    ],
+    "max_retries_per_task": 4,
+    "retry_if": "status USAGE_LIMIT, no final response, no tool event, \"429\" or \"too many requests\" in the errors or stderr, and no explicit quota or authentication wording",
+    "attempt_ids": "a1-rl1 .. a1-rl4 (each with its own optional v1.1 infrastructure retry -retry-1)",
+    "stop_if": "still 429 after the 4th retry, or an explicit quota, usage-limit, or authentication error",
+    "ledger": "every attempt is recorded; failed attempts are kept"
+  },
+  "budget": {
+    "cap_before": 12200,
+    "cap_after": 12400,
+    "ledger_at_freeze": 10759,
+    "smoke": 1,
+    "planned_generations": 1350,
+    "margin_for_retries": 290
+  },
+  "steps": [
+    "freeze.json after a full test-suite pass",
+    "smoke call; stop and report unless it passes",
+    "run in the background (run_policies_v2.py --experiment E14R-20261203-direct8)",
+    "check_batch_integrity_v2.py; must pass",
+    "analyze_e14_v2.py --experiment E14R-20261203-direct8 --output artifacts/experiments/E14RA-<date>-direct8-analysis",
+    "report, STATE, EXPERIMENT_LOG; stop at G11; no push"
+  ]
+}

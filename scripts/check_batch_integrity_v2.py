@@ -5,7 +5,8 @@
 For a completed scripts/run_policies_v2.py batch, checks that:
 
 - every planned entry has its attempt chain (a1, plus a1-retry-1 only after a retryable
-  infrastructure failure) bound to the entry's identity and ending in COMPLETED;
+  infrastructure failure; from E14R, a1-rl1..a1-rl4 only after a 429 rate limit, each with its
+  own optional -retry-1) bound to the entry's identity and ending in COMPLETED;
 - every entry has one resolved score bound to the same scenario, task, and final attempt,
   all under the current v2 verifier version;
 - every raw model and verifier file re-hashes to its recorded SHA-256, and verifier raw
@@ -25,10 +26,12 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import sys
 
 from harness_lab.analysis_v2 import RESOLVED
 from harness_lab.backend import digest, write_json
+from harness_lab.backend_v2 import rate_limited_429
 from harness_lab.env_v2 import DATA_MANIFEST, LEDGER, REPO, VERIFIER, load, require_v2_environment
 from harness_lab.protocol import check_freeze
 from harness_lab.raw_store import from_configs
@@ -37,6 +40,42 @@ from harness_lab.verifier_v2 import VerifierV2
 
 TOKENS = ('input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens')
 M0_BYTECODE = 'artifacts/maintenance/M0-20261126-raw-store-migration/pre_existing_bytecode.json'
+RATE_LIMIT_RETRIES = 4  # E14R amendment: a1-rl1 .. a1-rl4
+
+
+def attempt_chain(task_dir):
+    """[(attempt_id, result)] for every saved attempt of an entry, in order: a1, a1-retry-1, a1-rl1, a1-rl1-retry-1, ..."""
+    chain = []
+    for k in range(RATE_LIMIT_RETRIES + 1):
+        stem = f'-rl{k}' if k else ''
+        for suffix in ('', '-retry-1'):
+            folder = Path(f'{task_dir}{stem}{suffix}')
+            if (folder / 'result.json').exists():
+                chain.append((f'a1{stem}{suffix}', json.loads((folder / 'result.json').read_text())))
+    return chain
+
+
+def chain_problems(task_id, chain, stderr=lambda result: ''):
+    """A -retry-1 only after a non-completed first attempt of its slot; slot a1-rl<k> only after slot k-1 ended in a
+    429 rate limit, with no gap; the chain ends COMPLETED."""
+    problems, slots = [], {}
+    for attempt_id, result in chain:
+        slots.setdefault(attempt_id.removesuffix('-retry-1'), []).append((attempt_id, result))
+    order = ['a1'] + [f'a1-rl{k}' for k in range(1, RATE_LIMIT_RETRIES + 1)]
+    present = [s for s in order if s in slots]
+    if present != order[:len(present)]:
+        problems.append(f'{task_id}: gap in the attempt chain {present}')
+    for i, slot in enumerate(present):
+        items = slots[slot]
+        if items[0][0] != slot:
+            problems.append(f'{task_id}: retry without its first attempt in {slot}')
+        elif len(items) == 2 and items[0][1]['status'] == 'COMPLETED':
+            problems.append(f'{task_id}: a completed attempt was retried')
+        if i and not rate_limited_429(slots[present[i - 1]][-1][1], stderr(slots[present[i - 1]][-1][1])):
+            problems.append(f'{task_id}: {slot} follows an attempt that was not a 429 rate limit')
+    if chain and chain[-1][1]['status'] != 'COMPLETED':
+        problems.append(f"{task_id}: final generation status {chain[-1][1]['status']}")
+    return problems
 
 
 def rehash(folder, recorded):
@@ -49,6 +88,11 @@ def rehash(folder, recorded):
     return bad
 
 
+def saved_stderr(store, result):
+    path = store.resolve(result['raw_directory']) / 'stderr.txt'
+    return path.read_text(errors='replace') if path.is_file() else ''
+
+
 def check(experiment, freeze_name='freeze'):
     base = REPO / 'artifacts/experiments' / experiment
     plan = json.loads((base / 'plan.json').read_text())
@@ -58,27 +102,20 @@ def check(experiment, freeze_name='freeze'):
     attempts, scores = [], []
     for entry in plan['entries']:
         task_dir, score_dir = entry_paths(base, entry)
-        chain = []
-        for folder in [task_dir, Path(str(task_dir) + '-retry-1')]:
-            if (folder / 'result.json').exists():
-                chain.append(json.loads((folder / 'result.json').read_text()))
+        chain = attempt_chain(task_dir)
         if not chain:
             problems.append(f"{entry['task_id']}: no attempt result")
             continue
-        expected_ids = ['a1', 'a1-retry-1'][:len(chain)]
-        for result, attempt_id in zip(chain, expected_ids):
+        for attempt_id, result in chain:
             identity = (result.get('experiment_id'), result.get('task_id'), result.get('repeat_id'), result.get('attempt_id'))
             if identity != (experiment, entry['task_id'], entry['generation_run'], attempt_id):
                 problems.append(f"{entry['task_id']}: attempt identity mismatch {identity}")
             bad = rehash(store.resolve(result['raw_directory']), result.get('raw_sha256') or {})
             if bad or not result.get('raw_sha256'):
                 problems.append(f"{entry['task_id']}/{attempt_id}: raw model files missing or changed {bad}")
-        if len(chain) == 2 and chain[0]['status'] == 'COMPLETED':
-            problems.append(f"{entry['task_id']}: a completed attempt was retried")
-        final = chain[-1]
-        if final['status'] != 'COMPLETED':
-            problems.append(f"{entry['task_id']}: final generation status {final['status']}")
-        attempts.extend(chain)
+        problems += chain_problems(entry['task_id'], chain, lambda r: saved_stderr(store, r))
+        final = chain[-1][1]
+        attempts.extend(r for _, r in chain)
         if not (score_dir / 'score.json').exists():
             problems.append(f"{entry['task_id']}: no score")
             continue
@@ -146,6 +183,8 @@ def check(experiment, freeze_name='freeze'):
         'planned_entries': len(plan['entries']), 'scored_entries': len(scores), 'scenarios': len(scenarios),
         'model_attempts': len(attempts), 'attempt_status': dict(status),
         'infrastructure_retries': sum(a['attempt_id'].endswith('-retry-1') for a in attempts),
+        'rate_limit_retries': sum(bool(re.search(r'-rl\d+$', a['attempt_id'])) for a in attempts),
+        'rate_limited_429_attempts': sum(rate_limited_429(a, saved_stderr(store, a)) for a in attempts),
         'timeouts': status.get('TIMEOUT', 0), 'tool_events': tool_events,
         'score_status': dict(Counter(s['status'] for s in scores)),
         'unresolved_evaluations': sum(s['status'] not in RESOLVED for s in scores),

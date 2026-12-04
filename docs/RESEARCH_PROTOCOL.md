@@ -461,3 +461,18 @@ E14 (`artifacts/experiments/E14-20261203-direct8/`, preregistration `preregistra
 - **Cap amendment (disclosed).** The v2 cap rises from 11,000 to 12,200 attempts (`configs/runtime_v2.json`). The ledger stands at 10,753; E14 plans 1,350 generations (12,103 in all), which leaves 97 attempts for infrastructure retries. Cache re-runs of earlier v2 experiments stop at the freeze or cache check before any call, as before.
 - **Gates.** G10 after the freeze (`E14/freeze.json`): no call before the user's approval. After approval: the run, the integrity check, and the analysis, then G11.
 - **Infrastructure changes.** New scripts only, plus the registry entry above, the cap, and the freeze metadata (E14 seeds; `plan_executability_scan.json` as an experiment file).
+
+### E14 abort and E14R, with the 429 rate-limit amendment (user decision, 2026-12-03)
+
+- **E14 aborted.** The E14 run started on 2026-12-04 at 03:05:57 UTC and stopped 55 seconds later on its 6th attempt. The Codex CLI reported "exceeded retry limit, last status: 429 Too Many Requests" (status USAGE_LIMIT, no tool event). 5 entries were scored, 6 attempts were made, and the ledger went from 10,753 to 10,759. The user confirmed that usage was sufficient and treated the 429 as a short-term rate limit. E14 is kept unchanged as a run stopped by a 429 (`E14/aborted.json`, `E14/report.md`). Its 5 completed entries are discarded as a whole, by rule, and are not analyzed. While diagnosing the stop, the research engineer saw the score statuses of 2 of them in the last lines of the runner log; none is used.
+- **E14R.** `artifacts/experiments/E14R-20261203-direct8/` reruns E14 from the start: the same plan entries (plan_sha256 `264fd926…`), scenario order, predictions, and analysis code (`scripts/analyze_e14_v2.py`, unchanged). Only the experiment ID differs, so every output is new.
+- **429 amendment (from E14R on).** The rule applies to an attempt with status USAGE_LIMIT, no final response, no tool event, "429" or "too many requests" in its errors or stderr, and no explicit quota or authentication wording. Such an attempt is a short-term infrastructure problem, not exhausted quota.
+  - After 10 minutes, the runner starts one fresh attempt with the same input.
+  - It does this at most 4 times per task, after waits of 10, 20, 30, and 40 minutes (`rate_limit_retry_waits_seconds` in `configs/runtime_v2.json`).
+  - The retries are `a1-rl1` … `a1-rl4`, each with its own optional v1.1 infrastructure retry.
+  - A 429 after the 4th retry, or an explicit quota, usage-limit, or authentication error, stops the batch under the original rules.
+  - Every attempt is recorded in the ledger, and failed attempts are kept. Each wait is logged in `rate_limit_waits.jsonl`.
+  - The rule is implemented in `CodexBackendV2.run_with_rate_limit_retry`, which `run_policies_v2.py` uses. Without the config key it behaves exactly as before. `check_batch_integrity_v2.py` accepts an `a1-rl<k>` attempt only after a 429 rate limit, with no gap, and reports the number of retries. Tests use a fake 429 response (`tests/test_v2_rate_limit.py`). Construction scripts are unchanged.
+- **Cap amendment (disclosed).** The v2 cap rises from 12,200 to 12,400. The ledger stands at 10,759; one smoke call and 1,350 generations make 12,110, which leaves 290 attempts for retries.
+- **Smoke call.** Before the run, one call with no retry (`scripts/smoke_e14r_v2.py`, experiment `E14RS-20261203-smoke`, the E0 prompt smoke-01) must complete without a tool event.
+- **Steps (approved; no gate before the run).** `E14R/freeze.json` after a full test-suite pass, the smoke call, the run, the integrity check, the frozen analysis, and the report. Then G11.

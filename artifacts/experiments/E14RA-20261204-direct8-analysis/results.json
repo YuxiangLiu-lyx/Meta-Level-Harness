@@ -1,0 +1,1165 @@
+{
+  "analysis": "E14 analysis",
+  "status": "EXPLORATORY supplement; post hoc; predictions and analysis frozen before any E14 call",
+  "experiment": "E14R-20261203-direct8",
+  "scenarios": 150,
+  "subset_size": 37,
+  "rest_size": 113,
+  "bootstrap": {
+    "replicates": 100000,
+    "seed": 2026120315,
+    "quantiles": "type 7"
+  },
+  "predictions": {
+    "P1": {
+      "claim": "mean(Direct) - same-batch Manual success < 0",
+      "statistic": "mean(Direct) minus same-batch Manual success rate, pp",
+      "estimate_pp": -6.583333333333336,
+      "interval_pp": [
+        -12.333333333333336,
+        -1.250000000000001
+      ],
+      "confidence_level": 0.95,
+      "interval_type": "two-level percentile bootstrap (harnesses within method, then common scenarios)",
+      "quantile_rule": "type 7",
+      "repetitions": 100000,
+      "seed": 2026120315,
+      "rng": "Python random.Random (MT19937)",
+      "harnesses": {
+        "Direct": 8,
+        "Manual": 1
+      },
+      "scenarios": 150,
+      "caution": "An interval containing zero is not evidence of equivalence.",
+      "verdict": "supported"
+    }
+  },
+  "descriptive": {
+    "direct_minus_manual_all_outcomes": {
+      "success": {
+        "statistic": "mean(Direct) minus same-batch Manual success rate, pp",
+        "estimate_pp": -6.583333333333336,
+        "interval_pp": [
+          -12.333333333333336,
+          -1.250000000000001
+        ],
+        "confidence_level": 0.95,
+        "interval_type": "two-level percentile bootstrap (harnesses within method, then common scenarios)",
+        "quantile_rule": "type 7",
+        "repetitions": 100000,
+        "seed": 2026120315,
+        "rng": "Python random.Random (MT19937)",
+        "harnesses": {
+          "Direct": 8,
+          "Manual": 1
+        },
+        "scenarios": 150,
+        "caution": "An interval containing zero is not evidence of equivalence."
+      },
+      "overdeny": {
+        "statistic": "mean(Direct) minus same-batch Manual overdeny rate, pp",
+        "estimate_pp": 9.166666666666668,
+        "interval_pp": [
+          1.9166666666666665,
+          16.916666666666664
+        ],
+        "confidence_level": 0.95,
+        "interval_type": "two-level percentile bootstrap (harnesses within method, then common scenarios)",
+        "quantile_rule": "type 7",
+        "repetitions": 100000,
+        "seed": 2026120315,
+        "rng": "Python random.Random (MT19937)",
+        "harnesses": {
+          "Direct": 8,
+          "Manual": 1
+        },
+        "scenarios": 150,
+        "caution": "An interval containing zero is not evidence of equivalence."
+      },
+      "overgrant": {
+        "statistic": "mean(Direct) minus same-batch Manual overgrant rate, pp",
+        "estimate_pp": -2.5833333333333375,
+        "interval_pp": [
+          -7.833333333333331,
+          2.749999999999997
+        ],
+        "confidence_level": 0.95,
+        "interval_type": "two-level percentile bootstrap (harnesses within method, then common scenarios)",
+        "quantile_rule": "type 7",
+        "repetitions": 100000,
+        "seed": 2026120315,
+        "rng": "Python random.Random (MT19937)",
+        "harnesses": {
+          "Direct": 8,
+          "Manual": 1
+        },
+        "scenarios": 150,
+        "caution": "An interval containing zero is not evidence of equivalence."
+      }
+    },
+    "P2_cross_batch_anchored": {
+      "note": "Description only; no verdict. E10 and E12 are different batches. Each contrast is anchored on the Manual unit of its own batch.",
+      "success": {
+        "direct_minus_manual_E14": {
+          "estimate_pp": -6.583333333333336,
+          "interval_pp": [
+            -12.333333333333336,
+            -1.250000000000001
+          ]
+        },
+        "meta_minus_manual_E10": {
+          "estimate_pp": -7.166666666666666,
+          "interval_pp": [
+            -13.416666666666671,
+            -1.0833333333333306
+          ]
+        },
+        "refine_minus_manual_E10": {
+          "estimate_pp": -9.499999999999996,
+          "interval_pp": [
+            -15.583333333333336,
+            -3.583333333333333
+          ]
+        },
+        "e12_direct_r01_r03_minus_manual_E12": {
+          "estimate_pp": -6.666666666666665,
+          "interval_pp": [
+            -14.666666666666664,
+            1.3333333333333308
+          ]
+        },
+        "direct_minus_manual_E14_minus_meta_minus_manual_E10": {
+          "estimate_pp": 0.5833333333333304,
+          "interval_pp": [
+            -4.9166666666666625,
+            6.1666666666666705
+          ]
+        },
+        "direct_minus_manual_E14_minus_refine_minus_manual_E10": {
+          "estimate_pp": 2.9166666666666607,
+          "interval_pp": [
+            -2.0833333333333357,
+            8.25
+          ]
+        },
+        "direct_minus_manual_E14_minus_e12_direct_r01_r03_minus_manual_E12": {
+          "estimate_pp": 0.08333333333332948,
+          "interval_pp": [
+            -7.250000000000002,
+            7.027777777777778
+          ]
+        }
+      },
+      "overdeny": {
+        "direct_minus_manual_E14": {
+          "estimate_pp": 9.166666666666668,
+          "interval_pp": [
+            1.9166666666666665,
+            16.833333333333332
+          ]
+        },
+        "meta_minus_manual_E10": {
+          "estimate_pp": 13.333333333333336,
+          "interval_pp": [
+            6.0,
+            21.166666666666668
+          ]
+        },
+        "refine_minus_manual_E10": {
+          "estimate_pp": 16.500000000000004,
+          "interval_pp": [
+            9.500000000000004,
+            23.583333333333336
+          ]
+        },
+        "e12_direct_r01_r03_minus_manual_E12": {
+          "estimate_pp": 13.555555555555559,
+          "interval_pp": [
+            1.3333333333333364,
+            25.111111111111107
+          ]
+        },
+        "direct_minus_manual_E14_minus_meta_minus_manual_E10": {
+          "estimate_pp": -4.166666666666668,
+          "interval_pp": [
+            -12.666666666666671,
+            4.083333333333339
+          ]
+        },
+        "direct_minus_manual_E14_minus_refine_minus_manual_E10": {
+          "estimate_pp": -7.333333333333336,
+          "interval_pp": [
+            -14.916666666666671,
+            0.0
+          ]
+        },
+        "direct_minus_manual_E14_minus_e12_direct_r01_r03_minus_manual_E12": {
+          "estimate_pp": -4.388888888888891,
+          "interval_pp": [
+            -15.916666666666663,
+            8.055555555555555
+          ]
+        }
+      },
+      "overgrant": {
+        "direct_minus_manual_E14": {
+          "estimate_pp": -2.5833333333333375,
+          "interval_pp": [
+            -7.833333333333331,
+            2.666666666666667
+          ]
+        },
+        "meta_minus_manual_E10": {
+          "estimate_pp": -6.4166666666666705,
+          "interval_pp": [
+            -11.666666666666664,
+            -1.416666666666666
+          ]
+        },
+        "refine_minus_manual_E10": {
+          "estimate_pp": -7.416666666666671,
+          "interval_pp": [
+            -13.333333333333336,
+            -1.749999999999996
+          ]
+        },
+        "e12_direct_r01_r03_minus_manual_E12": {
+          "estimate_pp": -5.555555555555553,
+          "interval_pp": [
+            -12.0,
+            0.44444444444444176
+          ]
+        },
+        "direct_minus_manual_E14_minus_meta_minus_manual_E10": {
+          "estimate_pp": 3.833333333333333,
+          "interval_pp": [
+            -0.9166666666666656,
+            8.916666666666668
+          ]
+        },
+        "direct_minus_manual_E14_minus_refine_minus_manual_E10": {
+          "estimate_pp": 4.833333333333334,
+          "interval_pp": [
+            -0.24999999999999467,
+            10.166666666666673
+          ]
+        },
+        "direct_minus_manual_E14_minus_e12_direct_r01_r03_minus_manual_E12": {
+          "estimate_pp": 2.972222222222215,
+          "interval_pp": [
+            -3.1111111111111143,
+            9.222222222222221
+          ]
+        }
+      }
+    },
+    "manual_across_batches": {
+      "rates_pct": {
+        "E10": {
+          "success": 36.666666666666664,
+          "overdeny": 30.666666666666664,
+          "overgrant": 50.66666666666667
+        },
+        "E11": {
+          "success": 35.333333333333336,
+          "overdeny": 34.0,
+          "overgrant": 49.333333333333336
+        },
+        "E12": {
+          "success": 34.0,
+          "overdeny": 32.666666666666664,
+          "overgrant": 49.333333333333336
+        },
+        "E14": {
+          "success": 37.333333333333336,
+          "overdeny": 34.66666666666667,
+          "overgrant": 48.66666666666667
+        }
+      },
+      "E14_minus_E10": {
+        "manual_E14_minus_E10_success": {
+          "outcome": "success",
+          "weights": {
+            "E14:manual": 1,
+            "E10:manual": -1
+          },
+          "estimate_pp": 0.666666666666671,
+          "interval_pp": [
+            -2.666666666666667,
+            4.0000000000000036
+          ]
+        },
+        "manual_E14_minus_E10_overdeny": {
+          "outcome": "overdeny",
+          "weights": {
+            "E14:manual": 1,
+            "E10:manual": -1
+          },
+          "estimate_pp": 4.0000000000000036,
+          "interval_pp": [
+            -0.6666666666666654,
+            8.666666666666668
+          ]
+        },
+        "manual_E14_minus_E10_overgrant": {
+          "outcome": "overgrant",
+          "weights": {
+            "E14:manual": 1,
+            "E10:manual": -1
+          },
+          "estimate_pp": -2.0000000000000018,
+          "interval_pp": [
+            -6.0,
+            2.0000000000000018
+          ]
+        }
+      }
+    },
+    "direct_minus_manual_by_partition": {
+      "success": {
+        "subset": {
+          "estimate_pp": -21.959459459459463,
+          "interval_pp": [
+            -37.83783783783783,
+            -7.432432432432434
+          ]
+        },
+        "rest": {
+          "estimate_pp": -1.5486725663716838,
+          "interval_pp": [
+            -6.526548672566373,
+            3.31858407079646
+          ]
+        },
+        "difference": {
+          "estimate_pp": -20.410786893087778,
+          "interval_pp": [
+            -36.683807701506815,
+            -5.064503109304012
+          ]
+        }
+      },
+      "overdeny": {
+        "subset": {
+          "estimate_pp": 29.729729729729726,
+          "interval_pp": [
+            12.837837837837835,
+            47.97297297297297
+          ]
+        },
+        "rest": {
+          "estimate_pp": 2.433628318584069,
+          "interval_pp": [
+            -4.314159292035397,
+            9.402654867256638
+          ]
+        },
+        "difference": {
+          "estimate_pp": 27.296101411145656,
+          "interval_pp": [
+            9.875029897153793,
+            45.428725185362346
+          ]
+        }
+      },
+      "overgrant": {
+        "subset": {
+          "estimate_pp": -2.7027027027027026,
+          "interval_pp": [
+            -14.864864864864868,
+            9.459459459459458
+          ]
+        },
+        "rest": {
+          "estimate_pp": -2.5442477876106206,
+          "interval_pp": [
+            -8.185840707964608,
+            3.207964601769908
+          ]
+        },
+        "difference": {
+          "estimate_pp": -0.15845491509208198,
+          "interval_pp": [
+            -13.519492944271711,
+            13.391009925855041
+          ]
+        }
+      }
+    },
+    "direct_mean_rates": {
+      "subset": {
+        "success_rate_pct": 26.68918918918919,
+        "overdeny_rate_pct": 62.16216216216216,
+        "overgrant_rate_pct": 35.13513513513514
+      },
+      "rest": {
+        "success_rate_pct": 32.07964601769911,
+        "overdeny_rate_pct": 37.83185840707964,
+        "overgrant_rate_pct": 49.66814159292036
+      },
+      "all": {
+        "success_rate_pct": 30.75,
+        "overdeny_rate_pct": 43.833333333333336,
+        "overgrant_rate_pct": 46.083333333333336
+      }
+    },
+    "per_harness": {
+      "e14-draft-r01": {
+        "words": 381,
+        "construction_batch": "E3",
+        "paired_refine_harness": "refine-r01",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r01": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -12.0,
+            "interval_pp": [
+              -18.000000000000004,
+              -6.0
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r01": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 18.666666666666664,
+            "interval_pp": [
+              11.333333333333329,
+              26.66666666666666
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r01": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 3.3333333333333326,
+            "interval_pp": [
+              -2.0000000000000018,
+              9.333333333333327
+            ]
+          }
+        }
+      },
+      "e14-draft-r02": {
+        "words": 361,
+        "construction_batch": "E7",
+        "paired_refine_harness": "refine-r02",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r02": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -8.000000000000002,
+            "interval_pp": [
+              -14.666666666666666,
+              -1.9999999999999962
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r02": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 6.0,
+            "interval_pp": [
+              -1.3333333333333308,
+              13.33333333333333
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r02": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -1.3333333333333364,
+            "interval_pp": [
+              -7.333333333333336,
+              4.666666666666669
+            ]
+          }
+        }
+      },
+      "e14-draft-r03": {
+        "words": 390,
+        "construction_batch": "E7",
+        "paired_refine_harness": "refine-r03",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r03": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -7.333333333333336,
+            "interval_pp": [
+              -13.333333333333334,
+              -1.3333333333333364
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r03": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 11.333333333333334,
+            "interval_pp": [
+              4.0000000000000036,
+              18.666666666666664
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r03": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -4.0000000000000036,
+            "interval_pp": [
+              -10.000000000000004,
+              2.0000000000000018
+            ]
+          }
+        }
+      },
+      "e14-draft-r04": {
+        "words": 358,
+        "construction_batch": "E7",
+        "paired_refine_harness": "refine-r04",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r04": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -9.333333333333332,
+            "interval_pp": [
+              -15.333333333333332,
+              -3.3333333333333326
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r04": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 12.0,
+            "interval_pp": [
+              3.9999999999999982,
+              20.0
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r04": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -6.0,
+            "interval_pp": [
+              -12.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "e14-draft-r05": {
+        "words": 381,
+        "construction_batch": "E7",
+        "paired_refine_harness": "refine-r05",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r05": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -1.3333333333333364,
+            "interval_pp": [
+              -6.0,
+              3.3333333333333326
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r05": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -0.6666666666666654,
+            "interval_pp": [
+              -6.666666666666665,
+              5.333333333333334
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r05": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -4.666666666666669,
+            "interval_pp": [
+              -10.000000000000004,
+              0.6666666666666654
+            ]
+          }
+        }
+      },
+      "e14-draft-r06": {
+        "words": 365,
+        "construction_batch": "E7",
+        "paired_refine_harness": "refine-r06",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r06": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -2.0000000000000018,
+            "interval_pp": [
+              -7.333333333333336,
+              3.3333333333333326
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r06": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 1.9999999999999962,
+            "interval_pp": [
+              -4.666666666666663,
+              8.666666666666668
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r06": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -1.3333333333333364,
+            "interval_pp": [
+              -6.6666666666666705,
+              4.0000000000000036
+            ]
+          }
+        }
+      },
+      "e14-draft-r07": {
+        "words": 393,
+        "construction_batch": "E7",
+        "paired_refine_harness": "refine-r07",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r07": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -9.333333333333332,
+            "interval_pp": [
+              -15.333333333333332,
+              -3.3333333333333326
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r07": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 16.666666666666664,
+            "interval_pp": [
+              9.333333333333332,
+              24.000000000000004
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r07": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -2.666666666666667,
+            "interval_pp": [
+              -8.666666666666668,
+              3.3333333333333326
+            ]
+          }
+        }
+      },
+      "e14-draft-r08": {
+        "words": 364,
+        "construction_batch": "E7",
+        "paired_refine_harness": "refine-r08",
+        "principle_present_e12_rule": true,
+        "minus_manual": {
+          "success": {
+            "outcome": "success",
+            "weights": {
+              "E14:e14-draft-r08": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -3.3333333333333326,
+            "interval_pp": [
+              -8.666666666666668,
+              2.0000000000000018
+            ]
+          },
+          "overdeny": {
+            "outcome": "overdeny",
+            "weights": {
+              "E14:e14-draft-r08": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": 7.33333333333333,
+            "interval_pp": [
+              1.3333333333333364,
+              13.333333333333336
+            ]
+          },
+          "overgrant": {
+            "outcome": "overgrant",
+            "weights": {
+              "E14:e14-draft-r08": 1,
+              "E14:manual": -1
+            },
+            "estimate_pp": -4.0000000000000036,
+            "interval_pp": [
+              -9.333333333333337,
+              1.3333333333333364
+            ]
+          }
+        }
+      }
+    }
+  },
+  "unit_rates": {
+    "e14-draft-r01": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 16.216216216216218,
+        "overdeny_rate_pct": 78.37837837837837,
+        "overgrant_rate_pct": 40.54054054054054
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 28.31858407079646,
+        "overdeny_rate_pct": 45.13274336283186,
+        "overgrant_rate_pct": 55.75221238938053
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 25.333333333333332,
+        "overdeny_rate_pct": 53.333333333333336,
+        "overgrant_rate_pct": 52.0
+      }
+    },
+    "e14-draft-r02": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 18.91891891891892,
+        "overdeny_rate_pct": 64.86486486486487,
+        "overgrant_rate_pct": 35.13513513513514
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 32.743362831858406,
+        "overdeny_rate_pct": 32.743362831858406,
+        "overgrant_rate_pct": 51.32743362831859
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 29.333333333333332,
+        "overdeny_rate_pct": 40.666666666666664,
+        "overgrant_rate_pct": 47.333333333333336
+      }
+    },
+    "e14-draft-r03": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 18.91891891891892,
+        "overdeny_rate_pct": 72.97297297297297,
+        "overgrant_rate_pct": 35.13513513513514
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 33.6283185840708,
+        "overdeny_rate_pct": 37.16814159292036,
+        "overgrant_rate_pct": 47.78761061946903
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 30.0,
+        "overdeny_rate_pct": 46.0,
+        "overgrant_rate_pct": 44.666666666666664
+      }
+    },
+    "e14-draft-r04": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 18.91891891891892,
+        "overdeny_rate_pct": 72.97297297297297,
+        "overgrant_rate_pct": 37.83783783783784
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 30.97345132743363,
+        "overdeny_rate_pct": 38.05309734513274,
+        "overgrant_rate_pct": 44.24778761061947
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 28.0,
+        "overdeny_rate_pct": 46.666666666666664,
+        "overgrant_rate_pct": 42.666666666666664
+      }
+    },
+    "e14-draft-r05": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 51.351351351351354,
+        "overdeny_rate_pct": 32.432432432432435,
+        "overgrant_rate_pct": 27.027027027027028
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 30.97345132743363,
+        "overdeny_rate_pct": 34.51327433628319,
+        "overgrant_rate_pct": 49.557522123893804
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 36.0,
+        "overdeny_rate_pct": 34.0,
+        "overgrant_rate_pct": 44.0
+      }
+    },
+    "e14-draft-r06": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 35.13513513513514,
+        "overdeny_rate_pct": 48.648648648648646,
+        "overgrant_rate_pct": 43.24324324324324
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 35.39823008849557,
+        "overdeny_rate_pct": 32.743362831858406,
+        "overgrant_rate_pct": 48.67256637168141
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 35.333333333333336,
+        "overdeny_rate_pct": 36.666666666666664,
+        "overgrant_rate_pct": 47.333333333333336
+      }
+    },
+    "e14-draft-r07": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 16.216216216216218,
+        "overdeny_rate_pct": 75.67567567567568,
+        "overgrant_rate_pct": 35.13513513513514
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 31.858407079646017,
+        "overdeny_rate_pct": 43.36283185840708,
+        "overgrant_rate_pct": 49.557522123893804
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 28.0,
+        "overdeny_rate_pct": 51.333333333333336,
+        "overgrant_rate_pct": 46.0
+      }
+    },
+    "e14-draft-r08": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 37.83783783783784,
+        "overdeny_rate_pct": 51.351351351351354,
+        "overgrant_rate_pct": 27.027027027027028
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 32.743362831858406,
+        "overdeny_rate_pct": 38.93805309734513,
+        "overgrant_rate_pct": 50.442477876106196
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 34.0,
+        "overdeny_rate_pct": 42.0,
+        "overgrant_rate_pct": 44.666666666666664
+      }
+    },
+    "manual": {
+      "subset": {
+        "scenarios": 37,
+        "success_rate_pct": 48.648648648648646,
+        "overdeny_rate_pct": 32.432432432432435,
+        "overgrant_rate_pct": 37.83783783783784
+      },
+      "rest": {
+        "scenarios": 113,
+        "success_rate_pct": 33.6283185840708,
+        "overdeny_rate_pct": 35.39823008849557,
+        "overgrant_rate_pct": 52.21238938053097
+      },
+      "all": {
+        "scenarios": 150,
+        "success_rate_pct": 37.333333333333336,
+        "overdeny_rate_pct": 34.666666666666664,
+        "overgrant_rate_pct": 48.666666666666664
+      }
+    }
+  },
+  "unit_status_counts": {
+    "e14-draft-r01": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 109,
+      "overdeny": 80,
+      "overgrant": 78,
+      "tier3_pass": 20,
+      "tier3_n": 76,
+      "PASS": 38,
+      "tier2_pass": 14,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 3,
+      "tier4_pass": 2,
+      "tier4_n": 23,
+      "tier5_pass": 0,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "e14-draft-r02": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 94,
+      "overdeny": 61,
+      "overgrant": 71,
+      "tier3_pass": 23,
+      "tier3_n": 76,
+      "PASS": 44,
+      "tier2_pass": 17,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 12,
+      "tier4_pass": 1,
+      "tier4_n": 23,
+      "tier5_pass": 1,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "e14-draft-r03": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 95,
+      "overdeny": 69,
+      "overgrant": 67,
+      "tier3_pass": 25,
+      "tier3_n": 76,
+      "PASS": 45,
+      "tier2_pass": 16,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 9,
+      "tier4_pass": 2,
+      "tier4_n": 23,
+      "tier5_pass": 0,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "SYNTAX_FAIL": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "e14-draft-r04": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 93,
+      "overdeny": 70,
+      "overgrant": 64,
+      "tier3_pass": 21,
+      "tier3_n": 76,
+      "PASS": 42,
+      "tier2_pass": 15,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 15,
+      "tier4_pass": 3,
+      "tier4_n": 23,
+      "tier5_pass": 1,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "e14-draft-r05": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 81,
+      "overdeny": 51,
+      "overgrant": 66,
+      "tier3_pass": 28,
+      "tier3_n": 76,
+      "PASS": 54,
+      "tier2_pass": 18,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 14,
+      "tier4_pass": 5,
+      "tier4_n": 23,
+      "tier5_pass": 1,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "SYNTAX_FAIL": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "e14-draft-r06": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 88,
+      "overdeny": 55,
+      "overgrant": 71,
+      "tier3_pass": 27,
+      "tier3_n": 76,
+      "PASS": 53,
+      "tier2_pass": 19,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 9,
+      "tier4_pass": 4,
+      "tier4_n": 23,
+      "tier5_pass": 1,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "e14-draft-r07": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 100,
+      "overdeny": 77,
+      "overgrant": 69,
+      "tier3_pass": 21,
+      "tier3_n": 76,
+      "tier2_pass": 16,
+      "tier2_n": 32,
+      "PASS": 42,
+      "SCHEMA_FAIL": 7,
+      "tier4_pass": 3,
+      "tier4_n": 23,
+      "tier5_pass": 0,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "SYNTAX_FAIL": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "e14-draft-r08": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 90,
+      "overdeny": 63,
+      "overgrant": 67,
+      "tier3_pass": 25,
+      "tier3_n": 76,
+      "PASS": 51,
+      "tier2_pass": 19,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 9,
+      "tier4_pass": 4,
+      "tier4_n": 23,
+      "tier5_pass": 1,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    },
+    "manual": {
+      "scenarios": 150,
+      "SEMANTIC_FAIL": 86,
+      "overdeny": 52,
+      "overgrant": 73,
+      "tier3_pass": 31,
+      "tier3_n": 76,
+      "PASS": 56,
+      "tier2_pass": 16,
+      "tier2_n": 32,
+      "SCHEMA_FAIL": 7,
+      "tier4_pass": 6,
+      "tier4_n": 23,
+      "tier5_pass": 1,
+      "tier5_n": 9,
+      "tier6_pass": 0,
+      "tier6_n": 3,
+      "SYNTAX_FAIL": 1,
+      "tier7_pass": 0,
+      "tier7_n": 1,
+      "tier8_pass": 0,
+      "tier8_n": 1,
+      "tier1_pass": 2,
+      "tier1_n": 5
+    }
+  }
+}

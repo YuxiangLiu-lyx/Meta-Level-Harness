@@ -4,7 +4,7 @@
   "requested_model": "gpt-6.1-sol",
   "reasoning_effort": "medium",
   "task_timeout_seconds": 180,
-  "max_attempts": 12200,
+  "max_attempts": 12400,
   "attempt_cap_scope": "All protocol v2 subject-model attempts in all phases, including smoke tests, infrastructure retries, and DESIGN_INVALID replacements; counted from artifacts/task_ledger_v2.jsonl. The v1 ledger (110/120) is separate.",
   "ledger": "artifacts/task_ledger_v2.jsonl",
   "wrapper_retries": 0,
@@ -48,5 +48,12 @@
   "enabled_features": [
     "skip_host_skill_discovery"
   ],
-  "infrastructure_retry_limit": 1
+  "infrastructure_retry_limit": 1,
+  "rate_limit_retry_waits_seconds": [
+    600,
+    1200,
+    1800,
+    2400
+  ],
+  "rate_limit_retry_rule": "E14R amendment (2026-12-03): an attempt that ends in 429 Too Many Requests, with no final response, no tool event, and no explicit quota or authentication wording, gets one fresh same-input attempt after each listed wait, at most 4 per task; a further 429, or an explicit quota or authentication error, stops the batch as before. Every attempt is kept in the ledger."
 }

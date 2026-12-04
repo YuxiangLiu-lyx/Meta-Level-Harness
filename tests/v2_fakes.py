@@ -48,6 +48,19 @@ elif mode == 'invalid':
 elif mode == 'usage':
     emit({"type": "error", "message": "You've hit your usage limit. Try again later."})
     sys.exit(1)
+elif mode == 'ratelimit' or mode.startswith('ratelimit-then-policy:'):
+    # The E14 429 events; 'ratelimit-then-policy:N' answers normally from call N+1 on (count kept in calls.txt).
+    calls_path = os.path.join(here, 'calls.txt')
+    calls = int(open(calls_path).read()) + 1 if os.path.exists(calls_path) else 1
+    open(calls_path, 'w').write(str(calls))
+    if mode == 'ratelimit' or calls <= int(mode.split(':')[1]):
+        emit({"type": "error", "message": "exceeded retry limit, last status: 429 Too Many Requests"})
+        emit({"type": "turn.failed", "error": {"message": "exceeded retry limit, last status: 429 Too Many Requests"}})
+        sys.exit(1)
+    complete(json.dumps({"policy": "permit(principal, action, resource);"}))
+elif mode == 'quota429':
+    emit({"type": "error", "message": "429 Too Many Requests: You exceeded your current quota"})
+    sys.exit(1)
 elif mode == 'auth':
     sys.stderr.write("Error: 401 Unauthorized: please log in\n")
     sys.exit(1)

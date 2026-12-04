@@ -51,6 +51,33 @@ def classify(result, stderr_text):
     return result['status']
 
 
+# E14R amendment (protocol, 2026-12-03): a 429 Too Many Requests is a short-term rate limit, not exhausted quota.
+RATE_LIMIT_429 = re.compile(r'\b429\b|too many requests')
+EXPLICIT_LIMIT = re.compile(r'quota|usage[ _]?limit|insufficient|billing|credits?\b|exhausted|upgrade')
+
+
+def rate_limited_429(result, stderr_text=''):
+    """True for a 429 rate limit that the E14R rule retries: status USAGE_LIMIT, no final response, no tool event,
+    "429" or "too many requests" in the errors or stderr, and no explicit quota or authentication wording."""
+    if result.get('status') != 'USAGE_LIMIT' or result.get('final_response') or result.get('tool_events', 0):
+        return False
+    text = (json.dumps(result.get('errors', [])) + '\n' + stderr_text).lower()
+    return bool(RATE_LIMIT_429.search(text)) and not EXPLICIT_LIMIT.search(text) and not AUTH_PATTERN.search(text)
+
+
+def wait_seconds(seconds):
+    """The rate-limit wait (a separate name so tests can replace it)."""
+    time.sleep(seconds)
+
+
+def stderr_of(result):
+    """The attempt's saved stderr text, or '' when there is none."""
+    if not result.get('raw_directory'):
+        return ''
+    path = Path(result['raw_directory']) / 'stderr.txt'
+    return path.read_text(errors='replace') if path.is_file() else ''
+
+
 def kill_group(pgid, sig):
     try:
         os.killpg(pgid, sig)
@@ -186,3 +213,26 @@ class CodexBackendV2(CodexBackend):
         fields = ['task_id', 'attempt_id', 'status', 'input_tokens', 'cached_input_tokens', 'output_tokens',
                   'reasoning_output_tokens', 'elapsed_seconds', 'wall_elapsed_seconds', 'raw_directory']
         return {**result, 'attempts': [{k: r.get(k) for k in fields} for r in attempts]}
+
+    def run_with_rate_limit_retry(self, experiment_id, task_id, repeat_id, attempt_id, prompt, output_dir,
+                                  output_schema=None, sleep=None, on_wait=None):
+        """E14R amendment: after a 429 rate limit (`rate_limited_429`), wait and start one fresh attempt with the same
+        input, once per entry of the runtime's `rate_limit_retry_waits_seconds` (600, 1200, 1800, 2400 s).
+
+        Retry k is `<attempt_id>-rl<k>` in `<output_dir>-rl<k>`, and goes through run_with_infra_retry. Every attempt
+        stays in the ledger and on disk. A cached retry is reused without waiting. Without the config key this is
+        exactly run_with_infra_retry."""
+        result = self.run_with_infra_retry(experiment_id, task_id, repeat_id, attempt_id, prompt, output_dir, output_schema)
+        attempts = list(result['attempts'])
+        for k, wait in enumerate(self.config.get('rate_limit_retry_waits_seconds') or [], start=1):
+            if not rate_limited_429(result, stderr_of(result)):
+                break
+            retry_dir = f'{output_dir}-rl{k}'
+            if not Path(retry_dir).exists():
+                if on_wait is not None:
+                    on_wait(k, wait, result)
+                (sleep or wait_seconds)(wait)
+            result = self.run_with_infra_retry(experiment_id, task_id, repeat_id, f'{attempt_id}-rl{k}', prompt,
+                                               retry_dir, output_schema)
+            attempts += result['attempts']
+        return {**result, 'attempts': attempts}

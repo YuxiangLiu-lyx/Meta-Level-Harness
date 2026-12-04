@@ -1,0 +1,127 @@
+{
+  "scan": "held-out test content in working-tree files that a commit would add or change (zero calls)",
+  "scope": {
+    "test_scenarios_fingerprinted": 150,
+    "not_fingerprinted": "the 225 unused held-out scenarios (closed; not read)"
+  },
+  "candidate_rule": "git ls-files --modified --others --exclude-standard (ignored files never enter git)",
+  "candidate_files": 49,
+  "extra_sources": {
+    "data/manifest_e13_v2.json": {
+      "public_inputs": 225,
+      "material_files": 2599
+    },
+    "E12-20261128-hnote1": {
+      "heldout_model_outputs": 1800,
+      "heldout_verifier_outputs": 12662
+    },
+    "E13-20261128-confirm": {
+      "heldout_model_outputs": 3150,
+      "heldout_verifier_outputs": 22431
+    },
+    "E14-20261203-direct8": {
+      "heldout_model_outputs": 5,
+      "heldout_verifier_outputs": 15
+    },
+    "E14R-20261203-direct8": {
+      "heldout_model_outputs": 1350,
+      "heldout_verifier_outputs": 9660
+    }
+  },
+  "fingerprints": {
+    "requirements": {
+      "heldout_features": 62234,
+      "dropped_as_non_heldout": 10144,
+      "used": 52090
+    },
+    "schema": {
+      "heldout_features": 13435,
+      "dropped_as_non_heldout": 3280,
+      "used": 10155
+    },
+    "reference_policy": {
+      "heldout_features": 22227,
+      "dropped_as_non_heldout": 3210,
+      "used": 19017
+    },
+    "verification_plan": {
+      "heldout_features": 86401,
+      "dropped_as_non_heldout": 5807,
+      "used": 80594
+    },
+    "check_name": {
+      "heldout_features": 2841,
+      "dropped_as_non_heldout": 26,
+      "used": 2815
+    },
+    "counterexample": {
+      "heldout_features": 240351,
+      "dropped_as_non_heldout": 14164,
+      "used": 226187
+    },
+    "generated_policy": {
+      "heldout_features": 57629,
+      "dropped_as_non_heldout": 7657,
+      "used": 49972
+    },
+    "identifier": {
+      "heldout_features": 4434,
+      "dropped_as_non_heldout": 873,
+      "used": 3561
+    }
+  },
+  "unscanned_or_partial": {},
+  "paths": [
+    ".gitignore",
+    "artifacts/experiments/E14-20261203-direct8/aborted.json",
+    "artifacts/experiments/E14-20261203-direct8/excluded_from_git.json",
+    "artifacts/experiments/E14-20261203-direct8/g10_decision.json",
+    "artifacts/experiments/E14-20261203-direct8/interruptions.jsonl",
+    "artifacts/experiments/E14-20261203-direct8/progress.jsonl",
+    "artifacts/experiments/E14-20261203-direct8/report.md",
+    "artifacts/experiments/E14-20261203-direct8/run_state.json",
+    "artifacts/experiments/E14-20261203-direct8/runner-20261204T030557Z.log",
+    "artifacts/experiments/E14R-20261203-direct8/excluded_from_git.json",
+    "artifacts/experiments/E14R-20261203-direct8/freeze-tests.log",
+    "artifacts/experiments/E14R-20261203-direct8/freeze.json",
+    "artifacts/experiments/E14R-20261203-direct8/integrity.json",
+    "artifacts/experiments/E14R-20261203-direct8/plan.json",
+    "artifacts/experiments/E14R-20261203-direct8/plan_executability_scan.json",
+    "artifacts/experiments/E14R-20261203-direct8/preregistration.json",
+    "artifacts/experiments/E14R-20261203-direct8/preregistration.md",
+    "artifacts/experiments/E14R-20261203-direct8/progress.jsonl",
+    "artifacts/experiments/E14R-20261203-direct8/rate_limit_waits.jsonl",
+    "artifacts/experiments/E14R-20261203-direct8/report.md",
+    "artifacts/experiments/E14R-20261203-direct8/run_state.json",
+    "artifacts/experiments/E14R-20261203-direct8/runner-20261204T033450Z.log",
+    "artifacts/experiments/E14R-20261203-direct8/spec.json",
+    "artifacts/experiments/E14R-20261203-direct8/summary.json",
+    "artifacts/experiments/E14R-20261203-direct8/zero_call/draft_identity.json",
+    "artifacts/experiments/E14RA-20261204-direct8-analysis/report.md",
+    "artifacts/experiments/E14RA-20261204-direct8-analysis/results.json",
+    "artifacts/experiments/E14RA-20261204-direct8-analysis/supplementary_draft_vs_revision/results.json",
+    "artifacts/experiments/E14RS-20261203-smoke/result.json",
+    "artifacts/experiments/E14RS-20261203-smoke/smoke-01/command.json",
+    "artifacts/experiments/E14RS-20261203-smoke/smoke-01/input.json",
+    "artifacts/experiments/E14RS-20261203-smoke/smoke-01/result.json",
+    "artifacts/task_ledger_v2.jsonl",
+    "configs/runtime_v2.json",
+    "docs/EXPERIMENT_LOG.md",
+    "docs/RESEARCH_PROTOCOL.md",
+    "docs/STATE.md",
+    "scripts/check_batch_integrity_v2.py",
+    "scripts/freeze_v2.py",
+    "scripts/posthoc_e14_pairs_v2.py",
+    "scripts/run_policies_v2.py",
+    "scripts/smoke_e14r_v2.py",
+    "src/harness_lab/backend_v2.py",
+    "tests/test_raw_store.py",
+    "tests/test_v2_e14.py",
+    "tests/test_v2_e14_pairs.py",
+    "tests/test_v2_env.py",
+    "tests/test_v2_rate_limit.py",
+    "tests/v2_fakes.py"
+  ],
+  "findings": {},
+  "paths_with_findings": 0
+}

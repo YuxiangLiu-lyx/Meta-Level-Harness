@@ -1,0 +1,47 @@
+{
+  "experiment_id": "E14-20261203-direct8",
+  "status": "ABORTED after a 429 rate limit (user decision, 2026-12-03)",
+  "run": {
+    "started_utc": "2026-12-04T03:05:57.567552+00:00",
+    "stopped_utc": "2026-12-04T03:06:52.799778+00:00",
+    "reason": "USAGE_LIMIT",
+    "detail": "e14-draft-r06-g1-iot_fleet-readTelemetry-T3-003",
+    "new_attempts": 6,
+    "completed_entries": 5,
+    "ledger_before": 10753,
+    "ledger_after": 10759,
+    "freeze": "freeze.json",
+    "freeze_sha256": "47173e0f98c4213be0e0ddff1ae6630771a25423d64d7cbf522bd4fa3943daa6"
+  },
+  "stopping_attempt": {
+    "task_id": "e14-draft-r06-g1-iot_fleet-readTelemetry-T3-003",
+    "attempt_id": "a1",
+    "status": "USAGE_LIMIT",
+    "error": "exceeded retry limit, last status: 429 Too Many Requests",
+    "tool_events": 0
+  },
+  "decision": [
+    "E14 is aborted and kept unchanged as a run stopped by a 429 rate limit.",
+    "Its 5 completed entries are discarded as a whole by rule, not on their results, and are not analyzed.",
+    "The frozen plan, predictions, and analysis run again from the start as E14R-20261203-direct8, under the disclosed 429 retry amendment."
+  ],
+  "disclosure": "While diagnosing the stop, the research engineer saw the score statuses of entries 3 and 4 (of indices 0-4) in the last lines of the runner log and progress file. No other result was viewed, and none is used.",
+  "files_kept_unchanged": [
+    "freeze-tests.log",
+    "freeze.json",
+    "g10_decision.json",
+    "heldout_scan_worktree-g10-precommit.json",
+    "heldout_scan_worktree-g10.json",
+    "interruptions.jsonl",
+    "plan.json",
+    "plan_executability_scan.json",
+    "preregistration.json",
+    "preregistration.md",
+    "progress.jsonl",
+    "run_state.json",
+    "runner-20261204T030557Z.log",
+    "snapshot.zip",
+    "spec.json"
+  ],
+  "progress_entries": 6
+}

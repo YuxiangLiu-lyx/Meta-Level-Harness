@@ -103,8 +103,8 @@ class Plan(unittest.TestCase):
         self.assertEqual((prereg['evaluation']['order_seed'], prereg['evaluation']['plan_sha256']),
                          (plan['order_seed'], plan['plan_sha256']))
         self.assertEqual(prereg['evaluation']['generations'], 1350)
-        runtime = json.loads((ROOT / 'configs/runtime_v2.json').read_text())
-        self.assertEqual(prereg['budget']['cap_after'], runtime['max_attempts'])
+        frozen = json.loads((BASE / 'freeze.json').read_text())
+        self.assertEqual(prereg['budget']['cap_after'], frozen['metadata']['attempt_cap'], 'the cap in force at the E14 freeze')
         self.assertEqual(prereg['budget']['ledger_at_freeze'] + prereg['budget']['planned_generations']
                          + prereg['budget']['margin_for_retries'], prereg['budget']['cap_after'])
         scan = json.loads((BASE / 'plan_executability_scan.json').read_text())
@@ -206,3 +206,42 @@ class Analysis(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+E14R = 'E14R-20261203-direct8'
+BASE_R = ROOT / 'artifacts/experiments' / E14R
+
+
+class Rerun(unittest.TestCase):
+    """E14R reruns the frozen E14 plan, predictions, and analysis from the start; only the ID and the 429 rule differ."""
+
+    def test_same_plan_spec_and_identity_record(self):
+        e, r = (json.loads((b / 'plan.json').read_text()) for b in (BASE, BASE_R))
+        self.assertEqual((r['experiment_id'], r['entries'], r['plan_sha256']), (E14R, e['entries'], e['plan_sha256']))
+        for key in ['scenario_permutation', 'order_seed', 'harness_files', 'data_files', 'public_instructions_sha256']:
+            self.assertEqual(r[key], e[key], key)
+        es, rs = (json.loads((b / 'spec.json').read_text()) for b in (BASE, BASE_R))
+        self.assertEqual({k: v for k, v in rs.items() if k not in ('experiment_id', 'status')},
+                         {k: v for k, v in es.items() if k not in ('experiment_id', 'status')})
+        self.assertEqual((BASE_R / 'zero_call/draft_identity.json').read_bytes(), (BASE / 'zero_call/draft_identity.json').read_bytes())
+        _, scenarios, subset_ids = an.check_inputs(BASE_R)
+        self.assertEqual((len(scenarios), len(subset_ids)), (150, 37))
+
+    def test_preregistration_inherits_e14(self):
+        prereg = json.loads((BASE_R / 'preregistration.json').read_text())
+        for kind, name in [('preregistration_md', 'preregistration.md'), ('preregistration_json', 'preregistration.json')]:
+            self.assertEqual(prereg['inherits'][kind]['sha256'], digest((BASE / name).read_bytes()))
+        frozen_e14 = json.loads((BASE / 'freeze.json').read_text())['files']
+        self.assertEqual(prereg['identical_to_E14']['analysis_script']['sha256'], frozen_e14['scripts/analyze_e14_v2.py'])
+        self.assertEqual(digest((ROOT / 'scripts/analyze_e14_v2.py').read_bytes()), frozen_e14['scripts/analyze_e14_v2.py'])
+        runtime = json.loads((ROOT / 'configs/runtime_v2.json').read_text())
+        budget = prereg['budget']
+        self.assertEqual(budget['cap_after'], runtime['max_attempts'])
+        self.assertEqual(budget['ledger_at_freeze'] + budget['smoke'] + budget['planned_generations'] + budget['margin_for_retries'],
+                         budget['cap_after'])
+        self.assertEqual(prereg['rate_limit_rule']['waits_seconds'], runtime['rate_limit_retry_waits_seconds'])
+
+    def test_e14_is_marked_aborted(self):
+        record = json.loads((BASE / 'aborted.json').read_text())
+        self.assertEqual(record['run']['reason'], 'USAGE_LIMIT')
+        self.assertEqual((record['run']['new_attempts'], record['run']['completed_entries']), (6, 5))

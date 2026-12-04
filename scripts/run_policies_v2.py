@@ -8,6 +8,8 @@ A spec may name its own data manifest (`data_manifest`) and extra public-input f
 (`public_inputs`); the plan records their hashes and the run refuses if they changed.
 `--freeze NAME` (default `freeze`) is checked before the batch and before every entry.
 Model input comes from `harness_v21.generation_input_v21`, identical to v1 except for the null harness.
+E14R amendment: a 429 rate limit gets fresh same-input attempts after the runtime's waits
+(`CodexBackendV2.run_with_rate_limit_retry`); each wait is logged to `rate_limit_waits.jsonl`.
 Stops and records why on: authentication failure, usage/quota limit, any tool event, an
 infrastructure failure that survives its single retry, an incomplete earlier attempt, a
 verifier exception, unresolved evaluations above 2% of the plan, the attempt cap, or a
@@ -111,6 +113,13 @@ def run(experiment, max_new_attempts, repo=REPO, freeze_name='freeze'):
     write_json(base / 'run_state.json', state)
     records, unresolved = [], 0
 
+    def log_wait(k, wait, previous):
+        row = {'utc': now(), 'task_id': previous['task_id'], 'after_attempt': previous['attempt_id'], 'retry': k,
+               'wait_seconds': wait}
+        with (base / 'rate_limit_waits.jsonl').open('a') as stream:
+            stream.write(json.dumps(row) + '\n')
+        print(json.dumps({'RATE_LIMIT_WAIT': row}), flush=True)
+
     def stop(kind, detail, code):
         state.update(state='stopped', stopped_utc=now(), reason=kind, detail=detail,
                      new_attempts=backend.attempts_used() - ledger_start, completed_entries=len(records))
@@ -132,8 +141,8 @@ def run(experiment, max_new_attempts, repo=REPO, freeze_name='freeze'):
             check_freeze(freeze)
             prompt = generation_input_v21(scenarios[entry['scenario_id']], harnesses[entry['harness']], public)
             before = backend.attempts_used()
-            result = backend.run_with_infra_retry(experiment, entry['task_id'], entry['generation_run'], 'a1', prompt,
-                                                  task_dir, POLICY_SCHEMA)
+            result = backend.run_with_rate_limit_retry(experiment, entry['task_id'], entry['generation_run'], 'a1', prompt,
+                                                       task_dir, POLICY_SCHEMA, on_wait=log_wait)
         except IncompleteAttempt as exc:
             return stop('INCOMPLETE_ATTEMPT', str(exc), 3)
         except BudgetExhausted as exc:

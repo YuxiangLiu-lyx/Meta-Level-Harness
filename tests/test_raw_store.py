@@ -41,7 +41,9 @@ class RawStoreResolution(unittest.TestCase):
         v1 = json.loads((ROOT / 'configs/runtime.json').read_text())
         v2 = json.loads((ROOT / 'configs/runtime_v2.json').read_text())
         self.assertEqual(set(v1) - set(v2), {'max_logical_tasks'})
-        self.assertEqual(set(v2) - set(v1), {'max_attempts', 'attempt_cap_scope', 'ledger'})
+        # The E14R amendment (2026-12-03) added the 429 rate-limit retry rule.
+        self.assertEqual(set(v2) - set(v1), {'max_attempts', 'attempt_cap_scope', 'ledger',
+                                             'rate_limit_retry_waits_seconds', 'rate_limit_retry_rule'})
         self.assertEqual({k for k in v1 if k in v2 and v1[k] != v2[k]}, {'protocol', 'raw_root'})
         self.assertEqual(v1['raw_root'], OLD)
         self.assertEqual(v2['raw_root'], NEW)

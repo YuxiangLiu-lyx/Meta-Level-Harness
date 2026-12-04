@@ -1,0 +1,31 @@
+{
+  "experiment_id": "E14-20261203-direct8",
+  "gate": "G10",
+  "approved": true,
+  "date": "2026-12-03",
+  "recorded_utc": "2026-12-04T03:05:48.571927+00:00",
+  "decisions": [
+    "Run the frozen E14 plan: e14-draft-r01..r08 and manual on test150, 1,350 generations, in the background; stop conditions unchanged.",
+    "Direct r01 is the E3 refine-draft output (agreed).",
+    "Keep the three added descriptive results: the E12 Direct r01-r03 reference row in P2, Manual across batches, and each Direct harness minus Manual.",
+    "Keep the frozen seeds (order 2026120314, analysis 2026120315); no new freeze.",
+    "Before the run, commit P2, M4, and the E14 preparation as one local commit after a held-out scan; do not push.",
+    "After the run: integrity check, the frozen analysis, report.md (record the evaluation batch and that this is the fourth use of test150), STATE and EXPERIMENT_LOG, and the poster update; stop at G11."
+  ],
+  "run_freeze": "freeze.json",
+  "run_freeze_sha256": "47173e0f98c4213be0e0ddff1ae6630771a25423d64d7cbf522bd4fa3943daa6",
+  "pre_run_commit": "fbba07f",
+  "pushed": false,
+  "pre_commit_heldout_scan": {
+    "file": "heldout_scan_worktree-g10-precommit.json",
+    "candidate_files": 126,
+    "findings": "the two known matches (scripts/archive/sanity.py, scripts/sanity_v2.py), lines already in origin/main"
+  },
+  "freeze_vs_committed_tree": {
+    "files": 199,
+    "committed_with_frozen_hash": 194,
+    "gitignored_heldout_checked_on_disk": 5,
+    "check_freeze": "OK"
+  },
+  "ledger_before_run": 10753
+}

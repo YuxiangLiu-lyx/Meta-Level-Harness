@@ -1,0 +1,68 @@
+{
+  "protocol": "v2",
+  "experiment_id": "E14RS-20261203-smoke",
+  "task_id": "smoke-01",
+  "repeat_id": "r01",
+  "attempt_id": "a1",
+  "prompt": "Reply in English with exactly CONNECTED. Do not use tools.",
+  "runtime": {
+    "protocol": "v2",
+    "binary": "/Users/liuyuxiang/.vscode/extensions/openai.chatgpt-26.1007.21434-darwin-arm64/bin/macos-aarch64/codex",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "task_timeout_seconds": 180,
+    "max_attempts": 12400,
+    "attempt_cap_scope": "All protocol v2 subject-model attempts in all phases, including smoke tests, infrastructure retries, and DESIGN_INVALID replacements; counted from artifacts/task_ledger_v2.jsonl. The v1 ledger (110/120) is separate.",
+    "ledger": "artifacts/task_ledger_v2.jsonl",
+    "wrapper_retries": 0,
+    "raw_root": "/Users/liuyuxiang/developer/harness_experiment_raw",
+    "overrides": [
+      "model_provider=\"openai\"",
+      "forced_login_method=\"chatgpt\"",
+      "model_reasoning_effort=\"medium\"",
+      "approval_policy=\"never\"",
+      "project_doc_max_bytes=0",
+      "web_search=\"disabled\"",
+      "skills.bundled.enabled=false",
+      "skills.include_instructions=false",
+      "mcp_servers={}"
+    ],
+    "disabled_features": [
+      "shell_tool",
+      "unified_exec",
+      "apps",
+      "plugins",
+      "remote_plugin",
+      "hooks",
+      "memories",
+      "multi_agent",
+      "multi_agent_v2",
+      "browser_use",
+      "browser_use_external",
+      "computer_use",
+      "image_generation",
+      "view_image",
+      "goals",
+      "sleep_tool",
+      "skill_search",
+      "skill_mcp_dependency_install",
+      "shell_snapshot",
+      "tool_suggest",
+      "workspace_dependencies",
+      "unbounded_connection_retries",
+      "daemon_auto_start"
+    ],
+    "enabled_features": [
+      "skip_host_skill_discovery"
+    ],
+    "infrastructure_retry_limit": 1,
+    "rate_limit_retry_waits_seconds": [
+      600,
+      1200,
+      1800,
+      2400
+    ],
+    "rate_limit_retry_rule": "E14R amendment (2026-12-03): an attempt that ends in 429 Too Many Requests, with no final response, no tool event, and no explicit quota or authentication wording, gets one fresh same-input attempt after each listed wait, at most 4 per task; a further 429, or an explicit quota or authentication error, stops the batch as before. Every attempt is kept in the ledger."
+  },
+  "output_schema": null
+}
