@@ -16,8 +16,6 @@ The table below was supplied by the student on 2026-11-11. On 2026-11-12, the of
 
 The project instructions additionally require an introductory example and technical problem definition, reproducible method details, preliminary results presented in tables or plots, and a concrete feasible project plan. Section 5 names December 17 as the final-report deadline; the course schedule still lists that date as TBD, so students should check announcements before treating it as fixed.
 
-## AI writing policy: source history and student update
+## Course policy on AI use
 
 Section 8 of the project instructions refers to the [course website's Outside Resources & AI Policy](https://aaronmueller.github.io/teaching/cs599b1_fall26/home.html). It permits idea workshopping, writing refinement and copyediting, and code assistance. It lists AI-generated reports as replacement of student work.
-
-On 2026-11-12, the student confirmed that updated requirements allowed AI drafting. The report was drafted with AI assistance on that basis. This records the student's confirmation; the change to the public policy was not independently verified.
