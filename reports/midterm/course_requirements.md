@@ -18,8 +18,6 @@ The project instructions additionally require an introductory example and techni
 
 ## AI writing policy: source history and student update
 
-Section 8 of the project instructions refers to the [course website's Outside Resources & AI Policy](https://aaronmueller.github.io/teaching/cs599b1_fall26/home.html). It permits idea workshopping, writing refinement and copyediting, and code assistance. It lists AI-generated reports as replacement of student work. The earlier record that no policy was supplied described the information then available; it no longer suffices for submission readiness.
+Section 8 of the project instructions refers to the [course website's Outside Resources & AI Policy](https://aaronmueller.github.io/teaching/cs599b1_fall26/home.html). It permits idea workshopping, writing refinement and copyediting, and code assistance. It lists AI-generated reports as replacement of student work.
 
-Later in the same 2026-11-12 conversation, the student explicitly confirmed that the requirements had changed and AI may complete the report. This revision follows that updated instruction and includes AI-assisted drafting. The change is attributed to the student's confirmation, not to an independently verified update of the public webpage. The earlier writing placeholders were removed; no separate student-authorship barrier is imposed by this revision. Final review remains the student's responsibility.
-
-The current revision authorizes neither an OpenReview upload nor another remote push.
+On 2026-11-12, the student confirmed that updated requirements allowed AI drafting. The report was drafted with AI assistance on that basis. This records the student's confirmation; the change to the public policy was not independently verified.

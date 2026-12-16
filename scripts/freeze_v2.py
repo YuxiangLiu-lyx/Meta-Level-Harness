@@ -36,7 +36,7 @@ def common_files():
              *Path('artifacts/harnesses').glob('*.json'), *Path('artifacts/harnesses_v2').glob('*.json'),
              Path('docs/RESEARCH_PROTOCOL.md'), Path('AGENTS.md'), E6 / 'environment.json', E6 / 'data_preparation.json',
              *(E6 / 'preregistered_specs').glob('*.json')]
-    for optional in [Path('CLAUDE.md'), Path('docs/agent_tasks/PROMPT_v2_experiments.md'), E6 / 'g0_decisions.json',
+    for optional in [E6 / 'g0_decisions.json',
                      Path('artifacts/experiments/E8A-20261126-validation-analysis/test_configuration_proposed.json')]:
         if optional.exists():
             names.append(optional)

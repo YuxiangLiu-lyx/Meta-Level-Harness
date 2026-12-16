@@ -22,6 +22,8 @@ Scripts marked **(calls)** call the model through the Codex CLI. The experiment 
 | `analyze_e11_posthoc_v2.py` | E11P (post hoc) |
 | `analyze_e12_v2.py` | E12A primary and secondary |
 | `analyze_e13_v2.py`, `analyze_e13_g9_v2.py` | E13A: the principle count (C5), and C1–C4 under deviation E13-D1 |
+| `analyze_e14_v2.py` | E14RA: the frozen E14 analysis, applied to E14R |
+| `posthoc_e14_pairs_v2.py` | E14RA supplement: each Direct draft against the Refine revision built from it (post hoc) |
 | `posthoc_reviewer_p2_v2.py` | P2 (post hoc) |
 | `review_offline.py`, `validate_review_bundle.py`, `audit_evidence.py` | P1 review package: metrics, portability check, evidence audit |
 | `analyze.py`, `evidence_package.py`, `build_posthoc_materials.py` | First-round tables (E4/E5) and P1 writing material |
@@ -49,6 +51,8 @@ These ran exactly as frozen. Leave them byte-identical: some check their own has
 | `compress_harness_v2.py` | E9 compression **(calls)** |
 | `e12_packet_v2.py`, `build_e12_harnesses_v2.py` | E12 design packet without note 1; E12 construction **(calls)** |
 | `build_e13_harnesses_v2.py` | E13 construction **(calls)** |
+| `e14_drafts_v2.py` | Checks the eight Refine drafts against the Direct procedure and saves them as the E14 Direct harnesses |
+| `smoke_e14r_v2.py` | The single smoke call before E14R **(calls)** |
 | `freeze_v2.py` | Writes a freeze and snapshot after the full test suite passes |
 | `check_freeze_snapshot.py` | Verifies freezes against their snapshots |
 | `check_batch_integrity_v2.py` | Post-run integrity check |

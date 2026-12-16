@@ -10,6 +10,8 @@ import random
 import re
 import statistics
 
+from .data_v2 import tier_of  # noqa: F401  (re-exported: several analyses import it from here)
+
 DECISION_THRESHOLD_PP = 4.0
 ANALYSIS_SEED = 20261126
 TEST_BOOTSTRAP_REPLICATES = 100000
@@ -168,8 +170,3 @@ def family_exposure(scenario_id, design_families, validation_families):
     if family in validation_families:
         return 'validation100_family'
     return 'unseen_family'
-
-
-def tier_of(scenario_id):
-    match = re.search(r'-T(\d+)-\d+$', scenario_id)
-    return int(match.group(1)) if match else None

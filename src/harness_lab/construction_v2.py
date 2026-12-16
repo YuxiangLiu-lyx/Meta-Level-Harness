@@ -88,12 +88,6 @@ def compression_limit(harness):
     return math.floor(0.5 * validate_harness(harness))
 
 
-def compression_prompt(packet, harness, template):
-    words = validate_harness(harness)
-    instruction = template.format(max_words=compression_limit(harness), input_words=words)
-    return stage_prompt(packet, instruction, harness)
-
-
 E11_HARNESS_ID = re.compile(r'e11-(null|(meta|refine)-r0[1-8]-rm|manual-tp-(conservative|neutral))')
 E12_HARNESS_ID = re.compile(r'e12-d0[1-8]')
 E13_HARNESS_ID = re.compile(r'e13-[fn]0[1-6]')

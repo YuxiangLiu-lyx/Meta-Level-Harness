@@ -2,7 +2,7 @@
 
 Title: **An Exploratory Comparison of Static Harness Construction for Cedar Policy Synthesis**
 
-The English manuscript is a complete research progress report revised on 2026-11-12. It now opens with a concrete token-expiry example and a proposed mechanism, shows actual construction instructions and harness excerpts, and specifies prospective experiment sizes, call budgets, and completion criteria. Internal run/revision labels are kept out of the paper. The [course requirements](course_requirements.md) record the public sources and the student's subsequent confirmation that updated rules allow AI to complete the report.
+The manuscript compares static harness construction methods for Cedar policy synthesis. The 2026-11-12 revision includes a token-expiry example, construction instructions, harness excerpts, and a plan for further experiments. See the [course requirements](course_requirements.md) for the format and writing-policy record.
 
 ## Deliverables
 
@@ -18,7 +18,7 @@ The English manuscript is a complete research progress report revised on 2026-11
 | [R2 revision record](revisions/R2-20261112/README.md) | Exact instruction sources, proposed budget arithmetic, fresh checks, and preserved previous verification. |
 | `harness_table.tex`, `execution_table.tex`, `plan_table.tex` | Instruction excerpts, concise execution coverage, and prospective experiment plan. |
 
-The PDF has **4 body pages and 1 reference page**. The abstract remains **104 words** by whitespace-delimited counting. The official ACL `review` option hides author names. All five pages were rendered and visually checked; references begin on page 5. No unresolved citations, missing files, or overfull boxes remain. Eight underfull-line warnings remain, mostly from narrow table cells; the rendered tables and prose are readable without clipping. The final page counts and artifact hashes are recorded in `verification.json`. There are no student-writing placeholders.
+The recorded PDF has **4 body pages and 1 reference page**, with a **104-word** abstract. The ACL `review` option hides author names. The 2026-11-12 checks found no unresolved citations, missing files, or overfull boxes; eight underfull-line warnings remained. Page counts and artifact hashes are in `verification.json`.
 
 ## Build
 
@@ -36,7 +36,7 @@ Optional macOS rendering and inspection, using a new output path:
 swift reports/midterm/inspect_pdf.swift reports/midterm/main.pdf /tmp/new-midterm-pdf-review
 ```
 
-After any edits, rebuild and recheck the PDF; the verification hashes apply only to the current files.
+After manuscript edits, rebuild and recheck the PDF. The verification records describe the 2026-11-12 build. M6 shortened this README and `course_requirements.md` and removed one comment from `main.tex`, so those three recorded hashes now differ. The TeX content and saved PDFs are unchanged.
 
 ## Evidence and check scope
 
@@ -52,8 +52,6 @@ Three findings remain distinct:
 
 The existing `scripts/audit_evidence.py` intentionally exits 2 for this gap. Incomplete raw coverage yields `UNKNOWN`/`null` for aggregate tool-event audit status, not a passing zero-event audit. Validator-gate hashes were first captured at export rather than execution.
 
-## Submission handoff
+## Submitted version
 
-The deadline is **November 12, 2026**, with no exact time specified in the checked instructions. One group member should upload the reviewed anonymous PDF to OpenReview and add the other members in the system. The preceding report was committed and pushed at `d71f6060b659b6f4ee953ef4560bdfd1a87ebda8`; **this R2 revision has not been committed, pushed, or uploaded to OpenReview**.
-
-The report meets the checked format and evidence requirements and is ready for final author review. AI-assisted drafting follows the student's explicit confirmation of updated rules; this is not an independently verified change to the public course webpage. Before submission, review the interpretation and proposed scope, check the portal deadline/time, and complete the group upload manually. Future experiments require a separate protocol and allocation before execution; the report's planning table is not authorization to run them. Keep internal evidence maps, logs, source paths, and the raw bundle out of an anonymous submission unless separately reviewed.
+The submitted PDF is [midway_report.pdf](../../midway_report.pdf). The `main.pdf` in this directory is a different build. The proposed experiments in the manuscript are historical plans; subsequent work is recorded in the [experiment log](../../docs/EXPERIMENT_LOG.md).

@@ -16,6 +16,7 @@ Follow-up experiments traced much of that gap to over-denial. The automatic harn
 | Mechanism: remove the "only when" sentences, or add them to Manual | Exploratory; post hoc hypotheses, predictions preregistered before the run | Removal: over-denial −10.00 pp [−14.83, −5.33], success +6.00 pp [+2.33, +10.00]. Adding them to Manual: over-denial +13.33 pp [+6.67, +20.67], success −6.67 pp [−13.33, −0.67]. The effects concentrate in 37 of 150 scenarios that a frozen text rule selects. | [E11](artifacts/experiments/E11-20261127-mechanism/report.md) |
 | Design material without note 1 (8 new harnesses) | Exploratory; post hoc hypothesis | 3 of 8 harnesses state the "only when" principle, against 8 of 8 with note 1. Success +10.0 pp [+6.3, +13.9] against Direct harnesses built in the same batch. | [E12](artifacts/experiments/E12-20261128-hnote1/report.md) |
 | Confirmation on 224 never-opened scenarios (6 vs 6 harnesses) | Confirmatory, preregistered | Without note 1: success +8.11 pp [+3.87, +12.87], over-denial −15.92 pp [−22.62, −9.60], larger on the "only when" subset (+11.14 pp [+2.02, +21.87]). Adding the "only when" sentences to Manual: over-denial +20.09 pp [+13.84, +26.34], success −11.61 pp [−16.52, −6.70]. Whether removing note 1 removes the principle sentence itself was inconclusive (5 of 6 still state it). | [E13](artifacts/experiments/E13-20261128-confirm/report.md) |
+| Direct with 8 harnesses vs Manual on the 150 test scenarios (supplement) | Exploratory; post hoc; predictions frozen before any call | Direct − Manual success −6.58 pp [−12.33, −1.25]; the gap is on the "only when" subset (−21.96 pp against −1.55 pp on the rest). Post hoc, across batches: the drafts beat the Refine revisions built from them by +3.58 pp [+0.25, +7.50]. | [E14R](artifacts/experiments/E14R-20261203-direct8/report.md) |
 
 Intervals are 95% bootstrap intervals. [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) lists every experiment, including the analyses, maintenance runs, and the first-round post hoc analysis ([P1](artifacts/posthoc/P1-20261111-midreport/report.md)).
 
@@ -30,10 +31,10 @@ Intervals are 95% bootstrap intervals. [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_
 
 ## Repository map
 
-- `artifacts/experiments/`: one folder per experiment (E0–E13), with freezes, snapshots, plans, scores, and a `report.md`. Folders ending in `A` or `P` hold analyses that made no model calls.
+- `artifacts/experiments/`: one folder per experiment (E0–E14R), with freezes, snapshots, plans, scores, and a `report.md`. Folders ending in `A` or `P` hold analyses that made no model calls.
 - `artifacts/harnesses/`, `artifacts/harnesses_v2/`: the generated harnesses, unedited.
 - `artifacts/posthoc/`: post hoc analyses (P1 for the midterm, P2 for the midterm review).
-- `artifacts/maintenance/`: maintenance runs (M0–M4): raw-store move, held-out cleanup before pushing, and the code cleanup.
+- `artifacts/maintenance/`: maintenance records (M0–M6): raw-store migration, held-out cleanup, and code and documentation maintenance.
 - `artifacts/analysis_revisions/`: a superseded first-round analysis (a1).
 - `artifacts/task_ledger.jsonl`, `artifacts/task_ledger_v2.jsonl`: one row per model attempt.
 - `configs/`: runtime, verifier, Manual harness, and public instructions.
@@ -57,7 +58,7 @@ python3.13 -B scripts/analyze_v2.py validation --e8 E8-20261126-validation100 \
 python3.13 -B scripts/review_offline.py analyze artifacts/posthoc/P1-20261111-midreport/review_bundle --output /tmp/p1
 ```
 
-Without the external raw store, tests that need it or need files kept out of git are skipped. Each report ends with the command that produced it. The analyses of the held-out runs (E10–E13) read score files that are kept out of git because they name held-out checks; their outputs are committed. Raw model events and verifier logs are in an external store that is not published.
+Without the external raw store, tests that need it or need files kept out of git are skipped. Each report ends with the command that produced it. The analyses of the held-out runs (E10–E14R) read score files that are kept out of git because they name held-out checks; their outputs are committed. Raw model events and verifier logs are in an external store that is not published.
 
 **Full re-runs.** Each experiment folder holds `freeze*.json` and `snapshot*.zip`. Unzip the snapshot into a clean checkout to get the exact code and configuration; the current working tree no longer matches the older freezes. A re-run needs the Codex CLI with a ChatGPT login, the verifier binaries (`scripts/install_verifier.py`), and the upstream data. Generation is not bit-for-bit reproducible, so a re-run is a new sample and needs a new experiment ID.
 
@@ -69,10 +70,3 @@ Without the external raw store, tests that need it or need files kept out of git
 - The Manual baseline was prepared in an AI-assisted setup, not written independently by a person.
 - The over-denial hypotheses (E11, E12) were formed after looking at test results. Only E13 is confirmatory, and it excluded one scenario whose verification plan cannot run (deviation E13-D1).
 - Some first-round evidence is incomplete: 61 solver-log hashes are unavailable ([P1](artifacts/posthoc/P1-20261111-midreport/report.md)). Token use is unknown for attempts that timed out.
-
-## Use of AI tools
-
-- **Engineering assistant.** Claude Code wrote the code, tests, analysis scripts, and report drafts under the rules in [CLAUDE.md](CLAUDE.md). Codex filled this role in the first round, until 2026-11-26.
-- **Experimental subject.** GPT-6.1 Sol, through the Codex CLI, was used only as the experimental subject, in isolated sessions.
-- **Research decisions.** The author made all research decisions: approving every experiment before it ran, exclusions, and scope.
-- **Midterm report.** It was drafted with AI assistance, under the course rules as the author confirmed them.

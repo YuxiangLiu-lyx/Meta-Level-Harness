@@ -9,10 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_harness_repeats import DEFAULT_SCOPE, Stop, plan_tasks, run_stage
+from compress_harness_v2 import instruction_for
 from v2_fakes import fake_codex, runtime_config, set_mode
 from harness_lab.backend_v2 import CodexBackendV2
 from harness_lab.construction_v2 import (COMPRESSION_INSTRUCTION, COMPRESSION_INSTRUCTION_SHA256, GUIDANCE_SCHEMA, REPEAT_IDS, STAGES, compression_limit,
-                                         compression_prompt, harness_path, stage_prompt, validate_stage_output, verify_against_e3)
+                                         harness_path, stage_prompt, validate_stage_output, verify_against_e3)
 from harness_lab.protocol import HARNESS_SCHEMA, create_freeze
 
 
@@ -77,7 +78,7 @@ class ExactE3Procedure(unittest.TestCase):
         harness = json.loads((ROOT / 'artifacts/harnesses/meta.json').read_text())
         packet = json.loads((ROOT / 'artifacts/design_packet.json').read_text())
         limit = compression_limit(harness)
-        value = json.loads(compression_prompt(packet, harness, COMPRESSION_INSTRUCTION))
+        value = json.loads(stage_prompt(packet, instruction_for(harness), harness))  # as compress_harness_v2.py builds it
         self.assertIn(f'at most {limit} whitespace-delimited words', value['stage_instruction'])
         self.assertEqual(value['allowed_previous_artifact'], harness)
         self.assertEqual({k: v for k, v in value.items() if k not in {'stage_instruction', 'allowed_previous_artifact'}},

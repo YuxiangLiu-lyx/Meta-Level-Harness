@@ -3,7 +3,6 @@ model call."""
 import json
 from pathlib import Path
 import random
-import shutil
 import statistics
 import sys
 import tempfile

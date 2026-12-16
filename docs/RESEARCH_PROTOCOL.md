@@ -8,16 +8,18 @@ This file is the study protocol, written as the study went. Each section was add
 
 - **First round (v1/v1.1, E0–E5).** From "Question and hypothesis" through "P1 post-hoc analysis".
 - **Protocol v2 (from 2026-11-26).** "Protocol v2" and its subsections. They cover data, test samples, construction repeats, compression, evaluation, the runner, the preregistered analysis, gates, and stop conditions. After them come the gate decisions G0–G3, in date order.
-- **Follow-up experiments.** E11 (mechanism), E12 (design-packet note 1), E13 (confirmatory), and the verification-plan executability rule added after E13.
+- **Follow-up experiments.** E11 (mechanism), E12 (design-packet note 1), E13 (confirmatory), the verification-plan executability rule added after E13, and the E14 supplement with its rerun E14R and the 429 rate-limit amendment.
 
 Terms used throughout:
 
-- **Gate (G0–G9).** A point where the user approved the next step before any model call.
+- **Gate (G0–G11).** A point where the user approved the next step before any model call.
 - **Freeze.** A JSON list of file hashes, plus a snapshot zip, taken before a run.
 - **S and R.** S is the set of scenarios selected by the frozen E11 subset rule; R is the rest.
 - **Overgrant and overdeny.** Semantic failures with a confirmed counterexample in that direction.
 
 Results are in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) and the reports it links. The current status is in [STATE.md](STATE.md).
+
+The retired development instructions and v2 task brief are available at their original paths inside the experiment snapshots. M6 (2026-12-15) removed the working copies; the protocol text below is unchanged.
 
 ---
 
