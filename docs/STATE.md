@@ -12,9 +12,8 @@
   - **First round.** 110 of 120 (`artifacts/task_ledger.jsonl`).
   - **Protocol v2.** 12,125 of 12,400 (`artifacts/task_ledger_v2.jsonl`). The cap rose from 11,000 to 12,200 for E14 and to 12,400 for E14R; both rises are disclosed in the protocol.
 - **Git.**
-  - **Last pushed commit.** `538cbe2` (`main`).
-  - **Branch `cleanup`.** Local commits include `fbba07f` (P2, M4, and the E14 preparation), `346bef0` (E14, E14R, E14RA, and the G11 decisions), and this cleanup commit. None is pushed.
-  - **Cleanup.** This commit records the M5 code cleanup and M6 documentation cleanup ([M5](../artifacts/maintenance/M5-cleanup/report.md), [M6](../artifacts/maintenance/M6-doc-cleanup/report.md)).
+  - **`main`.** `538cbe2`, also on `origin`. The submitted report links to this commit. History is not rewritten and `main` is not force-pushed, because frozen records cite existing commit IDs (author decision, 2026-12-15).
+  - **Branch `cleanup`.** Pushed to `origin` on 2026-12-15 and not merged into `main`. On top of `538cbe2` it adds `fbba07f` (P2, M4, and the E14 preparation), `346bef0` (E14, E14R, E14RA, and the G11 decisions), `d784271` (the M5 code cleanup and M6 documentation cleanup), and the M7 commit, which removed an unused environment-config field ([M5](../artifacts/maintenance/M5-cleanup/report.md), [M6](../artifacts/maintenance/M6-doc-cleanup/report.md), [M7](../artifacts/maintenance/M7-config-cleanup/report.md)).
 
 ## Where things are
 
@@ -45,14 +44,15 @@ Each record below lists file hashes and a verified copy in the external raw stor
 
 - **What a freeze is.** A list of files with their SHA-256. The snapshot zip next to it holds those files. To reproduce a run, use its snapshot.
 - **Checking freezes.** `scripts/check_freeze_snapshot.py --all-v2` verifies every v2 freeze against its snapshot.
-- **Expected differences.** Later edits make older freezes differ from the working tree. M4 and M5 verified unchanged analysis outputs; M6 removed obsolete development instructions and shortened documentation. The snapshots remain the reproduction source:
+- **Expected differences.** Later edits make older freezes differ from the working tree. M4 and M5 verified unchanged analysis outputs; M6 removed obsolete development instructions and shortened documentation. M7 removed an unused config field. The snapshots remain the reproduction source:
   - the [M4 report](../artifacts/maintenance/M4-cleanup/report.md);
   - the [M5 report](../artifacts/maintenance/M5-cleanup/report.md);
-  - the [M6 report](../artifacts/maintenance/M6-doc-cleanup/report.md).
+  - the [M6 report](../artifacts/maintenance/M6-doc-cleanup/report.md);
+  - the [M7 report](../artifacts/maintenance/M7-config-cleanup/report.md).
 
 ## Open items
 
-- **Pushing.** Whether to push branch `cleanup`.
+- **Merging.** Whether to merge branch `cleanup` into `main`. `main` stays at `538cbe2` until the author decides.
 - **The M4 held-out scan.** It found 2 matches of one generic Cedar 6-gram in the E1 control line. `scripts/archive/sanity.py` and `scripts/sanity_v2.py` have contained that line since 2026-11-11. The matches await the author's decision (see the M4 report).
 - **Known evidence gap.** 61 first-round solver-log hashes are unavailable ([P1](../artifacts/posthoc/P1-20261111-midreport/report.md)). This cannot be repaired.
 - **The midterm PDF.** The submitted PDF is `midway_report.pdf`. `reports/midterm/main.pdf` is a different build.

@@ -1,0 +1,83 @@
+{
+  "scan": "held-out test content in working-tree files that a commit would add or change (zero calls)",
+  "scope": {
+    "test_scenarios_fingerprinted": 150,
+    "not_fingerprinted": "the 225 unused held-out scenarios (closed; not read)"
+  },
+  "candidate_rule": "git ls-files --modified --others --exclude-standard (ignored files never enter git)",
+  "candidate_files": 5,
+  "extra_sources": {
+    "data/manifest_e13_v2.json": {
+      "public_inputs": 225,
+      "material_files": 2599
+    },
+    "E12-20261128-hnote1": {
+      "heldout_model_outputs": 1800,
+      "heldout_verifier_outputs": 12662
+    },
+    "E13-20261128-confirm": {
+      "heldout_model_outputs": 3150,
+      "heldout_verifier_outputs": 22431
+    },
+    "E14-20261203-direct8": {
+      "heldout_model_outputs": 5,
+      "heldout_verifier_outputs": 15
+    },
+    "E14R-20261203-direct8": {
+      "heldout_model_outputs": 1350,
+      "heldout_verifier_outputs": 9660
+    }
+  },
+  "fingerprints": {
+    "requirements": {
+      "heldout_features": 62234,
+      "dropped_as_non_heldout": 10144,
+      "used": 52090
+    },
+    "schema": {
+      "heldout_features": 13435,
+      "dropped_as_non_heldout": 3280,
+      "used": 10155
+    },
+    "reference_policy": {
+      "heldout_features": 22227,
+      "dropped_as_non_heldout": 3210,
+      "used": 19017
+    },
+    "verification_plan": {
+      "heldout_features": 86401,
+      "dropped_as_non_heldout": 5807,
+      "used": 80594
+    },
+    "check_name": {
+      "heldout_features": 2841,
+      "dropped_as_non_heldout": 26,
+      "used": 2815
+    },
+    "counterexample": {
+      "heldout_features": 240351,
+      "dropped_as_non_heldout": 14164,
+      "used": 226187
+    },
+    "generated_policy": {
+      "heldout_features": 57629,
+      "dropped_as_non_heldout": 7657,
+      "used": 49972
+    },
+    "identifier": {
+      "heldout_features": 4434,
+      "dropped_as_non_heldout": 873,
+      "used": 3561
+    }
+  },
+  "unscanned_or_partial": {},
+  "paths": [
+    "artifacts/maintenance/M7-config-cleanup/report.md",
+    "configs/environment_v2.json",
+    "docs/EXPERIMENT_LOG.md",
+    "docs/STATE.md",
+    "docs/v3/DESIGN_DRAFT.md"
+  ],
+  "findings": {},
+  "paths_with_findings": 0
+}
