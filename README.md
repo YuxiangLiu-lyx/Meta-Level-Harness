@@ -34,7 +34,7 @@ Intervals are 95% bootstrap intervals. [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_
 - `artifacts/experiments/`: one folder per experiment (E0–E14R), with freezes, snapshots, plans, scores, and a `report.md`. Folders ending in `A` or `P` hold analyses that made no model calls.
 - `artifacts/harnesses/`, `artifacts/harnesses_v2/`: the generated harnesses, unedited.
 - `artifacts/posthoc/`: post hoc analyses (P1 for the midterm, P2 for the midterm review).
-- `artifacts/maintenance/`: maintenance records (M0–M6): raw-store migration, held-out cleanup, and code and documentation maintenance.
+- `artifacts/maintenance/`: maintenance records (M0–M7): raw-store migration, held-out cleanup, and code, documentation, and config maintenance.
 - `artifacts/analysis_revisions/`: a superseded first-round analysis (a1).
 - `artifacts/task_ledger.jsonl`, `artifacts/task_ledger_v2.jsonl`: one row per model attempt.
 - `configs/`: runtime, verifier, Manual harness, and public instructions.

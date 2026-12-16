@@ -12,8 +12,8 @@
   - **First round.** 110 of 120 (`artifacts/task_ledger.jsonl`).
   - **Protocol v2.** 12,125 of 12,400 (`artifacts/task_ledger_v2.jsonl`). The cap rose from 11,000 to 12,200 for E14 and to 12,400 for E14R; both rises are disclosed in the protocol.
 - **Git.**
-  - **`main`.** `538cbe2`, also on `origin`. The submitted report links to this commit. History is not rewritten and `main` is not force-pushed, because frozen records cite existing commit IDs (author decision, 2026-12-15).
-  - **Branch `cleanup`.** Pushed to `origin` on 2026-12-15 and not merged into `main`. On top of `538cbe2` it adds `fbba07f` (P2, M4, and the E14 preparation), `346bef0` (E14, E14R, E14RA, and the G11 decisions), `d784271` (the M5 code cleanup and M6 documentation cleanup), and the M7 commit, which removed an unused environment-config field ([M5](../artifacts/maintenance/M5-cleanup/report.md), [M6](../artifacts/maintenance/M6-doc-cleanup/report.md), [M7](../artifacts/maintenance/M7-config-cleanup/report.md)).
+  - **`main`.** Fast-forwarded to branch `cleanup` on 2026-12-15 with a normal merge (no rebase, no force push), so it includes E14, E14R, P2, and M4–M7. `538cbe2`, the commit the submitted report links to, stays in its history. History is not rewritten, because frozen records cite existing commit IDs (author decision, 2026-12-15).
+  - **Branch `cleanup`.** On `origin`, at the same commit as `main`. On top of `538cbe2` it added `fbba07f` (P2, M4, and the E14 preparation), `346bef0` (E14, E14R, E14RA, and the G11 decisions), `d784271` (the M5 code cleanup and M6 documentation cleanup), `9bfc485` (M7, an unused environment-config field removed), and this status update ([M5](../artifacts/maintenance/M5-cleanup/report.md), [M6](../artifacts/maintenance/M6-doc-cleanup/report.md), [M7](../artifacts/maintenance/M7-config-cleanup/report.md)).
 
 ## Where things are
 
@@ -52,7 +52,6 @@ Each record below lists file hashes and a verified copy in the external raw stor
 
 ## Open items
 
-- **Merging.** Whether to merge branch `cleanup` into `main`. `main` stays at `538cbe2` until the author decides.
 - **The M4 held-out scan.** It found 2 matches of one generic Cedar 6-gram in the E1 control line. `scripts/archive/sanity.py` and `scripts/sanity_v2.py` have contained that line since 2026-11-11. The matches await the author's decision (see the M4 report).
 - **Known evidence gap.** 61 first-round solver-log hashes are unavailable ([P1](../artifacts/posthoc/P1-20261111-midreport/report.md)). This cannot be repaired.
 - **The midterm PDF.** The submitted PDF is `midway_report.pdf`. `reports/midterm/main.pdf` is a different build.
